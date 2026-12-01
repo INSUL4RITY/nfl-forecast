@@ -1,0 +1,51 @@
+{
+ "game_ids": [
+  "2026_12_CAR_TB"
+ ],
+ "generated_at_utc": "2026-12-01T00:17:39.778645+00:00",
+ "information_cutoff_utc": "2026-12-01T00:17:39.778645+00:00",
+ "input_snapshots": {
+  "depth_charts": {
+   "content_sha256": "55305726b25f32cdfdd1e84ccfd3aad03399f1796ca5864339acace45ca02168",
+   "http_last_modified": "Mon, 30 Nov 2026 07:01:25 GMT",
+   "last_confirmed_at_utc": "2026-12-01T00:15:35.315371+00:00",
+   "observed_at_utc": "2026-11-30T18:20:29.682417+00:00"
+  },
+  "injuries": {
+   "content_sha256": "1bcf138198592c3187545d7287fc19d0aeeb3902d30728a2cae67223a4b0490f",
+   "http_last_modified": "Mon, 30 Nov 2026 07:01:15 GMT",
+   "last_confirmed_at_utc": "2026-12-01T00:15:34.958760+00:00",
+   "observed_at_utc": "2026-11-29T13:20:45.945767+00:00"
+  },
+  "pbp_ep_scale": {
+   "applied": true,
+   "check_team_error_mean": 0.0056,
+   "check_team_error_sd": 0.008,
+   "ok": true,
+   "plays_converted": 5000,
+   "plays_old_values": 26060,
+   "reference_snapshot": "pbp_2026__observed_20261116T194534Z.parquet",
+   "season": 2026
+  },
+  "schedules": {
+   "content_sha256": "c903873437144d44f43d598b59c852b5e72dc8cbc4e09b9ddbd967233c49a379",
+   "http_last_modified": "Tue, 01 Dec 2026 00:05:52 GMT",
+   "last_confirmed_at_utc": "2026-12-01T00:15:32.444770+00:00",
+   "observed_at_utc": "2026-11-30T21:45:32.356121+00:00"
+  }
+ },
+ "manifest_created_at_utc": "2026-12-01T00:17:52.044606+00:00",
+ "model_version": {
+  "code_hash": "947bb1d12d911295e2d73753a899ae14e97cad373702ce11ccca9e57cba613be",
+  "oof_source_run": "locked_20260924T234835Z",
+  "production_config_sha256_at_archiving": "93370fd999d74861e7ac08a4d9522756fc384a2be04d04c60dad10fefd9f23f8",
+  "qb_start_rates": "v3_start_practice_listed_through_2025",
+  "stage": "production_v1.1"
+ },
+ "note": "Manifest creation time is when this archive entry was made; it is not a publication time.",
+ "release_path": "releases/2026/week_12/rel_20261201T001739Z.json",
+ "run_id": "rel_20261201T001739Z",
+ "schema_version": 3,
+ "sha256": "ca178ccbcf9d81b9bfc79d6bee7d36963ac8cad2e524759153b1e6b59f94f5e9",
+ "size_bytes": 26209
+}
