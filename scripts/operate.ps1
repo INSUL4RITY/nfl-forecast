@@ -12,3 +12,13 @@ try { $tok = & gh auth token 2>$null; if ($LASTEXITCODE -eq 0 -and $tok) { $env:
 $env:GIT_TERMINAL_PROMPT = "0"
 $env:GCM_INTERACTIVE = "never"
 & "$root\.venv\Scripts\python.exe" -m nflcast operate
+$opExit = $LASTEXITCODE
+# Private trial P1 (user 2026-12-02; research only, never published): record the frozen trial lines in the background.
+# Detached, so it can never block or delay a cycle; it records only every 3 h or near a lock and logs to private_trial/.
+try {
+    if (Test-Path "$root\private_trial\artifacts\manifest.json") {
+        Start-Process -FilePath "$root\.venv\Scripts\python.exe" -ArgumentList "reports\research\private_trial\record_p1.py" `
+            -WorkingDirectory $root -WindowStyle Hidden | Out-Null
+    }
+} catch { }
+exit $opExit
