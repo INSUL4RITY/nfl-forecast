@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "checked": "2026-11-27",
+ "checked": "2026-12-02",
  "how_to_update": "Hand-kept. Each Tuesday, before the build, add the coming week's quarterback news that the nflverse rosters and injury reports cannot show yet: trades, signings, benchings and starters named by the team or reported by a named reporter. One entry per team under the week number: 'starter' (the name as nflverse spells it), 'conf' ('named' = the team or a reporter says he is the starter; 'expected' = the coach or a reporter says he is expected or could start), 'sources' (who, what, when in UTC), and 'unavailable' (quarterbacks in the team's season figures who will not play for it, with why). Never add a starter without a source. The injury report still decides game statuses; this file only covers what it cannot.",
  "weeks": {
   "10": {
@@ -167,10 +167,79 @@
      }
     ]
    }
+  },
+  "13": {
+   "ARI": {
+    "starter": "Kedon Slovis",
+    "conf": "expected",
+    "sources": [
+     {
+      "who": "NBC Sports player news",
+      "what": "Beck (back) did not practise Wednesday; Slovis tentative week 13 starter",
+      "when": "2026-12-02"
+     },
+     {
+      "who": "Yahoo Sports, 'Kedon Slovis to start at QB for Cardinals if Carson Beck remains out'",
+      "what": "Mike LaFleur: Slovis starts if Beck (back) cannot play",
+      "when": "2026-12-02 (read)"
+     }
+    ],
+    "unavailable": []
+   },
+   "CLE": {
+    "starter": "Shedeur Sanders",
+    "conf": "named",
+    "sources": [
+     {
+      "who": "clevelandbrowns.com, 'Shedeur Sanders becomes starting quarterback for the Browns ahead of Week 13'",
+      "what": "Sanders named the starter",
+      "when": "2026-12-01"
+     },
+     {
+      "who": "nflverse depth chart",
+      "what": "Sanders listed QB1",
+      "when": "2026-12-02 07:01 UTC"
+     }
+    ],
+    "unavailable": [
+     {
+      "player": "Deshaun Watson",
+      "why": "knee injury in week 12, reported out for the season"
+     }
+    ]
+   },
+   "NO": {
+    "starter": "Spencer Rattler",
+    "conf": "expected",
+    "sources": [
+     {
+      "who": "CBS Sports, 'Saints' Spencer Rattler: Set to replace injured Shough as starter'",
+      "what": "Rattler set to start for the injured Shough",
+      "when": "2026-12-02 (read)"
+     },
+     {
+      "who": "Mike Garafolo (NFL Network), as reported",
+      "what": "Shough's shoulder injury expected to cost him 'a few weeks, at least'",
+      "when": "2026-12-02 (read)"
+     },
+     {
+      "who": "nflverse depth chart",
+      "what": "Rattler listed QB1",
+      "when": "2026-12-02 07:01 UTC"
+     }
+    ],
+    "unavailable": [
+     {
+      "player": "Tyler Shough",
+      "why": "shoulder injury in week 12, out for at least a few weeks"
+     }
+    ]
+   }
   }
  },
  "notes": {
   "11": "Checked 19 Nov: no trade, signing or named starter the rosters cannot show. Week 10's new starters (Beck ARI, McCord MIA, Mendoza LV, Cousins MIN, Brissett BAL) are now in the play-by-play. Mayfield (TB, foot) and Geno Smith (NYJ, ankle) were reported likely to play; the injury report decides.",
-  "12": "Checked 25 Nov 18:30 UTC. NE (DeVito for the injured Maye) and SEA (Darnold expected back from his quad injury; Drew Lock started weeks 9-10) are sourced. Not entered, because no dated 2026 source was found: the depth charts list Mason Rudolph first at PIT (Rodgers started week 11), Anthony Richardson at IND (Daniel Jones started week 11) and Carson Beck at ARI (Josh Johnson started week 11). The page flags those through the depth-chart caution; the injury report decides game statuses. Update 27 Nov 19:10 UTC: PIT added (Rudolph QB1 on the depth chart, Rodgers released per the week 12 roster); no team announcement was read, so 'expected', not 'named'."
+  "12": "Checked 25 Nov 18:30 UTC. NE (DeVito for the injured Maye) and SEA (Darnold expected back from his quad injury; Drew Lock started weeks 9-10) are sourced. Not entered, because no dated 2026 source was found: the depth charts list Mason Rudolph first at PIT (Rodgers started week 11), Anthony Richardson at IND (Daniel Jones started week 11) and Carson Beck at ARI (Josh Johnson started week 11). The page flags those through the depth-chart caution; the injury report decides game statuses. Update 27 Nov 19:10 UTC: PIT added (Rudolph QB1 on the depth chart, Rodgers released per the week 12 roster); no team announcement was read, so 'expected', not 'named'.",
+  "13": "Checked 2 Dec ~20:00 UTC. ARI (Slovis expected; Beck, the depth-chart QB1, did not practise with a back injury), CLE (Sanders named; Watson hurt in week 12) and NO (Rattler expected; Shough's shoulder) are sourced. Not entered because still unresolved: SF (Purdy, ankle, limited on Wednesday and listed QB1; Mac Jones started week 12) and LAC (Herbert in the concussion protocol and listed QB1; DJ Uiagalelei started week 12 and starts if Herbert cannot). The injury report decides game statuses."
  }
 }
