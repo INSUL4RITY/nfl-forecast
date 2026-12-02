@@ -71,6 +71,82 @@ def stamp_file(path: Path) -> dict:
     return rec
 
 
+def p2_predict(f, fq, entries, Q, ctx, cut: int, season: int):
+    """P2 (p2_preregistration_2026-12-02.md): P1's inputs + QB-with-team, play-caller and returning regulars, with the
+    backup start rule applied to the scenario weights. Returns (predictions, adjusted row weights, notes per game)."""
+    import joblib
+    import numpy as np
+    import polars as pl
+
+    import p1_inputs as PI
+    import p2_inputs as P2I
+    from nflcast.config import PROCESSED_DIR
+    man2 = json.loads((PT / "artifacts_p2" / "manifest.json").read_text(encoding="utf-8"))
+    fm = PT / "artifacts_p2" / man2["models"]["P2"]["file"]
+    if hashlib.sha256(fm.read_bytes()).hexdigest() != man2["models"]["P2"]["sha256"]:
+        raise RuntimeError("P2 artifact changed (sha256 mismatch): frozen trial, not recording")
+    m2 = joblib.load(fm)
+    X = P2I.P2(ctx)
+    cols = {f"{s}_{c}": [] for s in ("home", "away") for c in ("qb_sys_gap", "pc_value", "pc_x_qbd")}
+    for sc, h, a, rh, ra, dh, da in zip(f["scenario"], f["home_id"], f["away_id"], fq["home_qb_rating"], fq["away_qb_rating"],
+                                        fq["home_qb_delta"], fq["away_qb_delta"]):
+        qh, qa = (x if x not in ("None", "") else None for x in sc.split("|"))
+        for s, team, qb, r, dl in (("home", h, qh, rh, dh), ("away", a, qa, ra, da)):
+            pc = X.pc_value(X.caller_for(None, team, cut), cut, season)
+            cols[f"{s}_qb_sys_gap"].append(X.qb_sys_gap(team, qb, cut, season, r))
+            cols[f"{s}_pc_value"].append(pc)
+            cols[f"{s}_pc_x_qbd"].append(pc * dl)
+    f2 = PI.add_weather(fq).with_columns([pl.Series(k, v, dtype=pl.Float64) for k, v in cols.items()])
+    games = pl.read_parquet(PROCESSED_DIR / "games.parquet")
+    snaps = P2I.snaps_season(season, games)
+    ros, idmap = P2I.roster_maps(season)
+    outs = P2I.injury_out(season, idmap)
+    teams_of = {g: (h, a) for g, h, a in zip(f["game_id"], f["home_id"], f["away_id"])}
+    rets = []
+    for g, (h, a) in teams_of.items():
+        wk = int(games.filter(pl.col("game_id") == g)["week"][0])
+        for team in (h, a):
+            prior = (games.filter((pl.col("season") == season) & (pl.col("status") == "final")
+                                  & ((pl.col("home_id") == team) | (pl.col("away_id") == team))).sort("kickoff_utc")["game_id"].to_list())
+            rt = ros.filter(pl.col("team") == team)
+            wks = [w for w in rt["week"].unique().to_list() if w <= wk]
+            act = set(rt.filter((pl.col("week") == max(wks)) & (pl.col("status") == "ACT"))["pfr"].to_list()) if wks else set()
+            rets.append({"game_id": g, "team": team, **P2I.returning_for(team, prior, snaps, act, outs.get((team, wk), set()))})
+    f2 = P2I.add_returning(f2, pl.DataFrame(rets))
+    # backup start rule: depth-chart QB1 cannot start and the team's most recent starter is in the scenarios -> 0.97
+    gid = np.array(f["game_id"].to_list())
+    w = f["scenario_p"].to_numpy().astype(float).copy()
+    notes: dict = {}
+    for g, e in entries.items():
+        idx = np.where(gid == g)[0]
+        if not len(idx):
+            continue
+        for k, s in enumerate(("home", "away")):
+            qbs = ((e.get("lineup") or {}).get(s) or {}).get("qbs") or []
+            q1 = next((q for q in qbs if q.get("depth_rank") == 1), None)
+            if not q1 or (q1.get("p_available") or 0.0) >= 0.05:
+                continue
+            team = teams_of[g][k]
+            ts = Q.team_starts.get(team)
+            n = int(np.searchsorted(ts[0], cut, side="right")) if ts else 0
+            last = ts[1][n - 1] if n else None
+            qs = [f["scenario"][int(i)].split("|")[k] for i in idx]
+            if last not in qs:
+                continue
+            marg: dict = {}
+            for i, q in zip(idx, qs):
+                marg[q] = marg.get(q, 0.0) + w[i]
+            tot = sum(marg.values())
+            marg = {q: v / tot for q, v in marg.items()}
+            if marg[last] >= 0.97:
+                continue
+            new = {q: (0.97 if q == last else v * 0.03 / (1 - marg[last])) for q, v in marg.items()}
+            for i, q in zip(idx, qs):
+                w[i] *= new[q] / marg[q] if marg[q] > 0 else 0.0
+            notes.setdefault(g, []).append(f"{s}: most recent starter {marg[last]:.2f} -> 0.97 (depth-chart QB1 cannot start)")
+    return m2.predict(f2), w, notes
+
+
 def main(force: bool) -> None:
     import joblib
     import numpy as np
@@ -119,7 +195,8 @@ def main(force: bool) -> None:
         pl.concat([EPS.load_pbp(s).select(PI.B.PBP_COLS) for s in range(2011, 2026)], how="diagonal_relaxed").write_parquet(static)
     season = int(f["season"][0])
     pbp = pl.concat([pl.read_parquet(static), EPS.load_pbp(season).select(PI.B.PBP_COLS)], how="diagonal_relaxed")
-    Q = PI.P1QB(PI.context(pbp), PI.players())
+    ctx = PI.context(pbp)
+    Q = PI.P1QB(ctx, PI.players())
     cut = int(now.timestamp() * 1_000_000)
     qcols = {f"{s}_{c}": [] for s in ("home", "away") for c in PI.QB_REPLACE + PI.QB_ADD}
     for g, sc, h, a in zip(f["game_id"], f["scenario"], f["home_id"], f["away_id"]):
@@ -133,6 +210,12 @@ def main(force: bool) -> None:
         [(pl.col(f"{s}_qb_rating") * pl.col(f"{s}_qb_log_db")).alias(f"{s}_qb_exp") for s in ("home", "away")])
     frames = {"R": f, "P1-QB": fq, "P1-WX": PI.add_weather(f), "P1": PI.add_weather(fq)}
     preds = {n: models[n].predict(frames[n]) for n in LINES}
+    p2 = None
+    if (PT / "artifacts_p2" / "manifest.json").exists():
+        try:
+            p2 = p2_predict(f, fq, entries, Q, ctx, cut, season)
+        except Exception as ex:  # noqa: BLE001 - P2 failing never stops the P1 recording
+            log(f"P2 skipped: {type(ex).__name__}: {ex}")
     gid = np.array(f["game_id"].to_list())
     w_all = f["scenario_p"].to_numpy()
     games = []
@@ -148,10 +231,17 @@ def main(force: bool) -> None:
                "expected_qbs": [{"p": float(s["p"]), "home": s.get("home_qb"), "away": s.get("away_qb")} for s in e.get("scenario_forecasts") or []]}
         for n in LINES:
             row[n] = {"margin": float((w * preds[n]["margin"][idx]).sum()), "total": float((w * preds[n]["total"][idx]).sum())}
+        if p2 is not None:
+            pr2, w2all, notes = p2
+            w2 = w2all[idx] / w2all[idx].sum()
+            row["P2"] = {"margin": float((w2 * pr2["margin"][idx]).sum()), "total": float((w2 * pr2["total"][idx]).sum()),
+                         "lineup_rule": notes.get(g)}
         games.append(row)
     REC.mkdir(parents=True, exist_ok=True)
     out = REC / f"p1_{now.strftime('%Y%m%dT%H%M%SZ')}.json"
-    out.write_text(json.dumps({"recorded_at_utc": now.isoformat(), "manifest": man, "games": games}, indent=1), encoding="utf-8")
+    man2 = json.loads((PT / "artifacts_p2" / "manifest.json").read_text(encoding="utf-8")) if p2 is not None else None
+    out.write_text(json.dumps({"recorded_at_utc": now.isoformat(), "manifest": man, "manifest_p2": man2, "games": games}, indent=1),
+                   encoding="utf-8")
     try:
         ts = stamp_file(out)
         (out.with_name(out.name + ".tsa.json")).write_text(json.dumps(ts), encoding="utf-8")

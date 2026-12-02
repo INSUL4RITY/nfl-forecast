@@ -539,6 +539,13 @@ market lines, QB availability, injury display, weather display). A changed artif
   (-0.06 [-0.88, +0.77], 2/6 seasons, dev worse), worse for 2025 new-QB games, better only on 2026 weeks 1-12 (the
   stretch it was designed from). Recorded anyway as pre-registered; judged on weeks 13-18 + playoffs after the season.
   Frozen artifacts and timestamped recordings live in git-ignored `private_trial/` (`record_p1.py`).
+- Private trial P2 (user 2026-12-02): P1 + the starter's record with his current team (`qb_sys_gap`), the offensive
+  play-caller's value and its interaction with the QB drop, returning regulars by unit, and (live only) a backup start
+  rule when the depth-chart QB1 is out early. Pre-registered and timestamped (00:21 GMT) before building
+  (`p2_preregistration_2026-12-02.md`); backtest `p2_backtest_2026-12-02.md`: level with P1 on 2019-24 (-0.07
+  [-0.53, +0.40]); QB-with-team record adds information (+5 pts per 1.0); a QB drop costs MORE under a strong
+  play-caller (opposite of the hypothesis); returning regulars ~0. One build fix before the first recording (roster
+  matching on GSIS ids so returning offensive linemen count). Recorded beside P1 by the same background recorder.
 ## 3. Tests and checks (2026-09-25)
 - Live head-to-head (2026-10-13, user request; display only): `picks.head_to_head` compares combined, stats-only and market
   on the same finished, publicly verifiable games by week (margin error, winner correct) plus the vs-line records of the
