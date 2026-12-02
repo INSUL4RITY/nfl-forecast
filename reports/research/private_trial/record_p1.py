@@ -36,7 +36,7 @@ def log(msg: str) -> None:
 
 
 def due(now: datetime, kickoffs: list[datetime]) -> bool:
-    files = sorted(REC.glob("p1_*.json"))
+    files = sorted(REC.glob("p1_*Z.json"))
     if not files:
         return True
     last = datetime.strptime(files[-1].stem[3:], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
