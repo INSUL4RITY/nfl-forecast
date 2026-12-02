@@ -7,6 +7,7 @@ import StateLabel from "./StateLabel";
 import { gradeText, PredictionSummary, RETRO_NOTE } from "./Pick";
 import { DeservedLine } from "./Deserved";
 import { AbsenceSummary } from "./Absences";
+import { newQbs, newQbTag } from "./QbPanel";
 
 function ProbBar({ pAway, pTie, pHome, away, home, awayColor, homeColor }: {
   pAway: number; pTie: number; pHome: number; away: string; home: string; awayColor: string; homeColor: string;
@@ -89,6 +90,8 @@ export default function GameCard({ g, teams, tz }: { g: WeekGame; teams: Record<
                 ? <span className="tag warn">Football-only fallback (combined forecast failed validation)</span>
                 : <span className="tag warn">Football-only fallback (no line)</span>}
             {e.lineup_uncertain && <span className="tag warn">Lineup uncertain</span>}
+            {newQbs(g.qb_panel).map((s) => (
+              <span key={s.team} className="tag warn" title={`${s.qb}: ${s.career_dropbacks} career dropbacks, under 200, so the model knows little about him (see the game page)`}>{newQbTag(s)}</span>))}
             {dataProblems(e).length > 0 &&
               <span className="tag warn" title={dataProblems(e).map((p) => problemText(p, g.home, g.away)).join("; ")}>Some inputs incomplete</span>}
             {[e.lineup.home, e.lineup.away].some((s) => s.flags?.includes("designation_pending")) &&

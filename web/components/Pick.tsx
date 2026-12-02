@@ -168,7 +168,9 @@ export function PredictionSummary({ g, lockedAt, locksAt }: { g: WeekGame; locke
         {gap != null && Math.abs(gap) >= BIG_GAP && (
           <span className="pick-gap">{Math.abs(gap) >= BIGGEST_GAP
             ? <span className="tag warn strong">Biggest gap</span> : <span className="tag warn">Big gap</span>} The model line {prov ? "is" : "was"}{" "}
-            {Math.abs(gap).toFixed(1)} pts from the market line, toward {gap > 0 ? H : A}. Check why the market disagrees.</span>
+            {Math.abs(gap).toFixed(1)} pts from the market line, toward {gap > 0 ? H : A}. {Math.abs(gap) >= BIGGEST_GAP
+              ? "A gap this large is a question, not a stronger pick: it usually means news the model cannot see (injuries, a quarterback change). Check the news; since 2019 gaps of 4+ points were right about half the time."
+              : "Check why the market disagrees."}</span>
         )}
       </div>
       <dl className="pred-grid">

@@ -196,6 +196,14 @@ export default function Methodology() {
           Neither model line includes them (both rate teams from their games; quarterback changes are handled separately), so
           they show where the lines may be working from an out-of-date roster. A roster-change input is on the list for 2027,
           to be tested on unseen seasons first.</p>
+        <p className="small"><b>Display additions, 2 December 2026</b> (display only; no model, pick, grading or release change).
+          <b> Quarterbacks:</b> game pages show each expected starter&apos;s model rating, the rating of the quarterbacks each
+          team&apos;s numbers were built with, the difference between them (what the model line actually uses), his dropbacks this
+          season and since 2011, starts with his current team, draft position and age. A starter with fewer than 200 career
+          dropbacks gets a &quot;New QB&quot; tag: the model rates him close to an average newcomer, and teams starting a new
+          quarterback have tended to do worse than the model line expected. <b>Biggest gaps:</b> a 4+ point gap is marked as a
+          question, not a stronger pick; since 2019 such gaps were right about half the time. <b>Team ratings:</b> two charts,
+          record against play quality and offence against defence.</p>
         <p className="small"><b>Display additions, 21 November 2026</b> (display only; no model, pick, grading or release change).
           <b> Who is missing:</b> cards and game pages of Big and Biggest gap games list each team&apos;s missing regulars: players
           with a game status on the injury report (or, before game statuses are out, players who did not practise or were limited),

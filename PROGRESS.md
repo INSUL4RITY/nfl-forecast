@@ -522,6 +522,15 @@ market lines, QB availability, injury display, weather display). A changed artif
   read right-wrong-level with "% right" and link to "Line movement after the lock" (already the site's closing-line check).
   Venue names mapped for display (Reliant -> NRG Stadium etc.). Not done, with reasons: availability in the official line
   (model frozen; absences v1 failed), Brier/log loss against no-vig odds (needs prices, banned by data policy).
+- Display additions W1-W4 (user 2026-12-01, after comparing other public NFL models; display only, built at export time,
+  never in the release JSON or "notable"; no forecast, line, pick or grade changed): (W1) Team ratings "How good is each
+  team really?": share of games won against this season's net EPA per play, four plain-English quadrants; (W2) "Team
+  tiers": opponent-adjusted offence against defence with diagonal lines of equal net rating; (W3) game-page
+  "Quarterbacks" panel (`predict/qb_panel.py`): each expected starter's model rating, the rating of the QBs in the team's
+  numbers and the difference (the `qb_delta` idea), this-season and career dropbacks, starts with the team, draft, age,
+  the Quarterbacks bar in points, and a "New QB" callout/card tag under 200 career dropbacks; (W4) Biggest-gap note: "a
+  question, not a stronger pick ... right about half the time since 2019". Winner record not added (spread results only,
+  user 2026-10-18).
 ## 3. Tests and checks (2026-09-25)
 - Live head-to-head (2026-10-13, user request; display only): `picks.head_to_head` compares combined, stats-only and market
   on the same finished, publicly verifiable games by week (margin error, winner correct) plus the vs-line records of the

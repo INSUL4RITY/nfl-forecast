@@ -182,6 +182,8 @@ export interface WeekGame {
   absences?: Absences | null;
   /** Season-to-date matchup detail as of kickoff (display only; predict/matchup.py). */
   matchup_detail?: MatchupDetail | null;
+  /** The quarterbacks behind the forecast shown (display only; predict/qb_panel.py, export only; user 2026-12-01). */
+  qb_panel?: QbPanel | null;
   stats_only_grade?: { spread: "win" | "loss" | "push" | null; big_gap: boolean; biggest_gap?: boolean; market_adjusted?: "win" | "loss" | "push" | null; injury_adjusted?: "win" | "loss" | "push" | null; v2_trial?: "win" | "loss" | "push" | null; total: "win" | "loss" | "push" | null;
                        total_side: "over" | "under" | null } | null;
 }
@@ -402,3 +404,12 @@ export interface Absences {
   gap: number; measured_at: string; provisional: boolean; final_at_lock: boolean; min_share: number;
   away: AbsenceTeam; home: AbsenceTeam;
 }
+
+/** One team's expected starter at the forecast shown (predict/qb_panel.py). Ratings in EPA per dropback (shrunk). */
+export interface QbSide {
+  team: string; qb: string; p_start: number; rating: number; team_baseline: number; vs_baseline: number;
+  career_dropbacks: number; career_starts: number; starts_with_team: number; season_dropbacks: number;
+  season_epa_db: number | null; draft: { round: number | null; pick: number | null; year: number | null; text: string };
+  age: number | null; new_qb: boolean; first_start: boolean;
+}
+export interface QbPanel { newcomer_threshold: number; away: QbSide; home: QbSide; qb_points_home: number | null }

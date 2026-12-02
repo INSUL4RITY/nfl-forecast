@@ -75,6 +75,12 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
   `web/scripts/og_image.mjs`). Export-time only: never in the release JSON or "notable". B6 (user, 2026-11-22, "do what
   u think is best"): the week header is the site's own "Scoreboard rail" (compact title + one row of record tiles), and
   the davidsasser.com credit was removed from the footer, About and README with it.
+- **Display additions W1-W4 (user, 2026-12-01):** display-only exception to "no design changes": Team ratings page has
+  "How good is each team really?" (win share vs this season's net EPA/play, neutral quadrant labels, no "frauds") and
+  "Team tiers" (adjusted offence vs defence, equal-net diagonals) (`components/TeamScatter.tsx`); game pages have a
+  "Quarterbacks" panel and cards a "New QB" tag under 200 career dropbacks (`predict/qb_panel.py`, export only, never in
+  the release JSON or "notable", no player IDs); Biggest-gap cards say a 4+ gap is "a question, not a stronger pick".
+  Never add a winner record (spread results only).
 - **Weekly publication (user decisions 2026-10-05, changed 2026-10-06 and 2026-10-13):** a week is first published at
   Tuesday 18:00 UK before its first game (`predict/schedule.py`), and waits up to 24 h if the previous week's finished
   games are not yet in the team data; from week 7 the model pick locks 24 h before each kickoff (see above). Operational only; do not move it without the user.

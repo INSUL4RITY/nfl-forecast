@@ -38,6 +38,7 @@ from nflcast.predict import roster_moves as RM
 from nflcast.predict import picks as PK
 from nflcast.predict import play_callers as PC
 from nflcast.predict import publication as PUB
+from nflcast.predict import qb_panel as QP
 from nflcast.predict import reserve_list as RL
 from nflcast.predict.validation import entry_is_valid, select_frozen
 
@@ -412,6 +413,11 @@ def export() -> Path:
                                S.fetch("snap_counts", cur - 1))
     except Exception as e:  # noqa: BLE001 - a display extra never blocks the export
         print(f"[export] reserve lists skipped: {type(e).__name__}: {e}")
+    qp_tables = None                       # quarterback panel (display only; predict/qb_panel.py; user 2026-12-01, W3)
+    try:
+        qp_tables = QP.prepare(pl.read_parquet(PROCESSED_DIR / "qb_games.parquet"), S.fetch("players"))
+    except Exception as e:  # noqa: BLE001 - a display extra never blocks the export
+        print(f"[export] quarterback panel skipped: {type(e).__name__}: {e}")
     record = {"weeks": [], "straight_up": {"win": 0, "loss": 0, "tie": 0}, "spread": {"win": 0, "loss": 0, "push": 0}}
     wlp = lambda: {"win": 0, "loss": 0, "push": 0}
     record["stats_only"] = {"weeks": [], "spread": wlp(), "big_gap": wlp(), "biggest_gap": wlp(), "total": wlp(),
@@ -502,6 +508,12 @@ def export() -> Path:
                     item["absences"] = AD.game_absences(g, item["locked_pick"], now, rl_tables, rm_tables, abs_cache)
                 except Exception as e:  # noqa: BLE001 - display only
                     print(f"[export] absences for {g['game_id']} skipped: {type(e).__name__}: {e}")
+            item["qb_panel"] = None        # export only (user 2026-12-01, W3): never in the release JSON or "notable"
+            if qp_tables is not None and season == cur and view["forecast"]:
+                try:
+                    item["qb_panel"] = QP.game_panel(qp_tables, view["forecast"], g, view.get("forecast_generated_at"))
+                except Exception as e:  # noqa: BLE001 - display only
+                    print(f"[export] quarterback panel for {g['game_id']} skipped: {type(e).__name__}: {e}")
             items.append(item)
         rel = [r for r in releases if r["season"] == season and r["week"] == week]
         doc = {"season": season, "week": week,
