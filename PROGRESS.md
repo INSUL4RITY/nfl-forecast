@@ -531,6 +531,14 @@ market lines, QB availability, injury display, weather display). A changed artif
   the Quarterbacks bar in points, and a "New QB" callout/card tag under 200 career dropbacks; (W4) Biggest-gap note: "a
   question, not a stronger pick ... right about half the time since 2019". Winner record not added (spread results only,
   user 2026-10-18).
+- Private trial P1 (user 2026-12-01/02; research only, never on the site, never sets a pick): pre-registered and RFC 3161
+  timestamped (`reports/research/private_trial/p1_preregistration_2026-12-02.md`, 2 Dec 00:04 GMT) before building. P1 =
+  v2.2 refit + QB package (ROD rating with faster newcomer learning, first/second-start flag, starts with the team,
+  career value, age over 36) + weather x team-trait interactions (so weather can move the margin, not only the total);
+  recorded with R (v2.2 refit), P1-QB and P1-WX. Backtest (`p1_backtest_2026-12-02.md`): level with R on 2019-24
+  (-0.06 [-0.88, +0.77], 2/6 seasons, dev worse), worse for 2025 new-QB games, better only on 2026 weeks 1-12 (the
+  stretch it was designed from). Recorded anyway as pre-registered; judged on weeks 13-18 + playoffs after the season.
+  Frozen artifacts and timestamped recordings live in git-ignored `private_trial/` (`record_p1.py`).
 ## 3. Tests and checks (2026-09-25)
 - Live head-to-head (2026-10-13, user request; display only): `picks.head_to_head` compares combined, stats-only and market
   on the same finished, publicly verifiable games by week (margin error, winner correct) plus the vs-line records of the
