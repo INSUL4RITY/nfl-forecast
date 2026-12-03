@@ -196,6 +196,11 @@ export default function Methodology() {
           Neither model line includes them (both rate teams from their games; quarterback changes are handled separately), so
           they show where the lines may be working from an out-of-date roster. A roster-change input is on the list for 2027,
           to be tested on unseen seasons first.</p>
+        <p className="small"><b>Display additions, 3 December 2026</b> (display only; no model, pick, grading or release change).
+          <b> Calibration:</b> the Performance page compares the win probability published with each locked model pick (for the
+          team it favoured, tie share removed) with how often that team won, in six buckets with 95% Wilson ranges, plus the Brier
+          score and log loss by season. <b>Sample sizes:</b> every gap-band record now shows its number of games, and bands with
+          fewer than 30 games are labelled small samples.</p>
         <p className="small"><b>Display additions, 2 December 2026</b> (display only; no model, pick, grading or release change).
           <b> Quarterbacks:</b> game pages show each expected starter&apos;s model rating, the rating of the quarterbacks each
           team&apos;s numbers were built with, the difference between them (what the model line actually uses), his dropbacks this

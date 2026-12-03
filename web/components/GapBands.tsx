@@ -6,6 +6,8 @@ const SIZE: Record<LineSize, string> = { all: "All lines", lt7: "Line under 7", 
 const BANDS: [GapBand, string][] = [["0-1", "Under 1 pt"], ["1-2", "1–2 pts"], ["2-3", "2–3 pts"], ["3-4", "3–4 pts (Big)"],
   ["4+", "4+ pts (Biggest)"]];
 const Z: WLP = { win: 0, loss: 0, push: 0 };
+const SMALL = 30;                     // games: fewer than this is labelled "small sample" (user 2026-12-03)
+const small = (n: number | null | undefined) => (n != null && n > 0 && n < SMALL ? <> <span className="tag">small sample</span></> : null);
 
 /** Gap records in context (display only; user authorisation 2026-11-20, item B2): the model line's side of the locked
  *  line by gap band (not overlapping; under 1, 1–2 and 2–3 added 2026-11-24) and line size, 2026 against the
@@ -19,18 +21,20 @@ export default function GapBands({ bands, hist }: { bands: Partial<Record<GapBan
         the line. 2026: the
         locked line of each publicly verifiable model pick. 2019–2025: retrospective walk-forward forecasts of the same model against
         untimed (roughly closing) lines, with the actual starting quarterback; somewhat optimistic. Level results are left out. 95%
-        ranges are Wilson intervals; a range that includes 50% is no better than a coin flip.</p>
+        ranges are Wilson intervals; a range that includes 50% is no better than a coin flip. Games count every graded game in the
+        band, level results included; bands with fewer than 30 games are marked small samples.</p>
       <div className="table-wrap" tabIndex={0}><table>
-        <thead><tr><th>Gap</th><th>Line</th><th className="r">2026 record</th><th className="r">2026 rate (95% range)</th>
-          <th className="r">2019–25 games</th><th className="r">2019–25 rate (95% range)</th></tr></thead>
+        <thead><tr><th>Gap</th><th>Line</th><th className="r">2026 record (right–wrong–level)</th><th className="r">2026 games</th>
+          <th className="r">2026 % right (95% range)</th><th className="r">2019–25 games</th><th className="r">2019–25 % right (95% range)</th></tr></thead>
         <tbody>{BANDS.filter(([b]) => bands[b] || hist?.bands?.[b]).flatMap(([b, label]) => (["all", "lt7", "ge7"] as LineSize[]).map((z) => {
-          const x = bands[b]?.[z] ?? Z, n = x.win + x.loss, ci = wilson(x.win, n), h = hist?.bands?.[b]?.[z];
+          const x = bands[b]?.[z] ?? Z, n = x.win + x.loss, games = n + x.push, ci = wilson(x.win, n), h = hist?.bands?.[b]?.[z];
           return (
             <tr key={`${b}-${z}`}>
               <td>{z === "all" ? label : ""}</td><td>{SIZE[z]}</td>
-              <td className="r">{x.win}–{x.loss}{x.push ? `–${x.push}` : ""}</td>
+              <td className="r">{x.win}–{x.loss}–{x.push}</td>
+              <td className="r">{games}{small(games)}</td>
               <td className="r">{n ? `${pc(x.win / n)} (${pc(ci![0])}–${pc(ci![1])})` : "—"}</td>
-              <td className="r">{h?.n ?? "—"}</td>
+              <td className="r">{h?.n ?? "—"}{small(h?.n)}</td>
               <td className="r">{h && h.rate != null ? `${pc(h.rate)} (${pc(h.ci95?.[0])}–${pc(h.ci95?.[1])})` : "—"}</td>
             </tr>);
         }))}</tbody>

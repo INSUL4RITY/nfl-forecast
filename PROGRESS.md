@@ -539,6 +539,11 @@ market lines, QB availability, injury display, weather display). A changed artif
   (-0.06 [-0.88, +0.77], 2/6 seasons, dev worse), worse for 2025 new-QB games, better only on 2026 weeks 1-12 (the
   stretch it was designed from). Recorded anyway as pre-registered; judged on weeks 13-18 + playoffs after the season.
   Frozen artifacts and timestamped recordings live in git-ignored `private_trial/` (`record_p1.py`).
+- Display additions (user 2026-12-03): Performance "Win-probability calibration (locked model picks)": 145 publicly
+  verifiable locked picks, weeks 3-12 (Brier 0.210, log loss 0.609; 50% everywhere would be 0.250 / 0.693); gap-band
+  records show games and "small sample" (<30) on Performance and the home tiles. Team analytics (branch
+  claude/nfl-week-8-analytics-554e6d): starting-QB check (`scripts/team_analytics/qb_check.py`) blocks publishing when
+  the named starter is released / on a reserve list / not the depth-chart QB1 (week 12 Colts test).
 - Private trial P2 (user 2026-12-02): P1 + the starter's record with his current team (`qb_sys_gap`), the offensive
   play-caller's value and its interaction with the QB drop, returning regulars by unit, and (live only) a backup start
   rule when the depth-chart QB1 is out early. Pre-registered and timestamped (00:21 GMT) before building

@@ -31,6 +31,7 @@ from nflcast.features.asof import AsOfFeatureBuilder
 from nflcast.features.personnel import QBModel
 from nflcast.predict import absence_display as AD
 from nflcast.predict import archive as ARCH
+from nflcast.predict import calibration_live as CALL
 from nflcast.predict import deserved as DS
 from nflcast.predict import linemove as LM
 from nflcast.predict import matchup as MU
@@ -434,6 +435,7 @@ def export() -> Path:
     abs_cache: dict = {}
     deserved_items: list[dict] = []
     lm_items: list[dict] = []
+    cal_rows: list[dict] = []          # live calibration (display only; calibration_live.py; user 2026-12-03)
     for season, week in weeks:
         wk = games.filter((pl.col("season") == season) & (pl.col("week") == week)).sort("kickoff_utc")
         items = []
@@ -514,6 +516,14 @@ def export() -> Path:
                     item["qb_panel"] = QP.game_panel(qp_tables, view["forecast"], g, view.get("forecast_generated_at"))
                 except Exception as e:  # noqa: BLE001 - display only
                     print(f"[export] quarterback panel for {g['game_id']} skipped: {type(e).__name__}: {e}")
+            if item["locked_pick"] and g["status"] == "final":
+                try:
+                    ent = next((e for r, e in vs if r["run_id"] == item["locked_pick"].get("run_id")), None)
+                    row = CALL.game_row(item, ent)
+                    if row:
+                        cal_rows.append(row)
+                except Exception as e:  # noqa: BLE001 - display only
+                    print(f"[export] calibration row for {g['game_id']} skipped: {type(e).__name__}: {e}")
             items.append(item)
         rel = [r for r in releases if r["season"] == season and r["week"] == week]
         doc = {"season": season, "week": week,
@@ -568,7 +578,7 @@ def export() -> Path:
     except Exception as e:  # noqa: BLE001 - display only
         print(f"[export] deserved summary skipped: {type(e).__name__}: {e}")
         des = None
-    _export_performance(h2h, LM.summary(lm_items), des)
+    _export_performance(h2h, LM.summary(lm_items), des, CALL.summarise(cal_rows))
     _export_ratings(now)
     print(f"[export] wrote {WEB_DATA} ({len(week_index)} weeks, {len(releases)} releases)")
     return WEB_DATA
@@ -594,9 +604,9 @@ def _band_history() -> dict | None:
 
 
 def _export_performance(head_to_head: list[dict] | None = None, line_movement: dict | None = None,
-                        deserved: dict | None = None) -> None:
+                        deserved: dict | None = None, live_calibration: dict | None = None) -> None:
     perf: dict = {"generated_at": utc_now().isoformat(), "live_head_to_head": head_to_head or [],
-                  "line_movement": line_movement, "deserved": deserved}
+                  "line_movement": line_movement, "deserved": deserved, "live_calibration": live_calibration}
     for key, pattern in (("walk_forward", "backtest/bt_*/summary.json"), ("locked", "locked_test/locked_*/summary.json")):
         p = _latest(pattern)
         if p:
