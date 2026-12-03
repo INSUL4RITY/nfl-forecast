@@ -11,7 +11,11 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import qb_check  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CODE = "https://github.com/INSUL4RITY/nfl-forecast/tree/team-analytics/scripts/team_analytics"
@@ -53,6 +57,7 @@ def main():
     ap.add_argument("--out", required=True, help="folder for index.html")
     a = ap.parse_args()
     d, out = Path(a.dir), Path(a.out)
+    qb_check.assert_publishable(d)                               # a report naming a starter who may not play is never published
     meta = json.loads((d / "bundle_meta.json").read_text())
     page = public_page((d / "report.html").read_text(encoding="utf-8"), meta)
     out.mkdir(parents=True, exist_ok=True)

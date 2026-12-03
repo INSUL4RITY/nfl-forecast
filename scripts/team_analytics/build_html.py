@@ -20,6 +20,7 @@ import pandas as pd
 import game_weather  # noqa: E402
 import glossary  # noqa: E402
 import og_card  # noqa: E402
+import qb_check  # noqa: E402
 import reliability  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -860,20 +861,7 @@ def sample_note(q):
             + role_text(q) + one_q_text(q.get("one_q")))
 
 
-def expected_starter(info):
-    """The latest starter, unless he is on the reserve list or listed Out/Doubtful; then the healthy QB with most starts."""
-    rows = info.get("qbs", [])
-    if not rows:
-        return None
-    news = next((r for r in rows if r.get("news")), None)        # hand-kept news: trades, signings, named starters
-    if news:
-        return news
-    down = lambda r: r["roster_status"] == "RES" or r["report_status"] in ("Out", "Doubtful") or bool(r.get("now_team"))   # noqa: E731
-    lat = next((r for r in rows if r["latest_starter"]), None)
-    if lat and not down(lat):
-        return lat
-    ok = [r for r in rows if not down(r) and r is not lat]
-    return max(ok, key=lambda r: (r["starts"], r["dropbacks"])) if ok else lat
+expected_starter = qb_check.expected_starter      # the report's rule, shared with the starting-QB check
 
 
 def own_db(q) -> int:
@@ -2729,6 +2717,8 @@ def main():
     n_rep = A.loc[A.last_report_week == nxt_w, "team"].nunique()
     data["meta"]["inj_note"] = (f"{n_rep} teams already have a week {nxt_w} injury report in the data; other statuses come from each team's latest report and roster."
                                 if n_rep else f"Week {nxt_w} injury reports are not out yet: statuses come from each team's latest report and the latest weekly roster.")
+    sc0 = qb_check.load(d)
+    data["starter_check"] = (sc0 or {}).get("issues", [])
     page = TEMPLATE.replace("/*DATA*/", json.dumps(data, default=str).replace("</", "<\\/"))
     page = page.replace("{{WEEK}}", str(meta["through_week"] + 1)).replace("{{THRU}}", str(meta["through_week"]))
     page = page.replace("{{WEEKS_WORD}}", WK["word"]).replace("{{WEEKS_WORD_CAP}}", WK["word"].capitalize())
@@ -2741,6 +2731,13 @@ def main():
         png.unlink(missing_ok=True)
     page = page.replace("{{HEAD_EXTRA}}", og_card.head_tags(meta, png.exists()))
     glossary.write(d)                                            # shared metric definitions, linked from the page
+    sc = qb_check.load(d)                                        # starting-QB check (qb_check.py): warning at the top
+    if sc is None:
+        print("STARTING-QB CHECK NOT RUN: no", qb_check.FILE, "in", d)
+    elif sc["issues"]:
+        for i in sc["issues"]:
+            print("STARTING-QB CHECK FAILED:", i["text"])
+        page = page.replace('<div class="tk" id="tk"></div>', qb_check.banner_html(sc["issues"]) + '<div class="tk" id="tk"></div>', 1)
     if meta.get("ep_scale_warning"):
         page = page.replace('<div class="tk" id="tk"></div>', f'<div class="callout warn"><b>EPA scale changed.</b> {esc(meta["ep_scale_warning"])}</div>\n  '
                             '<div class="tk" id="tk"></div>', 1)

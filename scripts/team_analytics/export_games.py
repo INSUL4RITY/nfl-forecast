@@ -130,6 +130,9 @@ def main():
              f"Data: nflverse games through week {M['through_week']} ({M['games']} games); report generated {M['generated_utc']}; depth charts {D.get('depth_as_of')}. "
              f"Full report: {LINK} (section 'Week {M['through_week'] + 1} matchups'). Ranks are 1-32, 1 = best for that unit.",
              "No model forecasts or market data in this file.", ""]
+        flagged = [i for i in D.get("starter_check", []) if i["team"] in (a, hm)]
+        if flagged:                              # starting-QB check (qb_check.py): this file names a starter who may not play
+            L += ["**Starting quarterback check failed (not for publication until resolved).**"] + [f"- {i['text']}" for i in flagged] + [""]
         if M.get("ep_scale_warning"):
             L += [f"**EPA scale changed.** {M['ep_scale_warning']}", ""]
         if g.get("note"):

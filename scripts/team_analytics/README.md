@@ -45,6 +45,7 @@ reads or changes the forecasting model, and it uses no market data (spread, tota
 | `backtest_streaks.py`, `streak_backtest.json` | Hot and cold teams (2021-25): how much of a last-four-games form change lasted (none measurable), and whether luck and one-score records carry on (they do not); the hot/cold verdicts quote it |
 | `backtest_qb_change.py`, `qb_change.json` | What a team loses when someone other than its opening quarterback starts (2021-25, pre-game definition): EPA per dropback -0.104 with a rookie (95% -0.153 to -0.060, 154 games), -0.085 with a veteran backup (-0.117 to -0.057, 392); traded-in starters too few to call. Quoted in the matchup cautions and summaries |
 | `backtest_edge_targets.py`, `edge_targets.json` | What each headline edge predicts (2021-25, 959 games): the overall efficiency gap goes with the final margin (about 4.3 points per 1.0, correlation 0.38); beyond it, passing and pass-rush edges predicted only that unit's own result, big passing plays a little of that offence's score, the run game a little of the margin (not out of sample), and no edge the total. Groups each game's matchup sheet. The tested "one-dimensional favourite" flag failed and is not shown |
+| `qb_check.py` | Starting-QB check (added 2026-12-03): each playing team's expected starter against the latest weekly roster (released, reserve list, retired, exempt, practice squad, now on another team) and depth-chart QB1. Issues go to `starter_check.json`, the build log, a warning at the top of the report and the game files, and block `publish_public.py` until resolved (newer data, or a sourced `qb_news` entry naming him, which settles a depth-chart difference only) |
 | `data_check.py` | Is the last week in: every game in play-by-play, FTN, PFR advanced stats and snap counts; injury-report week, rest days, reserve list, depth-chart date |
 | `backtest_td_expectation.py`, `td_expectation.json` | Touchdown rate of a target or designed carry by yards from the end zone (2021-25) and the test behind the touchdown-opportunity table: expected touchdowns predicted second-half touchdowns with less error than actual touchdowns (0.214 vs 0.230 per game); only 29% of touchdowns above or below expected carried on |
 | `backtest_line_absences_pregame.py`, `line_absence_pregame.json` | What an offensive-line starter known to be out before kickoff costs (2021-25, 2,238 team-games: -0.036 EPA per dropback each, 95% -0.051 to -0.020; no extra cost against strong pass rushes); the line caution quotes it from week 11 |
@@ -77,7 +78,8 @@ scrolling and overflowing panels, and runs axe-core 4 in the same pass: any seri
    page and per-game Markdown).
 4. `python -m pytest -q`, then `layout_audit_state.py check`; if it says AUDIT NEEDED, run the browser audit (layout and axe-core,
    five widths) on the local page and record it.
-5. Publish the private report (with `glossary.html`), run `publish_public.py`, push both repositories, audit the live page and record it.
+5. Read the starting-QB check in the build log (`starter_check.json`): any issue blocks publishing until resolved.
+6. Publish the private report (with `glossary.html`), run `publish_public.py`, push both repositories, audit the live page and record it.
 
 ## Run it
 

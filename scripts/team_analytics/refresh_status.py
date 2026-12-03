@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import compute as cp  # noqa: E402
 import context as ctx  # noqa: E402
 import depth  # noqa: E402
+import qb_check  # noqa: E402
 import players  # noqa: E402
 import usage  # noqa: E402
 import nextup  # noqa: E402
@@ -32,7 +33,7 @@ import caller_check  # noqa: E402
 import game_weather  # noqa: E402
 
 STATUS_FILES = ("injuries/injuries_{S}.parquet", "weekly_rosters/roster_weekly_{S}.parquet", "depth_charts/depth_charts_{S}.parquet")
-QC_PREFIXES = ("Absences:", "Absence classes", "Injury reports", "Duplicate players", "Next man up", "Arrivals", "Status refresh", "Weather", "Play-caller check", "Quarterback news")
+QC_PREFIXES = ("Absences:", "Absence classes", "Injury reports", "Duplicate players", "Next man up", "Arrivals", "Status refresh", "Weather", "Play-caller check", "Quarterback news", "Starting-QB check")
 
 
 def main():
@@ -97,6 +98,8 @@ def main():
     (out_dir / "players.json").write_text(json.dumps({k: v for k, v in PLj.items() if k != "all"}, indent=1, default=str), encoding="utf-8")
     (out_dir / "usage.json").write_text(json.dumps(USj, indent=1, default=str), encoding="utf-8")
     (out_dir / "arrivals.json").write_text(json.dumps(ARR, indent=1, default=str), encoding="utf-8")
+    sc_issues = qb_check.run(out_dir, S, W + 1)                  # starting-QB check (qb_check.py) on the refreshed statuses
+    qc.append(qb_check.qc_line(sc_issues))
     meta["qc"] = [q for q in meta["qc"] if not q.startswith(QC_PREFIXES)] + qc
     fresh = {m["url"]: m for m in cp.MANIFEST}
     meta["sources"] = [fresh.get(m["url"], m) for m in meta["sources"]]

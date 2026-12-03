@@ -39,6 +39,7 @@ import context as ctx  # noqa: E402
 import callers  # noqa: E402
 import garbage  # noqa: E402
 import depth  # noqa: E402
+import qb_check  # noqa: E402
 import players  # noqa: E402
 import usage  # noqa: E402
 import nextup  # noqa: E402
@@ -1144,6 +1145,8 @@ def main():
     ol_tbl.to_csv(out_dir / "offensive_line.csv", index=False)
     absences.to_csv(out_dir / "absences.csv", index=False)
     nxt.to_csv(out_dir / "next_week_schedule.csv", index=False)
+    sc_issues = qb_check.run(out_dir, S, W + 1)                  # starting-QB check (qb_check.py)
+    qc.append(qb_check.qc_line(sc_issues, nxt[["away_team", "home_team"]].stack().nunique()))
     (out_dir / "matchup_models.json").write_text(json.dumps(MM, indent=1))
     meta = {
         "season": S, "through_week": W, "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
