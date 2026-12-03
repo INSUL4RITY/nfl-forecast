@@ -81,6 +81,10 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
   "Quarterbacks" panel and cards a "New QB" tag under 200 career dropbacks (`predict/qb_panel.py`, export only, never in
   the release JSON or "notable", no player IDs); Biggest-gap cards say a 4+ gap is "a question, not a stronger pick".
   Never add a winner record (spread results only).
+- **Display additions (user, 2026-12-03):** display-only exception to "no design changes": Performance has "Win-probability
+  calibration (locked model picks)" (`predict/calibration_live.py`, export only: favoured team's locked win probability,
+  tie share removed, publicly verifiable picks only, 6 buckets with Wilson ranges, Brier/log loss by season, season filter);
+  every gap-band record shows games and "small sample" under 30. Calibration is a probability check, not a winner record.
 - **Private trial P1 (user, 2026-12-02):** research only, never on the site, never sets a pick. Frozen artifacts and
   timestamped recordings live in git-ignored `private_trial/`; `scripts/operate.ps1` starts
   `reports/research/private_trial/record_p1.py` detached after each cycle (user-approved; records every 3 h or near a

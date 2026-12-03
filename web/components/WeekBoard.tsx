@@ -38,6 +38,7 @@ function Records({ r, week, weekLabel }: { r: SeasonRecord; week: WLP | null; we
     const ci = wilson(x.win, x.win + x.loss), h: BandRate | undefined = s?.band_history?.bands?.[b]?.all;
     return (
       <Tile key={b} label={b === "3-4" ? "Gap 3–4 pts (Big)" : "Gap 4+ pts (Biggest)"} x={x}>
+        <span className="small muted num">{x.win + x.loss + x.push} games{x.win + x.loss + x.push > 0 && x.win + x.loss + x.push < 30 && <> <span className="tag">small sample</span></>}</span>
         {ci && <span className="small muted num">95% range {pc0(ci[0])}–{pc0(ci[1])}</span>}
         {h && h.rate != null && <span className="small muted num">2019–25: {pc0(h.rate)} of {h.n}</span>}
       </Tile>);
