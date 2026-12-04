@@ -1812,6 +1812,37 @@ def workload_view(t, T, trv_row):
     return {"lines": lines, "level": level, "heavy_last": bool(heavy_last), "exposed": bool(exposed), "short": bool(short)}
 
 
+def travel_groups_clear(study) -> tuple[int, list[str]]:
+    """How many direction-and-slot groups were tested, and which still exclude zero once that is allowed for
+    (Bonferroni: each interval widened to cover all the groups at the 95% level together)."""
+    from statistics import NormalDist
+    rows = [r for r in study.get("by_dir_slot", []) if r.get("vs_hi") is not None and r.get("vs_lo") is not None]
+    k = len(rows)
+    if not k:
+        return 0, []
+    z = NormalDist().inv_cdf(1 - 0.025 / k)
+    clear = []
+    for r in rows:
+        se = (r["vs_hi"] - r["vs_lo"]) / (2 * 1.96)
+        if r["vs_same"] - z * se > 0 or r["vs_same"] + z * se < 0:
+            clear.append(r["group"])
+    return k, clear
+
+
+def travel_history_line(h, study) -> str:
+    """One plain sentence on what history says about this team's trip, with the multiple-testing caveat."""
+    k, clear = travel_groups_clear(study)
+    base = (f"History ({study['seasons'][0]}-{study['seasons'][1]}): away teams on this kind of trip ({h['group']}) did "
+            f"{h['vs_same']:+.1f} points vs same-time-zone trips (95% CI {h['vs_lo']:+.1f} to {h['vs_hi']:+.1f}; {h['n']} games).")
+    if h["group"] in clear:
+        return base + f" This is one of {k} trip types tested and still stands out once that is allowed for."
+    if h["vs_lo"] <= 0 <= h["vs_hi"]:
+        return base + " No measurable effect."
+    return base + (f" This is one of {k} trip types tested; once that is allowed for, "
+                   + ("none of them is clearly different from a same-zone trip" if not clear else "this one is not clearly different from a same-zone trip")
+                   + ", so treat it as background, not an edge.")
+
+
 def travel_view(t, trv, study):
     if not trv:
         return None
@@ -1832,8 +1863,7 @@ def travel_view(t, trv, study):
             except Exception:
                 h = None
         if h:
-            lines.append(f"History ({study['seasons'][0]}-{study['seasons'][1]}): away teams in this situation ({h['group']}) did "
-                         f"{h['vs_same']:+.1f} points vs same-time-zone trips (95% CI {h['vs_lo']:+.1f} to {h['vs_hi']:+.1f}; {h['n']} games).")
+            lines.append(travel_history_line(h, study))
     else:
         lines.append("Home game; no travel.")
     if neutral:
@@ -2709,7 +2739,7 @@ def main():
                    "source": (WR or {}).get("source"), "through_week": (WR or {}).get("through_week")},
             "nlabels": SAMPLE_LABEL, "teams": teams_js, "qbs": qbs, "absences": absn, "tables": tables, "meta": meta, "profiles": profiles,
             "mismatch": mm, "games": games, "reports": structured_reports(T, nxt, MM, games, CTX["qb"], TRV, CTX["travel"], CTX["fatigue"]),
-            "ctx": {"fatigue": CTX["fatigue"], "travel": CTX["travel"], "qb": CTX["qb"], "penalty_groups": CTX["penalty_groups"]},
+            "ctx": {"fatigue": CTX["fatigue"], "travel": {**CTX["travel"], "travel_clear": travel_groups_clear(CTX["travel"])[1]}, "qb": CTX["qb"], "penalty_groups": CTX["penalty_groups"]},
             "trv": TRV, "pen_types": pen_types_js, "cats": cats, "D": D, "E": E, "F": F, "dis": dis, "notes": notes, "order": order,
             "names": T.team_name.to_dict(), "depth_as_of": DP["depth"]["as_of"], "players": PL["teams"], "players_league": PL["league"],
             "usage": {**trim_usage(US, tables), "hotcold": list(HCT.values())}, "callers": {"sources": CL["sources"], "splits": CL["splits"], "checked": CL["checked"], "league": CL["league"]}}
