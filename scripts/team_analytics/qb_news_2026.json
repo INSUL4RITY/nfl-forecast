@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "checked": "2026-12-02",
+ "checked": "2026-12-04",
  "how_to_update": "Hand-kept. Each Tuesday, before the build, add the coming week's quarterback news that the nflverse rosters and injury reports cannot show yet: trades, signings, benchings and starters named by the team or reported by a named reporter. One entry per team under the week number: 'starter' (the name as nflverse spells it), 'conf' ('named' = the team or a reporter says he is the starter; 'expected' = the coach or a reporter says he is expected or could start), 'sources' (who, what, when in UTC), and 'unavailable' (quarterbacks in the team's season figures who will not play for it, with why). Never add a starter without a source. The injury report still decides game statuses; this file only covers what it cannot.",
  "weeks": {
   "10": {
@@ -234,6 +234,50 @@
       "why": "shoulder injury in week 12, out for at least a few weeks"
      }
     ]
+   },
+   "LAC": {
+    "starter": "Justin Herbert",
+    "conf": "expected",
+    "sources": [
+     {
+      "who": "Yahoo Sports / USA Today (Brian Polking), 'Justin Herbert a full participant Thursday'",
+      "what": "Herbert (concussion) full participant Thursday after a limited Wednesday; appears on track to return. Not yet reported as cleared from the concussion protocol",
+      "when": "2026-12-04 01:45 UTC"
+     },
+     {
+      "who": "ESPN and Fox Sports, as reported",
+      "what": "Herbert returned to practice on a limited basis Wednesday, still in the concussion protocol; Jim Harbaugh said earlier in the week that DJ Uiagalelei starts if Herbert is not cleared",
+      "when": "2026-12-02 (read 2026-12-04)"
+     },
+     {
+      "who": "nflverse depth chart",
+      "what": "Herbert listed QB1",
+      "when": "2026-12-03 (latest at the Thursday refresh)"
+     }
+    ],
+    "unavailable": []
+   },
+   "SF": {
+    "starter": "Brock Purdy",
+    "conf": "expected",
+    "sources": [
+     {
+      "who": "NBC Sports player news (citing David Lombardi and Cam Inman)",
+      "what": "Purdy (ankle) limited Wednesday and Thursday, tentatively on track to play; John Lynch: he plays if he passes all of his markers. Not a foregone conclusion",
+      "when": "2026-12-03 (read 2026-12-04)"
+     },
+     {
+      "who": "Yahoo Sports / Athlon (citing Nick Wagoner, ESPN)",
+      "what": "Purdy trending toward returning against the Giants; Mac Jones (ankle) also limited",
+      "when": "2026-12-04 03:47 UTC"
+     },
+     {
+      "who": "nflverse depth chart",
+      "what": "Purdy listed QB1",
+      "when": "2026-12-03 (latest at the Thursday refresh)"
+     }
+    ],
+    "unavailable": []
    }
   }
  },

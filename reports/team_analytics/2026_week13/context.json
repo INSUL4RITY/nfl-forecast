@@ -797,7 +797,7 @@
      "now_team": null,
      "report_status": null,
      "practice_status": "Full Participation in Practice",
-     "report_week": 12,
+     "report_week": 13,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 463,
@@ -843,8 +843,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": null,
-     "report_week": null,
+     "practice_status": "Full Participation in Practice",
+     "report_week": 13,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 319,
@@ -970,8 +970,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": null,
-     "report_week": null,
+     "practice_status": "Full Participation in Practice",
+     "report_week": 13,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 455,
@@ -1126,8 +1126,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": "Full Participation in Practice",
-     "report_week": 12,
+     "practice_status": null,
+     "report_week": null,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 533,
@@ -1326,8 +1326,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": null,
-     "report_week": null,
+     "practice_status": "Full Participation in Practice",
+     "report_week": 13,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 460,
@@ -1617,16 +1617,18 @@
      "team_plays_in_starts": 644,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": "Out",
-     "practice_status": "Did Not Participate In Practice",
-     "report_week": 12,
+     "report_status": null,
+     "practice_status": "Full Participation in Practice",
+     "report_week": 13,
      "latest_starter": false,
      "one_q": null,
      "dropbacks_season": 372,
      "season_teams": "LAC",
      "opened_season": true,
      "team_opener": true,
-     "rookie": false
+     "rookie": false,
+     "news": true,
+     "news_status": "expected starter, not confirmed"
     },
     {
      "id": "00-0040464",
@@ -1673,9 +1675,31 @@
    "primary": "00-0036355",
    "flags": [
     "Season figures mix quarterbacks.",
-    "Justin Herbert (10 starts, the most on the team) was listed Out in last week's report (week 12) (did not participate in practice). If he returns, the passing profile could differ from the recent games.",
-    "DJ Uiagalelei: one quarter (week 12, Q1) produced -6.66 of his -10.33 EPA; without it -0.090 per dropback."
-   ]
+    "DJ Uiagalelei: one quarter (week 12, Q1) produced -6.66 of his -10.33 EPA; without it -0.090 per dropback.",
+    "Week 13 news: Justin Herbert is expected to start (not confirmed by the team); his 2026 sample is 372 dropbacks (10 starts). Source: Yahoo Sports / USA Today (Brian Polking), 'Justin Herbert a full participant Thursday', 2026-12-04 01:45 UTC: Herbert (concussion) full participant Thursday after a limited Wednesday; appears on track to return. Not yet reported as cleared from the concussion protocol; ESPN and Fox Sports, as reported, 2026-12-02 (read 2026-12-04): Herbert returned to practice on a limited basis Wednesday, still in the concussion protocol; Jim Harbaugh said earlier in the week that DJ Uiagalelei starts if Herbert is not cleared; nflverse depth chart, 2026-12-03 (latest at the Thursday refresh): Herbert listed QB1."
+   ],
+   "news": {
+    "starter": "Justin Herbert",
+    "conf": "expected",
+    "sources": [
+     {
+      "who": "Yahoo Sports / USA Today (Brian Polking), 'Justin Herbert a full participant Thursday'",
+      "what": "Herbert (concussion) full participant Thursday after a limited Wednesday; appears on track to return. Not yet reported as cleared from the concussion protocol",
+      "when": "2026-12-04 01:45 UTC"
+     },
+     {
+      "who": "ESPN and Fox Sports, as reported",
+      "what": "Herbert returned to practice on a limited basis Wednesday, still in the concussion protocol; Jim Harbaugh said earlier in the week that DJ Uiagalelei starts if Herbert is not cleared",
+      "when": "2026-12-02 (read 2026-12-04)"
+     },
+     {
+      "who": "nflverse depth chart",
+      "what": "Herbert listed QB1",
+      "when": "2026-12-03 (latest at the Thursday refresh)"
+     }
+    ],
+    "flag": "Week 13 news: Justin Herbert is expected to start (not confirmed by the team); his 2026 sample is 372 dropbacks (10 starts). Source: Yahoo Sports / USA Today (Brian Polking), 'Justin Herbert a full participant Thursday', 2026-12-04 01:45 UTC: Herbert (concussion) full participant Thursday after a limited Wednesday; appears on track to return. Not yet reported as cleared from the concussion protocol; ESPN and Fox Sports, as reported, 2026-12-02 (read 2026-12-04): Herbert returned to practice on a limited basis Wednesday, still in the concussion protocol; Jim Harbaugh said earlier in the week that DJ Uiagalelei starts if Herbert is not cleared; nflverse depth chart, 2026-12-03 (latest at the Thursday refresh): Herbert listed QB1."
+   }
   },
   "LV": {
    "qbs": [
@@ -1878,8 +1902,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": "Full Participation in Practice",
-     "report_week": 12,
+     "practice_status": null,
+     "report_week": null,
      "latest_starter": false,
      "one_q": null,
      "dropbacks_season": 198,
@@ -1969,7 +1993,6 @@
    "primary": "00-0035228",
    "flags": [
     "Season figures mix quarterbacks.",
-    "Kyler Murray (6 starts, the most on the team) practice status in last week's report (week 12): full participation in practice. If he returns, the passing profile could differ from the recent games.",
     "Carson Wentz: one quarter (week 9, Q1) produced -10.46 of his -20.09 EPA; without it -0.122 per dropback."
    ]
   },
@@ -2006,9 +2029,9 @@
      "team_plays_in_starts": 570,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": "Out",
+     "report_status": null,
      "practice_status": "Did Not Participate In Practice",
-     "report_week": 12,
+     "report_week": 13,
      "latest_starter": false,
      "one_q": null,
      "dropbacks_season": 341,
@@ -2062,7 +2085,7 @@
    "primary": "00-0039851",
    "flags": [
     "Season figures mix quarterbacks.",
-    "Drake Maye (10 starts, the most on the team) was listed Out in last week's report (week 12) (did not participate in practice). If he returns, the passing profile could differ from the recent games.",
+    "Drake Maye (10 starts, the most on the team) practice status in the week 13 report: did not participate in practice. If he returns, the passing profile could differ from the recent games.",
     "Tommy DeVito: one quarter (week 10, Q2) produced -10.55 of his -3.72 EPA; without it +0.116 per dropback."
    ]
   },
@@ -2101,8 +2124,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": null,
-     "report_week": null,
+     "practice_status": "Did Not Participate In Practice",
+     "report_week": 13,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 501,
@@ -2146,6 +2169,7 @@
    "latest": "00-0040743",
    "primary": "00-0040743",
    "flags": [
+    "Latest starter Tyler Shough: practice status in the week 13 report: did not participate in practice.",
     "Week 13 news: Spencer Rattler is expected to start (not confirmed by the team); only 2 2026 dropbacks, too few for an own sample. Tyler Shough (11 starts) shoulder injury in week 12, out for at least a few weeks: his games are in the season figures, but he will not play for this team. Source: CBS Sports, 'Saints' Spencer Rattler: Set to replace injured Shough as starter', 2026-12-02 (read): Rattler set to start for the injured Shough; Mike Garafolo (NFL Network), as reported, 2026-12-02 (read): Shough's shoulder injury expected to cost him 'a few weeks, at least'; nflverse depth chart, 2026-12-02 07:01 UTC: Rattler listed QB1."
    ],
    "news": {
@@ -2199,8 +2223,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": null,
-     "report_week": null,
+     "practice_status": "Limited Participation in Practice",
+     "report_week": 13,
      "latest_starter": false,
      "one_q": null,
      "dropbacks_season": 200,
@@ -2406,7 +2430,7 @@
      "now_team": null,
      "report_status": null,
      "practice_status": "Full Participation in Practice",
-     "report_week": 12,
+     "report_week": 13,
      "latest_starter": false,
      "one_q": null,
      "dropbacks_season": 135,
@@ -2435,7 +2459,7 @@
      "db_hit": 19,
      "epa_hit_sack": -1.35411,
      "scr_rate": 0.06957,
-     "team_epa_play_in_starts": -0.10712102830214607,
+     "team_epa_play_in_starts": -0.10712102830214604,
      "team_plays_in_starts": 175,
      "roster_status": "ACT",
      "now_team": null,
@@ -2492,8 +2516,8 @@
      "roster_status": null,
      "now_team": null,
      "report_status": null,
-     "practice_status": "Did Not Participate In Practice",
-     "report_week": 12,
+     "practice_status": null,
+     "report_week": null,
      "latest_starter": false,
      "one_q": null,
      "dropbacks_season": 421,
@@ -2547,7 +2571,6 @@
    "primary": "00-0023459",
    "flags": [
     "Season figures mix quarterbacks.",
-    "Aaron Rodgers (10 starts, the most on the team) practice status in last week's report (week 12): did not participate in practice. If he returns, the passing profile could differ from the recent games.",
     "Mason Rudolph: one quarter (week 10, Q4) produced -4.27 of his -1.67 EPA; without it +0.137 per dropback."
    ]
   },
@@ -2615,7 +2638,7 @@
      "scr_rate": 0.03636,
      "team_epa_play_in_starts": 0.09266531208978583,
      "team_plays_in_starts": 236,
-     "roster_status": "ACT",
+     "roster_status": "RES",
      "now_team": null,
      "report_status": null,
      "practice_status": "Limited Participation in Practice",
@@ -2632,7 +2655,8 @@
    "latest": "00-0034869",
    "primary": "00-0034869",
    "flags": [
-    "Season figures mix quarterbacks."
+    "Season figures mix quarterbacks.",
+    "Drew Lock (3 starts) is on the reserve list: his games are in the season figures, but he will not play."
    ]
   },
   "SF": {
@@ -2668,16 +2692,18 @@
      "team_plays_in_starts": 599,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": "Out",
-     "practice_status": "Did Not Participate In Practice",
-     "report_week": 12,
+     "report_status": null,
+     "practice_status": "Limited Participation in Practice",
+     "report_week": 13,
      "latest_starter": false,
      "one_q": null,
      "dropbacks_season": 338,
      "season_teams": "SF",
      "opened_season": true,
      "team_opener": true,
-     "rookie": false
+     "rookie": false,
+     "news": true,
+     "news_status": "expected starter, not confirmed"
     },
     {
      "id": "00-0036972",
@@ -2702,8 +2728,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": null,
-     "report_week": null,
+     "practice_status": "Limited Participation in Practice",
+     "report_week": 13,
      "latest_starter": true,
      "one_q": {
       "week": 12,
@@ -2724,9 +2750,31 @@
    "primary": "00-0037834",
    "flags": [
     "Season figures mix quarterbacks.",
-    "Brock Purdy (10 starts, the most on the team) was listed Out in last week's report (week 12) (did not participate in practice). If he returns, the passing profile could differ from the recent games.",
-    "Mac Jones: one quarter (week 12, Q2) produced -6.36 of his -1.05 EPA; without it +0.177 per dropback."
-   ]
+    "Mac Jones: one quarter (week 12, Q2) produced -6.36 of his -1.05 EPA; without it +0.177 per dropback.",
+    "Week 13 news: Brock Purdy is expected to start (not confirmed by the team); his 2026 sample is 338 dropbacks (10 starts). Source: NBC Sports player news (citing David Lombardi and Cam Inman), 2026-12-03 (read 2026-12-04): Purdy (ankle) limited Wednesday and Thursday, tentatively on track to play; John Lynch: he plays if he passes all of his markers. Not a foregone conclusion; Yahoo Sports / Athlon (citing Nick Wagoner, ESPN), 2026-12-04 03:47 UTC: Purdy trending toward returning against the Giants; Mac Jones (ankle) also limited; nflverse depth chart, 2026-12-03 (latest at the Thursday refresh): Purdy listed QB1."
+   ],
+   "news": {
+    "starter": "Brock Purdy",
+    "conf": "expected",
+    "sources": [
+     {
+      "who": "NBC Sports player news (citing David Lombardi and Cam Inman)",
+      "what": "Purdy (ankle) limited Wednesday and Thursday, tentatively on track to play; John Lynch: he plays if he passes all of his markers. Not a foregone conclusion",
+      "when": "2026-12-03 (read 2026-12-04)"
+     },
+     {
+      "who": "Yahoo Sports / Athlon (citing Nick Wagoner, ESPN)",
+      "what": "Purdy trending toward returning against the Giants; Mac Jones (ankle) also limited",
+      "when": "2026-12-04 03:47 UTC"
+     },
+     {
+      "who": "nflverse depth chart",
+      "what": "Purdy listed QB1",
+      "when": "2026-12-03 (latest at the Thursday refresh)"
+     }
+    ],
+    "flag": "Week 13 news: Brock Purdy is expected to start (not confirmed by the team); his 2026 sample is 338 dropbacks (10 starts). Source: NBC Sports player news (citing David Lombardi and Cam Inman), 2026-12-03 (read 2026-12-04): Purdy (ankle) limited Wednesday and Thursday, tentatively on track to play; John Lynch: he plays if he passes all of his markers. Not a foregone conclusion; Yahoo Sports / Athlon (citing Nick Wagoner, ESPN), 2026-12-04 03:47 UTC: Purdy trending toward returning against the Giants; Mac Jones (ankle) also limited; nflverse depth chart, 2026-12-03 (latest at the Thursday refresh): Purdy listed QB1."
+   }
   },
   "TB": {
    "qbs": [
@@ -2760,8 +2808,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": "Full Participation in Practice",
-     "report_week": 12,
+     "practice_status": null,
+     "report_week": null,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 284,
@@ -2896,7 +2944,7 @@
      "now_team": null,
      "report_status": null,
      "practice_status": "Full Participation in Practice",
-     "report_week": 12,
+     "report_week": 13,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 347,
