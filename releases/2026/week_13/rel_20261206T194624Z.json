@@ -1,0 +1,4597 @@
+{
+ "schema_version": 3,
+ "run_id": "rel_20261206T194624Z",
+ "generated_at_utc": "2026-12-06T19:46:24.381529+00:00",
+ "information_cutoff_utc": "2026-12-06T19:46:24.381529+00:00",
+ "season": 2026,
+ "week": 13,
+ "stage": "production_v1.1",
+ "input_snapshots": {
+  "schedules": {
+   "observed_at_utc": "2026-12-06T19:15:32.303052+00:00",
+   "last_confirmed_at_utc": "2026-12-06T19:45:32.348437+00:00",
+   "http_last_modified": "Sun, 06 Dec 2026 19:16:01 GMT",
+   "content_sha256": "5e018a05dd71f0c12c53effb5a5bb749e28d5958c5c7e570e2c67d1fd805ac7e"
+  },
+  "injuries": {
+   "observed_at_utc": "2026-12-06T17:28:38.499272+00:00",
+   "last_confirmed_at_utc": "2026-12-06T19:45:34.216464+00:00",
+   "http_last_modified": "Sun, 06 Dec 2026 07:01:07 GMT",
+   "content_sha256": "d9a0e38407867780df4d49a104a86c45c5c13573fc3adfc8702cda1e09e6cdda"
+  },
+  "depth_charts": {
+   "observed_at_utc": "2026-12-06T17:28:38.890468+00:00",
+   "last_confirmed_at_utc": "2026-12-06T19:45:34.649733+00:00",
+   "http_last_modified": "Sun, 06 Dec 2026 07:01:14 GMT",
+   "content_sha256": "6057baafa4dab6f36e7f4739327a32a135c2175d41b48221820b7ed8b774d985"
+  },
+  "pbp_ep_scale": {
+   "applied": true,
+   "season": 2026,
+   "reference_snapshot": "pbp_2026__observed_20261116T194534Z.parquet",
+   "plays_old_values": 26060,
+   "plays_converted": 5341,
+   "check_team_error_sd": 0.008,
+   "check_team_error_mean": 0.0056,
+   "ok": true
+  }
+ },
+ "market_feed": {
+  "feed_version": "market-feed-v2 (2026-09-25): The Odds API primary, nflverse schedule fallback",
+  "key_configured": true,
+  "last_success_utc": "2026-12-06T19:45:55.143926+00:00"
+ },
+ "publication_note": "Publication time is not recorded here. It is established from independent evidence in releases/publication_evidence.json (GitHub server timestamps).",
+ "models": {
+  "primary": {
+   "model": "C_resid",
+   "feature_set": "core_qb",
+   "label": "Combined (market spread/total + football)",
+   "alpha_margin": 100000.0,
+   "alpha_total": 100000.0
+  },
+  "fallback": {
+   "model": "B_football_ridge",
+   "feature_set": "core_qb",
+   "label": "Football-only fallback",
+   "alpha": 100.0
+  },
+  "benchmark": {
+   "model": "A_market_raw",
+   "label": "Market-only benchmark"
+  },
+  "calibration": {
+   "primary": {
+    "oof_model": "C_resid_noinj",
+    "n_oof": 1960,
+    "oof_seasons": [
+     2019,
+     2025
+    ],
+    "outcome_params": {
+     "intercept": -0.05664244928645003,
+     "slope": 0.14666605639148508,
+     "p_tie_regular_season": 0.0035654362416107383,
+     "ties": 8,
+     "games": 2383,
+     "through_season": 2025
+    }
+   },
+   "fallback": {
+    "oof_model": "B_qb",
+    "n_oof": 1960,
+    "oof_seasons": [
+     2019,
+     2025
+    ],
+    "outcome_params": {
+     "intercept": -0.0616957072334304,
+     "slope": 0.1540940646304356,
+     "p_tie_regular_season": 0.0035654362416107383,
+     "ties": 8,
+     "games": 2383,
+     "through_season": 2025
+    }
+   },
+   "market": {
+    "oof_model": "A_market_raw",
+    "n_oof": 1960,
+    "oof_seasons": [
+     2019,
+     2025
+    ],
+    "outcome_params": {
+     "intercept": -0.07228684461269327,
+     "slope": 0.14885235710376793,
+     "p_tie_regular_season": 0.0035654362416107383,
+     "ties": 8,
+     "games": 2383,
+     "through_season": 2025
+    }
+   }
+  },
+  "oof_source_run": "locked_20260924T234835Z",
+  "qb_start_rates": "v3_start_practice_listed_through_2025",
+  "model_version": "v1.0-2026-rest-of-season",
+  "frozen": true,
+  "model_artifact_sha256": "66e9d500c8b4a8c14fe8b0d2c69a5ce56cd8b7388d458fc8b64fe681ae48063f",
+  "shadow_injury": {
+   "version": "shadow-inj-2026-10-20",
+   "feature_set": "core_qb_inj",
+   "purpose": "display and tracking only; never the official pick"
+  },
+  "stats_only_v2": {
+   "version": "v2.2-trial-2026-10-27",
+   "feature_set": "v2.2",
+   "official": false,
+   "official_from": "2026-10-27T00:00:00+00:00",
+   "purpose": "trial line, display and tracking only"
+  }
+ },
+ "notes": [
+  "No free timestamped historical lines exist, so the combined model is validated only at the final horizon. Early releases apply it to the line observed at release time and are labelled accordingly; early-horizon accuracy is measured prospectively.",
+  "Contributions explain the fitted model's adjustment to the market line; they are not causal claims.",
+  "Probabilities: P(home/away/tie). Intervals: 80%/95% ranges from out-of-fold residuals.",
+  "Non-QB injuries are not inputs of the frozen v1.0 models. A separate trial line (football_only_inj, display and tracking only) adds them to the v1.0 stats-only model. Model v2.0 (stats_model) adds a garbage-time filter, penalties, luck/regression inputs, QB mobility, a 4th-down decision proxy, non-QB injuries, travel and body clock, special teams, divisional games and weather to the stats-only line."
+ ],
+ "code_hash": "fe2ce3553063d94468af696254284ba4f89c367efe58931824dbbb670efa2b81",
+ "games": [
+  {
+   "game_id": "2026_13_MIA_DEN",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "kickoff_utc": "2026-12-06T21:05:00+00:00",
+   "kickoff_time_known": true,
+   "home_team": "DEN",
+   "away_team": "MIA",
+   "home_record": "8-3",
+   "away_record": "1-10",
+   "neutral_site": false,
+   "stadium": "Empower Field at Mile High",
+   "roof": "outdoors",
+   "dome_input": {
+    "value": 0.0,
+    "basis": "schedule roof"
+   },
+   "release_label": "update",
+   "hours_to_kickoff": 1.31,
+   "status": "ok",
+   "validation_problems": {},
+   "primary_model": "Combined (market spread/total + football)",
+   "market_inputs_used": true,
+   "forecast": {
+    "home_pts": 27.483492828286927,
+    "away_pts": 10.178961954223732,
+    "margin": 17.304530874063197,
+    "total": 37.66245478251066,
+    "p_home": 0.9195333618596484,
+    "p_away": 0.07690120189874079,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      1.5199544380380396,
+      33.96787300774311
+     ],
+     "margin_95": [
+      -6.98261437994654,
+      44.02551974978952
+     ],
+     "total_80": [
+      22.380965415690994,
+      55.31034452216389
+     ],
+     "total_95": [
+      14.42045537350023,
+      66.2232009154036
+     ]
+    },
+    "scenario_disagreement_margin": 0.001860904897654605
+   },
+   "combined": {
+    "home_pts": 27.483492828286927,
+    "away_pts": 10.178961954223732,
+    "margin": 17.304530874063197,
+    "total": 37.66245478251066,
+    "p_home": 0.9195333618596484,
+    "p_away": 0.07690120189874079,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      1.5199544380380396,
+      33.96787300774311
+     ],
+     "margin_95": [
+      -6.98261437994654,
+      44.02551974978952
+     ],
+     "total_80": [
+      22.380965415690994,
+      55.31034452216389
+     ],
+     "total_95": [
+      14.42045537350023,
+      66.2232009154036
+     ]
+    },
+    "scenario_disagreement_margin": 0.001860904897654605
+   },
+   "football_only": {
+    "home_pts": 23.386096871737045,
+    "away_pts": 12.207804237508542,
+    "margin": 11.178292634228503,
+    "total": 35.593901109245586,
+    "p_home": 0.8372405574210168,
+    "p_away": 0.15919400633737235,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -4.976437066135548,
+      28.420949538256714
+     ],
+     "margin_95": [
+      -14.085101731061393,
+      38.235700442506186
+     ],
+     "total_80": [
+      19.427965770973294,
+      52.892851040241865
+     ],
+     "total_95": [
+      11.01702855660241,
+      63.129331678819945
+     ]
+    },
+    "scenario_disagreement_margin": 0.31488599172033277
+   },
+   "market_only": {
+    "home_pts": 26.999999999999996,
+    "away_pts": 10.000000000000002,
+    "margin": 16.999999999999993,
+    "total": 37.0,
+    "p_home": 0.9178749364219756,
+    "p_away": 0.07855962733641378,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      1.0,
+      33.5
+     ],
+     "margin_95": [
+      -7.5,
+      43.50000001113688
+     ],
+     "total_80": [
+      22.0,
+      55.0
+     ],
+     "total_95": [
+      13.50000000003138,
+      65.5
+     ]
+    },
+    "scenario_disagreement_margin": 7.105427357601002e-15
+   },
+   "market": {
+    "home_spread": -17.0,
+    "total": 37.0,
+    "source": "the_odds_api",
+    "timing": "timestamped",
+    "snapshot_at": "2026-12-06T19:45:55.143926+00:00",
+    "retrieved_at": "2026-12-06T19:45:55.143926+00:00",
+    "provider_updated_at": "2026-12-06T19:45:42+00:00",
+    "n_bookmakers": 9,
+    "fallback_reason": null,
+    "feed_version": "market-feed-v2 (2026-09-25): The Odds API primary, nflverse schedule fallback"
+   },
+   "stats_model": "v1.0",
+   "football_only_v1": {
+    "home_pts": 23.386096871737045,
+    "away_pts": 12.207804237508542,
+    "margin": 11.178292634228503,
+    "total": 35.593901109245586,
+    "p_home": 0.8372405574210168,
+    "p_away": 0.15919400633737235,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -4.976437066135548,
+      28.420949538256714
+     ],
+     "margin_95": [
+      -14.085101731061393,
+      38.235700442506186
+     ],
+     "total_80": [
+      19.427965770973294,
+      52.892851040241865
+     ],
+     "total_95": [
+      11.01702855660241,
+      63.129331678819945
+     ]
+    },
+    "scenario_disagreement_margin": 0.31488599172033277
+   },
+   "football_only_v2": {
+    "home_pts": 25.254162434390732,
+    "away_pts": 10.852192095050855,
+    "margin": 14.401970339339877,
+    "total": 36.10635452944159,
+    "p_home": 0.9062245091437792,
+    "p_away": 0.09021005461461001,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -1.3962288648095806,
+      31.8724396939185
+     ],
+     "margin_95": [
+      -10.331093974886288,
+      41.89210120296773
+     ],
+     "total_80": [
+      19.85170812400412,
+      53.19876197489189
+     ],
+     "total_95": [
+      11.931494037010209,
+      63.797534223198866
+     ]
+    },
+    "scenario_disagreement_margin": 0.3076290878308869
+   },
+   "football_only_inj": {
+    "home_pts": 23.6905145450669,
+    "away_pts": 11.492511605394567,
+    "margin": 12.198002939672334,
+    "total": 35.183026150461465,
+    "p_home": 0.8564035944987815,
+    "p_away": 0.1400309692596077,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -3.992467192829487,
+      29.282421254118074
+     ],
+     "margin_95": [
+      -12.991343706398473,
+      39.458958827456726
+     ],
+     "total_80": [
+      19.125616898328786,
+      52.52161783357401
+     ],
+     "total_95": [
+      10.636995309606124,
+      62.87737103232277
+     ]
+    },
+    "scenario_disagreement_margin": 0.3124308428395174
+   },
+   "injury_inputs": {
+    "home": {
+     "lost_ol": 0.0,
+     "lost_skill": 0.1922,
+     "lost_front": 0.1122,
+     "lost_db": 0.0755
+    },
+    "away": {
+     "lost_ol": 1.2264,
+     "lost_skill": 0.2349,
+     "lost_front": 0.2696,
+     "lost_db": 0.6798
+    }
+   },
+   "lineup": {
+    "home": {
+     "scenarios": [
+      {
+       "p": 0.9964114832535885,
+       "qb_id": "00-0039732",
+       "qb": "Bo Nix"
+      },
+      {
+       "p": 0.0035885167464114742,
+       "qb_id": "00-0035264",
+       "qb": "Jarrett Stidham"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0039732",
+       "qb": "Bo Nix",
+       "depth_rank": 1,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9964114832535885,
+       "detail": "not on the team's published report; historical start rate 0.996 (416/417, 90% interval 0.99-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0035264",
+       "qb": "Jarrett Stidham",
+       "depth_rank": 2,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0036879",
+       "qb": "Sam Ehlinger",
+       "depth_rank": 3,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      }
+     ],
+     "flags": [],
+     "folded_probability": 5.126452494873517e-05,
+     "chain_residual": 7.323503564105017e-07,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "DEN",
+     "expected_qb_id": "00-0039732",
+     "expected_qb": "Bo Nix",
+     "uncertain": false
+    },
+    "away": {
+     "scenarios": [
+      {
+       "p": 0.9964114832535885,
+       "qb_id": "00-0040014",
+       "qb": "Kyle McCord"
+      },
+      {
+       "p": 0.0035885167464114742,
+       "qb_id": "00-0040398",
+       "qb": "Brady Cook"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0040014",
+       "qb": "Kyle McCord",
+       "depth_rank": 1,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9964114832535885,
+       "detail": "not on the team's published report; historical start rate 0.996 (416/417, 90% interval 0.99-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0040398",
+       "qb": "Brady Cook",
+       "depth_rank": 2,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0038128",
+       "qb": "Malik Willis",
+       "depth_rank": 3,
+       "status": "roster:RES",
+       "evidence": "roster",
+       "evidence_at": "2026-12-06T19:45:34.874093+00:00",
+       "p_available": 0.0,
+       "detail": "reserve list (e.g. injured reserve); cannot start unless re-signed/elevated",
+       "roster_status": "RES"
+      }
+     ],
+     "flags": [
+      "chain_qb_unavailable_roster:00-0038128"
+     ],
+     "folded_probability": 0.0,
+     "chain_residual": 5.126452494873517e-05,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "MIA",
+     "expected_qb_id": "00-0040014",
+     "expected_qb": "Kyle McCord",
+     "uncertain": false
+    }
+   },
+   "lineup_uncertain": false,
+   "notable_injuries": [
+    {
+     "team": "DEN",
+     "full_name": "Caleb Lohner",
+     "position": "TE",
+     "report_status": "Out"
+    },
+    {
+     "team": "DEN",
+     "full_name": "RJ Harvey",
+     "position": "RB",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "MIA",
+     "full_name": "Austin Jackson",
+     "position": "T",
+     "report_status": "Out"
+    },
+    {
+     "team": "MIA",
+     "full_name": "Bradley Pinion",
+     "position": "P",
+     "report_status": "Out"
+    },
+    {
+     "team": "MIA",
+     "full_name": "Jared Wayne",
+     "position": "WR",
+     "report_status": "Out"
+    },
+    {
+     "team": "MIA",
+     "full_name": "Aaron Brewer",
+     "position": "C",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "MIA",
+     "full_name": "Julius Brents",
+     "position": "CB",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "MIA",
+     "full_name": "Willie Gay Jr.",
+     "position": "LB",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "MIA",
+     "full_name": "Zayne Anderson",
+     "position": "S",
+     "report_status": "Questionable"
+    }
+   ],
+   "contributions": [
+    {
+     "feature": "MIA offense success rate",
+     "margin_points": 0.030059543565678103
+    },
+    {
+     "feature": "MIA expected QB rating (EPA/dropback)",
+     "margin_points": 0.025486947925128574
+    },
+    {
+     "feature": "market total",
+     "margin_points": 0.022595392240087133
+    },
+    {
+     "feature": "MIA expected QB vs recent baseline",
+     "margin_points": 0.018206437133109363
+    },
+    {
+     "feature": "DEN offensive starting field position (yds to goal)",
+     "margin_points": 0.015456151650797206
+    }
+   ],
+   "team_efficiency": {
+    "home": {
+     "off_epa_play": -0.02847146157877761,
+     "def_epa_play": -0.03265552126905634,
+     "off_epa_db": 0.0006981345910238685,
+     "def_epa_db": 0.0020932433218296864,
+     "off_epa_rush": -0.07175753000667663,
+     "def_epa_rush": -0.086746762322433,
+     "off_succ_play": 0.40677686579845657,
+     "def_succ_play": 0.39705579344058783,
+     "off_pts_drive": 1.80893521059818,
+     "def_pts_drive": 1.7555761279777589,
+     "off_sack_rate": 0.043154264746702815,
+     "def_sack_rate": 0.07671721054915091,
+     "adj_off_epa": -0.011997406228900512,
+     "adj_def_epa": 0.022655100551269857,
+     "games_this_season": 11.0,
+     "ess_games": 17.285695523505694,
+     "expected_qb_rating": -0.011244463407487235
+    },
+    "away": {
+     "off_epa_play": -0.09713466525852253,
+     "def_epa_play": 0.036502452904426004,
+     "off_epa_db": -0.09167909070176669,
+     "def_epa_db": 0.09818195537360616,
+     "off_epa_rush": -0.09969864989142027,
+     "def_epa_rush": -0.04606284867957063,
+     "off_succ_play": 0.38467344257244895,
+     "def_succ_play": 0.4584436315010908,
+     "off_pts_drive": 1.6509387065582921,
+     "def_pts_drive": 2.1876184164702708,
+     "off_sack_rate": 0.08172701641446542,
+     "def_sack_rate": 0.06087653531205564,
+     "adj_off_epa": -0.06416561704193305,
+     "adj_def_epa": -0.01879404936639927,
+     "games_this_season": 11.0,
+     "ess_games": 17.126394762608275,
+     "expected_qb_rating": -0.22500953631217607
+    }
+   },
+   "football_breakdown": {
+    "groups": [
+     {
+      "group": "home_field",
+      "label": "Home field",
+      "margin_points": 1.8835471248312154
+     },
+     {
+      "group": "rest",
+      "label": "Rest and schedule",
+      "margin_points": 0.5612234056056299
+     },
+     {
+      "group": "qb",
+      "label": "Quarterbacks",
+      "margin_points": 4.47290733286945
+     },
+     {
+      "group": "passing",
+      "label": "Passing game",
+      "margin_points": 1.6644063266274165
+     },
+     {
+      "group": "rushing",
+      "label": "Running game",
+      "margin_points": -0.06722754376476181
+     },
+     {
+      "group": "efficiency",
+      "label": "Overall efficiency",
+      "margin_points": 1.2273302463740228
+     },
+     {
+      "group": "scoring",
+      "label": "Scoring and red zone",
+      "margin_points": 0.8559660860174527
+     },
+     {
+      "group": "turnovers",
+      "label": "Turnovers and field position",
+      "margin_points": 0.8893896652207841
+     },
+     {
+      "group": "pace",
+      "label": "Pace and play style",
+      "margin_points": -0.30925000955270876
+     },
+     {
+      "group": "other",
+      "label": "Other",
+      "margin_points": 0.0
+     }
+    ],
+    "margin": 11.178292634228503
+   },
+   "scenario_forecasts": [
+    {
+     "p": 0.9928358439596163,
+     "home_qb": "Bo Nix",
+     "away_qb": "Kyle McCord",
+     "combined_margin": 17.304498182065004,
+     "combined_total": 37.6628882936159,
+     "football_margin": 11.19198128380173,
+     "football_total": 35.61685344028931
+    },
+    {
+     "p": 0.003575639293972199,
+     "home_qb": "Bo Nix",
+     "away_qb": "Brady Cook",
+     "combined_margin": 17.330582216491116,
+     "combined_total": 37.679177939774355,
+     "football_margin": 12.482720902023885,
+     "football_total": 34.32611382206716
+    },
+    {
+     "p": 0.003575639293972199,
+     "home_qb": "Jarrett Stidham",
+     "away_qb": "Kyle McCord",
+     "combined_margin": 17.28752431780098,
+     "combined_total": 37.525793552797694,
+     "football_margin": 6.086671317840121,
+     "football_total": 30.511543474327702
+    },
+    {
+     "p": 1.2877452439275593e-05,
+     "home_qb": "Jarrett Stidham",
+     "away_qb": "Brady Cook",
+     "combined_margin": 17.313608352227085,
+     "combined_total": 37.542083198956156,
+     "football_margin": 7.377410936062276,
+     "football_total": 29.220803856105547
+    }
+   ],
+   "picks": {
+    "picks_version": "picks-v1",
+    "winner": "DEN",
+    "winner_p": 0.9195333618596484,
+    "projected_margin": 17.304530874063197,
+    "winning_margin": 17.304530874063197,
+    "line_home_spread": -17.0,
+    "lean": {
+     "side": "DEN",
+     "side_spread": -17.0,
+     "status": "lean",
+     "difference": 0.3045308740631967,
+     "strength": "tiny"
+    },
+    "published_with_forecast": true
+   },
+   "stats_picks": {
+    "picks_version": "picks-v1",
+    "winner": "DEN",
+    "winner_p": 0.8372405574210168,
+    "projected_margin": 11.178292634228503,
+    "winning_margin": 11.178292634228503,
+    "line_home_spread": -17.0,
+    "lean": {
+     "side": "MIA",
+     "side_spread": 17.0,
+     "status": "lean",
+     "difference": 5.821707365771497,
+     "strength": "large"
+    },
+    "published_with_forecast": true
+   },
+   "input_fingerprint": {
+    "market": "56acb7c49320a8b8",
+    "quarterbacks": "e02aad8ef9aa9f27",
+    "injury_report": "c17a09c879a3389d",
+    "team_form": "c515d949e0329fb4",
+    "model": "v1.0-2026-rest-of-season",
+    "model_v2": "0540e70955b0a0dd"
+   },
+   "data_freshness": {
+    "sources": [
+     {
+      "source": "injuries",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.499272+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+      "provider_last_modified": "2026-12-06T07:01:07+00:00",
+      "detail": ""
+     },
+     {
+      "source": "depth_charts",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.890468+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+      "provider_last_modified": "2026-12-06T07:01:14+00:00",
+      "detail": ""
+     },
+     {
+      "source": "rosters_weekly",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:39.164529+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+      "provider_last_modified": "2026-12-06T07:02:57+00:00",
+      "detail": ""
+     },
+     {
+      "source": "the_odds_api",
+      "state": "fresh",
+      "observed_at": "2026-12-06T19:45:55.143926+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:55.143926+00:00",
+      "provider_last_modified": "2026-12-06T19:45:42+00:00",
+      "detail": "9 US bookmakers; retrieved 0.0 h before the cutoff"
+     }
+    ],
+    "market_line_age_hours": 0.0,
+    "qb_flags": {
+     "home": [],
+     "away": []
+    },
+    "problems": [],
+    "all_fresh": true
+   },
+   "weather": {
+    "available": true,
+    "model_input": false,
+    "observed_at_utc": "2026-12-06T18:15:54.209804+00:00",
+    "lead_hours": 2.82,
+    "exposure": 1.0,
+    "temperature_c": 1.6,
+    "wind_kmh": 4.4,
+    "gust_kmh": 11.9,
+    "precip_mm": 0.0,
+    "source": "Open-Meteo forecast API",
+    "note": "Display only: weather did not pass the feature-group evaluation, so it is not used by the model."
+   }
+  },
+  {
+   "game_id": "2026_13_PHI_ARI",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "kickoff_utc": "2026-12-06T21:05:00+00:00",
+   "kickoff_time_known": true,
+   "home_team": "ARI",
+   "away_team": "PHI",
+   "home_record": "3-9",
+   "away_record": "4-7",
+   "neutral_site": false,
+   "stadium": "State Farm Stadium",
+   "roof": "",
+   "dome_input": {
+    "value": 0.8791208791208791,
+    "basis": "stadium closed share (roof not yet set)"
+   },
+   "release_label": "update",
+   "hours_to_kickoff": 1.31,
+   "status": "ok",
+   "validation_problems": {},
+   "primary_model": "Combined (market spread/total + football)",
+   "market_inputs_used": true,
+   "forecast": {
+    "home_pts": 17.36885349561273,
+    "away_pts": 21.269544566730257,
+    "margin": -3.900691071117528,
+    "total": 38.638398062342986,
+    "p_home": 0.3465559294307921,
+    "p_away": 0.6498786343275971,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -19.685462788293798,
+      12.765385807457104
+     ],
+     "margin_95": [
+      -28.19701156967417,
+      22.832786082192467
+     ],
+     "total_80": [
+      23.371338311998617,
+      56.30105466052502
+     ],
+     "total_95": [
+      15.4929502306258,
+      67.19725997217438
+     ]
+    },
+    "scenario_disagreement_margin": 0.0021384695486348767
+   },
+   "combined": {
+    "home_pts": 17.36885349561273,
+    "away_pts": 21.269544566730257,
+    "margin": -3.900691071117528,
+    "total": 38.638398062342986,
+    "p_home": 0.3465559294307921,
+    "p_away": 0.6498786343275971,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -19.685462788293798,
+      12.765385807457104
+     ],
+     "margin_95": [
+      -28.19701156967417,
+      22.832786082192467
+     ],
+     "total_80": [
+      23.371338311998617,
+      56.30105466052502
+     ],
+     "total_95": [
+      15.4929502306258,
+      67.19725997217438
+     ]
+    },
+    "scenario_disagreement_margin": 0.0021384695486348767
+   },
+   "football_only": {
+    "home_pts": 18.13776110863637,
+    "away_pts": 19.78504564468084,
+    "margin": -1.6472845360444701,
+    "total": 37.922806753317204,
+    "p_home": 0.42028107594412756,
+    "p_away": 0.5761534878142616,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -17.785130601840667,
+      15.563394639349777
+     ],
+     "margin_95": [
+      -26.820875948719483,
+      25.46120067911956
+     ],
+     "total_80": [
+      21.74242730182209,
+      55.256867135864475
+     ],
+     "total_95": [
+      13.300465000247678,
+      65.8244566214414
+     ]
+    },
+    "scenario_disagreement_margin": 0.25042179116768737
+   },
+   "market_only": {
+    "home_pts": 17.25,
+    "away_pts": 21.25,
+    "margin": -4.0,
+    "total": 38.5,
+    "p_home": 0.33780414678079823,
+    "p_away": 0.658630416977591,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -20.0,
+      12.5
+     ],
+     "margin_95": [
+      -28.5,
+      22.5
+     ],
+     "total_80": [
+      23.5,
+      56.5
+     ],
+     "total_95": [
+      15.000000000003844,
+      67.0
+     ]
+    },
+    "scenario_disagreement_margin": 0.0
+   },
+   "market": {
+    "home_spread": 4.0,
+    "total": 38.5,
+    "source": "the_odds_api",
+    "timing": "timestamped",
+    "snapshot_at": "2026-12-06T19:45:55.143926+00:00",
+    "retrieved_at": "2026-12-06T19:45:55.143926+00:00",
+    "provider_updated_at": "2026-12-06T19:45:42+00:00",
+    "n_bookmakers": 9,
+    "fallback_reason": null,
+    "feed_version": "market-feed-v2 (2026-09-25): The Odds API primary, nflverse schedule fallback"
+   },
+   "stats_model": "v1.0",
+   "football_only_v1": {
+    "home_pts": 18.13776110863637,
+    "away_pts": 19.78504564468084,
+    "margin": -1.6472845360444701,
+    "total": 37.922806753317204,
+    "p_home": 0.42028107594412756,
+    "p_away": 0.5761534878142616,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -17.785130601840667,
+      15.563394639349777
+     ],
+     "margin_95": [
+      -26.820875948719483,
+      25.46120067911956
+     ],
+     "total_80": [
+      21.74242730182209,
+      55.256867135864475
+     ],
+     "total_95": [
+      13.300465000247678,
+      65.8244566214414
+     ]
+    },
+    "scenario_disagreement_margin": 0.25042179116768737
+   },
+   "football_only_v2": {
+    "home_pts": 18.22582162903563,
+    "away_pts": 20.37747829484693,
+    "margin": -2.151656665811302,
+    "total": 38.60329992388256,
+    "p_home": 0.40449861761366984,
+    "p_away": 0.5919359461447193,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -17.98899266002702,
+      15.302799559280267
+     ],
+     "margin_95": [
+      -26.907760114279597,
+      25.46501470558843
+     ],
+     "total_80": [
+      22.383890137083302,
+      55.689666806583816
+     ],
+     "total_95": [
+      14.401666949890377,
+      66.28991547208213
+     ]
+    },
+    "scenario_disagreement_margin": 0.22089539901761865
+   },
+   "football_only_inj": {
+    "home_pts": 18.4002507041523,
+    "away_pts": 19.612665350288427,
+    "margin": -1.2124146461361285,
+    "total": 38.01291605444072,
+    "p_home": 0.4364543155248559,
+    "p_away": 0.5599802482335332,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -17.430247380931768,
+      15.832973920730108
+     ],
+     "margin_95": [
+      -26.270792830250514,
+      26.007657063900254
+     ],
+     "total_80": [
+      21.95174669907914,
+      55.47028181348391
+     ],
+     "total_95": [
+      13.464314119643575,
+      65.78151869210608
+     ]
+    },
+    "scenario_disagreement_margin": 0.24775015711993695
+   },
+   "injury_inputs": {
+    "home": {
+     "lost_ol": 0.2473,
+     "lost_skill": 0.3807,
+     "lost_front": 0.6004,
+     "lost_db": 0.2586
+    },
+    "away": {
+     "lost_ol": 0.2473,
+     "lost_skill": 0.9145,
+     "lost_front": 0.272,
+     "lost_db": 0.5949
+    }
+   },
+   "lineup": {
+    "home": {
+     "scenarios": [
+      {
+       "p": 0.9857142857142858,
+       "qb_id": "00-0039577",
+       "qb": "Kedon Slovis"
+      },
+      {
+       "p": 0.014285714285714235,
+       "qb_id": "00-0026300",
+       "qb": "Josh Johnson"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0041561",
+       "qb": "Carson Beck",
+       "depth_rank": 1,
+       "status": "Out",
+       "evidence": "injury_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.0,
+       "detail": "practice: Limited Participation in Practice; listed Out",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0039577",
+       "qb": "Kedon Slovis",
+       "depth_rank": 2,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0026300",
+       "qb": "Josh Johnson",
+       "depth_rank": 3,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0041203",
+       "qb": "Joey Aguilar",
+       "depth_rank": 4,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      }
+     ],
+     "flags": [],
+     "folded_probability": 0.0002040816326530602,
+     "chain_residual": 2.9154518950437187e-06,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "ARI",
+     "expected_qb_id": "00-0039577",
+     "expected_qb": "Kedon Slovis",
+     "uncertain": false
+    },
+    "away": {
+     "scenarios": [
+      {
+       "p": 0.9964114832535885,
+       "qb_id": "00-0039398",
+       "qb": "Joe Milton III"
+      },
+      {
+       "p": 0.0035885167464114742,
+       "qb_id": "00-0038400",
+       "qb": "Tanner McKee"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0039398",
+       "qb": "Joe Milton III",
+       "depth_rank": 1,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9964114832535885,
+       "detail": "not on the team's published report; historical start rate 0.996 (416/417, 90% interval 0.99-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0038400",
+       "qb": "Tanner McKee",
+       "depth_rank": 2,
+       "status": "None",
+       "evidence": "injury_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.8137254901960784,
+       "detail": "practice: Full Participation in Practice; historical start rate 0.814 (41/50, 90% interval 0.72-0.90; weekly depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0040891",
+       "qb": "Cole Payton",
+       "depth_rank": 3,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0036389",
+       "qb": "Jalen Hurts",
+       "depth_rank": 4,
+       "status": "roster:RES",
+       "evidence": "roster",
+       "evidence_at": "2026-12-06T19:45:34.874093+00:00",
+       "p_available": 0.0,
+       "detail": "reserve list (e.g. injured reserve); cannot start unless re-signed/elevated",
+       "roster_status": "RES"
+      }
+     ],
+     "flags": [
+      "chain_qb_unavailable_roster:00-0036389"
+     ],
+     "folded_probability": 0.0006684491978609609,
+     "chain_residual": 9.549274255156535e-06,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "PHI",
+     "expected_qb_id": "00-0039398",
+     "expected_qb": "Joe Milton III",
+     "uncertain": false
+    }
+   },
+   "lineup_uncertain": false,
+   "notable_injuries": [
+    {
+     "team": "ARI",
+     "full_name": "Bam Knight",
+     "position": "RB",
+     "report_status": "Out"
+    },
+    {
+     "team": "ARI",
+     "full_name": "Carson Beck",
+     "position": "QB",
+     "report_status": "Out"
+    },
+    {
+     "team": "ARI",
+     "full_name": "Cody Simon",
+     "position": "LB",
+     "report_status": "Out"
+    },
+    {
+     "team": "ARI",
+     "full_name": "Jeremiyah Love",
+     "position": "RB",
+     "report_status": "Out"
+    },
+    {
+     "team": "ARI",
+     "full_name": "Eku Leota",
+     "position": "LB",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "ARI",
+     "full_name": "Jon Gaines II",
+     "position": "G",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "ARI",
+     "full_name": "Max Melton",
+     "position": "CB",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "ARI",
+     "full_name": "Zaven Collins",
+     "position": "LB",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "PHI",
+     "full_name": "Tank Bigsby",
+     "position": "RB",
+     "report_status": "Doubtful"
+    },
+    {
+     "team": "PHI",
+     "full_name": "Dallas Goedert",
+     "position": "TE",
+     "report_status": "Out"
+    },
+    {
+     "team": "PHI",
+     "full_name": "Jonathan Jones",
+     "position": "CB",
+     "report_status": "Out"
+    },
+    {
+     "team": "PHI",
+     "full_name": "Marcus Epps",
+     "position": "S",
+     "report_status": "Out"
+    },
+    {
+     "team": "PHI",
+     "full_name": "DeVonta Smith",
+     "position": "WR",
+     "report_status": "Questionable"
+    }
+   ],
+   "contributions": [
+    {
+     "feature": "PHI offense success rate",
+     "margin_points": 0.028654889231944123
+    },
+    {
+     "feature": "ARI points allowed per game",
+     "margin_points": -0.02453215549350983
+    },
+    {
+     "feature": "PHI explosive run rate",
+     "margin_points": 0.01990897101181803
+    },
+    {
+     "feature": "market total",
+     "margin_points": 0.018507496753200015
+    },
+    {
+     "feature": "ARI explosive runs allowed",
+     "margin_points": 0.014983206203018651
+    }
+   ],
+   "team_efficiency": {
+    "home": {
+     "off_epa_play": -0.07810604670924648,
+     "def_epa_play": 0.09552511238950454,
+     "off_epa_db": -0.08125997809213881,
+     "def_epa_db": 0.2157235553920523,
+     "off_epa_rush": -0.06859402664724576,
+     "def_epa_rush": -0.058753287790924855,
+     "off_succ_play": 0.4304730911801393,
+     "def_succ_play": 0.45320345270339124,
+     "off_pts_drive": 1.7330891098383228,
+     "def_pts_drive": 2.5449457907628497,
+     "off_sack_rate": 0.07200961712520723,
+     "def_sack_rate": 0.055466358568982375,
+     "adj_off_epa": -0.04382984875405079,
+     "adj_def_epa": -0.050297848280732804,
+     "games_this_season": 12.0,
+     "ess_games": 17.453432424120837,
+     "expected_qb_rating": -0.14379517115735108
+    },
+    "away": {
+     "off_epa_play": -0.07539511720860609,
+     "def_epa_play": 0.02431616722797715,
+     "off_epa_db": -0.04987617136372538,
+     "def_epa_db": 0.07180050509842364,
+     "off_epa_rush": -0.11243613865393748,
+     "def_epa_rush": -0.04428600682501091,
+     "off_succ_play": 0.387024945074121,
+     "def_succ_play": 0.4226447253817893,
+     "off_pts_drive": 1.7984108849632547,
+     "def_pts_drive": 2.1167040261095647,
+     "off_sack_rate": 0.08309950825918284,
+     "def_sack_rate": 0.06612267590499113,
+     "adj_off_epa": -0.05145851268974165,
+     "adj_def_epa": -0.003647283341211721,
+     "games_this_season": 11.0,
+     "ess_games": 17.222476940905455,
+     "expected_qb_rating": -0.10898566446885655
+    }
+   },
+   "football_breakdown": {
+    "groups": [
+     {
+      "group": "home_field",
+      "label": "Home field",
+      "margin_points": 1.8835471248312154
+     },
+     {
+      "group": "rest",
+      "label": "Rest and schedule",
+      "margin_points": -0.8418351084084448
+     },
+     {
+      "group": "qb",
+      "label": "Quarterbacks",
+      "margin_points": -1.7937628185262984
+     },
+     {
+      "group": "passing",
+      "label": "Passing game",
+      "margin_points": -0.39982964234858454
+     },
+     {
+      "group": "rushing",
+      "label": "Running game",
+      "margin_points": 0.28337498188527566
+     },
+     {
+      "group": "efficiency",
+      "label": "Overall efficiency",
+      "margin_points": 0.32751442130499386
+     },
+     {
+      "group": "scoring",
+      "label": "Scoring and red zone",
+      "margin_points": -0.8668062869116436
+     },
+     {
+      "group": "turnovers",
+      "label": "Turnovers and field position",
+      "margin_points": -0.6538206241919255
+     },
+     {
+      "group": "pace",
+      "label": "Pace and play style",
+      "margin_points": 0.40635101229791837
+     },
+     {
+      "group": "other",
+      "label": "Other",
+      "margin_points": 0.007982404023022641
+     }
+    ],
+    "margin": -1.6472845360444701
+   },
+   "scenario_forecasts": [
+    {
+     "p": 0.982177033492823,
+     "home_qb": "Kedon Slovis",
+     "away_qb": "Joe Milton III",
+     "combined_margin": -3.900956906273862,
+     "combined_total": 38.63692880391379,
+     "football_margin": -1.680754515653888,
+     "football_total": 37.899623079324314
+    },
+    {
+     "p": 0.003537252221462739,
+     "home_qb": "Kedon Slovis",
+     "away_qb": "Tanner McKee",
+     "combined_margin": -3.873984540119949,
+     "combined_total": 38.65281534522769,
+     "football_margin": -0.24752926641777862,
+     "football_total": 36.466397830088205
+    },
+    {
+     "p": 0.0142344497607655,
+     "home_qb": "Josh Johnson",
+     "away_qb": "Joe Milton III",
+     "combined_margin": -3.8891238004649367,
+     "combined_total": 38.73578625558936,
+     "football_margin": 0.30212336042691845,
+     "football_total": 39.88250095540512
+    },
+    {
+     "p": 5.1264524948735166e-05,
+     "home_qb": "Josh Johnson",
+     "away_qb": "Tanner McKee",
+     "combined_margin": -3.8621514343110164,
+     "combined_total": 38.75167279690326,
+     "football_margin": 1.7353486096630206,
+     "football_total": 38.449275706169004
+    }
+   ],
+   "picks": {
+    "picks_version": "picks-v1",
+    "winner": "PHI",
+    "winner_p": 0.6498786343275971,
+    "projected_margin": -3.900691071117528,
+    "winning_margin": 3.900691071117528,
+    "line_home_spread": 4.0,
+    "lean": {
+     "side": "ARI",
+     "side_spread": 4.0,
+     "status": "lean",
+     "difference": 0.099308928882472,
+     "strength": "tiny"
+    },
+    "published_with_forecast": true
+   },
+   "stats_picks": {
+    "picks_version": "picks-v1",
+    "winner": "PHI",
+    "winner_p": 0.5761534878142616,
+    "projected_margin": -1.6472845360444701,
+    "winning_margin": 1.6472845360444701,
+    "line_home_spread": 4.0,
+    "lean": {
+     "side": "ARI",
+     "side_spread": 4.0,
+     "status": "lean",
+     "difference": 2.35271546395553,
+     "strength": "moderate"
+    },
+    "published_with_forecast": true
+   },
+   "input_fingerprint": {
+    "market": "000d263c03b4b259",
+    "quarterbacks": "967bc55dd5fca448",
+    "injury_report": "6bd54ef338c3304d",
+    "team_form": "3898be5ef04796bd",
+    "model": "v1.0-2026-rest-of-season",
+    "model_v2": "0540e70955b0a0dd"
+   },
+   "data_freshness": {
+    "sources": [
+     {
+      "source": "injuries",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.499272+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+      "provider_last_modified": "2026-12-06T07:01:07+00:00",
+      "detail": ""
+     },
+     {
+      "source": "depth_charts",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.890468+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+      "provider_last_modified": "2026-12-06T07:01:14+00:00",
+      "detail": ""
+     },
+     {
+      "source": "rosters_weekly",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:39.164529+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+      "provider_last_modified": "2026-12-06T07:02:57+00:00",
+      "detail": ""
+     },
+     {
+      "source": "the_odds_api",
+      "state": "fresh",
+      "observed_at": "2026-12-06T19:45:55.143926+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:55.143926+00:00",
+      "provider_last_modified": "2026-12-06T19:45:42+00:00",
+      "detail": "9 US bookmakers; retrieved 0.0 h before the cutoff"
+     }
+    ],
+    "market_line_age_hours": 0.0,
+    "qb_flags": {
+     "home": [],
+     "away": []
+    },
+    "problems": [],
+    "all_fresh": true
+   },
+   "weather": {
+    "available": true,
+    "model_input": false,
+    "observed_at_utc": "2026-12-06T18:15:54.209804+00:00",
+    "lead_hours": 2.82,
+    "exposure": 0.5,
+    "temperature_c": 17.1,
+    "wind_kmh": 6.6,
+    "gust_kmh": 17.3,
+    "precip_mm": 0.0,
+    "source": "Open-Meteo forecast API",
+    "note": "Display only: weather did not pass the feature-group evaluation, so it is not used by the model."
+   }
+  },
+  {
+   "game_id": "2026_13_BUF_NE",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "kickoff_utc": "2026-12-06T21:25:00+00:00",
+   "kickoff_time_known": true,
+   "home_team": "NE",
+   "away_team": "BUF",
+   "home_record": "6-5",
+   "away_record": "10-1",
+   "neutral_site": false,
+   "stadium": "Gillette Stadium",
+   "roof": "outdoors",
+   "dome_input": {
+    "value": 0.0,
+    "basis": "schedule roof"
+   },
+   "release_label": "update",
+   "hours_to_kickoff": 1.64,
+   "status": "ok",
+   "validation_problems": {},
+   "primary_model": "Combined (market spread/total + football)",
+   "market_inputs_used": true,
+   "forecast": {
+    "home_pts": 18.11729030201514,
+    "away_pts": 26.615472900615885,
+    "margin": -8.498182598600746,
+    "total": 44.73276320263102,
+    "p_home": 0.2128925314823794,
+    "p_away": 0.7835420322760098,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -24.282975693874093,
+      8.164979931314546
+     ],
+     "margin_95": [
+      -32.79466209782197,
+      18.28117959815291
+     ],
+     "total_80": [
+      29.45126467596198,
+      62.380442515436336
+     ],
+     "total_95": [
+      21.53896995364605,
+      73.29327170011568
+     ]
+    },
+    "scenario_disagreement_margin": 0.005123865127019908
+   },
+   "combined": {
+    "home_pts": 18.11729030201514,
+    "away_pts": 26.615472900615885,
+    "margin": -8.498182598600746,
+    "total": 44.73276320263102,
+    "p_home": 0.2128925314823794,
+    "p_away": 0.7835420322760098,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -24.282975693874093,
+      8.164979931314546
+     ],
+     "margin_95": [
+      -32.79466209782197,
+      18.28117959815291
+     ],
+     "total_80": [
+      29.45126467596198,
+      62.380442515436336
+     ],
+     "total_95": [
+      21.53896995364605,
+      73.29327170011568
+     ]
+    },
+    "scenario_disagreement_margin": 0.005123865127019908
+   },
+   "football_only": {
+    "home_pts": 17.10967617694025,
+    "away_pts": 26.537791572972495,
+    "margin": -9.428115396032243,
+    "total": 43.64746774991275,
+    "p_home": 0.17984418406391858,
+    "p_away": 0.8165903796944707,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -25.570942076803973,
+      7.7908358525616155
+     ],
+     "margin_95": [
+      -34.70843250559961,
+      17.681128549017767
+     ],
+     "total_80": [
+      27.48851012526752,
+      60.954477964889136
+     ],
+     "total_95": [
+      19.06925280536944,
+      71.1909399869896
+     ]
+    },
+    "scenario_disagreement_margin": 0.449095317758025
+   },
+   "market_only": {
+    "home_pts": 18.000000000000004,
+    "away_pts": 26.5,
+    "margin": -8.499999999999996,
+    "total": 44.5,
+    "p_home": 0.20717492093044437,
+    "p_away": 0.7892596428279449,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -24.5,
+      8.0
+     ],
+     "margin_95": [
+      -33.0,
+      18.000000011136883
+     ],
+     "total_80": [
+      29.5,
+      62.5
+     ],
+     "total_95": [
+      21.00000000003138,
+      73.0
+     ]
+    },
+    "scenario_disagreement_margin": 3.552713678800501e-15
+   },
+   "market": {
+    "home_spread": 8.5,
+    "total": 44.5,
+    "source": "the_odds_api",
+    "timing": "timestamped",
+    "snapshot_at": "2026-12-06T19:45:55.143926+00:00",
+    "retrieved_at": "2026-12-06T19:45:55.143926+00:00",
+    "provider_updated_at": "2026-12-06T19:45:42+00:00",
+    "n_bookmakers": 9,
+    "fallback_reason": null,
+    "feed_version": "market-feed-v2 (2026-09-25): The Odds API primary, nflverse schedule fallback"
+   },
+   "stats_model": "v1.0",
+   "football_only_v1": {
+    "home_pts": 17.10967617694025,
+    "away_pts": 26.537791572972495,
+    "margin": -9.428115396032243,
+    "total": 43.64746774991275,
+    "p_home": 0.17984418406391858,
+    "p_away": 0.8165903796944707,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -25.570942076803973,
+      7.7908358525616155
+     ],
+     "margin_95": [
+      -34.70843250559961,
+      17.681128549017767
+     ],
+     "total_80": [
+      27.48851012526752,
+      60.954477964889136
+     ],
+     "total_95": [
+      19.06925280536944,
+      71.1909399869896
+     ]
+    },
+    "scenario_disagreement_margin": 0.449095317758025
+   },
+   "football_only_v2": {
+    "home_pts": 16.836271151481792,
+    "away_pts": 27.95662429403789,
+    "margin": -11.120353142556098,
+    "total": 44.79289544551968,
+    "p_home": 0.137061352713178,
+    "p_away": 0.8593732110452112,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -26.95285277799239,
+      6.341070188766613
+     ],
+     "margin_95": [
+      -35.88796653948449,
+      16.506151857783216
+     ],
+     "total_80": [
+      28.515156641724364,
+      61.897696732026894
+     ],
+     "total_95": [
+      20.618038111964033,
+      72.49280656088654
+     ]
+    },
+    "scenario_disagreement_margin": 0.4477289979444646
+   },
+   "football_only_inj": {
+    "home_pts": 16.853273893293228,
+    "away_pts": 26.96535264999,
+    "margin": -10.112078756696771,
+    "total": 43.81862654328323,
+    "p_home": 0.1652375679319191,
+    "p_away": 0.8311969958264701,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -26.327406508165748,
+      6.943802187134364
+     ],
+     "margin_95": [
+      -35.11815569762206,
+      17.117880428870812
+     ],
+     "total_80": [
+      27.762299799482207,
+      61.17795886140653
+     ],
+     "total_95": [
+      19.278637140888552,
+      71.51983641661717
+     ]
+    },
+    "scenario_disagreement_margin": 0.4467312690203704
+   },
+   "injury_inputs": {
+    "home": {
+     "lost_ol": 0.9531,
+     "lost_skill": 0.0658,
+     "lost_front": 0.7953,
+     "lost_db": 0.4039
+    },
+    "away": {
+     "lost_ol": 0.1338,
+     "lost_skill": 0.1401,
+     "lost_front": 0.4586,
+     "lost_db": 0.212
+    }
+   },
+   "lineup": {
+    "home": {
+     "scenarios": [
+      {
+       "p": 0.9964114832535885,
+       "qb_id": "00-0038476",
+       "qb": "Tommy DeVito"
+      },
+      {
+       "p": 0.0035885167464114742,
+       "qb_id": "00-0041123",
+       "qb": "Behren Morton"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0038476",
+       "qb": "Tommy DeVito",
+       "depth_rank": 1,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9964114832535885,
+       "detail": "not on the team's published report; historical start rate 0.996 (416/417, 90% interval 0.99-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0041123",
+       "qb": "Behren Morton",
+       "depth_rank": 2,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0039851",
+       "qb": "Drake Maye",
+       "depth_rank": 3,
+       "status": "Out",
+       "evidence": "injury_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.0,
+       "detail": "practice: Did Not Participate In Practice; listed Out",
+       "roster_status": "ACT"
+      }
+     ],
+     "flags": [],
+     "folded_probability": 0.0,
+     "chain_residual": 5.126452494873517e-05,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "NE",
+     "expected_qb_id": "00-0038476",
+     "expected_qb": "Tommy DeVito",
+     "uncertain": false
+    },
+    "away": {
+     "scenarios": [
+      {
+       "p": 0.9964114832535885,
+       "qb_id": "00-0034857",
+       "qb": "Josh Allen"
+      },
+      {
+       "p": 0.0035885167464114742,
+       "qb_id": "00-0034577",
+       "qb": "Kyle Allen"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0034857",
+       "qb": "Josh Allen",
+       "depth_rank": 1,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9964114832535885,
+       "detail": "not on the team's published report; historical start rate 0.996 (416/417, 90% interval 0.99-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0034577",
+       "qb": "Kyle Allen",
+       "depth_rank": 2,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      }
+     ],
+     "flags": [],
+     "folded_probability": 0.0,
+     "chain_residual": 5.126452494873517e-05,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "BUF",
+     "expected_qb_id": "00-0034857",
+     "expected_qb": "Josh Allen",
+     "uncertain": false
+    }
+   },
+   "lineup_uncertain": false,
+   "notable_injuries": [
+    {
+     "team": "BUF",
+     "full_name": "Christian Benford",
+     "position": "CB",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "BUF",
+     "full_name": "T.J. Sanders",
+     "position": "DE",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "NE",
+     "full_name": "Carlton Davis III",
+     "position": "CB",
+     "report_status": "Out"
+    },
+    {
+     "team": "NE",
+     "full_name": "Christian Barmore",
+     "position": "DT",
+     "report_status": "Out"
+    },
+    {
+     "team": "NE",
+     "full_name": "Drake Maye",
+     "position": "QB",
+     "report_status": "Out"
+    },
+    {
+     "team": "NE",
+     "full_name": "Alijah Vera-Tucker",
+     "position": "G",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "NE",
+     "full_name": "Charles Woods",
+     "position": "CB",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "NE",
+     "full_name": "Christian Elliss",
+     "position": "LB",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "NE",
+     "full_name": "Jared Wilson",
+     "position": "C",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "NE",
+     "full_name": "Romeo Doubs",
+     "position": "WR",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "NE",
+     "full_name": "Will Campbell",
+     "position": "T",
+     "report_status": "Questionable"
+    }
+   ],
+   "contributions": [
+    {
+     "feature": "NE red-zone TD rate",
+     "margin_points": -0.022030322162353306
+    },
+    {
+     "feature": "BUF offense success rate",
+     "margin_points": -0.02031542410538169
+    },
+    {
+     "feature": "BUF rushing EPA/rush",
+     "margin_points": -0.018790046385562913
+    },
+    {
+     "feature": "BUF points per drive",
+     "margin_points": -0.017050715963142178
+    },
+    {
+     "feature": "BUF pass defense EPA/dropback allowed",
+     "margin_points": 0.016188451664577455
+    }
+   ],
+   "team_efficiency": {
+    "home": {
+     "off_epa_play": 0.025251151340427016,
+     "def_epa_play": -0.004007319738817521,
+     "off_epa_db": 0.09007115764152099,
+     "def_epa_db": 0.04642245148534271,
+     "off_epa_rush": -0.07271268127841204,
+     "def_epa_rush": -0.07662545753698907,
+     "off_succ_play": 0.4531264383295326,
+     "def_succ_play": 0.4297510371120909,
+     "off_pts_drive": 2.0587003332968155,
+     "def_pts_drive": 1.9760044770159892,
+     "off_sack_rate": 0.07597874847973475,
+     "def_sack_rate": 0.07005308640062753,
+     "adj_off_epa": 0.022852154097079528,
+     "adj_def_epa": 0.0029263447741822908,
+     "games_this_season": 11.0,
+     "ess_games": 17.398041576198516,
+     "expected_qb_rating": -0.15890319968425404
+    },
+    "away": {
+     "off_epa_play": 0.08759813599444732,
+     "def_epa_play": -0.05197066996823532,
+     "off_epa_db": 0.11936626921051732,
+     "def_epa_db": -0.05137342706641125,
+     "off_epa_rush": 0.04390921697856797,
+     "def_epa_rush": -0.05060582223606157,
+     "off_succ_play": 0.4690051245067883,
+     "def_succ_play": 0.4242533254840559,
+     "off_pts_drive": 2.5017387411211747,
+     "def_pts_drive": 1.7969222635201472,
+     "off_sack_rate": 0.06255353783295876,
+     "def_sack_rate": 0.055303713928935884,
+     "adj_off_epa": 0.061669786300307235,
+     "adj_def_epa": 0.030429075161814922,
+     "games_this_season": 11.0,
+     "ess_games": 17.285695523505694,
+     "expected_qb_rating": 0.07494987886879832
+    }
+   },
+   "football_breakdown": {
+    "groups": [
+     {
+      "group": "home_field",
+      "label": "Home field",
+      "margin_points": 1.8835471248312154
+     },
+     {
+      "group": "rest",
+      "label": "Rest and schedule",
+      "margin_points": -0.8418351084084448
+     },
+     {
+      "group": "qb",
+      "label": "Quarterbacks",
+      "margin_points": -6.067714135811876
+     },
+     {
+      "group": "passing",
+      "label": "Passing game",
+      "margin_points": -0.24673739716108345
+     },
+     {
+      "group": "rushing",
+      "label": "Running game",
+      "margin_points": -0.5985245136215647
+     },
+     {
+      "group": "efficiency",
+      "label": "Overall efficiency",
+      "margin_points": -0.744580964236776
+     },
+     {
+      "group": "scoring",
+      "label": "Scoring and red zone",
+      "margin_points": -2.1563436545562618
+     },
+     {
+      "group": "turnovers",
+      "label": "Turnovers and field position",
+      "margin_points": -0.40592841567264615
+     },
+     {
+      "group": "pace",
+      "label": "Pace and play style",
+      "margin_points": -0.24999833139480548
+     },
+     {
+      "group": "other",
+      "label": "Other",
+      "margin_points": 0.0
+     }
+    ],
+    "margin": -9.428115396032243
+   },
+   "scenario_forecasts": [
+    {
+     "p": 0.9928358439596163,
+     "home_qb": "Tommy DeVito",
+     "away_qb": "Josh Allen",
+     "combined_margin": -8.498439485777752,
+     "combined_total": 44.73298558495854,
+     "football_margin": -9.450249154343474,
+     "football_total": 43.67849711318028
+    },
+    {
+     "p": 0.003575639293972199,
+     "home_qb": "Tommy DeVito",
+     "away_qb": "Kyle Allen",
+     "combined_margin": -8.413757933926838,
+     "combined_total": 44.797692519922684,
+     "football_margin": -2.0428542143692425,
+     "football_total": 36.271102173206046
+    },
+    {
+     "p": 0.003575639293972199,
+     "home_qb": "Behren Morton",
+     "away_qb": "Josh Allen",
+     "combined_margin": -8.511535144302975,
+     "combined_total": 44.6063081080589,
+     "football_margin": -10.689703444921356,
+     "football_total": 42.439042822602396
+    },
+    {
+     "p": 1.2877452439275593e-05,
+     "home_qb": "Behren Morton",
+     "away_qb": "Kyle Allen",
+     "combined_margin": -8.426853592452055,
+     "combined_total": 44.67101504302304,
+     "football_margin": -3.2823085049471246,
+     "football_total": 35.03164788262817
+    }
+   ],
+   "picks": {
+    "picks_version": "picks-v1",
+    "winner": "BUF",
+    "winner_p": 0.7835420322760098,
+    "projected_margin": -8.498182598600746,
+    "winning_margin": 8.498182598600746,
+    "line_home_spread": 8.5,
+    "lean": {
+     "side": null,
+     "status": "no_lean",
+     "difference": 0.0,
+     "strength": "none"
+    },
+    "published_with_forecast": true
+   },
+   "stats_picks": {
+    "picks_version": "picks-v1",
+    "winner": "BUF",
+    "winner_p": 0.8165903796944707,
+    "projected_margin": -9.428115396032243,
+    "winning_margin": 9.428115396032243,
+    "line_home_spread": 8.5,
+    "lean": {
+     "side": "BUF",
+     "side_spread": -8.5,
+     "status": "lean",
+     "difference": 0.9281153960322435,
+     "strength": "small"
+    },
+    "published_with_forecast": true
+   },
+   "input_fingerprint": {
+    "market": "39daa58ee2cf344e",
+    "quarterbacks": "3eca58cff2232fdf",
+    "injury_report": "0ae4cde4ba44fa93",
+    "team_form": "02d281fe10905212",
+    "model": "v1.0-2026-rest-of-season",
+    "model_v2": "0540e70955b0a0dd"
+   },
+   "data_freshness": {
+    "sources": [
+     {
+      "source": "injuries",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.499272+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+      "provider_last_modified": "2026-12-06T07:01:07+00:00",
+      "detail": ""
+     },
+     {
+      "source": "depth_charts",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.890468+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+      "provider_last_modified": "2026-12-06T07:01:14+00:00",
+      "detail": ""
+     },
+     {
+      "source": "rosters_weekly",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:39.164529+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+      "provider_last_modified": "2026-12-06T07:02:57+00:00",
+      "detail": ""
+     },
+     {
+      "source": "the_odds_api",
+      "state": "fresh",
+      "observed_at": "2026-12-06T19:45:55.143926+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:55.143926+00:00",
+      "provider_last_modified": "2026-12-06T19:45:42+00:00",
+      "detail": "9 US bookmakers; retrieved 0.0 h before the cutoff"
+     }
+    ],
+    "market_line_age_hours": 0.0,
+    "qb_flags": {
+     "home": [],
+     "away": []
+    },
+    "problems": [],
+    "all_fresh": true
+   },
+   "weather": {
+    "available": true,
+    "model_input": false,
+    "observed_at_utc": "2026-12-06T18:45:54.362171+00:00",
+    "lead_hours": 2.65,
+    "exposure": 1.0,
+    "temperature_c": 4.1,
+    "wind_kmh": 9.0,
+    "gust_kmh": 17.6,
+    "precip_mm": 0.0,
+    "source": "Open-Meteo forecast API",
+    "note": "Display only: weather did not pass the feature-group evaluation, so it is not used by the model."
+   }
+  },
+  {
+   "game_id": "2026_13_CAR_MIN",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "kickoff_utc": "2026-12-06T21:25:00+00:00",
+   "kickoff_time_known": true,
+   "home_team": "MIN",
+   "away_team": "CAR",
+   "home_record": "8-3",
+   "away_record": "6-5",
+   "neutral_site": false,
+   "stadium": "U.S. Bank Stadium",
+   "roof": "dome",
+   "dome_input": {
+    "value": 1.0,
+    "basis": "schedule roof"
+   },
+   "release_label": "update",
+   "hours_to_kickoff": 1.64,
+   "status": "ok",
+   "validation_problems": {},
+   "primary_model": "Combined (market spread/total + football)",
+   "market_inputs_used": true,
+   "forecast": {
+    "home_pts": 25.891716825280188,
+    "away_pts": 19.233504365197803,
+    "margin": 6.658212460082385,
+    "total": 45.12522119047799,
+    "p_home": 0.7124705687419361,
+    "p_away": 0.2839639950164531,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -9.126919885114944,
+      23.321090906593877
+     ],
+     "margin_95": [
+      -17.638254065760364,
+      33.40577799646824
+     ],
+     "total_80": [
+      29.846711798019307,
+      62.803887495421755
+     ],
+     "total_95": [
+      21.908145335681866,
+      73.6852583815812
+     ]
+    },
+    "scenario_disagreement_margin": 0.0059253508233636865
+   },
+   "combined": {
+    "home_pts": 25.891716825280188,
+    "away_pts": 19.233504365197803,
+    "margin": 6.658212460082385,
+    "total": 45.12522119047799,
+    "p_home": 0.7124705687419361,
+    "p_away": 0.2839639950164531,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -9.126919885114944,
+      23.321090906593877
+     ],
+     "margin_95": [
+      -17.638254065760364,
+      33.40577799646824
+     ],
+     "total_80": [
+      29.846711798019307,
+      62.803887495421755
+     ],
+     "total_95": [
+      21.908145335681866,
+      73.6852583815812
+     ]
+    },
+    "scenario_disagreement_margin": 0.0059253508233636865
+   },
+   "football_only": {
+    "home_pts": 25.335903757428675,
+    "away_pts": 20.294215688723522,
+    "margin": 5.041688068705152,
+    "total": 45.63011944615219,
+    "p_home": 0.6689504301191174,
+    "p_away": 0.3274841336392717,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -11.105641806657077,
+      22.32686689611863
+     ],
+     "margin_95": [
+      -20.15755472881159,
+      32.12820213892472
+     ],
+     "total_80": [
+      29.46136439763881,
+      62.960322587549136
+     ],
+     "total_95": [
+      21.084491149585485,
+      73.19660712788449
+     ]
+    },
+    "scenario_disagreement_margin": 0.4488201228424256
+   },
+   "market_only": {
+    "home_pts": 25.499999999999996,
+    "away_pts": 19.000000000000004,
+    "margin": 6.499999999999993,
+    "total": 44.5,
+    "p_home": 0.7074417509242622,
+    "p_away": 0.28899281283412687,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -9.5,
+      23.0
+     ],
+     "margin_95": [
+      -18.0,
+      33.00000000322355
+     ],
+     "total_80": [
+      29.5,
+      62.5
+     ],
+     "total_95": [
+      21.0,
+      73.0
+     ]
+    },
+    "scenario_disagreement_margin": 7.105427357601002e-15
+   },
+   "market": {
+    "home_spread": -6.5,
+    "total": 44.5,
+    "source": "the_odds_api",
+    "timing": "timestamped",
+    "snapshot_at": "2026-12-06T19:45:55.143926+00:00",
+    "retrieved_at": "2026-12-06T19:45:55.143926+00:00",
+    "provider_updated_at": "2026-12-06T19:45:42+00:00",
+    "n_bookmakers": 9,
+    "fallback_reason": null,
+    "feed_version": "market-feed-v2 (2026-09-25): The Odds API primary, nflverse schedule fallback"
+   },
+   "stats_model": "v1.0",
+   "football_only_v1": {
+    "home_pts": 25.335903757428675,
+    "away_pts": 20.294215688723522,
+    "margin": 5.041688068705152,
+    "total": 45.63011944615219,
+    "p_home": 0.6689504301191174,
+    "p_away": 0.3274841336392717,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -11.105641806657077,
+      22.32686689611863
+     ],
+     "margin_95": [
+      -20.15755472881159,
+      32.12820213892472
+     ],
+     "total_80": [
+      29.46136439763881,
+      62.960322587549136
+     ],
+     "total_95": [
+      21.084491149585485,
+      73.19660712788449
+     ]
+    },
+    "scenario_disagreement_margin": 0.4488201228424256
+   },
+   "football_only_v2": {
+    "home_pts": 26.299066656091313,
+    "away_pts": 19.942748583412236,
+    "margin": 6.356318072679077,
+    "total": 46.24181523950355,
+    "p_home": 0.7284680416269417,
+    "p_away": 0.26796652213144756,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -9.49491720779956,
+      23.811011010358197
+     ],
+     "margin_95": [
+      -18.419644640360595,
+      33.96514170851501
+     ],
+     "total_80": [
+      29.9847461110914,
+      63.36887692106856
+     ],
+     "total_95": [
+      22.09375429889587,
+      73.95929538651531
+     ]
+    },
+    "scenario_disagreement_margin": 0.43708447895739844
+   },
+   "football_only_inj": {
+    "home_pts": 24.905334955076686,
+    "away_pts": 20.663135534011566,
+    "margin": 4.24219942106512,
+    "total": 45.568470489088256,
+    "p_home": 0.6406687098224785,
+    "p_away": 0.35576585393591076,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -11.983890945287339,
+      21.317270213538677
+     ],
+     "margin_95": [
+      -20.84994784525098,
+      31.45176081924652
+     ],
+     "total_80": [
+      29.511030450062318,
+      62.91508555403822
+     ],
+     "total_95": [
+      21.03810694235775,
+      73.30522766917542
+     ]
+    },
+    "scenario_disagreement_margin": 0.44472186849181405
+   },
+   "injury_inputs": {
+    "home": {
+     "lost_ol": 0.4456,
+     "lost_skill": 0.4099,
+     "lost_front": 0.7891,
+     "lost_db": 0.5606
+    },
+    "away": {
+     "lost_ol": 0.7668,
+     "lost_skill": 0.3552,
+     "lost_front": 0.2607,
+     "lost_db": 0.0
+    }
+   },
+   "lineup": {
+    "home": {
+     "scenarios": [
+      {
+       "p": 0.9964114832535885,
+       "qb_id": "00-0029604",
+       "qb": "Kirk Cousins"
+      },
+      {
+       "p": 0.0035885167464114742,
+       "qb_id": "00-0035228",
+       "qb": "Kyler Murray"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0029604",
+       "qb": "Kirk Cousins",
+       "depth_rank": 1,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9964114832535885,
+       "detail": "not on the team's published report; historical start rate 0.996 (416/417, 90% interval 0.99-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0035228",
+       "qb": "Kyler Murray",
+       "depth_rank": 2,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0032950",
+       "qb": "Carson Wentz",
+       "depth_rank": 3,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0040494",
+       "qb": "Max Brosmer",
+       "depth_rank": 4,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      }
+     ],
+     "flags": [],
+     "folded_probability": 5.126452494873517e-05,
+     "chain_residual": 1.0462147948721432e-08,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "MIN",
+     "expected_qb_id": "00-0029604",
+     "expected_qb": "Kirk Cousins",
+     "uncertain": false
+    },
+    "away": {
+     "scenarios": [
+      {
+       "p": 0.9875683301005114,
+       "qb_id": "00-0039150",
+       "qb": "Bryce Young"
+      },
+      {
+       "p": 0.012431669899488629,
+       "qb_id": "00-0038102",
+       "qb": "Kenny Pickett"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0039150",
+       "qb": "Bryce Young",
+       "depth_rank": 1,
+       "status": "None",
+       "evidence": "injury_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9875683301005114,
+       "detail": "practice: Full Participation in Practice; historical start rate 0.988 (96/97, 90% interval 0.97-1.00; daily depth charts; by final practice (Full))",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0038102",
+       "qb": "Kenny Pickett",
+       "depth_rank": 2,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0041149",
+       "qb": "Haynes King",
+       "depth_rank": 3,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      }
+     ],
+     "flags": [],
+     "folded_probability": 0.00017759528427840898,
+     "chain_residual": 2.5370754896915577e-06,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "CAR",
+     "expected_qb_id": "00-0039150",
+     "expected_qb": "Bryce Young",
+     "uncertain": false
+    }
+   },
+   "lineup_uncertain": false,
+   "notable_injuries": [
+    {
+     "team": "CAR",
+     "full_name": "Bobby Okereke",
+     "position": "LB",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "CAR",
+     "full_name": "Feleipe Franks",
+     "position": "TE",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "CAR",
+     "full_name": "Monroe Freeling",
+     "position": "T",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "CAR",
+     "full_name": "Rasheed Walker",
+     "position": "T",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "MIN",
+     "full_name": "Blake Cashman",
+     "position": "LB",
+     "report_status": "Out"
+    },
+    {
+     "team": "MIN",
+     "full_name": "Isaiah Rodgers",
+     "position": "CB",
+     "report_status": "Out"
+    },
+    {
+     "team": "MIN",
+     "full_name": "Christian Darrisaw",
+     "position": "T",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "MIN",
+     "full_name": "Jordan Addison",
+     "position": "WR",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "MIN",
+     "full_name": "Myles Price",
+     "position": "WR",
+     "report_status": "Questionable"
+    }
+   ],
+   "contributions": [
+    {
+     "feature": "MIN offensive starting field position (yds to goal)",
+     "margin_points": 0.036472758981180665
+    },
+    {
+     "feature": "MIN opponents' neutral pass rate",
+     "margin_points": 0.028246898742145227
+    },
+    {
+     "feature": "MIN points allowed per game",
+     "margin_points": 0.020987715064153256
+    },
+    {
+     "feature": "MIN interception rate generated",
+     "margin_points": 0.01792897363477965
+    },
+    {
+     "feature": "CAR explosive passes allowed",
+     "margin_points": 0.015576930422105787
+    }
+   ],
+   "team_efficiency": {
+    "home": {
+     "off_epa_play": -0.08866550444721079,
+     "def_epa_play": -0.08218896281554484,
+     "off_epa_db": -0.08264679603875004,
+     "def_epa_db": -0.08778692003923345,
+     "off_epa_rush": -0.09273514417192402,
+     "def_epa_rush": -0.07170143039529124,
+     "off_succ_play": 0.4112148491208612,
+     "def_succ_play": 0.41254044229781633,
+     "off_pts_drive": 1.770617238946353,
+     "def_pts_drive": 1.6128443765553913,
+     "off_sack_rate": 0.07482040159696055,
+     "def_sack_rate": 0.10185967548544132,
+     "adj_off_epa": -0.05364811808388212,
+     "adj_def_epa": 0.05532675588072654,
+     "games_this_season": 11.0,
+     "ess_games": 17.136430765559844,
+     "expected_qb_rating": -0.011169450038138547
+    },
+    "away": {
+     "off_epa_play": 0.027848209766702603,
+     "def_epa_play": 0.012678725716950657,
+     "off_epa_db": 0.043044156439948994,
+     "def_epa_db": 0.03747530557728534,
+     "off_epa_rush": 0.001560154093158451,
+     "def_epa_rush": -0.02790424900546674,
+     "off_succ_play": 0.4232760062091376,
+     "def_succ_play": 0.4450380462857917,
+     "off_pts_drive": 2.2130310729867513,
+     "def_pts_drive": 2.1903459751646497,
+     "off_sack_rate": 0.07271696763574559,
+     "def_sack_rate": 0.056909045145898854,
+     "adj_off_epa": 0.025407804189298694,
+     "adj_def_epa": -0.015787608084059317,
+     "games_this_season": 11.0,
+     "ess_games": 17.204773968371512,
+     "expected_qb_rating": -0.030976053072359736
+    }
+   },
+   "football_breakdown": {
+    "groups": [
+     {
+      "group": "home_field",
+      "label": "Home field",
+      "margin_points": 1.8835471248312152
+     },
+     {
+      "group": "rest",
+      "label": "Rest and schedule",
+      "margin_points": 0.28061170280281494
+     },
+     {
+      "group": "qb",
+      "label": "Quarterbacks",
+      "margin_points": 0.8412708358544296
+     },
+     {
+      "group": "passing",
+      "label": "Passing game",
+      "margin_points": 1.0253489936225364
+     },
+     {
+      "group": "rushing",
+      "label": "Running game",
+      "margin_points": -0.31771995639946876
+     },
+     {
+      "group": "efficiency",
+      "label": "Overall efficiency",
+      "margin_points": -0.12559103323293885
+     },
+     {
+      "group": "scoring",
+      "label": "Scoring and red zone",
+      "margin_points": 0.40575927526812094
+     },
+     {
+      "group": "turnovers",
+      "label": "Turnovers and field position",
+      "margin_points": 0.7430058369410967
+     },
+     {
+      "group": "pace",
+      "label": "Pace and play style",
+      "margin_points": 0.3054552890173471
+     },
+     {
+      "group": "other",
+      "label": "Other",
+      "margin_points": 0.0
+     }
+    ],
+    "margin": 5.041688068705152
+   },
+   "scenario_forecasts": [
+    {
+     "p": 0.9840244246097201,
+     "home_qb": "Kirk Cousins",
+     "away_qb": "Bryce Young",
+     "combined_margin": 6.657582515676779,
+     "combined_total": 45.12493030525527,
+     "football_margin": 4.9968560813868805,
+     "football_total": 45.68442901164336
+    },
+    {
+     "p": 0.012387058643868454,
+     "home_qb": "Kirk Cousins",
+     "away_qb": "Kenny Pickett",
+     "combined_margin": 6.710840463565567,
+     "combined_total": 45.16686790195934,
+     "football_margin": 8.984315272750749,
+     "football_total": 41.69696982027949
+    },
+    {
+     "p": 0.0035439054907913,
+     "home_qb": "Kyler Murray",
+     "away_qb": "Bryce Young",
+     "combined_margin": 6.648625939927278,
+     "combined_total": 45.060706239389546,
+     "football_margin": 3.676313522629883,
+     "football_total": 44.36388645288636
+    },
+    {
+     "p": 4.461125562017439e-05,
+     "home_qb": "Kyler Murray",
+     "away_qb": "Kenny Pickett",
+     "combined_margin": 6.7018838878160665,
+     "combined_total": 45.10264383609362,
+     "football_margin": 7.663772713993751,
+     "football_total": 40.376427261522494
+    }
+   ],
+   "picks": {
+    "picks_version": "picks-v1",
+    "winner": "MIN",
+    "winner_p": 0.7124705687419361,
+    "projected_margin": 6.658212460082385,
+    "winning_margin": 6.658212460082385,
+    "line_home_spread": -6.5,
+    "lean": {
+     "side": "MIN",
+     "side_spread": -6.5,
+     "status": "lean",
+     "difference": 0.15821246008238532,
+     "strength": "tiny"
+    },
+    "published_with_forecast": true
+   },
+   "stats_picks": {
+    "picks_version": "picks-v1",
+    "winner": "MIN",
+    "winner_p": 0.6689504301191174,
+    "projected_margin": 5.041688068705152,
+    "winning_margin": 5.041688068705152,
+    "line_home_spread": -6.5,
+    "lean": {
+     "side": "CAR",
+     "side_spread": 6.5,
+     "status": "lean",
+     "difference": 1.4583119312948476,
+     "strength": "small"
+    },
+    "published_with_forecast": true
+   },
+   "input_fingerprint": {
+    "market": "36159a63f7326303",
+    "quarterbacks": "85cdcb2e1ed75a32",
+    "injury_report": "1c02a1f47a515317",
+    "team_form": "2557833bb7ad9d23",
+    "model": "v1.0-2026-rest-of-season",
+    "model_v2": "0540e70955b0a0dd"
+   },
+   "data_freshness": {
+    "sources": [
+     {
+      "source": "injuries",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.499272+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+      "provider_last_modified": "2026-12-06T07:01:07+00:00",
+      "detail": ""
+     },
+     {
+      "source": "depth_charts",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.890468+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+      "provider_last_modified": "2026-12-06T07:01:14+00:00",
+      "detail": ""
+     },
+     {
+      "source": "rosters_weekly",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:39.164529+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+      "provider_last_modified": "2026-12-06T07:02:57+00:00",
+      "detail": ""
+     },
+     {
+      "source": "the_odds_api",
+      "state": "fresh",
+      "observed_at": "2026-12-06T19:45:55.143926+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:55.143926+00:00",
+      "provider_last_modified": "2026-12-06T19:45:42+00:00",
+      "detail": "9 US bookmakers; retrieved 0.0 h before the cutoff"
+     }
+    ],
+    "market_line_age_hours": 0.0,
+    "qb_flags": {
+     "home": [],
+     "away": []
+    },
+    "problems": [],
+    "all_fresh": true
+   },
+   "weather": {
+    "available": true,
+    "model_input": false,
+    "observed_at_utc": "2026-12-06T18:45:54.362171+00:00",
+    "lead_hours": 2.65,
+    "exposure": 0.0,
+    "temperature_c": 2.4,
+    "wind_kmh": 23.8,
+    "gust_kmh": 49.0,
+    "precip_mm": 0.0,
+    "source": "Open-Meteo forecast API",
+    "note": "Display only: weather did not pass the feature-group evaluation, so it is not used by the model."
+   }
+  },
+  {
+   "game_id": "2026_13_HOU_PIT",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "kickoff_utc": "2026-12-07T01:20:00+00:00",
+   "kickoff_time_known": true,
+   "home_team": "PIT",
+   "away_team": "HOU",
+   "home_record": "7-4",
+   "away_record": "5-6",
+   "neutral_site": false,
+   "stadium": "Acrisure Stadium",
+   "roof": "outdoors",
+   "dome_input": {
+    "value": 0.0,
+    "basis": "schedule roof"
+   },
+   "release_label": "update",
+   "hours_to_kickoff": 5.56,
+   "status": "ok",
+   "validation_problems": {},
+   "primary_model": "Combined (market spread/total + football)",
+   "market_inputs_used": true,
+   "forecast": {
+    "home_pts": 17.59964928107435,
+    "away_pts": 19.35265580374821,
+    "margin": -1.7530065226738607,
+    "total": 36.952305084822555,
+    "p_home": 0.4206946121031543,
+    "p_away": 0.5757399516552351,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -17.537459446289738,
+      14.909776583285232
+     ],
+     "margin_95": [
+      -26.049948537248234,
+      25.01074095580113
+     ],
+     "total_80": [
+      21.67058903067442,
+      54.6226334601635
+     ],
+     "total_95": [
+      13.741971411462256,
+      65.5125082689098
+     ]
+    },
+    "scenario_disagreement_margin": 0.007783181419017442
+   },
+   "combined": {
+    "home_pts": 17.59964928107435,
+    "away_pts": 19.35265580374821,
+    "margin": -1.7530065226738607,
+    "total": 36.952305084822555,
+    "p_home": 0.4206946121031543,
+    "p_away": 0.5757399516552351,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -17.537459446289738,
+      14.909776583285232
+     ],
+     "margin_95": [
+      -26.049948537248234,
+      25.01074095580113
+     ],
+     "total_80": [
+      21.67058903067442,
+      54.6226334601635
+     ],
+     "total_95": [
+      13.741971411462256,
+      65.5125082689098
+     ]
+    },
+    "scenario_disagreement_margin": 0.007783181419017442
+   },
+   "football_only": {
+    "home_pts": 21.664717688743455,
+    "away_pts": 20.221312462858442,
+    "margin": 1.4434052258850123,
+    "total": 41.8860301516019,
+    "p_home": 0.5379124038105422,
+    "p_away": 0.4585221599478472,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -14.717481477109063,
+      18.717610894482227
+     ],
+     "margin_95": [
+      -23.842178829818316,
+      28.53147328926944
+     ],
+     "total_80": [
+      25.675707109335253,
+      59.2362359925361
+     ],
+     "total_95": [
+      17.335561836488868,
+      69.48434277384436
+     ]
+    },
+    "scenario_disagreement_margin": 0.6890743371528154
+   },
+   "market_only": {
+    "home_pts": 17.25,
+    "away_pts": 19.25,
+    "margin": -2.0,
+    "total": 36.5,
+    "p_home": 0.40708642701856457,
+    "p_away": 0.5893481367398247,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -18.0,
+      14.5
+     ],
+     "margin_95": [
+      -26.5,
+      24.500000003223548
+     ],
+     "total_80": [
+      21.5,
+      54.5
+     ],
+     "total_95": [
+      13.0,
+      65.0
+     ]
+    },
+    "scenario_disagreement_margin": 0.0
+   },
+   "market": {
+    "home_spread": 2.0,
+    "total": 36.5,
+    "source": "the_odds_api",
+    "timing": "timestamped",
+    "snapshot_at": "2026-12-06T19:45:55.143926+00:00",
+    "retrieved_at": "2026-12-06T19:45:55.143926+00:00",
+    "provider_updated_at": "2026-12-06T19:45:42+00:00",
+    "n_bookmakers": 9,
+    "fallback_reason": null,
+    "feed_version": "market-feed-v2 (2026-09-25): The Odds API primary, nflverse schedule fallback"
+   },
+   "stats_model": "v1.0",
+   "football_only_v1": {
+    "home_pts": 21.664717688743455,
+    "away_pts": 20.221312462858442,
+    "margin": 1.4434052258850123,
+    "total": 41.8860301516019,
+    "p_home": 0.5379124038105422,
+    "p_away": 0.4585221599478472,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -14.717481477109063,
+      18.717610894482227
+     ],
+     "margin_95": [
+      -23.842178829818316,
+      28.53147328926944
+     ],
+     "total_80": [
+      25.675707109335253,
+      59.2362359925361
+     ],
+     "total_95": [
+      17.335561836488868,
+      69.48434277384436
+     ]
+    },
+    "scenario_disagreement_margin": 0.6890743371528154
+   },
+   "football_only_v2": {
+    "home_pts": 18.47531794124241,
+    "away_pts": 18.485523240677427,
+    "margin": -0.010205299435018134,
+    "total": 36.96084118191983,
+    "p_home": 0.4898414188443772,
+    "p_away": 0.506593144914012,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -15.850671419372587,
+      17.425993433181183
+     ],
+     "margin_95": [
+      -24.813898333916036,
+      27.578517275460367
+     ],
+     "total_80": [
+      20.656348678118455,
+      54.09856877592492
+     ],
+     "total_95": [
+      12.817158430372611,
+      64.62877141344516
+     ]
+    },
+    "scenario_disagreement_margin": 0.6823504964022354
+   },
+   "football_only_inj": {
+    "home_pts": 21.92894844794812,
+    "away_pts": 20.112296001703115,
+    "margin": 1.8166524462450049,
+    "total": 42.04124444965123,
+    "p_home": 0.5516001460074643,
+    "p_away": 0.44483441775092497,
+    "p_tie": 0.003565436241610738,
+    "intervals": {
+     "margin_80": [
+      -14.422491153602433,
+      18.89076296544519
+     ],
+     "margin_95": [
+      -23.234246381999643,
+      29.01544038713862
+     ],
+     "total_80": [
+      26.010086861857044,
+      59.34264730228547
+     ],
+     "total_95": [
+      17.49165447009189,
+      69.81048950511848
+     ]
+    },
+    "scenario_disagreement_margin": 0.6845683012991439
+   },
+   "injury_inputs": {
+    "home": {
+     "lost_ol": 0.0,
+     "lost_skill": 0.5484,
+     "lost_front": 0.5278,
+     "lost_db": 0.177
+    },
+    "away": {
+     "lost_ol": 0.2205,
+     "lost_skill": 0.6565,
+     "lost_front": 1.0622,
+     "lost_db": 0.134
+    }
+   },
+   "lineup": {
+    "home": {
+     "scenarios": [
+      {
+       "p": 0.9964114832535885,
+       "qb_id": "00-0034771",
+       "qb": "Mason Rudolph"
+      },
+      {
+       "p": 0.0035885167464114742,
+       "qb_id": "00-0040203",
+       "qb": "Will Howard"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0034771",
+       "qb": "Mason Rudolph",
+       "depth_rank": 1,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9964114832535885,
+       "detail": "not on the team's published report; historical start rate 0.996 (416/417, 90% interval 0.99-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0040203",
+       "qb": "Will Howard",
+       "depth_rank": 2,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0041565",
+       "qb": "Drew Allar",
+       "depth_rank": 3,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      }
+     ],
+     "flags": [],
+     "folded_probability": 5.126452494873517e-05,
+     "chain_residual": 7.323503564105017e-07,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "PIT",
+     "expected_qb_id": "00-0034771",
+     "expected_qb": "Mason Rudolph",
+     "uncertain": false
+    },
+    "away": {
+     "scenarios": [
+      {
+       "p": 0.9875683301005114,
+       "qb_id": "00-0039163",
+       "qb": "C.J. Stroud"
+      },
+      {
+       "p": 0.012431669899488629,
+       "qb_id": "00-0036898",
+       "qb": "Davis Mills"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0039163",
+       "qb": "C.J. Stroud",
+       "depth_rank": 1,
+       "status": "None",
+       "evidence": "injury_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9875683301005114,
+       "detail": "practice: Full Participation in Practice; historical start rate 0.988 (96/97, 90% interval 0.97-1.00; daily depth charts; by final practice (Full))",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0036898",
+       "qb": "Davis Mills",
+       "depth_rank": 2,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0040211",
+       "qb": "Graham Mertz",
+       "depth_rank": 3,
+       "status": "roster:RES",
+       "evidence": "roster",
+       "evidence_at": "2026-12-06T19:45:34.874093+00:00",
+       "p_available": 0.0,
+       "detail": "reserve list (e.g. injured reserve); cannot start unless re-signed/elevated",
+       "roster_status": "RES"
+      }
+     ],
+     "flags": [
+      "chain_qb_unavailable_roster:00-0040211"
+     ],
+     "folded_probability": 0.0,
+     "chain_residual": 0.00017759528427840898,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "HOU",
+     "expected_qb_id": "00-0039163",
+     "expected_qb": "C.J. Stroud",
+     "uncertain": false
+    }
+   },
+   "lineup_uncertain": false,
+   "notable_injuries": [
+    {
+     "team": "HOU",
+     "full_name": "Danielle Hunter",
+     "position": "DE",
+     "report_status": "Out"
+    },
+    {
+     "team": "HOU",
+     "full_name": "Jacob Hummel",
+     "position": "LB",
+     "report_status": "Out"
+    },
+    {
+     "team": "HOU",
+     "full_name": "Jake Hansen",
+     "position": "LB",
+     "report_status": "Out"
+    },
+    {
+     "team": "HOU",
+     "full_name": "Kayshon Boutte",
+     "position": "WR",
+     "report_status": "Out"
+    },
+    {
+     "team": "HOU",
+     "full_name": "Nikko Remigio",
+     "position": "WR",
+     "report_status": "Out"
+    },
+    {
+     "team": "HOU",
+     "full_name": "Marvin Harrison Jr.",
+     "position": "WR",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "HOU",
+     "full_name": "Tank Dell",
+     "position": "WR",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "PIT",
+     "full_name": "Brandin Echols",
+     "position": "CB",
+     "report_status": "Out"
+    },
+    {
+     "team": "PIT",
+     "full_name": "Jack Sawyer",
+     "position": "LB",
+     "report_status": "Out"
+    },
+    {
+     "team": "PIT",
+     "full_name": "Michael Pittman",
+     "position": "WR",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "PIT",
+     "full_name": "Pat Freiermuth",
+     "position": "TE",
+     "report_status": "Questionable"
+    }
+   ],
+   "contributions": [
+    {
+     "feature": "market total",
+     "margin_points": 0.023958024069049504
+    },
+    {
+     "feature": "HOU defense success rate allowed",
+     "margin_points": 0.022429377886068046
+    },
+    {
+     "feature": "PIT explosive runs allowed",
+     "margin_points": 0.021965472727052866
+    },
+    {
+     "feature": "PIT offensive starting field position (yds to goal)",
+     "margin_points": 0.014651400421963154
+    },
+    {
+     "feature": "PIT red-zone TD rate",
+     "margin_points": 0.014114570830386156
+    }
+   ],
+   "team_efficiency": {
+    "home": {
+     "off_epa_play": -0.03485865382969882,
+     "def_epa_play": -0.04391282201805464,
+     "off_epa_db": -0.05066739141949267,
+     "def_epa_db": -0.008496556852078532,
+     "off_epa_rush": -0.009474063024980255,
+     "def_epa_rush": -0.10188787675032418,
+     "off_succ_play": 0.4103458324796954,
+     "def_succ_play": 0.4180807012973788,
+     "off_pts_drive": 1.8332545918690855,
+     "def_pts_drive": 1.7610000260168992,
+     "off_sack_rate": 0.07173361328282277,
+     "def_sack_rate": 0.0735002061684082,
+     "adj_off_epa": -0.01971858764956093,
+     "adj_def_epa": 0.017539249641237327,
+     "games_this_season": 11.0,
+     "ess_games": 17.214004113797216,
+     "expected_qb_rating": -0.07603390124846685
+    },
+    "away": {
+     "off_epa_play": 0.022435943736013216,
+     "def_epa_play": -0.05468891174834093,
+     "off_epa_db": 0.11639803170556336,
+     "def_epa_db": -0.03360074588863915,
+     "off_epa_rush": -0.12591374493446028,
+     "def_epa_rush": -0.08425106379548175,
+     "off_succ_play": 0.422757268978681,
+     "def_succ_play": 0.3938765418659032,
+     "off_pts_drive": 2.16989435143083,
+     "def_pts_drive": 1.8451056370007273,
+     "off_sack_rate": 0.060622766006671096,
+     "def_sack_rate": 0.07941108534970197,
+     "adj_off_epa": 0.013595793466214645,
+     "adj_def_epa": 0.029147894638805717,
+     "games_this_season": 11.0,
+     "ess_games": 17.285695523505694,
+     "expected_qb_rating": 0.037331550666884775
+    }
+   },
+   "football_breakdown": {
+    "groups": [
+     {
+      "group": "home_field",
+      "label": "Home field",
+      "margin_points": 1.8835471248312152
+     },
+     {
+      "group": "rest",
+      "label": "Rest and schedule",
+      "margin_points": 0.5612234056056299
+     },
+     {
+      "group": "qb",
+      "label": "Quarterbacks",
+      "margin_points": -1.0097038782699415
+     },
+     {
+      "group": "passing",
+      "label": "Passing game",
+      "margin_points": 0.07807735737987789
+     },
+     {
+      "group": "rushing",
+      "label": "Running game",
+      "margin_points": 0.7337561449662366
+     },
+     {
+      "group": "efficiency",
+      "label": "Overall efficiency",
+      "margin_points": -0.6616669556632263
+     },
+     {
+      "group": "scoring",
+      "label": "Scoring and red zone",
+      "margin_points": -0.640771055670452
+     },
+     {
+      "group": "turnovers",
+      "label": "Turnovers and field position",
+      "margin_points": 0.585851688225766
+     },
+     {
+      "group": "pace",
+      "label": "Pace and play style",
+      "margin_points": -0.08690860552010007
+     },
+     {
+      "group": "other",
+      "label": "Other",
+      "margin_points": 0.0
+     }
+    ],
+    "margin": 1.4434052258850123
+   },
+   "scenario_forecasts": [
+    {
+     "p": 0.9840244246097201,
+     "home_qb": "Mason Rudolph",
+     "away_qb": "C.J. Stroud",
+     "combined_margin": -1.7538094584500996,
+     "combined_total": 36.95225730798477,
+     "football_margin": 1.382879078827159,
+     "football_total": 41.97239088364749
+    },
+    {
+     "p": 0.012387058643868454,
+     "home_qb": "Mason Rudolph",
+     "away_qb": "Davis Mills",
+     "combined_margin": -1.6841965765320879,
+     "combined_total": 37.00283823520039,
+     "football_margin": 7.290648521349532,
+     "football_total": 36.06462144112512
+    },
+    {
+     "p": 0.0035439054907913,
+     "home_qb": "Will Howard",
+     "away_qb": "C.J. Stroud",
+     "combined_margin": -1.7712173728983842,
+     "combined_total": 36.790344018001896,
+     "football_margin": -2.2167397627987384,
+     "football_total": 38.37277204202161
+    },
+    {
+     "p": 4.461125562017439e-05,
+     "home_qb": "Will Howard",
+     "away_qb": "Davis Mills",
+     "combined_margin": -1.7016044909803654,
+     "combined_total": 36.840924945217516,
+     "football_margin": 3.6910296797236413,
+     "football_total": 32.46500259949923
+    }
+   ],
+   "picks": {
+    "picks_version": "picks-v1",
+    "winner": "HOU",
+    "winner_p": 0.5757399516552351,
+    "projected_margin": -1.7530065226738607,
+    "winning_margin": 1.7530065226738607,
+    "line_home_spread": 2.0,
+    "lean": {
+     "side": "PIT",
+     "side_spread": 2.0,
+     "status": "lean",
+     "difference": 0.2469934773261393,
+     "strength": "tiny"
+    },
+    "published_with_forecast": true
+   },
+   "stats_picks": {
+    "picks_version": "picks-v1",
+    "winner": "PIT",
+    "winner_p": 0.5379124038105422,
+    "projected_margin": 1.4434052258850123,
+    "winning_margin": 1.4434052258850123,
+    "line_home_spread": 2.0,
+    "lean": {
+     "side": "PIT",
+     "side_spread": 2.0,
+     "status": "lean",
+     "difference": 3.4434052258850123,
+     "strength": "large"
+    },
+    "published_with_forecast": true
+   },
+   "input_fingerprint": {
+    "market": "758ca0000ea3b970",
+    "quarterbacks": "7a0e9955b1676a37",
+    "injury_report": "5d4e9507c20d5f84",
+    "team_form": "0b4c6c8f168a01b7",
+    "model": "v1.0-2026-rest-of-season",
+    "model_v2": "0540e70955b0a0dd"
+   },
+   "data_freshness": {
+    "sources": [
+     {
+      "source": "injuries",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.499272+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+      "provider_last_modified": "2026-12-06T07:01:07+00:00",
+      "detail": ""
+     },
+     {
+      "source": "depth_charts",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.890468+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+      "provider_last_modified": "2026-12-06T07:01:14+00:00",
+      "detail": ""
+     },
+     {
+      "source": "rosters_weekly",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:39.164529+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+      "provider_last_modified": "2026-12-06T07:02:57+00:00",
+      "detail": ""
+     },
+     {
+      "source": "the_odds_api",
+      "state": "fresh",
+      "observed_at": "2026-12-06T19:45:55.143926+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:55.143926+00:00",
+      "provider_last_modified": "2026-12-06T19:45:42+00:00",
+      "detail": "9 US bookmakers; retrieved 0.0 h before the cutoff"
+     }
+    ],
+    "market_line_age_hours": 0.0,
+    "qb_flags": {
+     "home": [],
+     "away": []
+    },
+    "problems": [],
+    "all_fresh": true
+   },
+   "weather": {
+    "available": true,
+    "model_input": false,
+    "observed_at_utc": "2026-12-06T17:29:09.868198+00:00",
+    "lead_hours": 7.85,
+    "exposure": 1.0,
+    "temperature_c": 13.9,
+    "wind_kmh": 21.8,
+    "gust_kmh": 53.6,
+    "precip_mm": 0.4,
+    "source": "Open-Meteo forecast API",
+    "note": "Display only: weather did not pass the feature-group evaluation, so it is not used by the model."
+   }
+  },
+  {
+   "game_id": "2026_13_DAL_SEA",
+   "season": 2026,
+   "week": 13,
+   "game_type": "REG",
+   "kickoff_utc": "2026-12-08T01:15:00+00:00",
+   "kickoff_time_known": true,
+   "home_team": "SEA",
+   "away_team": "DAL",
+   "home_record": "6-5",
+   "away_record": "5-7",
+   "neutral_site": false,
+   "stadium": "Lumen Field",
+   "roof": "outdoors",
+   "dome_input": {
+    "value": 0.0,
+    "basis": "schedule roof"
+   },
+   "release_label": "update",
+   "hours_to_kickoff": 29.48,
+   "status": "ok",
+   "validation_problems": {},
+   "primary_model": "Combined (market spread/total + football)",
+   "market_inputs_used": true,
+   "forecast": {
+    "home_pts": 29.32644556538651,
+    "away_pts": 22.462668992316075,
+    "margin": 6.863776573070435,
+    "total": 51.78911455770259,
+    "p_home": 0.7185521888793024,
+    "p_away": 0.2778823748790868,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -8.920183872703195,
+      23.526927359010063
+     ],
+     "margin_95": [
+      -17.427618340263013,
+      33.63722584443721
+     ],
+     "total_80": [
+      36.50785370784372,
+      69.43691646019339
+     ],
+     "total_95": [
+      28.57189413158961,
+      80.3498153991082
+     ]
+    },
+    "scenario_disagreement_margin": 0.005903057112994824
+   },
+   "combined": {
+    "home_pts": 29.32644556538651,
+    "away_pts": 22.462668992316075,
+    "margin": 6.863776573070435,
+    "total": 51.78911455770259,
+    "p_home": 0.7185521888793024,
+    "p_away": 0.2778823748790868,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -8.920183872703195,
+      23.526927359010063
+     ],
+     "margin_95": [
+      -17.427618340263013,
+      33.63722584443721
+     ],
+     "total_80": [
+      36.50785370784372,
+      69.43691646019339
+     ],
+     "total_95": [
+      28.57189413158961,
+      80.3498153991082
+     ]
+    },
+    "scenario_disagreement_margin": 0.005903057112994824
+   },
+   "football_only": {
+    "home_pts": 25.148801462842943,
+    "away_pts": 23.90510746745244,
+    "margin": 1.2436939953905046,
+    "total": 49.05390893029538,
+    "p_home": 0.5303664671254746,
+    "p_away": 0.4660680966329146,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -14.929490483148184,
+      18.472251527177466
+     ],
+     "margin_95": [
+      -24.046048251466253,
+      28.379893662004605
+     ],
+     "total_80": [
+      32.88097168204576,
+      66.38126800219757
+     ],
+     "total_95": [
+      24.49128134172172,
+      76.6176340963118
+     ]
+    },
+    "scenario_disagreement_margin": 0.6235628833744554
+   },
+   "market_only": {
+    "home_pts": 29.250000000000004,
+    "away_pts": 22.25,
+    "margin": 7.0000000000000036,
+    "total": 51.5,
+    "p_home": 0.7224705019924813,
+    "p_away": 0.273964061765908,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -9.0,
+      23.5
+     ],
+     "margin_95": [
+      -17.5,
+      33.50000001113688
+     ],
+     "total_80": [
+      36.5,
+      69.5
+     ],
+     "total_95": [
+      28.00000000003138,
+      80.0
+     ]
+    },
+    "scenario_disagreement_margin": 3.552713678800501e-15
+   },
+   "market": {
+    "home_spread": -7.0,
+    "total": 51.5,
+    "source": "the_odds_api",
+    "timing": "timestamped",
+    "snapshot_at": "2026-12-06T19:45:55.143926+00:00",
+    "retrieved_at": "2026-12-06T19:45:55.143926+00:00",
+    "provider_updated_at": "2026-12-06T19:45:42+00:00",
+    "n_bookmakers": 9,
+    "fallback_reason": null,
+    "feed_version": "market-feed-v2 (2026-09-25): The Odds API primary, nflverse schedule fallback"
+   },
+   "stats_model": "v1.0",
+   "football_only_v1": {
+    "home_pts": 25.148801462842943,
+    "away_pts": 23.90510746745244,
+    "margin": 1.2436939953905046,
+    "total": 49.05390893029538,
+    "p_home": 0.5303664671254746,
+    "p_away": 0.4660680966329146,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -14.929490483148184,
+      18.472251527177466
+     ],
+     "margin_95": [
+      -24.046048251466253,
+      28.379893662004605
+     ],
+     "total_80": [
+      32.88097168204576,
+      66.38126800219757
+     ],
+     "total_95": [
+      24.49128134172172,
+      76.6176340963118
+     ]
+    },
+    "scenario_disagreement_margin": 0.6235628833744554
+   },
+   "football_only_v2": {
+    "home_pts": 24.865155474268974,
+    "away_pts": 23.369033397618608,
+    "margin": 1.4961220766503658,
+    "total": 48.23418887188758,
+    "p_home": 0.5505257186524777,
+    "p_away": 0.44590884510591156,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -14.328462830521687,
+      18.96851627259401
+     ],
+     "margin_95": [
+      -23.265687424292903,
+      29.140815861795485
+     ],
+     "total_80": [
+      31.97494119317842,
+      65.34399293620362
+     ],
+     "total_95": [
+      24.069002139430278,
+      75.95396823364565
+     ]
+    },
+    "scenario_disagreement_margin": 0.6236828666532851
+   },
+   "football_only_inj": {
+    "home_pts": 24.39007462226094,
+    "away_pts": 23.848924988027733,
+    "margin": 0.5411496342332072,
+    "total": 48.23899961028867,
+    "p_home": 0.5031313671646785,
+    "p_away": 0.4933031965937107,
+    "p_tie": 0.0035654362416107387,
+    "intervals": {
+     "margin_80": [
+      -15.672687032752794,
+      17.60670894839331
+     ],
+     "margin_95": [
+      -24.673929677439126,
+      27.780949288036833
+     ],
+     "total_80": [
+      32.178707586567214,
+      65.58248671590994
+     ],
+     "total_95": [
+      23.71071998102619,
+      75.9605279169886
+     ]
+    },
+    "scenario_disagreement_margin": 0.621158299901227
+   },
+   "injury_inputs": {
+    "home": {
+     "lost_ol": 1.3437,
+     "lost_skill": 0.5118,
+     "lost_front": 0.8969,
+     "lost_db": 0.134
+    },
+    "away": {
+     "lost_ol": 0.6599,
+     "lost_skill": 0.4008,
+     "lost_front": 0.4338,
+     "lost_db": 0.0339
+    }
+   },
+   "lineup": {
+    "home": {
+     "scenarios": [
+      {
+       "p": 0.9964114832535885,
+       "qb_id": "00-0034869",
+       "qb": "Sam Darnold"
+      },
+      {
+       "p": 0.0035885167464114742,
+       "qb_id": "00-0040673",
+       "qb": "Jalen Milroe"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0034869",
+       "qb": "Sam Darnold",
+       "depth_rank": 1,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9964114832535885,
+       "detail": "not on the team's published report; historical start rate 0.996 (416/417, 90% interval 0.99-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0040673",
+       "qb": "Jalen Milroe",
+       "depth_rank": 2,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0033319",
+       "qb": "Nick Mullens",
+       "depth_rank": 3,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0035704",
+       "qb": "Drew Lock",
+       "depth_rank": 4,
+       "status": "roster:RES",
+       "evidence": "roster",
+       "evidence_at": "2026-12-06T19:45:34.874093+00:00",
+       "p_available": 0.0,
+       "detail": "reserve list (e.g. injured reserve); cannot start unless re-signed/elevated",
+       "roster_status": "RES"
+      }
+     ],
+     "flags": [
+      "chain_qb_unavailable_roster:00-0035704"
+     ],
+     "folded_probability": 5.126452494873517e-05,
+     "chain_residual": 7.323503564105017e-07,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "SEA",
+     "expected_qb_id": "00-0034869",
+     "expected_qb": "Sam Darnold",
+     "uncertain": false
+    },
+    "away": {
+     "scenarios": [
+      {
+       "p": 0.9964114832535885,
+       "qb_id": "00-0033077",
+       "qb": "Dak Prescott"
+      },
+      {
+       "p": 0.0035885167464114742,
+       "qb_id": "00-0037077",
+       "qb": "Sam Howell"
+      }
+     ],
+     "qbs": [
+      {
+       "qb_id": "00-0033077",
+       "qb": "Dak Prescott",
+       "depth_rank": 1,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9964114832535885,
+       "detail": "not on the team's published report; historical start rate 0.996 (416/417, 90% interval 0.99-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      },
+      {
+       "qb_id": "00-0037077",
+       "qb": "Sam Howell",
+       "depth_rank": 2,
+       "status": "NotListed",
+       "evidence": "not_on_published_report",
+       "evidence_at": "2026-12-06T19:45:34.216464+00:00",
+       "p_available": 0.9857142857142858,
+       "detail": "not on the team's published report; historical start rate 0.986 (34/34, 90% interval 0.95-1.00; daily depth charts)",
+       "roster_status": "ACT"
+      }
+     ],
+     "flags": [],
+     "folded_probability": 0.0,
+     "chain_residual": 5.126452494873517e-05,
+     "depth_chart_at": "2026-12-06T07:01:03+00:00",
+     "injury_snapshot_at": "2026-12-06T19:45:34.216464+00:00",
+     "freshness": [
+      {
+       "source": "injuries",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.499272+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+       "provider_last_modified": "2026-12-06T07:01:07+00:00",
+       "detail": ""
+      },
+      {
+       "source": "depth_charts",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:38.890468+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+       "provider_last_modified": "2026-12-06T07:01:14+00:00",
+       "detail": ""
+      },
+      {
+       "source": "rosters_weekly",
+       "state": "fresh",
+       "observed_at": "2026-12-06T17:28:39.164529+00:00",
+       "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+       "provider_last_modified": "2026-12-06T07:02:57+00:00",
+       "detail": ""
+      }
+     ],
+     "overrides_used": [],
+     "team": "DAL",
+     "expected_qb_id": "00-0033077",
+     "expected_qb": "Dak Prescott",
+     "uncertain": false
+    }
+   },
+   "lineup_uncertain": false,
+   "notable_injuries": [
+    {
+     "team": "DAL",
+     "full_name": "Jake Ferguson",
+     "position": "TE",
+     "report_status": "Out"
+    },
+    {
+     "team": "DAL",
+     "full_name": "Jonathan Mingo",
+     "position": "WR",
+     "report_status": "Out"
+    },
+    {
+     "team": "DAL",
+     "full_name": "KaVontae Turpin",
+     "position": "WR",
+     "report_status": "Out"
+    },
+    {
+     "team": "DAL",
+     "full_name": "LT Overton",
+     "position": "DT",
+     "report_status": "Out"
+    },
+    {
+     "team": "DAL",
+     "full_name": "TJ Bass",
+     "position": "G",
+     "report_status": "Out"
+    },
+    {
+     "team": "DAL",
+     "full_name": "Malachi Lawrence",
+     "position": "LB",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "DAL",
+     "full_name": "Tyler Booker",
+     "position": "G",
+     "report_status": "Questionable"
+    },
+    {
+     "team": "SEA",
+     "full_name": "Abraham Lucas",
+     "position": "T",
+     "report_status": "Out"
+    },
+    {
+     "team": "SEA",
+     "full_name": "Anthony Bradford",
+     "position": "G",
+     "report_status": "Out"
+    },
+    {
+     "team": "SEA",
+     "full_name": "Jadarian Price",
+     "position": "RB",
+     "report_status": "Out"
+    },
+    {
+     "team": "SEA",
+     "full_name": "Jarran Reed",
+     "position": "DT",
+     "report_status": "Out"
+    }
+   ],
+   "contributions": [
+    {
+     "feature": "DAL points per drive allowed",
+     "margin_points": -0.029595296453986928
+    },
+    {
+     "feature": "SEA explosive runs allowed",
+     "margin_points": 0.029374644583482247
+    },
+    {
+     "feature": "DAL points per drive",
+     "margin_points": -0.024514749379942437
+    },
+    {
+     "feature": "DAL pass defense EPA/dropback allowed",
+     "margin_points": -0.022676106657527003
+    },
+    {
+     "feature": "DAL offense success rate",
+     "margin_points": -0.0219212695404102
+    }
+   ],
+   "team_efficiency": {
+    "home": {
+     "off_epa_play": -0.011397963519041565,
+     "def_epa_play": -0.09076819786516853,
+     "off_epa_db": 0.07453653093135447,
+     "def_epa_db": -0.07552649194046471,
+     "off_epa_rush": -0.12101560328888333,
+     "def_epa_rush": -0.10992617168626187,
+     "off_succ_play": 0.4267609162871844,
+     "def_succ_play": 0.3989585843936894,
+     "off_pts_drive": 1.992298033805861,
+     "def_pts_drive": 1.5452045728281223,
+     "off_sack_rate": 0.08044848144428039,
+     "def_sack_rate": 0.06934657449377139,
+     "adj_off_epa": -0.004894235799817407,
+     "adj_def_epa": 0.06385764578992795,
+     "games_this_season": 11.0,
+     "ess_games": 17.34410644218324,
+     "expected_qb_rating": -0.01397705420866829
+    },
+    "away": {
+     "off_epa_play": 0.12137464871409855,
+     "def_epa_play": 0.10687916129822145,
+     "off_epa_db": 0.19225587573841824,
+     "def_epa_db": 0.17232207546876313,
+     "off_epa_rush": 0.004780516238961489,
+     "def_epa_rush": 0.00045503258089221027,
+     "off_succ_play": 0.4716934368318071,
+     "def_succ_play": 0.46370468665633174,
+     "off_pts_drive": 2.737863765549501,
+     "def_pts_drive": 2.6243460717536014,
+     "off_sack_rate": 0.04528691624597517,
+     "def_sack_rate": 0.07597750416623256,
+     "adj_off_epa": 0.08062738710258124,
+     "adj_def_epa": -0.07889685655067823,
+     "games_this_season": 12.0,
+     "ess_games": 17.453432424120837,
+     "expected_qb_rating": 0.10505699061982363
+    }
+   },
+   "football_breakdown": {
+    "groups": [
+     {
+      "group": "home_field",
+      "label": "Home field",
+      "margin_points": 1.8835471248312154
+     },
+     {
+      "group": "rest",
+      "label": "Rest and schedule",
+      "margin_points": -0.8418351084084448
+     },
+     {
+      "group": "qb",
+      "label": "Quarterbacks",
+      "margin_points": -0.9435288294944498
+     },
+     {
+      "group": "passing",
+      "label": "Passing game",
+      "margin_points": 0.8385490392342902
+     },
+     {
+      "group": "rushing",
+      "label": "Running game",
+      "margin_points": 0.5894914162196413
+     },
+     {
+      "group": "efficiency",
+      "label": "Overall efficiency",
+      "margin_points": 0.06807133543829558
+     },
+     {
+      "group": "scoring",
+      "label": "Scoring and red zone",
+      "margin_points": -0.7021366190910756
+     },
+     {
+      "group": "turnovers",
+      "label": "Turnovers and field position",
+      "margin_points": 0.308244573553541
+     },
+     {
+      "group": "pace",
+      "label": "Pace and play style",
+      "margin_points": 0.05127346713050615
+     },
+     {
+      "group": "other",
+      "label": "Other",
+      "margin_points": -0.007982404023022641
+     }
+    ],
+    "margin": 1.2436939953905046
+   },
+   "scenario_forecasts": [
+    {
+     "p": 0.9928358439596163,
+     "home_qb": "Sam Darnold",
+     "away_qb": "Dak Prescott",
+     "combined_margin": 6.863507941917767,
+     "combined_total": 51.789588753172474,
+     "football_margin": 1.2312486489976493,
+     "football_total": 49.10534641132004
+    },
+    {
+     "p": 0.003575639293972199,
+     "home_qb": "Sam Darnold",
+     "away_qb": "Sam Howell",
+     "combined_margin": 6.959858826314822,
+     "combined_total": 51.85764132721565,
+     "football_margin": 10.13225593583823,
+     "football_total": 40.20433912447946
+    },
+    {
+     "p": 0.003575639293972199,
+     "home_qb": "Jalen Milroe",
+     "away_qb": "Dak Prescott",
+     "combined_margin": 6.842015605397307,
+     "combined_total": 51.58939370818735,
+     "football_margin": -4.2016554430346815,
+     "football_total": 43.67244231928772
+    },
+    {
+     "p": 1.2877452439275593e-05,
+     "home_qb": "Jalen Milroe",
+     "away_qb": "Sam Howell",
+     "combined_margin": 6.938366489794369,
+     "combined_total": 51.65744628223053,
+     "football_margin": 4.699351843805907,
+     "football_total": 34.77143503244713
+    }
+   ],
+   "picks": {
+    "picks_version": "picks-v1",
+    "winner": "SEA",
+    "winner_p": 0.7185521888793024,
+    "projected_margin": 6.863776573070435,
+    "winning_margin": 6.863776573070435,
+    "line_home_spread": -7.0,
+    "lean": {
+     "side": "DAL",
+     "side_spread": 7.0,
+     "status": "lean",
+     "difference": 0.1362234269295648,
+     "strength": "tiny"
+    },
+    "published_with_forecast": true
+   },
+   "stats_picks": {
+    "picks_version": "picks-v1",
+    "winner": "SEA",
+    "winner_p": 0.5303664671254746,
+    "projected_margin": 1.2436939953905046,
+    "winning_margin": 1.2436939953905046,
+    "line_home_spread": -7.0,
+    "lean": {
+     "side": "DAL",
+     "side_spread": 7.0,
+     "status": "lean",
+     "difference": 5.756306004609495,
+     "strength": "large"
+    },
+    "published_with_forecast": true
+   },
+   "input_fingerprint": {
+    "market": "5af760f1d665c90c",
+    "quarterbacks": "8c41c1e5591a73f1",
+    "injury_report": "1fbc465b177e2bf0",
+    "team_form": "91efc7fc1d8e651a",
+    "model": "v1.0-2026-rest-of-season",
+    "model_v2": "0540e70955b0a0dd"
+   },
+   "data_freshness": {
+    "sources": [
+     {
+      "source": "injuries",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.499272+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.216464+00:00",
+      "provider_last_modified": "2026-12-06T07:01:07+00:00",
+      "detail": ""
+     },
+     {
+      "source": "depth_charts",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:38.890468+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.649733+00:00",
+      "provider_last_modified": "2026-12-06T07:01:14+00:00",
+      "detail": ""
+     },
+     {
+      "source": "rosters_weekly",
+      "state": "fresh",
+      "observed_at": "2026-12-06T17:28:39.164529+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:34.874093+00:00",
+      "provider_last_modified": "2026-12-06T07:02:57+00:00",
+      "detail": ""
+     },
+     {
+      "source": "the_odds_api",
+      "state": "fresh",
+      "observed_at": "2026-12-06T19:45:55.143926+00:00",
+      "last_confirmed_at": "2026-12-06T19:45:55.143926+00:00",
+      "provider_last_modified": "2026-12-06T19:45:42+00:00",
+      "detail": "9 US bookmakers; retrieved 0.0 h before the cutoff"
+     }
+    ],
+    "market_line_age_hours": 0.0,
+    "qb_flags": {
+     "home": [],
+     "away": []
+    },
+    "problems": [],
+    "all_fresh": true
+   },
+   "weather": {
+    "available": true,
+    "model_input": false,
+    "observed_at_utc": "2026-12-06T17:29:09.868198+00:00",
+    "lead_hours": 31.76,
+    "exposure": 1.0,
+    "temperature_c": 8.3,
+    "wind_kmh": 16.6,
+    "gust_kmh": 38.9,
+    "precip_mm": 0.0,
+    "source": "Open-Meteo forecast API",
+    "note": "Display only: weather did not pass the feature-group evaluation, so it is not used by the model."
+   }
+  }
+ ]
+}

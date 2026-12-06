@@ -1,0 +1,56 @@
+{
+ "game_ids": [
+  "2026_13_MIA_DEN",
+  "2026_13_PHI_ARI",
+  "2026_13_BUF_NE",
+  "2026_13_CAR_MIN",
+  "2026_13_HOU_PIT",
+  "2026_13_DAL_SEA"
+ ],
+ "generated_at_utc": "2026-12-06T19:46:24.381529+00:00",
+ "information_cutoff_utc": "2026-12-06T19:46:24.381529+00:00",
+ "input_snapshots": {
+  "depth_charts": {
+   "content_sha256": "6057baafa4dab6f36e7f4739327a32a135c2175d41b48221820b7ed8b774d985",
+   "http_last_modified": "Sun, 06 Dec 2026 07:01:14 GMT",
+   "last_confirmed_at_utc": "2026-12-06T19:45:34.649733+00:00",
+   "observed_at_utc": "2026-12-06T17:28:38.890468+00:00"
+  },
+  "injuries": {
+   "content_sha256": "d9a0e38407867780df4d49a104a86c45c5c13573fc3adfc8702cda1e09e6cdda",
+   "http_last_modified": "Sun, 06 Dec 2026 07:01:07 GMT",
+   "last_confirmed_at_utc": "2026-12-06T19:45:34.216464+00:00",
+   "observed_at_utc": "2026-12-06T17:28:38.499272+00:00"
+  },
+  "pbp_ep_scale": {
+   "applied": true,
+   "check_team_error_mean": 0.0056,
+   "check_team_error_sd": 0.008,
+   "ok": true,
+   "plays_converted": 5341,
+   "plays_old_values": 26060,
+   "reference_snapshot": "pbp_2026__observed_20261116T194534Z.parquet",
+   "season": 2026
+  },
+  "schedules": {
+   "content_sha256": "5e018a05dd71f0c12c53effb5a5bb749e28d5958c5c7e570e2c67d1fd805ac7e",
+   "http_last_modified": "Sun, 06 Dec 2026 19:16:01 GMT",
+   "last_confirmed_at_utc": "2026-12-06T19:45:32.348437+00:00",
+   "observed_at_utc": "2026-12-06T19:15:32.303052+00:00"
+  }
+ },
+ "manifest_created_at_utc": "2026-12-06T19:46:35.760995+00:00",
+ "model_version": {
+  "code_hash": "fe2ce3553063d94468af696254284ba4f89c367efe58931824dbbb670efa2b81",
+  "oof_source_run": "locked_20260924T234835Z",
+  "production_config_sha256_at_archiving": "93370fd999d74861e7ac08a4d9522756fc384a2be04d04c60dad10fefd9f23f8",
+  "qb_start_rates": "v3_start_practice_listed_through_2025",
+  "stage": "production_v1.1"
+ },
+ "note": "Manifest creation time is when this archive entry was made; it is not a publication time.",
+ "release_path": "releases/2026/week_13/rel_20261206T194624Z.json",
+ "run_id": "rel_20261206T194624Z",
+ "schema_version": 3,
+ "sha256": "0feebdda6a7e96a29b41c254a69b2518f648ef68508746c04720b41d35d380c4",
+ "size_bytes": 131386
+}
