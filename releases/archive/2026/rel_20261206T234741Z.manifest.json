@@ -1,0 +1,52 @@
+{
+ "game_ids": [
+  "2026_13_HOU_PIT",
+  "2026_13_DAL_SEA"
+ ],
+ "generated_at_utc": "2026-12-06T23:47:41.120920+00:00",
+ "information_cutoff_utc": "2026-12-06T23:47:41.120920+00:00",
+ "input_snapshots": {
+  "depth_charts": {
+   "content_sha256": "6057baafa4dab6f36e7f4739327a32a135c2175d41b48221820b7ed8b774d985",
+   "http_last_modified": "Sun, 06 Dec 2026 07:01:14 GMT",
+   "last_confirmed_at_utc": "2026-12-06T23:45:35.585368+00:00",
+   "observed_at_utc": "2026-12-06T17:28:38.890468+00:00"
+  },
+  "injuries": {
+   "content_sha256": "d9a0e38407867780df4d49a104a86c45c5c13573fc3adfc8702cda1e09e6cdda",
+   "http_last_modified": "Sun, 06 Dec 2026 07:01:07 GMT",
+   "last_confirmed_at_utc": "2026-12-06T23:45:35.263638+00:00",
+   "observed_at_utc": "2026-12-06T17:28:38.499272+00:00"
+  },
+  "pbp_ep_scale": {
+   "applied": true,
+   "check_team_error_mean": 0.0056,
+   "check_team_error_sd": 0.008,
+   "ok": true,
+   "plays_converted": 6551,
+   "plays_old_values": 26060,
+   "reference_snapshot": "pbp_2026__observed_20261116T194534Z.parquet",
+   "season": 2026
+  },
+  "schedules": {
+   "content_sha256": "043955e5cc237dcc1556bb931e619ef8bc11f0a4ce77021c0888bd2cba3f661d",
+   "http_last_modified": "Sun, 06 Dec 2026 23:35:54 GMT",
+   "last_confirmed_at_utc": "2026-12-06T23:45:32.569516+00:00",
+   "observed_at_utc": "2026-12-06T23:45:32.569516+00:00"
+  }
+ },
+ "manifest_created_at_utc": "2026-12-06T23:47:55.996364+00:00",
+ "model_version": {
+  "code_hash": "fe2ce3553063d94468af696254284ba4f89c367efe58931824dbbb670efa2b81",
+  "oof_source_run": "locked_20260924T234835Z",
+  "production_config_sha256_at_archiving": "93370fd999d74861e7ac08a4d9522756fc384a2be04d04c60dad10fefd9f23f8",
+  "qb_start_rates": "v3_start_practice_listed_through_2025",
+  "stage": "production_v1.1"
+ },
+ "note": "Manifest creation time is when this archive entry was made; it is not a publication time.",
+ "release_path": "releases/2026/week_13/rel_20261206T234741Z.json",
+ "run_id": "rel_20261206T234741Z",
+ "schema_version": 3,
+ "sha256": "6a9fff6642158e05e4610d5b47082247cfea3773a4b1244685a9fed987d3d5a0",
+ "size_bytes": 46883
+}
