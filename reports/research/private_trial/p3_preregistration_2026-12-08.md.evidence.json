@@ -1,0 +1,9 @@
+{
+ "file": "p3_preregistration_2026-12-08.md",
+ "sha256": "c3cc35630b4515fb5d4f082f30e991b9b38f7a1cbd07e41516dae5e2b905679e",
+ "evidence": "GitHub Actions run 47986916824 (workflow_dispatch of pages.yml) on commit 1cc5f62a131ff217d331be7723bc7d81df795511, which contains this exact file",
+ "github_run_created_at": "2026-12-08T04:29:14Z",
+ "url": "https://github.com/INSUL4RITY/nfl-forecast/actions/runs/47986916824",
+ "note": "FreeTSA failed three times on 2026-12-08 ('Error during serial number generation'); the push to the public repo (main at 1cc5f62a) has no push-run because pages.yml only runs for web/ changes, so a manual run on that commit records the time. Nothing was built or evaluated before this.",
+ "proves": "the exact file bytes existed on GitHub no later than github_run_created_at (not publication)"
+}
