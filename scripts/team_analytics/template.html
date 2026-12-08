@@ -51,6 +51,18 @@ section:first-child { border-top: 0; margin-top: 0; }
 .lead { color: var(--ink-2); }
 .callout { background: var(--info-bg); border: 1px solid var(--info-border); border-radius: 8px; padding: 12px 14px; margin: 12px 0; max-width: 90ch; }
 .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+.callout.fresh { max-width: none; margin-top: 16px; }
+.hm td { text-align: center; min-width: 2.7em; color: var(--ink); }
+.hm td:first-child { text-align: left; }
+.tj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 1000px; margin: 8px 0; }
+@media (max-width: 700px) { .tj-grid { grid-template-columns: 1fr; } }
+.tj-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 8px 4px; min-width: 0; }
+.tj-box h4 { margin: 0 0 2px; font-size: 0.9rem; }
+.tj-box p { margin: 0 0 4px; font-size: 0.8rem; color: var(--ink-2); }
+.tj-box svg { display: block; width: 100%; height: auto; }
+.pr-find li { margin-bottom: 7px; }
+.pr-bar { display: inline-block; width: 60px; height: 8px; background: var(--surface-2); border-radius: 2px; vertical-align: middle; margin-right: 6px; position: relative; overflow: hidden; }
+.pr-bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
 .callout.warn b { color: var(--warn-ink); }
 .callout.gsum ul { margin: 6px 0 0; padding-left: 18px; }
 .callout.gsum li { margin-bottom: 4px; }
@@ -244,11 +256,12 @@ td .rk .mk { margin-left: 1px; }
 </div></header>
 <nav class="sections" aria-label="Sections"><div class="wrap">
   <a href="#summary">Takeaways</a><a href="#rankings">Rankings &amp; chart</a><a href="#matchups">Matchups</a><a href="#offence">Offence</a>
-  <a href="#defence">Defence</a><a href="#stc">Special teams &amp; coaching</a><a href="#situational">Situational</a><a href="#profiles">Team profiles</a><a href="#method">Method</a>
+  <a href="#defence">Defence</a><a href="#stc">Special teams &amp; coaching</a><a href="#situational">Situational</a><a href="#profiles">Team profiles</a><a href="#predicts">What predicts</a><a href="#method">Method</a>
 </div></nav>
 
-<nav class="mnav" aria-label="Page shortcuts"><details id="mnav-menu"><summary>Sections</summary><nav aria-label="Sections menu"><a href="#summary">Takeaways</a><a href="#rankings">Rankings &amp; chart</a><a href="#matchups">Matchups</a><a href="#offence">Offence</a><a href="#defence">Defence</a><a href="#stc">Special teams &amp; coaching</a><a href="#situational">Situational</a><a href="#profiles">Team profiles</a><a href="#method">Method</a></nav></details><a class="totop" href="#top">Top</a></nav>
+<nav class="mnav" aria-label="Page shortcuts"><details id="mnav-menu"><summary>Sections</summary><nav aria-label="Sections menu"><a href="#summary">Takeaways</a><a href="#rankings">Rankings &amp; chart</a><a href="#matchups">Matchups</a><a href="#offence">Offence</a><a href="#defence">Defence</a><a href="#stc">Special teams &amp; coaching</a><a href="#situational">Situational</a><a href="#profiles">Team profiles</a><a href="#predicts">What predicts</a><a href="#method">Method</a></nav></details><a class="totop" href="#top">Top</a></nav>
 <main><div class="wrap">
+<div class="callout fresh" id="fresh"></div>
 
 <section id="summary">
   <div class="sec-head"><span class="sec-num">1</span><h2>Week {{WEEK}} takeaways</h2></div>
@@ -260,7 +273,7 @@ td .rk .mk { margin-left: 1px; }
 
 <section id="rankings">
   <div class="sec-head"><span class="sec-num">2</span><h2>Rankings and team chart</h2></div>
-  <nav class="subnav" aria-label="In this section: Rankings"><a href="#rk">Team rankings</a><a href="#chart">Team chart</a><a href="#form">Recent form</a><a href="#power-full">Full power rankings</a></nav>
+  <nav class="subnav" aria-label="In this section: Rankings"><a href="#rk">Team rankings</a><a href="#chart">Team chart</a><a href="#heatmap">Identity heatmap</a><a href="#form">Recent form</a><a href="#trajectory">Trajectory</a><a href="#power-full">Full power rankings</a></nav>
   <h3 class="sub" id="rk">Team rankings</h3>
   <div class="controls" id="rk-controls"></div>
   <div id="rk-table"></div>
@@ -271,8 +284,18 @@ td .rk .mk { margin-left: 1px; }
   <div class="chart-controls" id="tc-controls"></div>
   <h4 class="tc-title" id="tc-title"></h4><p class="tc-sub" id="tc-sub"></p>
   <div class="tc-box" id="tc-box"></div>
+  <h3 class="sub" id="heatmap">Team identity heatmap</h3>
+  <p class="lead">All 32 teams across fifteen units at once. Each cell shows the league rank (1 = best for that unit) and is coloured by percentile: blue is better than average, orange worse, and the stronger the colour, the further from average. Efficiency columns are opponent-adjusted.</p>
+  <div class="controls"><label for="hm-sort">Order by</label><select id="hm-sort"></select></div>
+  <div id="hm"></div>
+  <p class="tnote">Ranks, not gaps: 1st and 6th can be close in value. Hover over a cell for the value. Pressure columns use PFR data, which is missing some recent games. Not every unit is equally reliable; see <a href="#predicts">What predicts</a>.</p>
   <div class="anchor" id="form"></div>
   <div data-table="form"></div>
+  <h3 class="sub" id="trajectory">Team trajectory</h3>
+  <p class="lead">Game by game, offence and defence EPA per play, each adjusted for that opponent's season level, with a rolling four-game average. Up is better on both charts. The shaded band shows how much a four-game average moves by chance alone.</p>
+  <div class="controls"><label for="tj-team">Team</label><select id="tj-team"></select></div>
+  <div class="tj-grid" id="tj"></div>
+  <p class="tnote" id="tj-note"></p>
   <div class="anchor" id="power-full"></div>
   <details class="full"><summary>Full table: power rankings in all ten categories</summary><div data-table="power"></div></details>
   <details class="full"><summary>Full table: do independent metrics agree?</summary><div data-table="agree"></div></details>
@@ -466,8 +489,14 @@ td .rk .mk { margin-left: 1px; }
   <details class="full"><summary>Open the exploitable teams</summary><div class="cat-list" id="expl-list"></div></details>
 </section>
 
+<section id="predicts">
+  <div class="sec-head"><span class="sec-num">9</span><h2>What predicts</h2></div>
+  <p class="lead">Which numbers on this page carry information about what comes next, not just about what has happened. Every figure here comes from an out-of-sample test or fit on earlier seasons that the report already runs; nothing is fitted to 2026 results.</p>
+  <div id="pr"></div>
+</section>
+
 <section id="method">
-  <div class="sec-head"><span class="sec-num">9</span><h2>Data, validation and method</h2></div>
+  <div class="sec-head"><span class="sec-num">10</span><h2>Data, validation and method</h2></div>
   {{METHOD}}
   <div class="notes" id="notes-method"></div>
 </section>
@@ -991,6 +1020,154 @@ async function tcPng() {
   });
   sync(); tcDraw();
   let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(tcDraw, 120); });
+})();
+
+// data freshness (page_extras.freshness)
+(function freshLine() {
+  const F = DATA.fresh, el = document.getElementById("fresh");
+  if (!F || !el) { if (el) el.remove(); return; }
+  const d = s => new Date(s).toLocaleString("en-GB", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC"}) + " UTC";
+  el.innerHTML = `<b>Week ${F.preview_week} preview.</b> Team figures use results through week ${F.through_week} (${F.games} games), built ${esc(d(F.built_utc))}. Player statuses refreshed ${esc(d(F.status_utc))}. Week ${F.preview_week} results are added in the week ${F.preview_week + 1} report.`;
+})();
+
+// team identity heatmap: league rank in each unit, coloured by percentile
+const HM_COLS = [
+  ["off_adj_epa", "Off. overall", 1, "epa", "Offence EPA per play, opponent-adjusted"],
+  ["off_adj_epa_db", "Off. passing", 1, "epa", "EPA per dropback, opponent-adjusted"],
+  ["off_adj_epa_rush", "Off. running", 1, "epa", "EPA per designed rush, opponent-adjusted"],
+  ["off_adj_sr", "Off. success", 1, "pct", "Success rate, opponent-adjusted"],
+  ["off_expl_rate", "Off. big plays", 1, "pct", "Explosive-play rate"],
+  ["off_pressure_rate", "Protection", -1, "pct", "Pressure rate allowed (lower is better)"],
+  ["off_ppd", "Off. pts/drive", 1, "n2", "Points per drive"],
+  ["def_adj_epa", "Def. overall", -1, "epa", "Defence EPA per play allowed, opponent-adjusted (lower is better)"],
+  ["def_adj_epa_db", "Pass defence", -1, "epa", "EPA per dropback allowed, opponent-adjusted (lower is better)"],
+  ["def_adj_epa_rush", "Run defence", -1, "epa", "EPA per designed rush allowed, opponent-adjusted (lower is better)"],
+  ["def_pressure_rate", "Pass rush", 1, "pct", "Pressure rate created"],
+  ["def_expl_rate", "Big plays allowed", -1, "pct", "Explosive-play rate allowed (lower is better)"],
+  ["def_ppd", "Def. pts/drive", -1, "n2", "Points per drive allowed (lower is better)"],
+  ["st_epa_pg", "Special teams", 1, "n2", "Special-teams EPA per game"],
+  ["to_margin_pg", "Turnover margin", 1, "n2", "Turnover margin per game"],
+];
+const HR = {};
+HM_COLS.forEach(([k, , dir]) => {
+  const xs = TEAMS.filter(t => t[k] != null && !Number.isNaN(t[k])).sort((a, b) => dir * (b[k] - a[k]));
+  HR[k] = {n: xs.length, r: {}};
+  xs.forEach((t, i) => { HR[k].r[t.team] = i > 0 && xs[i - 1][k] === t[k] ? HR[k].r[xs[i - 1].team] : i + 1; });
+});
+function hmBg(r, n) {
+  if (r == null || n < 2) return "";
+  const p = (n - r) / (n - 1), a = (Math.abs(p - 0.5) / 0.5 * 0.5).toFixed(3);
+  return p >= 0.5 ? `background: rgba(121, 174, 252, ${a})` : `background: rgba(240, 138, 108, ${a})`;
+}
+function hmDraw() {
+  const key = document.getElementById("hm-sort").value;
+  let rows = DATA.order.slice();
+  if (key === "name") rows.sort();
+  else if (key !== "rating") rows.sort((a, b) => (HR[key].r[a] ?? 99) - (HR[key].r[b] ?? 99));
+  const head = HM_COLS.map(([k, l, , , tip]) => `<th scope="col" title="${esc(tip)}">${esc(l)}</th>`).join("");
+  const body = rows.map(t => `<tr><td title="${esc(NAME[t])}"><b>${esc(t)}</b></td>` + HM_COLS.map(([k, l, , f]) => {
+    const r = HR[k].r[t], v = BY[t] ? BY[t][k] : null;
+    return r == null ? `<td>–</td>` : `<td style="${hmBg(r, HR[k].n)}" title="${esc(NAME[t])}, ${esc(l)}: ${esc(fmt(v, f))} (${ord(r)} of ${HR[k].n})">${r}</td>`;
+  }).join("") + `</tr>`).join("");
+  document.getElementById("hm").innerHTML = `<div class="table-wrap"><table class="hm"><thead><tr><th scope="col">Team</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+(function hmInit() {
+  const s = document.getElementById("hm-sort");
+  if (!s) return;
+  s.innerHTML = `<option value="rating">Overall rating</option><option value="name">Team (A-Z)</option>` + HM_COLS.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("");
+  s.addEventListener("change", hmDraw);
+  hmDraw();
+})();
+
+// team trajectory: per-game opponent-adjusted EPA/play, rolling average and a chance band (page_extras.trajectories)
+const TJ = DATA.traj;
+const TJ_RANGE = {};
+if (TJ) ["off", "def"].forEach(sd => {
+  const v = Object.values(TJ.teams).flat().map(g => g[sd]);
+  TJ_RANGE[sd] = [Math.min(...v), Math.max(...v)];
+});
+function tjRoll(g, sd) {
+  const k = TJ.window;
+  return g.map((x, i) => { const s = g.slice(Math.max(0, i - k + 1), i + 1); return s.reduce((a, y) => a + y[sd], 0) / s.length; });
+}
+function tjSVG(team, sd) {
+  const g = TJ.teams[team] || [], W = 460, H = 250, m = {l: 50, r: 12, t: 12, b: 30};
+  const up = sd === "off";                                     // defence: lower EPA allowed is drawn higher
+  const L = M.league_epa_play, mean = g.reduce((a, x) => a + x[sd], 0) / (g.length || 1), band = TJ.band[sd], roll = tjRoll(g, sd);
+  let [y0, y1] = TJ_RANGE[sd]; const py = (y1 - y0) * 0.06; y0 -= py; y1 += py;
+  const sx = w => m.l + (w - 0.5) / M.through_week * (W - m.l - m.r);
+  const sy = v => up ? H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b) : m.t + (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const mut = cssv("--muted") || "#8a94a6", rule = cssv("--rule") || "#283142", rule2 = cssv("--rule-strong") || "#3b4760";
+  const ink2 = cssv("--ink-2") || "#aab3c3", acc = cssv("--accent") || "#79aefc";
+  const sg = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+  const lab = sd === "off" ? "offence" : "defence";
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(NAME[team])} ${lab}: season average ${sg(mean)} EPA per play${roll.length ? ", latest four-game average " + sg(roll[roll.length - 1]) : ""}" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">`;
+  const step = (y1 - y0) > 0.8 ? 0.25 : 0.2;
+  for (let v = Math.ceil(y0 / step) * step; v <= y1; v += step) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="${rule}"/><text x="${m.l - 6}" y="${sy(v) + 4}" text-anchor="end" fill="${mut}" font-size="10.5">${sg(v)}</text>`;
+  for (let w = 1; w <= M.through_week; w++) if (w === 1 || w % 2 === 0) s += `<text x="${sx(w)}" y="${H - m.b + 15}" text-anchor="middle" fill="${mut}" font-size="10.5">${w}</text>`;
+  s += `<text x="${(m.l + W - m.r) / 2}" y="${H - 3}" text-anchor="middle" fill="${mut}" font-size="10.5">week</text>`;
+  const b0 = sy(mean + band), b1 = sy(mean - band);
+  s += `<rect x="${m.l}" width="${W - m.l - m.r}" y="${Math.min(b0, b1)}" height="${Math.abs(b1 - b0)}" fill="${acc}" fill-opacity="0.10"/>`;
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(L)}" y2="${sy(L)}" stroke="${rule2}" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${W - m.r - 3}" y="${sy(L) - 4}" text-anchor="end" fill="${mut}" font-size="10">league avg</text>`;
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(mean)}" y2="${sy(mean)}" stroke="${ink2}" stroke-width="1"/><text x="${m.l + 4}" y="${sy(mean) - 4}" fill="${ink2}" font-size="10">season avg ${sg(mean)}</text>`;
+  g.forEach(x => { s += `<circle cx="${sx(x.w)}" cy="${sy(x[sd])}" r="3.5" fill="${mut}"><title>Week ${x.w} vs ${esc(x.opp)}: ${sg(x[sd])}</title></circle>`; });
+  if (roll.length > 1) s += `<polyline fill="none" stroke="${acc}" stroke-width="2.5" stroke-linejoin="round" points="${g.map((x, i) => `${sx(x.w)},${sy(roll[i])}`).join(" ")}"/>`;
+  if (roll.length) { const i = roll.length - 1; s += `<circle cx="${sx(g[i].w)}" cy="${sy(roll[i])}" r="4.5" fill="${acc}"/>`; }
+  return s + `</svg>`;
+}
+function tjDraw() {
+  const t = document.getElementById("tj-team").value, g = TJ.teams[t] || [];
+  const sg = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+  const box = sd => {
+    const roll = tjRoll(g, sd), mean = g.reduce((a, x) => a + x[sd], 0) / (g.length || 1), last = roll[roll.length - 1];
+    const out = last != null && Math.abs(last - mean) > TJ.band[sd];
+    const better = last != null && (sd === "off" ? last > mean : last < mean);
+    const verdict = last == null ? "" : out ? (better ? "above its season level, outside the chance band" : "below its season level, outside the chance band") : "inside the chance band";
+    return `<div class="tj-box"><h4>${sd === "off" ? "Offence: EPA per play" : "Defence: EPA per play allowed"}</h4><p>Latest four-game average ${last == null ? "n/a" : sg(last)} vs season ${sg(mean)}: ${verdict}.</p>${tjSVG(t, sd)}</div>`;
+  };
+  document.getElementById("tj").innerHTML = box("off") + box("def");
+}
+(function tjInit() {
+  const s = document.getElementById("tj-team");
+  if (!s || !TJ) return;
+  s.innerHTML = [...DATA.order].sort().map(t => `<option value="${t}">${t} · ${esc(NAME[t])}</option>`).join("");
+  s.value = DATA.order[0];
+  s.addEventListener("change", tjDraw);
+  tjDraw();
+  const S = (DATA.predicts || {}).streaks;
+  const f2 = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+  document.getElementById("tj-note").innerHTML = `Dots: single games (hover for the opponent). Line: rolling ${TJ.window}-game average. Shaded band: the season average ± ${TJ.band.off.toFixed(2)}, where a ${TJ.window}-game average lands about 95% of the time by chance alone if the team had not changed (pooled game-to-game SD ${TJ.sd.off.toFixed(2)} EPA per play across all 32 teams; about the gap between a top-five and a bottom-five unit).`
+    + (S ? ` Tested on ${S.fitted_on[0]}-${S.fitted_on[1]} (${S.samples.toLocaleString("en-GB")} team-season samples): a team's change over its last four games carried into the rest of the season by ${(S.form_change_kept < 0 ? "−" : "+") + Math.abs(S.form_change_kept).toFixed(3)} (95% range ${f2(S.form_change_kept_ci[0])} to ${f2(S.form_change_kept_ci[1])}), that is, not measurably. Read the trend as description, not as a forecast.` : "")
+    + ` Each game is adjusted with the opponent's full-season level, including later games.`;
+})();
+
+// what predicts (page_extras.predicts)
+(function predictsSection() {
+  const P = DATA.predicts, el = document.getElementById("pr");
+  if (!P || !el) return;
+  const pc = v => v == null ? "–" : Math.round(100 * v) + "%";
+  const f2 = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+  const n = v => v == null ? "–" : Number(v).toLocaleString("en-GB");
+  const f3 = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(3);
+  const C = P.carry, S = P.streaks, E = P.edges, yrs = `${P.fitted_on[0]}-${P.fitted_on[1]}`;
+  const rz = P.rows.find(r => r.k === "rz_td"), to = P.rows.find(r => r.k === "to_pd");
+  const wk = E.by_weeks || {};
+  const items = [];
+  if (C.off_slope != null) items.push(`<b>Offence is more predictable than defence.</b> A team's opponent-adjusted offence carried into the next season with a slope of ${C.off_slope.toFixed(2)}, its defence ${C.def_slope.toFixed(2)} (${n(C.pairs)} team pairs, ${yrs}). Within a season, the first ${P.through_week} weeks explained ${pc(C.off_r2)} of the variation in a team's rest-of-season offence and ${pc(C.def_r2)} for defence (${n(C.n)} team-seasons).`);
+  if (S) items.push(`<b>Recent form did not last.</b> A team's change over its last four games carried into the rest of the season by ${f3(S.form_change_kept)} (95% range ${f2(S.form_change_kept_ci[0])} to ${f2(S.form_change_kept_ci[1])}; ${n(S.samples)} team-season samples). The <a href="#trajectory">trajectory charts</a> describe a season; they do not forecast one.`);
+  if (S) items.push(`<b>Luck did not persist.</b> Winning more (or fewer) games than the play-by-play supports had a correlation of ${S.luck_persistence_corr.toFixed(2)} with the same gap later in the season (95% range ${f2(S.luck_persistence_ci[0])} to ${f2(S.luck_persistence_ci[1])}); one-score records ${S.close_record_persistence_corr.toFixed(2)} (${f2(S.close_record_persistence_ci[0])} to ${f2(S.close_record_persistence_ci[1])}).`);
+  if (rz && to) items.push(`<b>Red-zone touchdown rate and turnovers are mostly noise.</b> At week ${P.through_week} the matchup expectations keep about ${pc(rz.off_w)} of a team's red-zone gap from average and ${pc(to.off_w)} of its turnover gap (offence), against ${pc(P.rows[0].off_w)} for EPA per play.`);
+  const none = P.rows.flatMap(r => [["offence", r.off_w], ["defence", r.def_w]].filter(([, w]) => w != null && w < 0.05).map(([s]) => `${r.l.charAt(0).toLowerCase() + r.l.slice(1)} (${s})`));
+  if (none.length) items.push(`<b>No reliable team-to-team signal yet:</b> ${esc(none.join(", "))}. The spread between teams on ${none.length === 1 ? "this measure" : "these measures"} is no bigger than chance would give at week ${P.through_week}, so their ranks (including in the <a href="#heatmap">heatmap</a>) say little about the next game.`);
+  if (E.cases) items.push(`<b>Headline matchup edges point the right way about two times in three.</b> Notable edges were right ${pc(E.right)} of the time (${n(E.cases)} cases); small ones ${pc(E.small_right)} (${n(E.small_cases)}), barely better than a coin. By week: ${Object.entries(wk).map(([k, v]) => `weeks ${k} ${pc(v.right)} (${n(v.cases)})`).join(", ")}.`);
+  if (P.travel.groups) items.push(`<b>Travel and fatigue are background, not edges.</b> None of the ${P.travel.groups} trip types tested stands out once the number of tests is allowed for${P.fatigue.coef != null ? `; ten extra defensive plays earlier in a game changed EPA allowed per play by ${f3(P.fatigue.coef)} (95% range ${f3(P.fatigue.coef - 1.96 * P.fatigue.se)} to ${f3(P.fatigue.coef + 1.96 * P.fatigue.se)})` : ""}.`);
+  const bar = v => v == null ? "–" : `<span class="pr-bar" aria-hidden="true"><i style="width: ${Math.round(100 * v)}%"></i></span>${pc(v)}`;
+  const rows = P.rows.map(r => `<tr><td>${esc(r.l)}</td><td>${bar(r.off_w)}</td><td>${bar(r.def_w)}</td><td>${r.factor == null ? "–" : r.factor.toFixed(2)}</td><td>${r.edge_cases ? `${pc(r.edge_right)} of ${n(r.edge_cases)}` : "–"}</td></tr>`).join("");
+  el.innerHTML = `<h3 class="sub" id="pr-findings">What lasted and what did not</h3><ul class="pr-find">${items.map(i => `<li>${i}</li>`).join("")}</ul>
+    <h3 class="sub" id="pr-signal">How much of each measure is signal</h3>
+    <p class="lead">For each matchup measure: how much of a team's gap from the league average the report keeps after shrinkage at week ${P.through_week}, averaged over the 32 teams. The rest is treated as noise. Higher means a team's number so far says more about its next game.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Offence: share kept</th><th scope="col">Defence: share kept</th><th scope="col" title="Multiplier the ${yrs} backtest applies to the shrinkage weights at this point of the season; 1.00 = the fitted shrinkage was right, lower = it was still too confident">Backtest factor</th><th scope="col">Notable edges right</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="tnote">Share kept: the empirical-Bayes shrinkage weight, after the backtest factor. Backtest factor: from replaying ${yrs} (${n(P.team_games)} team-games per measure), the correction to the fitted weights at this point of the season; 1.00 means none was needed. That correction lowered the prediction error on ${P.improved} of ${P.measures} measures. Notable edges right: how often a notable matchup edge on that measure pointed the right way in the same backtest (only measures that were scored as edges). Method and sources: <a href="#method">Data, validation and method</a>.</p>`;
 })();
 document.getElementById("dis-drives").innerHTML =`<div class="callout"><b>Moves the ball but struggles to finish</b> (top-12 yards per drive, bottom-15 points over start EP): ${lst(DIS.move_not_finish, tm)}.
  <b>Points-allowed rank flattered by field position</b> (points-per-drive rank at least 6 places better than the field-position-adjusted rank): ${lst(DIS.def_fp, tm)}.</div>${para((NOTES.sections || {}).drives)}`;

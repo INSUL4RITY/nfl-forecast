@@ -1,7 +1,7 @@
 """Is a browser layout audit needed for this build? Lets the unattended status refresh skip it when nothing that shapes the
 page has changed since the last audited build.
 
-The page's layout comes from template.html and build_html.py; the public copy adds publish_public.py; the audit itself is
+The page's layout comes from template.html, build_html.py and page_extras.py; the public copy adds publish_public.py; the audit itself is
 scripts/layout_audit.js. Their SHA-256 hashes are stored in layout_audit_state.json after an audit passes. A later run whose
 files hash the same does not need a new browser audit (data-only refreshes); any change means it does.
 
@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 STATE = HERE / "layout_audit_state.json"
 INPUTS = {"template.html": HERE / "template.html", "build_html.py": HERE / "build_html.py",
+          "page_extras.py": HERE / "page_extras.py",       # heatmap, trajectory and 'What predicts' data (2026-12-08)
           "publish_public.py": HERE / "publish_public.py", "layout_audit.js": ROOT / "scripts" / "layout_audit.js"}
 
 
@@ -45,7 +46,7 @@ def needed(state: dict, now: dict) -> tuple[bool, str]:
     if missing:
         return True, "the last audit with these files did not pass for: " + ", ".join(missing)
     p = state["passed"]
-    return False, (f"template.html, build_html.py, publish_public.py and layout_audit.js are unchanged since the audited build "
+    return False, (f"{', '.join(now)} are unchanged since the audited build "
                    f"(local {p['local']['at']}, {p['local'].get('note', '')}; live {p['live']['at']}, {p['live'].get('note', '')})")
 
 

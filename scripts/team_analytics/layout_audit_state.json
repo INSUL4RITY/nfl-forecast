@@ -1,18 +1,15 @@
 {
  "inputs": {
-  "template.html": "38eb5fb61c1ff6073319b80e0835165b688d0d53d4b8e48f22e260662c034438",
-  "build_html.py": "47c6699f7fc51653456b4669640937eda27ed968702491c287f334511140a70e",
+  "template.html": "17a471e9c74df74e841f16a6500439a53442727ff43e0b24a30b1a28652c20e1",
+  "build_html.py": "98f2681259562d251ab05747c7ab3b8e412b038f2c31723c98f7101c23475730",
+  "page_extras.py": "6735e0ff160ed1ce9bbca4de897d8199a7c7f22271149c5cf1f19c19c6f6cbd9",
   "publish_public.py": "cf948d0f5dccf2027e487528fb1a4989c5f65b36f4a1e2e2074a6078d9e1e7fc",
   "layout_audit.js": "be266bbe1bf54702ee1e30e0b0ab7bbd883b21f957bc85d7fc12428fb37d6d26"
  },
  "passed": {
   "local": {
-   "at": "2026-12-04 14:18 UTC",
-   "note": "week 13 travel wording (multiple-testing caveat), 5 widths, 0 issues"
-  },
-  "live": {
-   "at": "2026-12-04 14:30 UTC",
-   "note": "public page b700014, 5 widths, 0 issues"
+   "at": "2026-12-08 04:28 UTC",
+   "note": "week 13 heatmap, trajectory, What predicts, freshness banner; 5 widths, 0 issues"
   }
  }
 }

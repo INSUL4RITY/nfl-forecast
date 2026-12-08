@@ -20,6 +20,7 @@ import pandas as pd
 import game_weather  # noqa: E402
 import glossary  # noqa: E402
 import og_card  # noqa: E402
+import page_extras  # noqa: E402
 import qb_check  # noqa: E402
 import reliability  # noqa: E402
 
@@ -2749,6 +2750,9 @@ def main():
                                 if n_rep else f"Week {nxt_w} injury reports are not out yet: statuses come from each team's latest report and the latest weekly roster.")
     sc0 = qb_check.load(d)
     data["starter_check"] = (sc0 or {}).get("issues", [])
+    data["fresh"] = page_extras.freshness(meta)
+    data["traj"] = page_extras.trajectories(G, T, meta["league_epa_play"])
+    data["predicts"] = page_extras.predicts(meta, MM, STREAKS, CTX, travel_groups_clear(CTX["travel"]))
     page = TEMPLATE.replace("/*DATA*/", json.dumps(data, default=str).replace("</", "<\\/"))
     page = page.replace("{{WEEK}}", str(meta["through_week"] + 1)).replace("{{THRU}}", str(meta["through_week"]))
     page = page.replace("{{WEEKS_WORD}}", WK["word"]).replace("{{WEEKS_WORD_CAP}}", WK["word"].capitalize())
