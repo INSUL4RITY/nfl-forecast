@@ -565,6 +565,22 @@ market lines, QB availability, injury display, weather display). A changed artif
   [-0.53, +0.40]); QB-with-team record adds information (+5 pts per 1.0); a QB drop costs MORE under a strong
   play-caller (opposite of the hypothesis); returning regulars ~0. One build fix before the first recording (roster
   matching on GSIS ids so returning offensive linemen count). Recorded beside P1 by the same background recorder.
+- Bug fix (2026-12-08, archive evidence only; no model, release, pick or site change): since 2026-12-07 FreeTSA has at
+  times answered HTTP 200 with a REJECTION reply ("Error during serial number generation.", addInfoNotAvailable) that
+  holds no token. `archive.timestamp()` stored that reply as an `rfc3161_timestamp` entry (`verified: false`,
+  `tsa_time: null`), and every later cycle only re-verified it, so rel_20261207T121152Z, rel_20261207T230535Z,
+  rel_20261208T001811Z and rel_20261208T181731Z could never get a real token (verify-claims showed an OpenSSL error).
+  Fix: the reply's RFC 3161 status is read (`archive.tsa_reply_status`); only a granted reply with a token counts as a
+  token (`archive.is_token`) and is recorded as `rfc3161_timestamp`; a rejection is logged as an attempt
+  (`"type": "attempt", "what": "rfc3161_timestamp", "tsa_status": "rejection"`, reply kept for audit) and a new
+  timestamp is requested next cycle. The four old lines stay (append-only) but no longer block that request. A token
+  obtained later carries its own, later time (nothing back-dated). verify-claims checks the latest valid token, else
+  reports "no valid token yet (TSA rejected N request(s) ...)". Tests: `tests/test_archive_tsa.py` (fake TSA: FreeTSA's
+  real rejection bytes, then a token signed by a throwaway openssl test CA; no network). FreeTSA was still failing at
+  22:45 UTC on 2026-12-08 (HTTP 500), so these four files and rel_20261208T221831Z (HTTP 500 attempts) have no token
+  yet; the retry picks them up when it recovers. Their publication evidence is unchanged (GitHub push-run records and
+  matching Internet Archive copies). No public claim was wrong (the site shows a timestamp only when one verifies), so
+  no correction was recorded.
 ## 3. Tests and checks (2026-09-25)
 - Live head-to-head (2026-10-13, user request; display only): `picks.head_to_head` compares combined, stats-only and market
   on the same finished, publicly verifiable games by week (margin error, winner correct) plus the vs-line records of the
@@ -638,7 +654,8 @@ Note: depth-chart and roster snapshot *history* is not re-downloadable either; i
    kickoff and the next week's first kickoff (then that week's early games get no forecast; nothing is recreated later).
 2. GitHub CLI login must stay valid (token in Windows Credential Manager). If pushes fail, `logs/operate.log` shows it:
    run `gh auth login --web` again.
-3. External best-effort services: FreeTSA and the Internet Archive can fail or be slow; failures are logged and retried.
+3. External best-effort services: FreeTSA and the Internet Archive can fail or be slow; failures are logged and retried
+   (a FreeTSA rejection reply counts as a failure since 2026-12-08; see the bug fix in section 2).
    The Odds API: free plan (500 credits/month); if the key is revoked or credits run low, forecasts continue on nflverse
    lines automatically (see `operate: odds ...` lines in `logs/operate.log`).
 4. Depth-chart and roster snapshot history exists only on this PC (not backed up; large). Loss would affect only the audit of

@@ -7,7 +7,10 @@ For each release file releases/<season>/week_<wk>/<run_id>.json:
   releases/archive/<season>/<run_id>.evidence.jsonl  APPEND-ONLY evidence records:
      rfc3161_timestamp   FreeTSA signed timestamp over the file's sha256 (proves the exact bytes EXISTED at that
                          time; only the hash is sent). Token stored base64; verified with openssl at creation.
-     github_push_run     copy of the GitHub Actions run metadata (server clock) for the push that made the file
+                         Only a GRANTED reply carrying a token is recorded here; a TSA rejection is an attempt.
+                         (Before 2026-12-08 rejections were also recorded under this type; is_token() tells them
+                         apart, and they never stop a new request.)
+     github_push_run    copy of the GitHub Actions run metadata (server clock) for the push that made the file
                          public, preserved here because Actions records expire.
      web_archive         Internet Archive capture of the commit-pinned raw URL; the archived bytes are downloaded
                          and their sha256 compared with the manifest (proves PUBLIC availability at that time).
@@ -137,10 +140,86 @@ def verify_token(tsr: Path, tsq: Path) -> bool:
     return "Verification: OK" in (v.stdout + v.stderr)
 
 
+# RFC 3161 section 2.4.2: PKIStatus values and PKIFailureInfo bit names
+_PKI_STATUS = {0: "granted", 1: "grantedWithMods", 2: "rejection", 3: "waiting", 4: "revocationWarning",
+               5: "revocationNotification"}
+_PKI_FAILURE = {0: "badAlg", 2: "badRequest", 5: "badDataFormat", 14: "timeNotAvailable", 15: "unacceptedPolicy",
+                16: "unacceptedExtension", 17: "addInfoNotAvailable", 25: "systemFailure"}
+
+
+def _der(b: bytes, i: int) -> tuple[int, bytes, int]:
+    """One DER element starting at offset i: (tag, content, offset just after the element)."""
+    tag, n = b[i], b[i + 1]
+    i += 2
+    if n & 0x80:
+        k = n & 0x7F
+        n = int.from_bytes(b[i:i + k], "big")
+        i += k
+    if i + n > len(b):
+        raise ValueError("truncated DER element")
+    return tag, b[i:i + n], i + n
+
+
+def tsa_reply_status(reply: bytes) -> dict:
+    """Read a TSA reply (RFC 3161 TimeStampResp): status, status text, failure codes, whether it carries a token.
+
+    Only a granted reply that carries a token is a time-stamp. FreeTSA has answered HTTP 200 with a "rejection" reply
+    and no token since 2026-12-07, so the HTTP status alone says nothing. Anything unreadable is not a token."""
+    out = {"status": "unreadable", "text": "", "failure": [], "has_token": False, "granted": False}
+    try:
+        tag, body, _ = _der(reply, 0)
+        if tag != 0x30:
+            return out
+        tag, info, after_info = _der(body, 0)              # PKIStatusInfo
+        if tag != 0x30:
+            return out
+        tag, st, k = _der(info, 0)
+        if tag != 0x02:
+            return out
+        code = int.from_bytes(st, "big", signed=True)
+        out["status"] = _PKI_STATUS.get(code, f"status {code}")
+        while k < len(info):
+            tag, val, k = _der(info, k)
+            if tag == 0x30:                                # statusString: SEQUENCE OF UTF8String
+                texts, m = [], 0
+                while m < len(val):
+                    _, s, m = _der(val, m)
+                    texts.append(s.decode("utf-8", "replace"))
+                out["text"] = " ".join(texts)
+            elif tag == 0x03 and val:                      # failInfo: BIT STRING (first byte = unused bits)
+                bits = val[1:]
+                out["failure"] = [_PKI_FAILURE.get(n, f"bit {n}") for n in range(len(bits) * 8)
+                                  if bits[n // 8] & (0x80 >> (n % 8))]
+        out["has_token"] = after_info < len(body)
+        out["granted"] = code in (0, 1) and out["has_token"]
+    except (ValueError, IndexError):
+        out["granted"] = False
+    return out
+
+
+def is_token(rec: dict) -> bool:
+    """True for an rfc3161_timestamp record whose stored reply is a granted time-stamp token (not a TSA rejection)."""
+    if rec.get("type") != "rfc3161_timestamp" or not rec.get("token_base64"):
+        return False
+    try:
+        return tsa_reply_status(base64.b64decode(rec["token_base64"]))["granted"]
+    except ValueError:                                     # not base64
+        return False
+
+
+def describe_rejection(st: dict) -> str:
+    fail = f" [{', '.join(st['failure'])}]" if st.get("failure") else ""
+    return f"{st.get('status')}: {st.get('text') or 'no status text'}{fail}"
+
+
 def timestamp(rel_path: Path) -> dict | None:
     """Obtain and verify an RFC 3161 timestamp over the file's sha256 (once per file).
 
-    If an earlier token exists but was not verified, it is re-verified and a verification record is appended
+    Only a granted reply carrying a token is recorded as rfc3161_timestamp. A rejection is logged as an attempt and a
+    new timestamp is requested on a later cycle; rejections recorded as rfc3161_timestamp before 2026-12-08 stay in the
+    log (append-only) but are not tokens (is_token), so they never block that request. A token obtained after a
+    rejection carries its own, later time: nothing is back-dated.
+    If an earlier real token exists but was not verified, it is re-verified and a verification record is appended
     (no new timestamp is requested, so the earliest token keeps its time)."""
     man, ev = _paths(rel_path)
     evid = _evidence(ev)
@@ -154,7 +233,7 @@ def timestamp(rel_path: Path) -> dict | None:
     work.mkdir(exist_ok=True)
     tsq, tsr = work / "q.tsq", work / "r.tsr"
     try:
-        prior = [e for e in evid if e["type"] == "rfc3161_timestamp" and e.get("token_base64")]
+        prior = [e for e in evid if is_token(e)]
         if prior:
             tsr.write_bytes(base64.b64decode(prior[0]["token_base64"]))
             tsq.write_bytes(base64.b64decode(prior[0]["query_base64"]))
@@ -168,10 +247,19 @@ def timestamp(rel_path: Path) -> dict | None:
             raise RuntimeError(q.stderr[-300:])
         r = requests.post(TSA_URL, data=tsq.read_bytes(), headers={**UA, "Content-Type": "application/timestamp-query"}, timeout=60)
         r.raise_for_status()
+        st = tsa_reply_status(r.content)
+        if not st["granted"]:
+            att = {"type": "attempt", "what": "rfc3161_timestamp", "tsa": TSA_URL, "http_status": r.status_code,
+                   "tsa_status": st["status"], "tsa_status_text": st["text"], "tsa_failure": st["failure"],
+                   "error": f"TSA did not grant a time-stamp ({describe_rejection(st)}); requested again next cycle"}
+            if len(r.content) <= 4096:
+                att["reply_base64"] = base64.b64encode(r.content).decode()
+            _append(ev, att)
+            return None
         tsr.write_bytes(r.content)
         text = _ossl("ts", "-reply", "-in", _rel(tsr), "-text").stdout
         gen = re.search(r"Time stamp: (.+)", text)
-        rec = {"type": "rfc3161_timestamp", "tsa": TSA_URL, "sha256": _sha256(rel_path),
+        rec = {"type": "rfc3161_timestamp", "tsa": TSA_URL, "sha256": _sha256(rel_path), "tsa_status": st["status"],
                "tsa_time": gen.group(1).strip() if gen else None, "verified": verify_token(tsr, tsq),
                "token_base64": base64.b64encode(r.content).decode(), "query_base64": base64.b64encode(tsq.read_bytes()).decode(),
                "proves": "the exact file bytes existed no later than tsa_time (not publication)"}
