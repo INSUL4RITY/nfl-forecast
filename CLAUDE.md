@@ -85,6 +85,11 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
   calibration (locked model picks)" (`predict/calibration_live.py`, export only: favoured team's locked win probability,
   tie share removed, publicly verifiable picks only, 6 buckets with Wilson ranges, Brier/log loss by season, season filter);
   every gap-band record shows games and "small sample" under 30. Calibration is a probability check, not a winner record.
+- **Analytics additions (user, 2026-12-08):** display-only exception: Performance dashboards (miss distribution, rolling
+  20-game average miss, accuracy by game type, totals accuracy; `performance.json` `game_errors`), Team ratings power
+  rankings with movement and rating history (`ratings.json` `history`, `last5`), game-page "Matchup advantages"
+  (`components/MatchupBars.tsx`, descriptive), team pages `/team/<abbr>/` (`team_profiles.json`). All built at export
+  time (`predict/analytics_display.py`); never in the release JSON; totals shown for accuracy only (no totals record).
 - **Private trial P1 (user, 2026-12-02):** research only, never on the site, never sets a pick. Frozen artifacts and
   timestamped recordings live in git-ignored `private_trial/`; `scripts/operate.ps1` starts
   `reports/research/private_trial/record_p1.py` detached after each cycle (user-approved; records every 3 h or near a

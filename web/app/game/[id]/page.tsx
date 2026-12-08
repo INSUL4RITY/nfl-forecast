@@ -15,6 +15,7 @@ import StateLabel from "@/components/StateLabel";
 import { gradeText, pickDetail, pickExplain, PredictionSummary, RETRO_NOTE, TrialPanel } from "@/components/Pick";
 import { AbsencePanel } from "@/components/Absences";
 import QbPanel from "@/components/QbPanel";
+import MatchupBars from "@/components/MatchupBars";
 import { allGames, findGame, getTeams } from "@/lib/data";
 import { f1, f2, f3, marginText, onDark, pct, teamPairColors, pctP, problemText, qbStatusText, rosterText, spreadText, stadiumName, VERIFY_LABEL, weekName } from "@/lib/format";
 import type { Forecast, LineupSide } from "@/lib/types";
@@ -347,6 +348,8 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
             awayColor={pair.away} homeName={teams[H]?.nick} awayName={teams[A]?.nick} />}
 
           {g.qb_panel && <QbPanel p={g.qb_panel} />}
+
+          {g.matchup_detail && <MatchupBars d={g.matchup_detail} home={H} away={A} homeColor={pair.home} awayColor={pair.away} />}
 
           {g.matchup_detail && <MatchupDetail d={g.matchup_detail} home={H} away={A} homeColor={pair.home} awayColor={pair.away}
             homeName={teams[H]?.name} awayName={teams[A]?.name} />}

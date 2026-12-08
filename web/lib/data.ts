@@ -19,6 +19,8 @@ export const getWeek = (season: number, week: number) =>
   read<WeekDoc>(`weeks/${season}-${String(week).padStart(2, "0")}.json`);
 export const getPerformance = () => read<any>("performance.json");
 export const getRatings = () => read<any>("ratings.json");
+/** Team identity profiles (display only; predict/analytics_display.py). Null before the first export that has them. */
+export const getTeamProfiles = () => (exists("team_profiles.json") ? read<any>("team_profiles.json") : null);
 export const getRetro = (season: number) => (exists(`retro_${season}.json`) ? read<any>(`retro_${season}.json`) : null);
 
 export function allGames(): WeekGame[] {

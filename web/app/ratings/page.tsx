@@ -2,6 +2,7 @@ import LocalTime from "@/components/LocalTime";
 import RatingsTable from "@/components/RatingsTable";
 import LuckTable, { type LuckRow } from "@/components/LuckTable";
 import TeamScatter, { type ScatterPoint } from "@/components/TeamScatter";
+import PowerRankings from "@/components/PowerRankings";
 import { getRatings, getTeams } from "@/lib/data";
 import { onDark } from "@/lib/format";
 import type { Team } from "@/lib/types";
@@ -39,6 +40,7 @@ export default function RatingsPage() {
           (EPA) per play, re-fitted using only games completed before this moment. Early in the season these lean heavily on last season
           (down-weighted) and are shrunk toward league average. Net = offence + defence.</p>
       </div></div>
+      {r.history?.length > 0 && <PowerRankings history={r.history} last5={r.last5 ?? {}} teams={teams} />}
       {r.luck?.length > 0 && (
         <div className="panel">
           <h2 style={{ marginTop: 0 }}>How good is each team really?</h2>
