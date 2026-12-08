@@ -2752,7 +2752,8 @@ def main():
     data["starter_check"] = (sc0 or {}).get("issues", [])
     data["fresh"] = page_extras.freshness(meta)
     data["traj"] = page_extras.trajectories(G, T, meta["league_epa_play"])
-    data["predicts"] = page_extras.predicts(meta, MM, STREAKS, CTX, travel_groups_clear(CTX["travel"]))
+    data["predicts"] = page_extras.predicts(meta, MM, STREAKS, CTX, travel_groups_clear(CTX["travel"]),
+                                            {"games": ETG["games"], "groups": {m: edge_group(m) for m in ETG["measures"]}} if ETG else None)
     page = TEMPLATE.replace("/*DATA*/", json.dumps(data, default=str).replace("</", "<\\/"))
     page = page.replace("{{WEEK}}", str(meta["through_week"] + 1)).replace("{{THRU}}", str(meta["through_week"]))
     page = page.replace("{{WEEKS_WORD}}", WK["word"]).replace("{{WEEKS_WORD_CAP}}", WK["word"].capitalize())

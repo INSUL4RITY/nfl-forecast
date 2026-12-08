@@ -63,8 +63,13 @@ def _mean_w(MM: dict, key: str, side: str) -> float | None:
     return round(float(np.mean(vals)), 3) if vals else None
 
 
-def predicts(meta: dict, MM: dict, streaks: dict | None, ctx: dict, travel_test: tuple[int, list] = (0, [])) -> dict:
-    """Figures for 'What predicts': each from an existing backtest or fit, with its sample."""
+def predicts(meta: dict, MM: dict, streaks: dict | None, ctx: dict, travel_test: tuple[int, list] = (0, []),
+             edge_targets: dict | None = None) -> dict:
+    """Figures for 'What predicts': each from an existing backtest or fit, with its sample.
+
+    edge_targets: {"games": n, "groups": {measure: "margin" | "points" | "total" | "unit"}} from edge_targets.json
+    (what each headline edge predicted beyond the overall efficiency gap), or None.
+    """
     cal = meta.get("calibration") or {}
     fac = cal.get("factors") or {}
     by_m = (cal.get("edges") or {}).get("notable_by_measure") or {}
@@ -93,4 +98,5 @@ def predicts(meta: dict, MM: dict, streaks: dict | None, ctx: dict, travel_test:
             "luck_persistence_ci", "close_record_persistence_corr", "close_record_persistence_ci")},
         "travel": {"groups": travel_test[0], "clear": len(travel_test[1])},
         "fatigue": {"coef": fat.get("coef"), "se": fat.get("se"), "n": fat.get("n")},
+        "edge_targets": edge_targets,
     }

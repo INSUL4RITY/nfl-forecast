@@ -62,3 +62,6 @@ def test_predicts_reads_existing_backtests_only():
     assert P["carry"]["off_slope"] == 0.41 and P["streaks"] is None
     assert P["travel"] == {"groups": 12, "clear": 0}
     assert [r["k"] for r in P["rows"]] == [k for k, _ in px.MEASURES]
+    assert P["edge_targets"] is None
+    et = {"games": 959, "groups": {"epa_db": "unit", "epa_rush": "margin"}}
+    assert px.predicts(meta, MM, None, {}, (0, []), et)["edge_targets"] == et
