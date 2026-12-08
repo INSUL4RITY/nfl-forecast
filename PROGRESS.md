@@ -553,6 +553,10 @@ market lines, QB availability, injury display, weather display). A changed artif
   system fits together" diagram; Performance "Big and small favourites" (this season + 2019-25 backtest). Finding: the
   model line's margins are 0.76 x the market's (ridge shrinkage) and it sits on the underdog's side 75% of the time
   (90% at 10+ favourites); stretch factor 1.152 pre-specified for the post-season check (research_2027 C11). No P4 line.
+- Private trial time evidence (user 2026-12-08): FreeTSA has failed since 2026-12-07 12:16 UTC, so the week 14
+  recordings had no trusted timestamp. record_p1.py now posts only a recording's SHA-256 to the public repo's "Hash
+  stamp" workflow (`.github/workflows/hash_stamp.yml`) when RFC 3161 fails, and sweeps recent unstamped recordings
+  every cycle; the run's GitHub creation time is the evidence (kept locally as <recording>.gh.json).
 - Private trial P3 (user 2026-12-08, chosen over unfreezing the official line): v2.2 refit with every team-form
   measure adjusted for the opponents faced (one step) and offence-vs-defence mismatch terms. Pre-registered before
   building (`p3_preregistration_2026-12-08.md`; FreeTSA was down, so its time is GitHub run 47986916824, 04:29 UTC).

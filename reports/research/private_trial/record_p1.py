@@ -1,7 +1,9 @@
 """Private trial P1: record the four frozen lines for every upcoming game, as pre-registered
 (p1_preregistration_2026-12-02.md, "Live recording"). Read-only for the project: it builds the release inputs exactly as
 a release would at this moment (predict/release.build_candidate, which writes nothing) and writes only to
-private_trial/ (git-ignored, never published). Each recording file gets an RFC 3161 timestamp (FreeTSA).
+private_trial/ (git-ignored, never published). Each recording file gets an RFC 3161 timestamp (FreeTSA); when that
+fails or is rejected, only the file's SHA-256 is posted to the public repo's "Hash stamp" workflow run (GitHub records
+the time) and the run's details are kept as <recording>.gh.json (user approval 2026-12-08).
 
 Usage (project root):  .venv\\Scripts\\python.exe reports\\research\\private_trial\\record_p1.py [--force]
 Without --force it records only when the last recording is 3+ hours old or a lock (kickoff - 24 h) is within 3 hours.
@@ -14,7 +16,10 @@ import base64
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 import sys
+import time
 import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -69,6 +74,69 @@ def stamp_file(path: Path) -> dict:
     tsq.unlink(missing_ok=True)
     tsr.unlink(missing_ok=True)
     return rec
+
+
+GH_REPO, GH_WORKFLOW = "INSUL4RITY/nfl-forecast", "hash_stamp.yml"
+
+
+def gh_stamp(path: Path, runner=subprocess.run, wait=time.sleep) -> dict:
+    """Fallback time evidence when FreeTSA fails (user approval 2026-12-08): post only the file's SHA-256 and name (never
+    its contents) to the public repo's "Hash stamp" workflow_dispatch run (.github/workflows/hash_stamp.yml). GitHub's
+    record of the run's creation time proves the exact bytes existed no later than then. The run's metadata is returned
+    to be kept locally, because Actions records can expire."""
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    gh = shutil.which("gh") or r"C:\Program Files\GitHub CLI\gh.exe"
+    r = runner([gh, "workflow", "run", GH_WORKFLOW, "--repo", GH_REPO, "-f", f"sha256={sha}", "-f", f"label={path.name}"],
+               capture_output=True, text=True, timeout=60)
+    if r.returncode != 0:
+        raise RuntimeError(f"dispatch failed: {(r.stderr or '')[-300:]}")
+    for _ in range(12):
+        wait(5)
+        q = runner([gh, "run", "list", "--repo", GH_REPO, "--workflow", GH_WORKFLOW, "--limit", "20",
+                    "--json", "databaseId,createdAt,displayTitle,url"], capture_output=True, text=True, timeout=60)
+        if q.returncode != 0:
+            continue
+        for run in json.loads(q.stdout or "[]"):
+            if sha in (run.get("displayTitle") or ""):
+                return {"type": "github_hash_stamp", "file": path.name, "sha256": sha, "run_id": run["databaseId"],
+                        "run_url": run["url"], "github_run_created_at": run["createdAt"], "display_title": run["displayTitle"],
+                        "proves": "the exact file bytes existed no later than github_run_created_at (only the hash was sent)"}
+    raise RuntimeError("dispatched, but the run was not listed within 60 s (the sweep will look again)")
+
+
+def has_time_evidence(rec: Path) -> bool:
+    """A recording counts as time-evidenced by a verified RFC 3161 token or a GitHub hash stamp of its exact bytes."""
+    tsa, ghf = rec.with_name(rec.name + ".tsa.json"), rec.with_name(rec.name + ".gh.json")
+    sha = hashlib.sha256(rec.read_bytes()).hexdigest()
+    for f in (tsa, ghf):
+        if f.exists():
+            try:
+                e = json.loads(f.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            if e.get("sha256") == sha and (e.get("verified") or e.get("type") == "github_hash_stamp"):
+                return True
+    return False
+
+
+def sweep_unstamped(days: int = 7, stamp=gh_stamp) -> int:
+    """Hash-stamp recent recordings that have no time evidence yet (FreeTSA down, or an earlier stamp failed)."""
+    n, cutoff = 0, datetime.now(timezone.utc) - timedelta(days=days)
+    for rec in sorted(REC.glob("p1_*Z.json")):
+        try:
+            made = datetime.strptime(rec.stem.split("_", 1)[1], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if made < cutoff or has_time_evidence(rec):
+            continue
+        try:
+            ev = stamp(rec)
+            rec.with_name(rec.name + ".gh.json").write_text(json.dumps(ev), encoding="utf-8")
+            log(f"hash stamp {rec.name}: GitHub run {ev['run_id']} created {ev['github_run_created_at']}")
+            n += 1
+        except Exception as ex:  # noqa: BLE001 - never breaks the cycle; retried on the next sweep
+            log(f"hash stamp {rec.name} FAILED: {type(ex).__name__}: {ex}")
+    return n
 
 
 def p2_predict(f, fq, entries, Q, ctx, cut: int, season: int):
@@ -295,7 +363,12 @@ def main(force: bool) -> None:
 
 if __name__ == "__main__":
     try:
-        main("--force" in sys.argv)
+        if "--stamp-only" not in sys.argv:
+            main("--force" in sys.argv)
     except Exception as e:  # noqa: BLE001 - must never break the scheduled cycle
         log(f"FAILED: {type(e).__name__}: {e}\n{traceback.format_exc()}")
+    try:                    # fallback time evidence for any recent recording without a verified timestamp
+        sweep_unstamped()
+    except Exception as e:  # noqa: BLE001
+        log(f"hash stamp sweep FAILED: {type(e).__name__}: {e}")
     sys.exit(0)

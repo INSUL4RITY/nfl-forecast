@@ -99,7 +99,10 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
   `reports/research/private_trial/record_p1.py` detached after each cycle (user-approved; records every 3 h or near a
   lock; must never block a cycle). Never refit or retune it this season; judge it on weeks 13-18 + playoffs. P2 (2026-12-02)
   and P3 (2026-12-08: schedule-adjusted form + mismatch terms; the user chose this over unfreezing the official line)
-  are recorded by the same script under the same rules; P3 is judged on weeks 14-18 + playoffs.
+  are recorded by the same script under the same rules; P3 is judged on weeks 14-18 + playoffs. Time evidence for a
+  recording: a verified RFC 3161 token, or (FreeTSA down since 2026-12-07; user approval 2026-12-08) a GitHub "Hash
+  stamp" run (`.github/workflows/hash_stamp.yml`) that receives only the file's SHA-256; a recording without either
+  before the lock cannot be the judged one.
 - **Weekly publication (user decisions 2026-10-05, changed 2026-10-06 and 2026-10-13):** a week is first published at
   Tuesday 18:00 UK before its first game (`predict/schedule.py`), and waits up to 24 h if the previous week's finished
   games are not yet in the team data; from week 7 the model pick locks 24 h before each kickoff (see above). Operational only; do not move it without the user.

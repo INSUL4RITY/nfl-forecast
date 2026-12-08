@@ -1,0 +1,32 @@
+# Time evidence for private research files when the RFC 3161 service (FreeTSA) is unavailable.
+# Only a file's SHA-256 fingerprint and name are sent, never the file itself; GitHub's record of when this run was
+# created proves the exact file existed no later than then. Nothing is checked out, built or deployed.
+# Dispatched by reports/research/private_trial/record_p1.py (user approval 2026-12-08).
+name: Hash stamp
+run-name: "Hash stamp ${{ inputs.label }} sha256:${{ inputs.sha256 }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: "SHA-256 of the file (64 lowercase hex characters)"
+        required: true
+      label:
+        description: "File name"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record the fingerprint
+        env:
+          SHA: ${{ inputs.sha256 }}
+          LABEL: ${{ inputs.label }}
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{64}$ ]] || { echo "not a SHA-256 fingerprint"; exit 1; }
+          echo "file: $LABEL"
+          echo "sha256: $SHA"
