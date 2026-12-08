@@ -147,6 +147,39 @@ def p2_predict(f, fq, entries, Q, ctx, cut: int, season: int):
     return m2.predict(f2), w, notes
 
 
+def p3_predict(f, cut: int, season: int):
+    """P3 (p3_preregistration_2026-12-08.md): schedule-adjusted v2.2 form and mismatch terms on the same release rows.
+    Returns {line: predictions} for P3-SOS, P3-MM and P3 (release scenario weights, no lineup rule)."""
+    import joblib
+    import polars as pl
+
+    import p3_inputs as P3I
+    from nflcast.config import PROCESSED_DIR
+    from nflcast.features import v2 as V2
+    man3 = json.loads((PT / "artifacts_p3" / "manifest.json").read_text(encoding="utf-8"))
+    mods = {}
+    for name, rec in man3["models"].items():
+        fm = PT / "artifacts_p3" / rec["file"]
+        if hashlib.sha256(fm.read_bytes()).hexdigest() != rec["sha256"]:
+            raise RuntimeError(f"{name} artifact changed (sha256 mismatch): frozen trial, not recording")
+        mods[name] = joblib.load(fm)
+    B = P3I.SOSBuilder(pl.read_parquet(PROCESSED_DIR / "team_games_v2.parquet"), V2.METRICS_V22)
+    cache: dict = {}
+    cols: dict = {}
+    for h, a in zip(f["home_id"], f["away_id"]):
+        for side, team in (("home", h), ("away", a)):
+            if team not in cache:
+                cache[team] = B.team_features(team, cut, season)
+            for k, v in cache[team].items():
+                if k.startswith(("off_", "def_", "adj_")):
+                    cols.setdefault(f"{side}_{k}", []).append(float(v))
+    fs = f.with_columns([pl.Series(k, v, dtype=pl.Float64) for k, v in cols.items()])
+    mu = [c for c in fs.columns if c.startswith("home_adj_mu_")]
+    f_mu = f.with_columns([fs[c] for c in mu])                 # raw form + the same league means (rows align)
+    frames = {"P3-SOS": fs, "P3-MM": P3I.add_mismatch(f_mu), "P3": P3I.add_mismatch(fs)}
+    return {n: mods[n].predict(frames[n]) for n in ("P3-SOS", "P3-MM", "P3")}, man3
+
+
 def main(force: bool) -> None:
     import joblib
     import numpy as np
@@ -210,6 +243,12 @@ def main(force: bool) -> None:
         [(pl.col(f"{s}_qb_rating") * pl.col(f"{s}_qb_log_db")).alias(f"{s}_qb_exp") for s in ("home", "away")])
     frames = {"R": f, "P1-QB": fq, "P1-WX": PI.add_weather(f), "P1": PI.add_weather(fq)}
     preds = {n: models[n].predict(frames[n]) for n in LINES}
+    p3 = None
+    if (PT / "artifacts_p3" / "manifest.json").exists():
+        try:
+            p3 = p3_predict(f, cut, season)
+        except Exception as ex:  # noqa: BLE001 - P3 failing never stops the other recordings
+            log(f"P3 skipped: {type(ex).__name__}: {ex}")
     p2 = None
     if (PT / "artifacts_p2" / "manifest.json").exists():
         try:
@@ -231,6 +270,9 @@ def main(force: bool) -> None:
                "expected_qbs": [{"p": float(s["p"]), "home": s.get("home_qb"), "away": s.get("away_qb")} for s in e.get("scenario_forecasts") or []]}
         for n in LINES:
             row[n] = {"margin": float((w * preds[n]["margin"][idx]).sum()), "total": float((w * preds[n]["total"][idx]).sum())}
+        if p3 is not None:
+            for n3, pr3 in p3[0].items():
+                row[n3] = {"margin": float((w * pr3["margin"][idx]).sum()), "total": float((w * pr3["total"][idx]).sum())}
         if p2 is not None:
             pr2, w2all, notes = p2
             w2 = w2all[idx] / w2all[idx].sum()
@@ -240,7 +282,8 @@ def main(force: bool) -> None:
     REC.mkdir(parents=True, exist_ok=True)
     out = REC / f"p1_{now.strftime('%Y%m%dT%H%M%SZ')}.json"
     man2 = json.loads((PT / "artifacts_p2" / "manifest.json").read_text(encoding="utf-8")) if p2 is not None else None
-    out.write_text(json.dumps({"recorded_at_utc": now.isoformat(), "manifest": man, "manifest_p2": man2, "games": games}, indent=1),
+    out.write_text(json.dumps({"recorded_at_utc": now.isoformat(), "manifest": man, "manifest_p2": man2,
+                               "manifest_p3": p3[1] if p3 is not None else None, "games": games}, indent=1),
                    encoding="utf-8")
     try:
         ts = stamp_file(out)
