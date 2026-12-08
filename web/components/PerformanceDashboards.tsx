@@ -28,6 +28,58 @@ const tmae = (rs: ErrRow[], k: TotKey) => (rs.length ? rs.reduce((s, r) => s + M
 const tbias = (rs: ErrRow[], k: TotKey) => (rs.length ? rs.reduce((s, r) => s + (r[k] - r.total), 0) / rs.length : null);
 const small = (n: number) => (n > 0 && n < SMALL ? <> <span className="tag">small sample</span></> : null);
 
+/** By size of the market favourite (display only; user 2026-12-08; analytics_display.favourite_size). Margins are oriented
+ *  to the market favourite. */
+interface FavStats { n: number; fav_margin?: number; market?: number; model?: number; mae_model?: number; mae_market?: number; model_on_underdog?: number }
+interface FavTable { bands: ({ band: string } & FavStats)[]; all: FavStats; model_per_market_point: number | null }
+export interface FavouriteSizeData { season: FavTable | null; history: (FavTable & { actual_per_model_point?: number }) | null }
+const FAV_LABEL: Record<string, string> = { lt3: "Under 3", "3-7": "3–6.5", "7-10": "7–9.5", "10+": "10 or more" };
+const f1 = (x: number | null | undefined) => (x == null || !Number.isFinite(x) ? "—" : `${x < -0.05 ? "−" : ""}${Math.abs(x).toFixed(1)}`);
+
+function FavTableView({ t, caption }: { t: FavTable; caption: string }) {
+  const row = (label: string, s: FavStats, strong = false) => (
+    <tr key={label} style={strong ? { fontWeight: 700 } : undefined}><td>{label}</td><td className="r">{s.n}{small(s.n)}</td>
+      <td className="r">{f1(s.fav_margin)}</td><td className="r">{f1(s.market)}</td><td className="r">{f1(s.model)}</td>
+      <td className="r">{s.n ? `${Math.round((s.model_on_underdog ?? 0) * 100)}%` : "—"}</td>
+      <td className="r">{f2(s.mae_model)}</td><td className="r">{f2(s.mae_market)}</td></tr>);
+  return (
+    <div className="table-wrap" tabIndex={0} style={{ marginTop: 8 }}><table>
+      <caption className="small ink2">{caption}</caption>
+      <thead><tr><th>Favourite by</th><th className="r">Games</th><th className="r">Won by</th><th className="r">Market line</th>
+        <th className="r">Model line</th><th className="r">Model on underdog side</th><th className="r">Model miss</th>
+        <th className="r">Market miss</th></tr></thead>
+      <tbody>{t.bands.map((b) => row(FAV_LABEL[b.band] ?? b.band, b))}{row("All games", t.all, true)}</tbody>
+    </table></div>
+  );
+}
+
+function FavouriteSize({ d }: { d: FavouriteSizeData }) {
+  const h = d.history, s = d.season;
+  if (!s && !h) return null;
+  const pct = (x: number | undefined) => (x == null ? "—" : `${Math.round(x * 100)}%`);
+  const big = h?.bands.find((b) => b.band === "10+");
+  return (
+    <div className="panel" id="favourite-size">
+      <h2>Big and small favourites</h2>
+      <p className="small ink2" style={{ marginTop: 0 }}>By size of the market favourite: how much the favourite actually won by, against what the
+        market line and the model line expected. Every margin is from the favourite&apos;s side, so &quot;Model line 9.6&quot; means the model line
+        expected the favourite to win by 9.6 points on average. &quot;Model on underdog side&quot;: how often the model line expected less of the
+        favourite than the market line did. &quot;Miss&quot;: average miss on the final margin. Level market lines are left out.</p>
+      {s && s.all.n > 0 && <FavTableView t={s} caption={`This season (${s.all.n} games, final pre-game forecasts)`} />}
+      {h && <FavTableView t={h} caption={`2019–25 backtest (${h.all.n} games; retrospective: actual starting QB, lines about closing)`} />}
+      {h && h.model_per_market_point != null && (
+        <p className="small ink2" style={{ marginBottom: 0 }}><b>What this shows.</b> The model line&apos;s margins run about
+          {" "}{Math.round(h.model_per_market_point * 100)}% of the size of the market line&apos;s (2019–25{s?.model_per_market_point != null
+            ? `; ${Math.round(s.model_per_market_point * 100)}% this season` : ""}), while actual margins follow the market line. Ridge
+          regression, the method behind the model line, pulls every estimate towards zero, so the model line nearly always expects
+          less of a favourite than the market does: in 2019–25 it sat on the underdog&apos;s side of the market line in {pct(h.all.model_on_underdog)} of
+          games{big ? `, and ${pct(big.model_on_underdog)} when the favourite was 10 points or more` : ""}. A difference from the market line on a
+          favourite is therefore partly this pull, not new information. Rescaling the model line&apos;s margin is on the list for the 2027
+          model; the 2026 model stays frozen.</p>)}
+    </div>
+  );
+}
+
 const BUCKETS: [number, number, string][] = [[0, 3, "0–3"], [3, 7, "3–7"], [7, 10, "7–10"], [10, 14, "10–14"], [14, 21, "14–21"], [21, 1e9, "21+"]];
 
 function ErrorBars({ rows }: { rows: ErrRow[] }) {
@@ -90,7 +142,7 @@ function TotalsScatter({ rows }: { rows: ErrRow[] }) {
   );
 }
 
-export default function PerformanceDashboards({ rows }: { rows: ErrRow[] | null | undefined }) {
+export default function PerformanceDashboards({ rows, fav }: { rows: ErrRow[] | null | undefined; fav?: FavouriteSizeData | null }) {
   const [win] = useState(20);
   if (!rows || rows.length < 10) return null;
   const n = rows.length;
@@ -150,6 +202,8 @@ export default function PerformanceDashboards({ rows }: { rows: ErrRow[] | null 
               <td className="r">{f2(mae(rs, "madj"))}</td><td className="r">{f2(c)}</td><td className="r">{a != null && c != null ? sg(a - c) : "—"}</td></tr>);
           })}</tbody></table></div>
       </div>
+
+      {fav && <FavouriteSize d={fav} />}
 
       <div className="panel" id="totals">
         <h2>Total points accuracy</h2>

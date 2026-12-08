@@ -317,6 +317,8 @@ export interface SeasonRecord {
   stats_only?: { weeks: number[]; spread: WLP; big_gap: WLP; biggest_gap?: WLP; total: WLP; market_adjusted?: WLP; injury_adjusted?: WLP; v2_trial?: WLP;
     /** Gap bands (3-4 and 4+ from 2026-11-20; under 1, 1-2 and 2-3 from 2026-11-24), each split by the locked line's size. */
     bands?: Partial<Record<GapBand, Record<LineSize, WLP>>>; band_history?: BandHistory | null };
+  /** Per-week official record and model line record (display only; homepage split table; user 2026-12-08). */
+  by_week?: { week: number; official: WLP; model_line: WLP }[];
 }
 
 export interface WLP { win: number; loss: number; push: number }

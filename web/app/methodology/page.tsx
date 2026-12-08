@@ -1,3 +1,5 @@
+import ArchitectureDiagram from "@/components/ArchitectureDiagram";
+
 export default function Methodology() {
   return (
     <>
@@ -26,6 +28,8 @@ export default function Methodology() {
         <p className="small muted" style={{ margin: 0 }}>Layout change 24 November 2026: trial lines moved off the week cards so each
           card shows one official line. No forecast, pick or grade changed.</p>
       </div>
+
+      <ArchitectureDiagram />
 
       <div className="panel">
         <h2>What is forecast</h2>
@@ -202,6 +206,11 @@ export default function Methodology() {
           each team&apos;s rating before every week. <b>Game pages:</b> matchup advantages as percentile bars with the biggest mismatches
           and recent form (descriptive, not model inputs). <b>Team pages:</b> each team&apos;s strengths and weaknesses as 32-team
           percentiles with an identity label, its rating across the season and recent games.</p>
+        <p className="small"><b>Display additions, 8 December 2026 (later)</b> (display only; no model, pick, grading or release
+          change). <b>Home page:</b> a table splitting the model line record and the official record as published into weeks 3–6 and
+          the weeks since, showing where the two differ. <b>Method:</b> a diagram of how the system fits together. <b>Performance:</b>
+          &quot;Big and small favourites&quot;, comparing what the market line and the model line expected with what favourites actually
+          won by, this season and in the 2019–25 backtest.</p>
         <p className="small"><b>Display additions, 3 December 2026</b> (display only; no model, pick, grading or release change).
           <b> Calibration:</b> the Performance page compares the win probability published with each locked model pick (for the
           team it favoured, tie share removed) with how often that team won, in six buckets with 95% Wilson ranges, plus the Brier

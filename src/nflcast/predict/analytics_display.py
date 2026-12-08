@@ -50,6 +50,39 @@ def game_errors(items: list[dict]) -> list[dict]:
     return sorted(rows, key=lambda r: r["kickoff"])
 
 
+# ------------------------------------------------------------------ performance: size of the market favourite
+FAV_BANDS = (("lt3", 0.0, 3.0), ("3-7", 3.0, 7.0), ("7-10", 7.0, 10.0), ("10+", 10.0, float("inf")))
+
+
+def favourite_size(rows: list[dict]) -> dict:
+    """Display only (user 2026-12-08): by size of the market favourite, how much the favourite actually won by against
+    what the market line and the model line expected (all oriented to the market favourite), each line's average miss on
+    the margin, and how often the model line sat on the underdog's side of the market line. `rows` need `market` (home
+    margin implied by the market line), `model` (model line margin) and `margin` (actual). Level market lines are left out.
+    Also used by reports/research/favourite_size_history.py on the 2019-2025 walk-forward predictions."""
+    rs = [r for r in rows if r.get("market") not in (None, 0) and r.get("model") is not None and r.get("margin") is not None]
+
+    def summ(g: list[dict]) -> dict:
+        n = len(g)
+        if not n:
+            return {"n": 0}
+        s = [1.0 if r["market"] > 0 else -1.0 for r in g]
+        mean = lambda xs: float(np.mean(xs))
+        return {"n": n,
+                "fav_margin": mean([si * r["margin"] for si, r in zip(s, g)]),
+                "market": mean([si * r["market"] for si, r in zip(s, g)]),
+                "model": mean([si * r["model"] for si, r in zip(s, g)]),
+                "mae_model": mean([abs(r["model"] - r["margin"]) for r in g]),
+                "mae_market": mean([abs(r["market"] - r["margin"]) for r in g]),
+                "model_on_underdog": sum(1 for si, r in zip(s, g) if si * (r["model"] - r["market"]) < 0) / n}
+
+    bands = [{"band": b, **summ([r for r in rs if lo <= abs(r["market"]) < hi])} for b, lo, hi in FAV_BANDS]
+    slope = None
+    if len(rs) >= 10 and np.var([r["market"] for r in rs]) > 0:
+        slope = float(np.polyfit([r["market"] for r in rs], [r["model"] for r in rs], 1)[0])
+    return {"bands": bands, "all": summ(rs), "model_per_market_point": slope}
+
+
 # ------------------------------------------------------------------ ratings history
 def ratings_history(tg: pl.DataFrame, games: pl.DataFrame, season: int, now: datetime) -> list[dict]:
     """As of each week's first kickoff (weeks that have started or are next), the ratings table's net / offence /
