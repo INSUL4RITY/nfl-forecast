@@ -33,6 +33,47 @@ def _check(results: list, name: str, ok: bool, detail: str = "") -> None:
     results.append({"check": name, "ok": bool(ok), "detail": detail})
 
 
+def rfc3161_check(p, recs: list[dict], certs, work) -> tuple[str, bool, str]:
+    """(check name, ok, detail) for one release's RFC 3161 evidence.
+
+    The latest valid token (a granted reply, archive.is_token) is verified against THIS file's bytes. A TSA rejection
+    is not a token: with no valid token the check fails with a plain reason, never an OpenSSL error about a reply
+    that holds no token."""
+    tokens = [x for x in recs if A.is_token(x)]
+    if tokens:
+        tok = tokens[-1]
+        (work / "v.tsr").write_bytes(base64.b64decode(tok["token_base64"]))
+        (work / "v.tsq").write_bytes(base64.b64decode(tok["query_base64"]))
+        # openssl recomputes the sha256 imprint from the file itself
+        v = A._ossl("ts", "-verify", "-data", A._rel(p), "-in", A._rel(work / "v.tsr"),
+                    "-CAfile", A._rel(certs / "cacert.pem"), "-untrusted", A._rel(certs / "tsa.crt"))
+        ok = "Verification: OK" in (v.stdout + v.stderr)
+        return f"RFC 3161 token verifies against {p.name}", ok, (tok.get("tsa_time") or "") if ok else (v.stdout + v.stderr)[-200:]
+    rejected, failed = [], []           # (recorded_at, reason)
+    for x in recs:
+        if x["type"] == "rfc3161_timestamp" and x.get("token_base64"):      # rejection stored as a "token" before 2026-12-08
+            try:
+                st = A.tsa_reply_status(base64.b64decode(x["token_base64"]))
+            except ValueError:
+                st = {"status": "unreadable", "text": "", "failure": []}
+            rejected.append((x.get("recorded_at_utc", ""), A.describe_rejection(st)))
+        elif x["type"] == "attempt" and x.get("what") == "rfc3161_timestamp":
+            if x.get("tsa_status"):
+                rejected.append((x.get("recorded_at_utc", ""), A.describe_rejection(
+                    {"status": x["tsa_status"], "text": x.get("tsa_status_text"), "failure": x.get("tsa_failure")})))
+            else:
+                failed.append((x.get("recorded_at_utc", ""), x.get("error", "")))
+    name = f"RFC 3161 token present for {p.name}"
+    if rejected:
+        when, why = max(rejected)
+        return name, False, (f"no valid token yet (TSA rejected {len(rejected)} request(s); last {when[:16]}Z: {why}); "
+                             "a new timestamp is requested each cycle")
+    if failed:
+        when, why = max(failed)
+        return name, False, f"no token yet ({len(failed)} failed request(s); last {when[:16]}Z: {why[:120]}); retried each cycle"
+    return name, False, "no token yet"
+
+
 def _redownload(url: str, local: bytes, get=requests.get) -> tuple[bool | None, str]:
     """Re-download an Internet Archive copy: (matches, "") when a copy came back, (None, reason) when archive.org did not
     serve one (refused, rate-limited, error status). An error page is "could not check", never a content mismatch."""
@@ -295,18 +336,8 @@ def run(download_web_archive: bool = True) -> list[dict]:
     for p in release_paths():
         _, evp = A._paths(p)
         recs = A._evidence(evp)
-        tok = [x for x in recs if x["type"] == "rfc3161_timestamp" and x.get("token_base64")]
-        if tok:
-            (work / "v.tsr").write_bytes(base64.b64decode(tok[0]["token_base64"]))
-            (work / "v.tsq").write_bytes(base64.b64decode(tok[0]["query_base64"]))
-            # verify the signed token directly against THIS file's bytes (openssl recomputes the sha256 imprint)
-            v = A._ossl("ts", "-verify", "-data", A._rel(p), "-in", A._rel(work / "v.tsr"),
-                        "-CAfile", A._rel(certs / "cacert.pem"), "-untrusted", A._rel(certs / "tsa.crt"))
-            ok = "Verification: OK" in (v.stdout + v.stderr)
-            _check(R, f"RFC 3161 token verifies against {p.name}", ok, tok[0].get("tsa_time", "") if ok else (v.stdout + v.stderr)[-200:])
-        else:
-            _check(R, f"RFC 3161 token present for {p.name}", False, "no token yet")
-        wa = [x for x in recs if x["type"] == "web_archive" and x.get("sha256_matches")]
+        _check(R, *rfc3161_check(p, recs, certs, work))
+        wa =[x for x in recs if x["type"] == "web_archive" and x.get("sha256_matches")]
         if wa and download_web_archive:   # a copy that could not be checked is recorded as a failure, never skipped silently
             name = f"Web Archive copy matches {p.name}"
             if blocked:
