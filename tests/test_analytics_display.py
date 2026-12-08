@@ -32,3 +32,25 @@ def test_identity_labels():
     assert AX.identity(90, 50) == "Offence-led"
     assert AX.identity(45, 95) == "Defence-led"
     assert AX.identity(55, 45) == "Balanced"
+
+
+def test_favourite_size_orients_to_the_favourite():
+    rows = [  # home favourite by 10.5, model 7, won by 21; away favourite by 3, model 1 (home -1), away won by 3
+        {"market": 10.5, "model": 7.0, "margin": 21},
+        {"market": -3.0, "model": 1.0, "margin": -3},
+        {"market": 0.0, "model": 2.0, "margin": 1},          # level line: left out
+    ]
+    out = AX.favourite_size(rows)
+    b = {x["band"]: x for x in out["bands"]}
+    assert out["all"]["n"] == 2 and b["lt3"]["n"] == 0 and b["7-10"]["n"] == 0
+    assert b["10+"]["n"] == 1 and b["10+"]["fav_margin"] == 21 and b["10+"]["market"] == 10.5 and b["10+"]["model"] == 7
+    assert b["10+"]["mae_model"] == 14 and b["10+"]["mae_market"] == 10.5 and b["10+"]["model_on_underdog"] == 1
+    # away favourite by 3: oriented to the away team, the model line has the favourite losing by 1
+    assert b["3-7"]["fav_margin"] == 3 and b["3-7"]["market"] == 3 and b["3-7"]["model"] == -1
+    assert b["3-7"]["model_on_underdog"] == 1
+    assert out["model_per_market_point"] is None             # fewer than 10 games
+
+
+def test_favourite_size_slope():
+    rows = [{"market": m, "model": 0.75 * m, "margin": m} for m in (-14, -10, -7, -3, -1.5, 1.5, 3, 7, 10, 14)]
+    assert abs(AX.favourite_size(rows)["model_per_market_point"] - 0.75) < 1e-9

@@ -28,6 +28,33 @@ function Tile({ label, x, children }: { label: string; x: WLP | null; children?:
 const NONE: WLP = { win: 0, loss: 0, push: 0 };
 const pc0 = (x: number) => `${Math.round(x * 100)}%`;
 
+/** First week the model pick followed the model line (pick rule "lock-24h", user decision 2026-10-19). */
+const RULE_WEEK = 7;
+const addW = (a: WLP, b: WLP): WLP => ({ win: a.win + b.win, loss: a.loss + b.loss, push: a.push + b.push });
+
+/** Why the two season records differ (display only; user 2026-12-08): the official record and the model line record split
+ *  into the weeks before and after the pick rule changed. Shown only while the season includes weeks before the change. */
+function RecordSplit({ r }: { r: SeasonRecord }) {
+  const bw = r.by_week ?? [];
+  const early = bw.filter((w) => w.week < RULE_WEEK), late = bw.filter((w) => w.week >= RULE_WEEK);
+  if (!early.length || !late.length) return null;
+  const sum = (ws: typeof bw, k: "official" | "model_line") => ws.reduce((a, w) => addW(a, w[k]), NONE);
+  const cols: [string, typeof bw][] = [[weeksText(early.map((w) => w.week)), early], [weeksText(late.map((w) => w.week)), late], ["Season", bw]];
+  const row = (label: string, k: "official" | "model_line") => (
+    <tr><td className="wrap">{label}</td>{cols.map(([c, ws]) => <td key={c} className="r num">{wlp(sum(ws, k))}</td>)}</tr>);
+  return (
+    <div className="record-split">
+      <p className="small" style={{ margin: "0 0 4px", fontWeight: 700 }}>Why the two records differ</p>
+      <div className="table-wrap" tabIndex={0}><table>
+        <thead><tr><th className="wrap">Record</th>{cols.map(([c]) => <th key={c} className="r">{c}</th>)}</tr></thead>
+        <tbody>{row("Model line (headline)", "model_line")}{row("Official record as published", "official")}</tbody>
+      </table></div>
+      <p className="small muted" style={{ margin: "4px 0 0" }}>From week {RULE_WEEK} both records count the same picks. The whole difference
+        is weeks 3–6, when the official pick followed the market-adjusted line.</p>
+    </div>
+  );
+}
+
 /** Records as one row of tiles ("Scoreboard rail", the site's own header design, user 2026-11-22): the official model
  *  pick (season and the week on screen), the model line's own record at each lock, and the gap bands 3–4 and 4+ points
  *  (not overlapping) with their 95% range and the retrospective 2019–25 rate for the same band. */
@@ -54,6 +81,7 @@ function Records({ r, week, weekLabel }: { r: SeasonRecord; week: WLP | null; we
           <span className="small muted">Weeks 3–6 used the market-adjusted line</span>
         </Tile>
       </div>
+      <RecordSplit r={r} />
       <p className="small muted records-note">Records read right–wrong–level against the market line (level: the result finished
         exactly on the line; left out of the percentage). Publicly verifiable forecasts only ({weeksText(r.weeks)}).
         Model line (headline): the side of the locked line the stats-only model fell on, every week; it has been the model

@@ -548,6 +548,11 @@ market lines, QB availability, injury display, weather display). A changed artif
   average miss, accuracy by game type, totals accuracy), power rankings with movement and rating history, game-page
   matchup advantage bars with the biggest mismatches and recent form, and team profile pages (32-team percentiles,
   identity label). `predict/analytics_display.py`, export time only.
+- Display additions (user 2026-12-08, later; from outside feedback on the site): home page "Why the two records differ"
+  (model line 32-24-4 vs official 25-31-4 in weeks 3-6; identical from week 7, 46-53-1 to week 13); Method "How the
+  system fits together" diagram; Performance "Big and small favourites" (this season + 2019-25 backtest). Finding: the
+  model line's margins are 0.76 x the market's (ridge shrinkage) and it sits on the underdog's side 75% of the time
+  (90% at 10+ favourites); stretch factor 1.152 pre-specified for the post-season check (research_2027 C11). No P4 line.
 - Private trial P3 (user 2026-12-08, chosen over unfreezing the official line): v2.2 refit with every team-form
   measure adjusted for the opponents faced (one step) and offence-vs-defence mismatch terms. Pre-registered before
   building (`p3_preregistration_2026-12-08.md`; FreeTSA was down, so its time is GitHub run 47986916824, 04:29 UTC).

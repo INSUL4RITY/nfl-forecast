@@ -90,6 +90,10 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
   rankings with movement and rating history (`ratings.json` `history`, `last5`), game-page "Matchup advantages"
   (`components/MatchupBars.tsx`, descriptive), team pages `/team/<abbr>/` (`team_profiles.json`). All built at export
   time (`predict/analytics_display.py`); never in the release JSON; totals shown for accuracy only (no totals record).
+  Later the same day (user, reviewer feedback): the home page splits the model line record and the official record into
+  weeks 3-6 / week 7 on (`manifest.json` `season_record.by_week`); Method has "How the system fits together"
+  (`components/ArchitectureDiagram.tsx`); Performance has "Big and small favourites" (`performance.json` `favourite_size`,
+  this season + 2019-25 from `reports/research/favourite_size_history_2026-12-08.json`). Display only; no P4 line.
 - **Private trial P1 (user, 2026-12-02):** research only, never on the site, never sets a pick. Frozen artifacts and
   timestamped recordings live in git-ignored `private_trial/`; `scripts/operate.ps1` starts
   `reports/research/private_trial/record_p1.py` detached after each cycle (user-approved; records every 3 h or near a

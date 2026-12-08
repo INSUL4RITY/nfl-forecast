@@ -125,7 +125,7 @@ export default function PerformancePage() {
       {(() => { const so = getManifest().season_record?.stats_only;
         return so?.bands ? <GapBands bands={so.bands} hist={so.band_history} /> : null; })()}
       <LiveCalibration cal={perf.live_calibration} />
-      <PerformanceDashboards rows={perf.game_errors} />
+      <PerformanceDashboards rows={perf.game_errors} fav={perf.favourite_size} />
       <LineMovement lm={perf.line_movement} />
       <DeservedSummary d={perf.deserved} />
 

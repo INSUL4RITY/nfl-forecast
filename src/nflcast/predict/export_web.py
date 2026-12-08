@@ -432,6 +432,7 @@ def export() -> Path:
                             # 2026-11-24 (user): finer bands under 1, 1-2 and 2-3 points added on Performance
                             "bands": {b: {"all": wlp(), "lt7": wlp(), "ge7": wlp()} for b in GAP_BANDS},
                             "band_history": _band_history()}
+    by_week: dict[int, dict] = {}      # records split by week (display only; homepage table; user 2026-12-08)
     h2h: list[dict] = []
     abs_cache: dict = {}
     deserved_items: list[dict] = []
@@ -544,6 +545,8 @@ def export() -> Path:
                 record["straight_up"][k] += pv["winner"][k]
             for k in ("win", "loss", "push"):
                 record["spread"][k] += pv["lean"][k]
+            by_week.setdefault(week, {"official": wlp(), "model_line": wlp()})["official"] = {
+                k: pv["lean"][k] for k in ("win", "loss", "push")}
         if season == cur:          # live head-to-head of the three forecasts (display only)
             hh = PK.head_to_head(items)
             if hh["n"] or any(sum(v.values()) for v in hh["vs_line"].values()):
@@ -556,6 +559,8 @@ def export() -> Path:
                     continue
                 if week not in so["weeks"]:
                     so["weeks"].append(week)
+                if sg["spread"]:
+                    by_week.setdefault(week, {"official": wlp(), "model_line": wlp()})["model_line"][sg["spread"]] += 1
                 for key, res in (("spread", sg["spread"]), ("big_gap", sg["spread"] if sg["big_gap"] else None),
                                  ("biggest_gap", sg["spread"] if sg["biggest_gap"] else None), ("total", sg["total"]),
                                  ("market_adjusted", sg.get("market_adjusted")),
@@ -573,6 +578,7 @@ def export() -> Path:
     with_fc = [w for w in week_index if w["has_forecasts"]]
     latest = with_fc[-1] if with_fc else week_index[-1]
     prod = yaml.safe_load((ROOT / "configs" / "production.yaml").read_text(encoding="utf-8"))
+    record["by_week"] = [{"week": w, **v} for w, v in sorted(by_week.items())]
     _write(WEB_DATA / "manifest.json", {"exported_at": now.isoformat(), "weeks": week_index, "season_record": record,
                                         "latest": {"season": latest["season"], "week": latest["week"]},
                                         "production": prod, "release_count": len(releases),
@@ -587,7 +593,12 @@ def export() -> Path:
     except Exception as e:  # noqa: BLE001 - display only
         print(f"[export] game errors skipped: {type(e).__name__}: {e}")
         errs = []
-    _export_performance(h2h, LM.summary(lm_items), des, CALL.summarise(cal_rows), errs)
+    try:                                   # by size of the market favourite (display only; user 2026-12-08)
+        fav = {"season": AX.favourite_size(errs), "history": _favourite_size_history()}
+    except Exception as e:  # noqa: BLE001 - display only
+        print(f"[export] favourite size skipped: {type(e).__name__}: {e}")
+        fav = None
+    _export_performance(h2h, LM.summary(lm_items), des, CALL.summarise(cal_rows), errs, fav)
     _export_ratings(now, games, mu_tg)
     if mu_tg is not None:                  # team identity profiles (display only; analytics_display.py; user 2026-12-08)
         try:
@@ -617,12 +628,19 @@ def _band_history() -> dict | None:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
+def _favourite_size_history() -> dict | None:
+    """Retrospective 2019-2025 margins by size of the market favourite (display only; user 2026-12-08;
+    reports/research/favourite_size_history.py)."""
+    p = REPORTS_DIR / "research" / "favourite_size_history_2026-12-08.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
 def _export_performance(head_to_head: list[dict] | None = None, line_movement: dict | None = None,
                         deserved: dict | None = None, live_calibration: dict | None = None,
-                        game_errors: list[dict] | None = None) -> None:
+                        game_errors: list[dict] | None = None, favourite_size: dict | None = None) -> None:
     perf: dict = {"generated_at": utc_now().isoformat(), "live_head_to_head": head_to_head or [],
                   "line_movement": line_movement, "deserved": deserved, "live_calibration": live_calibration,
-                  "game_errors": game_errors or []}
+                  "game_errors": game_errors or [], "favourite_size": favourite_size}
     for key, pattern in (("walk_forward", "backtest/bt_*/summary.json"), ("locked", "locked_test/locked_*/summary.json")):
         p = _latest(pattern)
         if p:

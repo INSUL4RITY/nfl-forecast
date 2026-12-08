@@ -1,0 +1,58 @@
+{
+ "source": "walk-forward v1.0 Model line (B_qb), locked run locked_20260924T234835Z, 2019-2025, final horizon (actual starter as the QB proxy)",
+ "lines": "nflverse untimed lines (about closing)",
+ "retrospective": true,
+ "bands": [
+  {
+   "band": "lt3",
+   "n": 452,
+   "fav_margin": 0.09292035398230089,
+   "market": 1.8617256637168142,
+   "model": 0.6150287930393028,
+   "mae_model": 9.753829136465216,
+   "mae_market": 9.503318584070797,
+   "model_on_underdog": 0.7588495575221239
+  },
+  {
+   "band": "3-7",
+   "n": 936,
+   "fav_margin": 4.410256410256411,
+   "market": 4.272970085470085,
+   "model": 3.2233718771518967,
+   "mae_model": 9.907211433826838,
+   "mae_market": 9.732371794871796,
+   "model_on_underdog": 0.7072649572649573
+  },
+  {
+   "band": "7-10",
+   "n": 320,
+   "fav_margin": 8.325,
+   "market": 7.778125,
+   "model": 6.321093272249442,
+   "mae_model": 10.466212599374753,
+   "mae_market": 10.075,
+   "model_on_underdog": 0.75
+  },
+  {
+   "band": "10+",
+   "n": 252,
+   "fav_margin": 13.238095238095237,
+   "market": 12.484126984126984,
+   "model": 9.637583117999293,
+   "mae_model": 10.644070088398962,
+   "mae_market": 10.408730158730158,
+   "model_on_underdog": 0.9007936507936508
+  }
+ ],
+ "all": {
+  "n": 1960,
+  "fav_margin": 5.188775510204081,
+  "market": 5.344897959183673,
+  "model": 3.9522907573079507,
+  "mae_model": 10.057844064194212,
+  "mae_market": 9.822448979591837,
+  "model_on_underdog": 0.7510204081632653
+ },
+ "model_per_market_point": 0.7589802877269344,
+ "actual_per_model_point": 1.1515582091568644
+}
