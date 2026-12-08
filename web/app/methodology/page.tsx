@@ -196,6 +196,12 @@ export default function Methodology() {
           Neither model line includes them (both rate teams from their games; quarterback changes are handled separately), so
           they show where the lines may be working from an out-of-date roster. A roster-change input is on the list for 2027,
           to be tested on unseen seasons first.</p>
+        <p className="small"><b>Display additions, 8 December 2026</b> (display only; no model, pick, grading or release change).
+          <b> Performance:</b> how big the misses are, a rolling 20-game average miss, accuracy by game type and total-points accuracy,
+          all from the final pre-game forecast of each publicly verifiable game. <b>Team ratings:</b> power rankings with movement and
+          each team&apos;s rating before every week. <b>Game pages:</b> matchup advantages as percentile bars with the biggest mismatches
+          and recent form (descriptive, not model inputs). <b>Team pages:</b> each team&apos;s strengths and weaknesses as 32-team
+          percentiles with an identity label, its rating across the season and recent games.</p>
         <p className="small"><b>Display additions, 3 December 2026</b> (display only; no model, pick, grading or release change).
           <b> Calibration:</b> the Performance page compares the win probability published with each locked model pick (for the
           team it favoured, tie share removed) with how often that team won, in six buckets with 95% Wilson ranges, plus the Brier

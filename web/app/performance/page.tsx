@@ -5,6 +5,7 @@ import { DeservedSummary } from "@/components/Deserved";
 import { getManifest, getPerformance, getRetro } from "@/lib/data";
 import GapBands from "@/components/GapBands";
 import LiveCalibration from "@/components/LiveCalibration";
+import PerformanceDashboards from "@/components/PerformanceDashboards";
 import { f1, f2, MODEL_NAMES, pct } from "@/lib/format";
 
 const KEY_MODELS = ["C_resid_noinj", "A_market_raw", "B_qb", "N_naive_home"];
@@ -124,6 +125,7 @@ export default function PerformancePage() {
       {(() => { const so = getManifest().season_record?.stats_only;
         return so?.bands ? <GapBands bands={so.bands} hist={so.band_history} /> : null; })()}
       <LiveCalibration cal={perf.live_calibration} />
+      <PerformanceDashboards rows={perf.game_errors} />
       <LineMovement lm={perf.line_movement} />
       <DeservedSummary d={perf.deserved} />
 

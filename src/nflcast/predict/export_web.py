@@ -30,6 +30,7 @@ from nflcast.data.games import build_games, franchise
 from nflcast.features.asof import AsOfFeatureBuilder
 from nflcast.features.personnel import QBModel
 from nflcast.predict import absence_display as AD
+from nflcast.predict import analytics_display as AX
 from nflcast.predict import archive as ARCH
 from nflcast.predict import calibration_live as CALL
 from nflcast.predict import deserved as DS
@@ -435,6 +436,7 @@ def export() -> Path:
     abs_cache: dict = {}
     deserved_items: list[dict] = []
     lm_items: list[dict] = []
+    err_items: list[dict] = []         # performance dashboards (display only; analytics_display.py; user 2026-12-08)
     cal_rows: list[dict] = []          # live calibration (display only; calibration_live.py; user 2026-12-03)
     for season, week in weeks:
         wk = games.filter((pl.col("season") == season) & (pl.col("week") == week)).sort("kickoff_utc")
@@ -516,6 +518,8 @@ def export() -> Path:
                     item["qb_panel"] = QP.game_panel(qp_tables, view["forecast"], g, view.get("forecast_generated_at"))
                 except Exception as e:  # noqa: BLE001 - display only
                     print(f"[export] quarterback panel for {g['game_id']} skipped: {type(e).__name__}: {e}")
+            if season == cur and g["status"] == "final":
+                err_items.append(item)
             if item["locked_pick"] and g["status"] == "final":
                 try:
                     ent = next((e for r, e in vs if r["run_id"] == item["locked_pick"].get("run_id")), None)
@@ -578,8 +582,18 @@ def export() -> Path:
     except Exception as e:  # noqa: BLE001 - display only
         print(f"[export] deserved summary skipped: {type(e).__name__}: {e}")
         des = None
-    _export_performance(h2h, LM.summary(lm_items), des, CALL.summarise(cal_rows))
-    _export_ratings(now)
+    try:
+        errs = AX.game_errors(err_items)
+    except Exception as e:  # noqa: BLE001 - display only
+        print(f"[export] game errors skipped: {type(e).__name__}: {e}")
+        errs = []
+    _export_performance(h2h, LM.summary(lm_items), des, CALL.summarise(cal_rows), errs)
+    _export_ratings(now, games, mu_tg)
+    if mu_tg is not None:                  # team identity profiles (display only; analytics_display.py; user 2026-12-08)
+        try:
+            _write(WEB_DATA / "team_profiles.json", AX.team_profiles(mu_tg, cur, now))
+        except Exception as e:  # noqa: BLE001 - display only
+            print(f"[export] team profiles skipped: {type(e).__name__}: {e}")
     print(f"[export] wrote {WEB_DATA} ({len(week_index)} weeks, {len(releases)} releases)")
     return WEB_DATA
 
@@ -604,9 +618,11 @@ def _band_history() -> dict | None:
 
 
 def _export_performance(head_to_head: list[dict] | None = None, line_movement: dict | None = None,
-                        deserved: dict | None = None, live_calibration: dict | None = None) -> None:
+                        deserved: dict | None = None, live_calibration: dict | None = None,
+                        game_errors: list[dict] | None = None) -> None:
     perf: dict = {"generated_at": utc_now().isoformat(), "live_head_to_head": head_to_head or [],
-                  "line_movement": line_movement, "deserved": deserved, "live_calibration": live_calibration}
+                  "line_movement": line_movement, "deserved": deserved, "live_calibration": live_calibration,
+                  "game_errors": game_errors or []}
     for key, pattern in (("walk_forward", "backtest/bt_*/summary.json"), ("locked", "locked_test/locked_*/summary.json")):
         p = _latest(pattern)
         if p:
@@ -663,7 +679,7 @@ def _export_performance(head_to_head: list[dict] | None = None, line_movement: d
                                               "rows": wide.to_dicts()})
 
 
-def _export_ratings(now) -> None:
+def _export_ratings(now, games: pl.DataFrame | None = None, mu_tg: pl.DataFrame | None = None) -> None:
     tg = pl.read_parquet(PROCESSED_DIR / "team_games.parquet")
     qbg = pl.read_parquet(PROCESSED_DIR / "qb_games.parquet")
     b, qbm = AsOfFeatureBuilder(tg), QBModel(qbg)
@@ -686,5 +702,14 @@ def _export_ratings(now) -> None:
     except Exception as e:  # noqa: BLE001 - display extra; never blocks the export
         print(f"[export] luck table skipped: {e}")
         luck = []
+    history, last5 = [], {}                # power rankings + history (display only; analytics_display.py; user 2026-12-08)
+    try:
+        if games is not None:
+            history = AX.ratings_history(tg, games, season, now)
+        if mu_tg is not None:
+            last5 = AX.last_n_net(mu_tg, season)
+    except Exception as e:  # noqa: BLE001 - display extra; never blocks the export
+        print(f"[export] ratings history skipped: {type(e).__name__}: {e}")
     _write(WEB_DATA / "ratings.json", {"as_of": now.isoformat(), "season": season, "teams": rows, "luck": luck,
+                                       "history": history, "last5": last5,
                                        "note": "As-of ratings: exponentially weighted, shrunk, opponent-adjusted; see methodology."})

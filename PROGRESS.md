@@ -544,6 +544,10 @@ market lines, QB availability, injury display, weather display). A changed artif
   records show games and "small sample" (<30) on Performance and the home tiles. Team analytics (branch
   claude/nfl-week-8-analytics-554e6d): starting-QB check (`scripts/team_analytics/qb_check.py`) blocks publishing when
   the named starter is released / on a reserve list / not the depth-chart QB1 (week 12 Colts test).
+- Analytics additions (user 2026-12-08, display only): Performance dashboards (miss distribution, rolling 20-game
+  average miss, accuracy by game type, totals accuracy), power rankings with movement and rating history, game-page
+  matchup advantage bars with the biggest mismatches and recent form, and team profile pages (32-team percentiles,
+  identity label). `predict/analytics_display.py`, export time only.
 - Private trial P3 (user 2026-12-08, chosen over unfreezing the official line): v2.2 refit with every team-form
   measure adjusted for the opponents faced (one step) and offence-vs-defence mismatch terms. Pre-registered before
   building (`p3_preregistration_2026-12-08.md`; FreeTSA was down, so its time is GitHub run 47986916824, 04:29 UTC).
