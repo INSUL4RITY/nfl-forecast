@@ -544,6 +544,11 @@ market lines, QB availability, injury display, weather display). A changed artif
   records show games and "small sample" (<30) on Performance and the home tiles. Team analytics (branch
   claude/nfl-week-8-analytics-554e6d): starting-QB check (`scripts/team_analytics/qb_check.py`) blocks publishing when
   the named starter is released / on a reserve list / not the depth-chart QB1 (week 12 Colts test).
+- Private trial P3 (user 2026-12-08, chosen over unfreezing the official line): v2.2 refit with every team-form
+  measure adjusted for the opponents faced (one step) and offence-vs-defence mismatch terms. Pre-registered before
+  building (`p3_preregistration_2026-12-08.md`; FreeTSA was down, so its time is GitHub run 47986916824, 04:29 UTC).
+  Backtest (`p3_backtest_2026-12-08.md`): worse than R on 2019-24 (P3 +0.65, schedule adjustment +0.29, mismatch terms
+  +0.82 [+0.02, +1.62]); mismatch weights negative (big mismatches regress). Recorded from week 14 anyway.
 - Private trial P2 (user 2026-12-02): P1 + the starter's record with his current team (`qb_sys_gap`), the offensive
   play-caller's value and its interaction with the QB drop, returning regulars by unit, and (live only) a backup start
   rule when the depth-chart QB1 is out early. Pre-registered and timestamped (00:21 GMT) before building

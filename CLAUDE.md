@@ -88,7 +88,9 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
 - **Private trial P1 (user, 2026-12-02):** research only, never on the site, never sets a pick. Frozen artifacts and
   timestamped recordings live in git-ignored `private_trial/`; `scripts/operate.ps1` starts
   `reports/research/private_trial/record_p1.py` detached after each cycle (user-approved; records every 3 h or near a
-  lock; must never block a cycle). Never refit or retune it this season; judge it on weeks 13-18 + playoffs.
+  lock; must never block a cycle). Never refit or retune it this season; judge it on weeks 13-18 + playoffs. P2 (2026-12-02)
+  and P3 (2026-12-08: schedule-adjusted form + mismatch terms; the user chose this over unfreezing the official line)
+  are recorded by the same script under the same rules; P3 is judged on weeks 14-18 + playoffs.
 - **Weekly publication (user decisions 2026-10-05, changed 2026-10-06 and 2026-10-13):** a week is first published at
   Tuesday 18:00 UK before its first game (`predict/schedule.py`), and waits up to 24 h if the previous week's finished
   games are not yet in the team data; from week 7 the model pick locks 24 h before each kickoff (see above). Operational only; do not move it without the user.
