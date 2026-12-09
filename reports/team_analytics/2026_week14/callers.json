@@ -1,0 +1,1740 @@
+{
+ "season": 2026,
+ "through_week": 13,
+ "checked": "2026-11-11",
+ "sources": {
+  "S1": {
+   "title": "ESPN: Who calls plays for every NFL team in 2026? (republished by ABC7)",
+   "date": "2026-09-03",
+   "url": "https://abc7news.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/"
+  },
+  "S2": {
+   "title": "Wikipedia: List of current NFL head coaches",
+   "date": "accessed 2026-10-28",
+   "url": "https://en.wikipedia.org/wiki/List_of_current_NFL_head_coaches"
+  },
+  "S3": {
+   "title": "Wikipedia: List of current NFL offensive coordinators",
+   "date": "accessed 2026-10-28",
+   "url": "https://en.wikipedia.org/wiki/List_of_current_NFL_offensive_coordinators"
+  },
+  "S4": {
+   "title": "Wikipedia: List of current NFL defensive coordinators",
+   "date": "accessed 2026-10-28",
+   "url": "https://en.wikipedia.org/wiki/List_of_current_NFL_defensive_coordinators"
+  },
+  "S5": {
+   "title": "Wikipedia: List of current NFL special teams coordinators",
+   "date": "accessed 2026-10-28",
+   "url": "https://en.wikipedia.org/wiki/List_of_current_NFL_special_teams_coordinators"
+  },
+  "S6": {
+   "title": "ESPN: Sean Payton says he's taking over playcalling for Broncos' offense",
+   "date": "2026-10-08",
+   "url": "https://www.espn.com/nfl/story/_/id/50135033/sean-payton-says-taking-playcalling-broncos-offense"
+  },
+  "S7": {
+   "title": "Fox Sports (AP): DeMeco Ryans takes over defensive play-calling for the 0-4 Texans",
+   "date": "2026-10-07",
+   "url": "https://www.foxsports.com/articles/nfl/demeco-ryans-takes-over-defensive-playcalling-for-the-04-texans"
+  },
+  "S8": {
+   "title": "Athlon: Aaron Glenn takes back play-calling for the Jets defense",
+   "date": "2026",
+   "url": "https://athlonsports.com/nfl/new-york-jets/aaron-glenn-jets-defensive-play-calling-2026"
+  },
+  "S9": {
+   "title": "theScore: Titans' Saleh to call defensive plays",
+   "date": "2026",
+   "url": "https://www.thescore.com/nfl/news/3467164/titans-saleh-to-call-defensive-plays-after-not-doing-so-with-jets"
+  },
+  "S10": {
+   "title": "ESPN: Dolphins hiring Sean Duggan as defensive coordinator (Hafley to call plays)",
+   "date": "2026-02",
+   "url": "https://africa.espn.com/nfl/story/_/id/47800410/sources-dolphins-hiring-sean-duggan-defensive-coordinator"
+  },
+  "S11": {
+   "title": "Ravens: Anthony Weaver hired as defensive coordinator (Minter to call plays)",
+   "date": "2026-02",
+   "url": "https://www.baltimoreravens.com/news/anthony-weaver-ravens-defensive-coordinator-hire-jesse-minter"
+  },
+  "S12": {
+   "title": "AP via WTOP: Macdonald's focus on defense (primary defensive play-caller)",
+   "date": "2026-02",
+   "url": "https://wtop.com/nfl/2026/02/macdonalds-focus-on-defense-a-perfect-fit-for-seahawks-heading-into-super-bowl/"
+  },
+  "S13": {
+   "title": "Yahoo Sports: NFL defensive playcaller rankings, the 10 best defensive minds in 2026",
+   "date": "2026",
+   "url": "https://sports.yahoo.com/articles/nfl-defensive-playcaller-rankings-10-165342602.html"
+  },
+  "S14": {
+   "title": "Philadelphia Tribune (AP): Commanders set to hire Jones as defensive coordinator",
+   "date": "2026-01",
+   "url": "https://www.phillytrib.com/commanders-set-to-hire-jones-as-defensive-coordinator/article_beb98048-91a0-475d-a186-57bd7eade15f.html"
+  },
+  "S15": {
+   "title": "Bleacher Report: Kyle Shanahan explains third-down play call vs Cardinals (week 3)",
+   "date": "2026-10-02",
+   "url": "https://bleacherreport.com/articles/25505717-kyle-shanahan-explains-screw-it-play-call-led-80-yard-49ers-td-vs-cardinals"
+  },
+  "S16": {
+   "title": "NFL.com: Panthers fire defensive coordinator Ejiro Evero; Todd Wash to serve as interim DC",
+   "date": "2026-10-30",
+   "url": "https://www.nfl.com/news/panthers-fire-defensive-coordinator-ejiro-evero"
+  }
+ },
+ "staff": {
+  "ARI": {
+   "hc": "Mike LaFleur",
+   "oc": "Nathaniel Hackett",
+   "dc": "Nick Rallis",
+   "stc": "Michael Ghobrial",
+   "off_caller": "Mike LaFleur",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Nick Rallis",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "ATL": {
+   "hc": "Kevin Stefanski",
+   "oc": "Tommy Rees",
+   "dc": "Jeff Ulbrich",
+   "stc": "Craig Aukerman",
+   "off_caller": "Tommy Rees",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Jeff Ulbrich",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "BAL": {
+   "hc": "Jesse Minter",
+   "oc": "Declan Doyle",
+   "dc": "Anthony Weaver",
+   "stc": "Anthony Levine",
+   "off_caller": "Declan Doyle",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Jesse Minter",
+   "def_conf": "confirmed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S11"
+   ]
+  },
+  "BUF": {
+   "hc": "Joe Brady",
+   "oc": "Pete Carmichael Jr.",
+   "dc": "Jim Leonhard",
+   "stc": "Jeff Rodgers",
+   "off_caller": "Joe Brady",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Jim Leonhard",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "CAR": {
+   "hc": "Dave Canales",
+   "oc": "Brad Idzik",
+   "dc": "Todd Wash (interim)",
+   "stc": "Tracy Smith",
+   "off_caller": "Brad Idzik",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Todd Wash",
+   "def_conf": "confirmed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S16"
+   ]
+  },
+  "CHI": {
+   "hc": "Ben Johnson",
+   "oc": "Press Taylor",
+   "dc": "Dennis Allen",
+   "stc": "Richard Hightower",
+   "off_caller": "Ben Johnson",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Dennis Allen",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "CIN": {
+   "hc": "Zac Taylor",
+   "oc": "Dan Pitcher",
+   "dc": "Al Golden",
+   "stc": "Darrin Simmons",
+   "off_caller": "Zac Taylor",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Al Golden",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "CLE": {
+   "hc": "Todd Monken",
+   "oc": "Travis Switzer",
+   "dc": "Mike Rutenberg",
+   "stc": "Byron Storer",
+   "off_caller": "Todd Monken",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Mike Rutenberg",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "DAL": {
+   "hc": "Brian Schottenheimer",
+   "oc": "Klayton Adams",
+   "dc": "Christian Parker",
+   "stc": "Nick Sorensen",
+   "off_caller": "Brian Schottenheimer",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Christian Parker",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "DEN": {
+   "hc": "Sean Payton",
+   "oc": "Davis Webb",
+   "dc": "Vance Joseph",
+   "stc": "Darren Rizzi",
+   "off_caller": "Sean Payton",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Vance Joseph",
+   "def_conf": "reported",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4",
+    "S6",
+    "S13"
+   ]
+  },
+  "DET": {
+   "hc": "Dan Campbell",
+   "oc": "Drew Petzing",
+   "dc": "Kelvin Sheppard",
+   "stc": "Dave Fipp",
+   "off_caller": "Drew Petzing",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Kelvin Sheppard",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "GB": {
+   "hc": "Matt LaFleur",
+   "oc": "Adam Stenavich",
+   "dc": "Jonathan Gannon",
+   "stc": "Cameron Achord",
+   "off_caller": "Matt LaFleur",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Jonathan Gannon",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "HOU": {
+   "hc": "DeMeco Ryans",
+   "oc": "Nick Caley",
+   "dc": "Matt Burke",
+   "stc": "Frank Ross",
+   "off_caller": "Nick Caley",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "DeMeco Ryans",
+   "def_conf": "confirmed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S7"
+   ]
+  },
+  "IND": {
+   "hc": "Shane Steichen",
+   "oc": "Jim Bob Cooter",
+   "dc": "Lou Anarumo",
+   "stc": "Brian Mason",
+   "off_caller": "Shane Steichen",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Lou Anarumo",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "JAX": {
+   "hc": "Liam Coen",
+   "oc": "Grant Udinski",
+   "dc": "Anthony Campanile",
+   "stc": "Heath Farwell",
+   "off_caller": "Liam Coen",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Anthony Campanile",
+   "def_conf": "reported",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4",
+    "S13"
+   ]
+  },
+  "KC": {
+   "hc": "Andy Reid",
+   "oc": "Eric Bieniemy",
+   "dc": "Steve Spagnuolo",
+   "stc": "Dave Toub",
+   "off_caller": "Andy Reid",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Steve Spagnuolo",
+   "def_conf": "reported",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4",
+    "S13"
+   ]
+  },
+  "LA": {
+   "hc": "Sean McVay",
+   "oc": "Nathan Scheelhaase",
+   "dc": "Chris Shula",
+   "stc": "Bubba Ventrone",
+   "off_caller": "Sean McVay",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Chris Shula",
+   "def_conf": "reported",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4",
+    "S13"
+   ]
+  },
+  "LAC": {
+   "hc": "Jim Harbaugh",
+   "oc": "Mike McDaniel",
+   "dc": "Chris O'Leary",
+   "stc": "Ryan Ficken",
+   "off_caller": "Mike McDaniel",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Chris O'Leary",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "LV": {
+   "hc": "Klint Kubiak",
+   "oc": "Andrew Janocko",
+   "dc": "Rob Leonard",
+   "stc": "Joe DeCamillis",
+   "off_caller": "Klint Kubiak",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Rob Leonard",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "MIA": {
+   "hc": "Jeff Hafley",
+   "oc": "Bobby Slowik",
+   "dc": "Sean Duggan",
+   "stc": "Chris Tabor",
+   "off_caller": "Bobby Slowik",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Jeff Hafley",
+   "def_conf": "confirmed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S10"
+   ]
+  },
+  "MIN": {
+   "hc": "Kevin O'Connell",
+   "oc": "Wes Phillips",
+   "dc": "Brian Flores",
+   "stc": "Matt Daniels",
+   "off_caller": "Kevin O'Connell",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Brian Flores",
+   "def_conf": "reported",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4",
+    "S13"
+   ]
+  },
+  "NE": {
+   "hc": "Mike Vrabel",
+   "oc": "Josh McDaniels",
+   "dc": "Zak Kuhr",
+   "stc": "Jeremy Springer",
+   "off_caller": "Josh McDaniels",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Zak Kuhr",
+   "def_conf": "reported",
+   "def_note": "Called the defence from week 2 of 2025; promoted to DC for 2026",
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "NO": {
+   "hc": "Kellen Moore",
+   "oc": "Doug Nussmeier",
+   "dc": "Brandon Staley",
+   "stc": "Phil Galiano",
+   "off_caller": "Kellen Moore",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Brandon Staley",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "NYG": {
+   "hc": "John Harbaugh",
+   "oc": "Matt Nagy",
+   "dc": "Dennard Wilson",
+   "stc": "Chris Horton",
+   "off_caller": "Matt Nagy",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Dennard Wilson",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "NYJ": {
+   "hc": "Aaron Glenn",
+   "oc": "Frank Reich",
+   "dc": "Brian Duker",
+   "stc": "Chris Banjo",
+   "off_caller": "Frank Reich",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Aaron Glenn",
+   "def_conf": "confirmed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S8"
+   ]
+  },
+  "PHI": {
+   "hc": "Nick Sirianni",
+   "oc": "Sean Mannion",
+   "dc": "Vic Fangio",
+   "stc": "Michael Clay",
+   "off_caller": "Sean Mannion",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Vic Fangio",
+   "def_conf": "reported",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4",
+    "S13"
+   ]
+  },
+  "PIT": {
+   "hc": "Mike McCarthy",
+   "oc": "Brian Angelichio",
+   "dc": "Patrick Graham",
+   "stc": "Danny Crossman",
+   "off_caller": "Mike McCarthy",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Patrick Graham",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4"
+   ]
+  },
+  "SEA": {
+   "hc": "Mike Macdonald",
+   "oc": "Brian Fleury",
+   "dc": "Aden Durde",
+   "stc": "Jay Harbaugh",
+   "off_caller": "Brian Fleury",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Mike Macdonald",
+   "def_conf": "reported",
+   "def_note": "Primary defensive play-caller in 2025; no 2026 change found",
+   "src": [
+    "S1",
+    "S12"
+   ]
+  },
+  "SF": {
+   "hc": "Kyle Shanahan",
+   "oc": "Klay Kubiak",
+   "dc": "Raheem Morris",
+   "stc": "Brant Boyer",
+   "off_caller": "Kyle Shanahan",
+   "off_conf": "confirmed",
+   "off_note": "Kubiak ran the offence in camp while Shanahan recovered from a July car crash; Shanahan was calling plays by week 3",
+   "def_caller": "Raheem Morris",
+   "def_conf": "assumed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4",
+    "S15"
+   ]
+  },
+  "TB": {
+   "hc": "Todd Bowles",
+   "oc": "Zac Robinson",
+   "dc": "Todd Bowles",
+   "stc": "Danny Smith",
+   "off_caller": "Zac Robinson",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Todd Bowles",
+   "def_conf": "reported",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S4",
+    "S13"
+   ]
+  },
+  "TEN": {
+   "hc": "Robert Saleh",
+   "oc": "Brian Daboll",
+   "dc": "Gus Bradley",
+   "stc": "John Fassel",
+   "off_caller": "Brian Daboll",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Robert Saleh",
+   "def_conf": "confirmed",
+   "def_note": null,
+   "src": [
+    "S1",
+    "S9"
+   ]
+  },
+  "WAS": {
+   "hc": "Dan Quinn",
+   "oc": "David Blough",
+   "dc": "Daronte Jones",
+   "stc": "Larry Izzo",
+   "off_caller": "David Blough",
+   "off_conf": "confirmed",
+   "off_note": null,
+   "def_caller": "Daronte Jones or Dan Quinn",
+   "def_conf": "unclear",
+   "def_note": "Quinn called the defence in 2025; Jones was expected to take it over, not confirmed",
+   "src": [
+    "S1",
+    "S14"
+   ]
+  }
+ },
+ "current": {
+  "ARI": {
+   "off": {
+    "games": 13,
+    "plays": 851,
+    "pace_sec": 37.0,
+    "early_pass_rate": 0.471976401179941,
+    "proe": -3.3811418619831053,
+    "pa_rate": 0.17735849056603772,
+    "screen_rate": 0.062264150943396226,
+    "epa": -0.06357779098959558,
+    "sr": 0.44535840188014103,
+    "h2_minus_h1": 0.15147938896618654,
+    "since_week": null
+   },
+   "def": {
+    "games": 13,
+    "plays": 813,
+    "blitz_rate": 0.32134831460674157,
+    "charted_db": 445,
+    "epa_blitz": 0.2565663014484614,
+    "epa_noblitz": 0.2894508320495914,
+    "epa": 0.11031659713248888,
+    "sr": 0.45264452644526443,
+    "h2_minus_h1": 0.013416509506102958,
+    "since_week": null
+   }
+  },
+  "ATL": {
+   "off": {
+    "games": 12,
+    "plays": 746,
+    "pace_sec": 38.0,
+    "early_pass_rate": 0.43728813559322033,
+    "proe": -7.075165833457041,
+    "pa_rate": 0.21445221445221446,
+    "screen_rate": 0.10955710955710955,
+    "epa": -0.11070403307661328,
+    "sr": 0.41823056300268097,
+    "h2_minus_h1": 0.0434271450695964,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 784,
+    "blitz_rate": 0.26382978723404255,
+    "charted_db": 470,
+    "epa_blitz": -0.07893062330319882,
+    "epa_noblitz": 0.14996622119440248,
+    "epa": 0.013273282121545259,
+    "sr": 0.44642857142857145,
+    "h2_minus_h1": -0.031282949364893065,
+    "since_week": null
+   }
+  },
+  "BAL": {
+   "off": {
+    "games": 12,
+    "plays": 744,
+    "pace_sec": 38.0,
+    "early_pass_rate": 0.4911242603550296,
+    "proe": -3.377692044310316,
+    "pa_rate": 0.2616822429906542,
+    "screen_rate": 0.09345794392523364,
+    "epa": -0.0057952309084098735,
+    "sr": 0.43951612903225806,
+    "h2_minus_h1": -0.24037610146346824,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 769,
+    "blitz_rate": 0.3172866520787746,
+    "charted_db": 457,
+    "epa_blitz": -0.006501913186291798,
+    "epa_noblitz": 0.1435970918280993,
+    "epa": 0.024035604524754624,
+    "sr": 0.45123537061118335,
+    "h2_minus_h1": 0.21775387530837684,
+    "since_week": null
+   }
+  },
+  "BUF": {
+   "off": {
+    "games": 12,
+    "plays": 791,
+    "pace_sec": 37.0,
+    "early_pass_rate": 0.47560975609756095,
+    "proe": -6.033529537480052,
+    "pa_rate": 0.2465753424657534,
+    "screen_rate": 0.0958904109589041,
+    "epa": 0.11311329558186446,
+    "sr": 0.47534766118836913,
+    "h2_minus_h1": 0.15805447803234757,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 771,
+    "blitz_rate": 0.35812133072407043,
+    "charted_db": 511,
+    "epa_blitz": 0.015455713006915329,
+    "epa_noblitz": 0.03497554634138838,
+    "epa": -0.013910039239367827,
+    "sr": 0.44357976653696496,
+    "h2_minus_h1": 0.018231561091764915,
+    "since_week": null
+   }
+  },
+  "CAR": {
+   "off": {
+    "games": 12,
+    "plays": 805,
+    "pace_sec": 34.0,
+    "early_pass_rate": 0.5564738292011019,
+    "proe": 4.372903511708104,
+    "pa_rate": 0.259765625,
+    "screen_rate": 0.05859375,
+    "epa": 0.050290769491161826,
+    "sr": 0.43105590062111804,
+    "h2_minus_h1": 0.08169223478069212,
+    "since_week": null
+   },
+   "def": {
+    "caller": "Todd Wash",
+    "weeks": "9-13",
+    "games": 5,
+    "plays": 343,
+    "blitz_rate": 0.1471861471861472,
+    "charted_db": 231,
+    "epa_blitz": -0.08874091922122032,
+    "epa_noblitz": 0.14826125696346906,
+    "epa": 0.06248381001335519,
+    "sr": 0.46355685131195334,
+    "h2_minus_h1": -0.01701291718301643,
+    "since_week": 9
+   }
+  },
+  "CHI": {
+   "off": {
+    "games": 12,
+    "plays": 843,
+    "pace_sec": 34.0,
+    "early_pass_rate": 0.528023598820059,
+    "proe": -0.4131584700229949,
+    "pa_rate": 0.31771894093686354,
+    "screen_rate": 0.10183299389002037,
+    "epa": 0.04106311170340027,
+    "sr": 0.4626334519572954,
+    "h2_minus_h1": -0.03617707811325662,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 703,
+    "blitz_rate": 0.33916849015317285,
+    "charted_db": 457,
+    "epa_blitz": -0.07903692292423112,
+    "epa_noblitz": -0.07587423368883343,
+    "epa": -0.06234995419854539,
+    "sr": 0.40825035561877665,
+    "h2_minus_h1": -0.11204098377176182,
+    "since_week": null
+   }
+  },
+  "CIN": {
+   "off": {
+    "games": 12,
+    "plays": 752,
+    "pace_sec": 38.0,
+    "early_pass_rate": 0.6776119402985075,
+    "proe": 14.229143017263555,
+    "pa_rate": 0.134765625,
+    "screen_rate": 0.052734375,
+    "epa": 0.12518815230808975,
+    "sr": 0.49069148936170215,
+    "h2_minus_h1": -0.0581587094906825,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 771,
+    "blitz_rate": 0.18495934959349594,
+    "charted_db": 492,
+    "epa_blitz": 0.13987318685626174,
+    "epa_noblitz": 0.038390903808435704,
+    "epa": 0.0085898875102693,
+    "sr": 0.4396887159533074,
+    "h2_minus_h1": 0.010474961353211281,
+    "since_week": null
+   }
+  },
+  "CLE": {
+   "off": {
+    "games": 12,
+    "plays": 766,
+    "pace_sec": 36.0,
+    "early_pass_rate": 0.568733153638814,
+    "proe": 3.2352574792191024,
+    "pa_rate": 0.1963927855711423,
+    "screen_rate": 0.11022044088176353,
+    "epa": -0.0445599294288268,
+    "sr": 0.42689295039164493,
+    "h2_minus_h1": 0.06272096838471031,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 776,
+    "blitz_rate": 0.29411764705882354,
+    "charted_db": 476,
+    "epa_blitz": -0.11113996887488106,
+    "epa_noblitz": 0.02225380192828746,
+    "epa": -0.041810164602681874,
+    "sr": 0.41365979381443296,
+    "h2_minus_h1": -0.12923695379699465,
+    "since_week": null
+   }
+  },
+  "DAL": {
+   "off": {
+    "games": 13,
+    "plays": 894,
+    "pace_sec": 35.0,
+    "early_pass_rate": 0.49226006191950467,
+    "proe": -3.386537467732149,
+    "pa_rate": 0.2332155477031802,
+    "screen_rate": 0.045936395759717315,
+    "epa": 0.1411710276999425,
+    "sr": 0.4865771812080537,
+    "h2_minus_h1": 0.03632863846769355,
+    "since_week": null
+   },
+   "def": {
+    "games": 13,
+    "plays": 855,
+    "blitz_rate": 0.23694779116465864,
+    "charted_db": 498,
+    "epa_blitz": 0.24678407252430443,
+    "epa_noblitz": 0.25224821373760126,
+    "epa": 0.1521543448223461,
+    "sr": 0.4853801169590643,
+    "h2_minus_h1": 0.07904587976866422,
+    "since_week": null
+   }
+  },
+  "DEN": {
+   "off": {
+    "caller": "Sean Payton",
+    "weeks": "5-13",
+    "games": 8,
+    "plays": 527,
+    "pace_sec": 36.0,
+    "early_pass_rate": 0.5219298245614035,
+    "proe": -0.4778964543028882,
+    "pa_rate": 0.25,
+    "screen_rate": 0.11842105263157894,
+    "epa": 0.023810546984202777,
+    "sr": 0.41935483870967744,
+    "h2_minus_h1": 0.006299168711996081,
+    "since_week": 5
+   },
+   "def": {
+    "games": 12,
+    "plays": 803,
+    "blitz_rate": 0.3453815261044177,
+    "charted_db": 498,
+    "epa_blitz": -0.10204643894246343,
+    "epa_noblitz": 0.054024501125008215,
+    "epa": -0.03410712278594165,
+    "sr": 0.40099626400996263,
+    "h2_minus_h1": -0.05045190396947708,
+    "since_week": null
+   }
+  },
+  "DET": {
+   "off": {
+    "games": 12,
+    "plays": 792,
+    "pace_sec": 35.0,
+    "early_pass_rate": 0.4943820224719101,
+    "proe": -2.182848805959305,
+    "pa_rate": 0.30957683741648107,
+    "screen_rate": 0.08685968819599109,
+    "epa": 0.12701477009830875,
+    "sr": 0.4936868686868687,
+    "h2_minus_h1": 0.15168305591384693,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 808,
+    "blitz_rate": 0.2820976491862568,
+    "charted_db": 553,
+    "epa_blitz": -0.026874365721513575,
+    "epa_noblitz": 0.15748208617668422,
+    "epa": 0.04745533704373255,
+    "sr": 0.4430693069306931,
+    "h2_minus_h1": 0.1445620108519679,
+    "since_week": null
+   }
+  },
+  "GB": {
+   "off": {
+    "games": 12,
+    "plays": 744,
+    "pace_sec": 36.0,
+    "early_pass_rate": 0.5434782608695652,
+    "proe": 1.264211108935052,
+    "pa_rate": 0.18813905930470348,
+    "screen_rate": 0.08588957055214724,
+    "epa": 0.010739717019335052,
+    "sr": 0.40591397849462363,
+    "h2_minus_h1": -0.11023931465915557,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 824,
+    "blitz_rate": 0.3762993762993763,
+    "charted_db": 481,
+    "epa_blitz": -0.11456625525808144,
+    "epa_noblitz": 0.055603127120591636,
+    "epa": -0.03519310083281114,
+    "sr": 0.44660194174757284,
+    "h2_minus_h1": 0.05067628151448097,
+    "since_week": null
+   }
+  },
+  "HOU": {
+   "off": {
+    "games": 12,
+    "plays": 791,
+    "pace_sec": 37.0,
+    "early_pass_rate": 0.5816326530612245,
+    "proe": 3.8088259686316763,
+    "pa_rate": 0.20784313725490197,
+    "screen_rate": 0.058823529411764705,
+    "epa": 0.05569396909476132,
+    "sr": 0.43489254108723135,
+    "h2_minus_h1": -0.03345214121802627,
+    "since_week": null
+   },
+   "def": {
+    "caller": "DeMeco Ryans",
+    "weeks": "5-13",
+    "games": 8,
+    "plays": 504,
+    "blitz_rate": 0.2709030100334448,
+    "charted_db": 299,
+    "epa_blitz": 0.1947201500896163,
+    "epa_noblitz": -0.07367746874827473,
+    "epa": -0.02912407886362515,
+    "sr": 0.40476190476190477,
+    "h2_minus_h1": 0.008541561730709392,
+    "since_week": 5
+   }
+  },
+  "IND": {
+   "off": {
+    "games": 12,
+    "plays": 762,
+    "pace_sec": 37.0,
+    "early_pass_rate": 0.5066666666666667,
+    "proe": -2.2287970066070555,
+    "pa_rate": 0.27702702702702703,
+    "screen_rate": 0.08558558558558559,
+    "epa": -0.13517531460510607,
+    "sr": 0.4041994750656168,
+    "h2_minus_h1": -0.11835032457740165,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 741,
+    "blitz_rate": 0.2119047619047619,
+    "charted_db": 420,
+    "epa_blitz": 0.0698789602437638,
+    "epa_noblitz": 0.09910109275506078,
+    "epa": 0.042974396362497815,
+    "sr": 0.43049932523616735,
+    "h2_minus_h1": -0.003230942101510814,
+    "since_week": null
+   }
+  },
+  "JAX": {
+   "off": {
+    "games": 12,
+    "plays": 750,
+    "pace_sec": 38.0,
+    "early_pass_rate": 0.5342019543973942,
+    "proe": -0.512164205021501,
+    "pa_rate": 0.24768518518518517,
+    "screen_rate": 0.08333333333333333,
+    "epa": 0.07727052508599606,
+    "sr": 0.45466666666666666,
+    "h2_minus_h1": -0.11601734848631065,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 744,
+    "blitz_rate": 0.3347107438016529,
+    "charted_db": 484,
+    "epa_blitz": -0.10397562149080859,
+    "epa_noblitz": 0.0009952197120412795,
+    "epa": -0.09054580745357402,
+    "sr": 0.4018817204301075,
+    "h2_minus_h1": 0.06924563074161692,
+    "since_week": null
+   }
+  },
+  "KC": {
+   "off": {
+    "games": 12,
+    "plays": 760,
+    "pace_sec": 35.0,
+    "early_pass_rate": 0.5539772727272727,
+    "proe": 3.797514622353695,
+    "pa_rate": 0.2823275862068966,
+    "screen_rate": 0.15732758620689655,
+    "epa": 0.12422144306782512,
+    "sr": 0.4763157894736842,
+    "h2_minus_h1": -0.011154326705916234,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 777,
+    "blitz_rate": 0.2702127659574468,
+    "charted_db": 470,
+    "epa_blitz": -0.08222391433641545,
+    "epa_noblitz": -0.0844048566907074,
+    "epa": -0.10216342246955017,
+    "sr": 0.40797940797940796,
+    "h2_minus_h1": -0.15741255418523764,
+    "since_week": null
+   }
+  },
+  "LA": {
+   "off": {
+    "games": 12,
+    "plays": 821,
+    "pace_sec": 37.0,
+    "early_pass_rate": 0.5900783289817232,
+    "proe": 4.451718210551508,
+    "pa_rate": 0.26495726495726496,
+    "screen_rate": 0.09615384615384616,
+    "epa": 0.053856869657978805,
+    "sr": 0.47990255785627284,
+    "h2_minus_h1": -0.02204432013337833,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 723,
+    "blitz_rate": 0.2749445676274945,
+    "charted_db": 451,
+    "epa_blitz": 0.056345998349880536,
+    "epa_noblitz": -0.09867136858174728,
+    "epa": -0.10112994341899,
+    "sr": 0.4149377593360996,
+    "h2_minus_h1": 0.025574698286200112,
+    "since_week": null
+   }
+  },
+  "LAC": {
+   "off": {
+    "games": 12,
+    "plays": 770,
+    "pace_sec": 36.0,
+    "early_pass_rate": 0.4161849710982659,
+    "proe": -12.771939046982396,
+    "pa_rate": 0.2324561403508772,
+    "screen_rate": 0.10964912280701754,
+    "epa": -0.16355314634884427,
+    "sr": 0.38571428571428573,
+    "h2_minus_h1": 0.0329468475893252,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 745,
+    "blitz_rate": 0.24815724815724816,
+    "charted_db": 407,
+    "epa_blitz": 0.06505500076952361,
+    "epa_noblitz": 0.13461294636376148,
+    "epa": 0.04247767448989618,
+    "sr": 0.45234899328859063,
+    "h2_minus_h1": 0.010535893868286975,
+    "since_week": null
+   }
+  },
+  "LV": {
+   "off": {
+    "games": 12,
+    "plays": 753,
+    "pace_sec": 36.0,
+    "early_pass_rate": 0.4890282131661442,
+    "proe": -2.146830346703903,
+    "pa_rate": 0.2505263157894737,
+    "screen_rate": 0.09052631578947369,
+    "epa": -0.022355333328776275,
+    "sr": 0.41301460823373176,
+    "h2_minus_h1": -0.1018821461264514,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 786,
+    "blitz_rate": 0.2831858407079646,
+    "charted_db": 452,
+    "epa_blitz": 0.11422167112675918,
+    "epa_noblitz": 0.22068067066431565,
+    "epa": 0.07772676092104235,
+    "sr": 0.47837150127226463,
+    "h2_minus_h1": -0.23032985091828337,
+    "since_week": null
+   }
+  },
+  "MIA": {
+   "off": {
+    "games": 12,
+    "plays": 722,
+    "pace_sec": 37.0,
+    "early_pass_rate": 0.4793103448275862,
+    "proe": -5.973471855295116,
+    "pa_rate": 0.2164009111617312,
+    "screen_rate": 0.07972665148063782,
+    "epa": -0.10609034701397181,
+    "sr": 0.3781163434903047,
+    "h2_minus_h1": -0.08135694861579448,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 733,
+    "blitz_rate": 0.2182741116751269,
+    "charted_db": 394,
+    "epa_blitz": 0.12983814055030218,
+    "epa_noblitz": 0.18294829005201543,
+    "epa": 0.07315225232916037,
+    "sr": 0.4693042291950887,
+    "h2_minus_h1": -0.021384749945601453,
+    "since_week": null
+   }
+  },
+  "MIN": {
+   "off": {
+    "games": 12,
+    "plays": 736,
+    "pace_sec": 37.0,
+    "early_pass_rate": 0.5130434782608696,
+    "proe": -2.362973448159038,
+    "pa_rate": 0.32142857142857145,
+    "screen_rate": 0.10267857142857142,
+    "epa": -0.08061629820373349,
+    "sr": 0.40217391304347827,
+    "h2_minus_h1": 0.011021604816160366,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 724,
+    "blitz_rate": 0.6995192307692307,
+    "charted_db": 416,
+    "epa_blitz": -0.11313953661374433,
+    "epa_noblitz": -0.12201382842946265,
+    "epa": -0.11130628367766444,
+    "sr": 0.39917127071823205,
+    "h2_minus_h1": 0.003590266200086567,
+    "since_week": null
+   }
+  },
+  "NE": {
+   "off": {
+    "games": 12,
+    "plays": 743,
+    "pace_sec": 36.0,
+    "early_pass_rate": 0.5321428571428571,
+    "proe": 0.4016672500542232,
+    "pa_rate": 0.2026726057906459,
+    "screen_rate": 0.06904231625835189,
+    "epa": 0.03942262924805981,
+    "sr": 0.4576043068640646,
+    "h2_minus_h1": 0.018461839188622858,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 755,
+    "blitz_rate": 0.33774834437086093,
+    "charted_db": 453,
+    "epa_blitz": 0.08134224894363681,
+    "epa_noblitz": 0.13888778481858186,
+    "epa": 0.02949978334098995,
+    "sr": 0.43973509933774835,
+    "h2_minus_h1": 0.061855091043394365,
+    "since_week": null
+   }
+  },
+  "NO": {
+   "off": {
+    "games": 12,
+    "plays": 823,
+    "pace_sec": 34.0,
+    "early_pass_rate": 0.5254691689008043,
+    "proe": -1.5597885399657343,
+    "pa_rate": 0.18504672897196262,
+    "screen_rate": 0.03925233644859813,
+    "epa": -0.06121853516525084,
+    "sr": 0.41433778857837184,
+    "h2_minus_h1": 0.10524392143357596,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 770,
+    "blitz_rate": 0.36995515695067266,
+    "charted_db": 446,
+    "epa_blitz": 0.042455438175364325,
+    "epa_noblitz": 0.166951082638693,
+    "epa": 0.0439313370665187,
+    "sr": 0.44415584415584414,
+    "h2_minus_h1": 0.01652660294426313,
+    "since_week": null
+   }
+  },
+  "NYG": {
+   "off": {
+    "games": 12,
+    "plays": 786,
+    "pace_sec": 38.0,
+    "early_pass_rate": 0.5,
+    "proe": -2.688264686264386,
+    "pa_rate": 0.2135306553911205,
+    "screen_rate": 0.06553911205073996,
+    "epa": 0.023414431943780723,
+    "sr": 0.4198473282442748,
+    "h2_minus_h1": 0.012034127523914067,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 767,
+    "blitz_rate": 0.35789473684210527,
+    "charted_db": 475,
+    "epa_blitz": 0.02211940299267464,
+    "epa_noblitz": 0.10994350117315642,
+    "epa": 0.013526342229411906,
+    "sr": 0.43285528031290743,
+    "h2_minus_h1": 0.07136587263718167,
+    "since_week": null
+   }
+  },
+  "NYJ": {
+   "off": {
+    "games": 12,
+    "plays": 726,
+    "pace_sec": 37.0,
+    "early_pass_rate": 0.4861111111111111,
+    "proe": -2.8905895766284733,
+    "pa_rate": 0.2028301886792453,
+    "screen_rate": 0.09669811320754718,
+    "epa": 0.006321666450532107,
+    "sr": 0.45179063360881544,
+    "h2_minus_h1": -0.009098471260488405,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 773,
+    "blitz_rate": 0.35135135135135137,
+    "charted_db": 444,
+    "epa_blitz": 0.19684558066063895,
+    "epa_noblitz": 0.12034066221321277,
+    "epa": 0.06438711667675867,
+    "sr": 0.46571798188874514,
+    "h2_minus_h1": 0.07214346701217605,
+    "since_week": null
+   }
+  },
+  "PHI": {
+   "off": {
+    "games": 12,
+    "plays": 728,
+    "pace_sec": 36.0,
+    "early_pass_rate": 0.5014925373134328,
+    "proe": -2.8531255561914017,
+    "pa_rate": 0.18376068376068377,
+    "screen_rate": 0.0405982905982906,
+    "epa": -0.08671496120394702,
+    "sr": 0.37774725274725274,
+    "h2_minus_h1": -0.2725996658650428,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 831,
+    "blitz_rate": 0.25416666666666665,
+    "charted_db": 480,
+    "epa_blitz": 0.3196101977942355,
+    "epa_noblitz": 0.06518043590533486,
+    "epa": 0.06574237496600245,
+    "sr": 0.43922984356197353,
+    "h2_minus_h1": 0.12208570458664217,
+    "since_week": null
+   }
+  },
+  "PIT": {
+   "off": {
+    "games": 12,
+    "plays": 753,
+    "pace_sec": 37.0,
+    "early_pass_rate": 0.5423728813559322,
+    "proe": 1.4140715437420344,
+    "pa_rate": 0.16806722689075632,
+    "screen_rate": 0.1323529411764706,
+    "epa": -0.0289460267472646,
+    "sr": 0.4103585657370518,
+    "h2_minus_h1": -0.07894455515468231,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 752,
+    "blitz_rate": 0.30364372469635625,
+    "charted_db": 494,
+    "epa_blitz": 0.23583248651996466,
+    "epa_noblitz": -0.1054076216643094,
+    "epa": -0.05116842914889427,
+    "sr": 0.4242021276595745,
+    "h2_minus_h1": -0.15376937294435072,
+    "since_week": null
+   }
+  },
+  "SEA": {
+   "off": {
+    "games": 12,
+    "plays": 766,
+    "pace_sec": 37.0,
+    "early_pass_rate": 0.45741324921135645,
+    "proe": -8.615635974738124,
+    "pa_rate": 0.2679425837320574,
+    "screen_rate": 0.11722488038277512,
+    "epa": -0.0071605581722785725,
+    "sr": 0.4321148825065274,
+    "h2_minus_h1": 0.04787429548263594,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 726,
+    "blitz_rate": 0.24943820224719102,
+    "charted_db": 445,
+    "epa_blitz": -0.300891102633808,
+    "epa_noblitz": 0.003283880796388625,
+    "epa": -0.10223031982283666,
+    "sr": 0.3925619834710744,
+    "h2_minus_h1": -0.0775799505573368,
+    "since_week": null
+   }
+  },
+  "SF": {
+   "off": {
+    "games": 12,
+    "plays": 727,
+    "pace_sec": 37.0,
+    "early_pass_rate": 0.5460526315789473,
+    "proe": 3.9657061527434148,
+    "pa_rate": 0.22673031026252982,
+    "screen_rate": 0.09069212410501193,
+    "epa": 0.21669180788543876,
+    "sr": 0.517193947730399,
+    "h2_minus_h1": -0.07071601444469922,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 783,
+    "blitz_rate": 0.300990099009901,
+    "charted_db": 505,
+    "epa_blitz": 0.11028881128526498,
+    "epa_noblitz": 0.0003583565907049735,
+    "epa": -0.027839067158232613,
+    "sr": 0.4367816091954023,
+    "h2_minus_h1": -0.023714220815654698,
+    "since_week": null
+   }
+  },
+  "TB": {
+   "off": {
+    "games": 12,
+    "plays": 786,
+    "pace_sec": 39.0,
+    "early_pass_rate": 0.42662116040955633,
+    "proe": -12.788761018079295,
+    "pa_rate": 0.18834080717488788,
+    "screen_rate": 0.08744394618834081,
+    "epa": -0.058427237494028825,
+    "sr": 0.4198473282442748,
+    "h2_minus_h1": -0.00993287235242711,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 709,
+    "blitz_rate": 0.40582959641255606,
+    "charted_db": 446,
+    "epa_blitz": -0.21397829621422754,
+    "epa_noblitz": 0.05636227547704258,
+    "epa": -0.06716601446213585,
+    "sr": 0.4203102961918195,
+    "h2_minus_h1": 0.05724181874120902,
+    "since_week": null
+   }
+  },
+  "TEN": {
+   "off": {
+    "games": 12,
+    "plays": 733,
+    "pace_sec": 33.0,
+    "early_pass_rate": 0.4856115107913669,
+    "proe": -3.2396966122466027,
+    "pa_rate": 0.23893805309734514,
+    "screen_rate": 0.08185840707964602,
+    "epa": -0.03481351128957831,
+    "sr": 0.43519781718963163,
+    "h2_minus_h1": 0.18184674678193308,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 801,
+    "blitz_rate": 0.24678111587982832,
+    "charted_db": 466,
+    "epa_blitz": 0.3647339226763237,
+    "epa_noblitz": 0.23028690651580308,
+    "epa": 0.12458644094274994,
+    "sr": 0.48813982521847693,
+    "h2_minus_h1": -0.08435485571842159,
+    "since_week": null
+   }
+  },
+  "WAS": {
+   "off": {
+    "games": 12,
+    "plays": 756,
+    "pace_sec": 35.5,
+    "early_pass_rate": 0.5457063711911357,
+    "proe": 0.9668154110538663,
+    "pa_rate": 0.22336065573770492,
+    "screen_rate": 0.04918032786885246,
+    "epa": -0.007104557754172392,
+    "sr": 0.4298941798941799,
+    "h2_minus_h1": 0.12147366348084493,
+    "since_week": null
+   },
+   "def": {
+    "games": 12,
+    "plays": 784,
+    "blitz_rate": 0.448559670781893,
+    "charted_db": 486,
+    "epa_blitz": 0.038644734511161974,
+    "epa_noblitz": 0.1416118432470368,
+    "epa": 0.02304978484945884,
+    "sr": 0.45790816326530615,
+    "h2_minus_h1": 0.09480459279434839,
+    "since_week": null
+   }
+  }
+ },
+ "splits": [
+  {
+   "team": "CAR",
+   "side": "def",
+   "rows": [
+    {
+     "caller": "Ejiro Evero",
+     "weeks": "1-8",
+     "games": 7,
+     "plays": 476,
+     "blitz_rate": 0.3732394366197183,
+     "charted_db": 284,
+     "epa_blitz": 0.005536135308214334,
+     "epa_noblitz": 0.13415173399234012,
+     "epa": 0.030386196748570998,
+     "sr": 0.4432773109243697,
+     "h2_minus_h1": -0.18862836194189184
+    },
+    {
+     "caller": "Todd Wash",
+     "weeks": "9-13",
+     "games": 5,
+     "plays": 343,
+     "blitz_rate": 0.1471861471861472,
+     "charted_db": 231,
+     "epa_blitz": -0.08874091922122032,
+     "epa_noblitz": 0.14826125696346906,
+     "epa": 0.06248381001335519,
+     "sr": 0.46355685131195334,
+     "h2_minus_h1": -0.01701291718301643
+    }
+   ],
+   "note": "Evero was fired on 30 Oct after the week 8 loss at Green Bay; defensive line coach Wash is interim DC and calls the defence"
+  },
+  {
+   "team": "DEN",
+   "side": "off",
+   "rows": [
+    {
+     "caller": "Davis Webb",
+     "weeks": "1-4",
+     "games": 4,
+     "plays": 240,
+     "pace_sec": 36.0,
+     "early_pass_rate": 0.5966386554621849,
+     "proe": 3.8738774527020814,
+     "pa_rate": 0.23178807947019867,
+     "screen_rate": 0.09271523178807947,
+     "epa": -0.0343619974588671,
+     "sr": 0.4041666666666667,
+     "h2_minus_h1": 0.2158219008778851
+    },
+    {
+     "caller": "Sean Payton",
+     "weeks": "5-13",
+     "games": 8,
+     "plays": 527,
+     "pace_sec": 36.0,
+     "early_pass_rate": 0.5219298245614035,
+     "proe": -0.4778964543028882,
+     "pa_rate": 0.25,
+     "screen_rate": 0.11842105263157894,
+     "epa": 0.023810546984202777,
+     "sr": 0.41935483870967744,
+     "h2_minus_h1": 0.006299168711996081
+    }
+   ],
+   "note": "Payton took play-calling back from Webb after four games (announced 8 Oct); Webb stays as OC"
+  },
+  {
+   "team": "HOU",
+   "side": "def",
+   "rows": [
+    {
+     "caller": "Matt Burke",
+     "weeks": "1-4",
+     "games": 4,
+     "plays": 263,
+     "blitz_rate": 0.20481927710843373,
+     "charted_db": 166,
+     "epa_blitz": 0.22442496287077154,
+     "epa_noblitz": 0.17103880211437297,
+     "epa": 0.06833176913161441,
+     "sr": 0.40304182509505704,
+     "h2_minus_h1": 0.03194914303669108
+    },
+    {
+     "caller": "DeMeco Ryans",
+     "weeks": "5-13",
+     "games": 8,
+     "plays": 504,
+     "blitz_rate": 0.2709030100334448,
+     "charted_db": 299,
+     "epa_blitz": 0.1947201500896163,
+     "epa_noblitz": -0.07367746874827473,
+     "epa": -0.02912407886362515,
+     "sr": 0.40476190476190477,
+     "h2_minus_h1": 0.008541561730709392
+    }
+   ],
+   "note": "Ryans took defensive play-calling from Burke after an 0-4 start (announced 7 Oct); Burke stays as DC"
+  }
+ ],
+ "league": {
+  "off": {
+   "games": 12.0625,
+   "plays": 771.46875,
+   "pace_sec": 36.359375,
+   "early_pass_rate": 0.51555091296611,
+   "proe": -1.361243093300334,
+   "pa_rate": 0.23079598106918572,
+   "screen_rate": 0.08583794615987952,
+   "epa": 0.006070915628805739,
+   "sr": 0.43704491045645655,
+   "h2_minus_h1": -0.002716456142179335
+  },
+  "def": {
+   "games": 12.0625,
+   "plays": 771.46875,
+   "blitz_rate": 0.3126869480676657,
+   "charted_db": 467.25,
+   "epa_blitz": 0.04246030095962583,
+   "epa_noblitz": 0.07947952583559048,
+   "epa": 0.0051275443759059725,
+   "sr": 0.43698654820713845,
+   "h2_minus_h1": -0.0010365526615973859
+  }
+ },
+ "gm": {
+  "ARI": {
+   "two_pt_att": 1.0,
+   "two_pt_rate": 0.041666666666666664
+  },
+  "ATL": {
+   "two_pt_att": 3.0,
+   "two_pt_rate": 0.12
+  },
+  "BAL": {
+   "two_pt_att": 2.0,
+   "two_pt_rate": 0.06896551724137931
+  },
+  "BUF": {
+   "two_pt_att": 4.0,
+   "two_pt_rate": 0.10256410256410256
+  },
+  "CAR": {
+   "two_pt_att": 6.0,
+   "two_pt_rate": 0.16216216216216217
+  },
+  "CHI": {
+   "two_pt_att": 1.0,
+   "two_pt_rate": 0.02631578947368421
+  },
+  "CIN": {
+   "two_pt_att": 1.0,
+   "two_pt_rate": 0.02564102564102564
+  },
+  "CLE": {
+   "two_pt_att": 2.0,
+   "two_pt_rate": 0.09090909090909091
+  },
+  "DAL": {
+   "two_pt_att": 7.0,
+   "two_pt_rate": 0.15217391304347827
+  },
+  "DEN": {
+   "two_pt_att": 5.0,
+   "two_pt_rate": 0.16129032258064516
+  },
+  "DET": {
+   "two_pt_att": 1.0,
+   "two_pt_rate": 0.025
+  },
+  "GB": {
+   "two_pt_att": 2.0,
+   "two_pt_rate": 0.06666666666666667
+  },
+  "HOU": {
+   "two_pt_att": 1.0,
+   "two_pt_rate": 0.03225806451612903
+  },
+  "IND": {
+   "two_pt_att": 0.0,
+   "two_pt_rate": 0.0
+  },
+  "JAX": {
+   "two_pt_att": 2.0,
+   "two_pt_rate": 0.05405405405405406
+  },
+  "KC": {
+   "two_pt_att": 2.0,
+   "two_pt_rate": 0.05714285714285714
+  },
+  "LA": {
+   "two_pt_att": 2.0,
+   "two_pt_rate": 0.058823529411764705
+  },
+  "LAC": {
+   "two_pt_att": 1.0,
+   "two_pt_rate": 0.058823529411764705
+  },
+  "LV": {
+   "two_pt_att": 5.0,
+   "two_pt_rate": 0.16129032258064516
+  },
+  "MIA": {
+   "two_pt_att": 4.0,
+   "two_pt_rate": 0.2222222222222222
+  },
+  "MIN": {
+   "two_pt_att": 2.0,
+   "two_pt_rate": 0.08695652173913043
+  },
+  "NE": {
+   "two_pt_att": 2.0,
+   "two_pt_rate": 0.058823529411764705
+  },
+  "NO": {
+   "two_pt_att": 3.0,
+   "two_pt_rate": 0.10714285714285714
+  },
+  "NYG": {
+   "two_pt_att": 4.0,
+   "two_pt_rate": 0.13793103448275862
+  },
+  "NYJ": {
+   "two_pt_att": 3.0,
+   "two_pt_rate": 0.13636363636363635
+  },
+  "PHI": {
+   "two_pt_att": 3.0,
+   "two_pt_rate": 0.10344827586206896
+  },
+  "PIT": {
+   "two_pt_att": 3.0,
+   "two_pt_rate": 0.12
+  },
+  "SEA": {
+   "two_pt_att": 2.0,
+   "two_pt_rate": 0.06451612903225806
+  },
+  "SF": {
+   "two_pt_att": 2.0,
+   "two_pt_rate": 0.041666666666666664
+  },
+  "TB": {
+   "two_pt_att": 2.0,
+   "two_pt_rate": 0.07407407407407407
+  },
+  "TEN": {
+   "two_pt_att": 3.0,
+   "two_pt_rate": 0.12
+  },
+  "WAS": {
+   "two_pt_att": 3.0,
+   "two_pt_rate": 0.1111111111111111
+  }
+ }
+}

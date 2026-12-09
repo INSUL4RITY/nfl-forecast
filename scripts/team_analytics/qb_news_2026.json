@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "checked": "2026-12-04",
+ "checked": "2026-12-09",
  "how_to_update": "Hand-kept. Each Tuesday, before the build, add the coming week's quarterback news that the nflverse rosters and injury reports cannot show yet: trades, signings, benchings and starters named by the team or reported by a named reporter. One entry per team under the week number: 'starter' (the name as nflverse spells it), 'conf' ('named' = the team or a reporter says he is the starter; 'expected' = the coach or a reporter says he is expected or could start), 'sources' (who, what, when in UTC), and 'unavailable' (quarterbacks in the team's season figures who will not play for it, with why). Never add a starter without a source. The injury report still decides game statuses; this file only covers what it cannot.",
  "weeks": {
   "10": {
@@ -279,11 +279,41 @@
     ],
     "unavailable": []
    }
+  },
+  "14": {
+   "NO": {
+    "starter": "Spencer Rattler",
+    "conf": "expected",
+    "sources": [
+     {
+      "who": "panthers.com (Kassidy Hill), 'Know Your Foe: New Orleans Saints, Week 14'",
+      "what": "The Saints are starting Rattler after Shough's week 12 AC joint injury to his throwing shoulder; not on injured reserve, coaches said he could miss 'a few weeks', so he should not be ready for this game",
+      "when": "2026-12-09 09:18 ET"
+     },
+     {
+      "who": "Mike Garafolo (NFL Network), as reported",
+      "what": "Shough's shoulder injury expected to cost him 'a few weeks, at least'",
+      "when": "2026-12-02 (read)"
+     },
+     {
+      "who": "nflverse depth chart",
+      "what": "Shough still listed QB1 (Rattler started week 13)",
+      "when": "2026-12-09 07:01 UTC"
+     }
+    ],
+    "unavailable": [
+     {
+      "player": "Tyler Shough",
+      "why": "shoulder (AC joint) injury in week 12, not expected back for week 14"
+     }
+    ]
+   }
   }
  },
  "notes": {
   "11": "Checked 19 Nov: no trade, signing or named starter the rosters cannot show. Week 10's new starters (Beck ARI, McCord MIA, Mendoza LV, Cousins MIN, Brissett BAL) are now in the play-by-play. Mayfield (TB, foot) and Geno Smith (NYJ, ankle) were reported likely to play; the injury report decides.",
   "12": "Checked 25 Nov 18:30 UTC. NE (DeVito for the injured Maye) and SEA (Darnold expected back from his quad injury; Drew Lock started weeks 9-10) are sourced. Not entered, because no dated 2026 source was found: the depth charts list Mason Rudolph first at PIT (Rodgers started week 11), Anthony Richardson at IND (Daniel Jones started week 11) and Carson Beck at ARI (Josh Johnson started week 11). The page flags those through the depth-chart caution; the injury report decides game statuses. Update 27 Nov 19:10 UTC: PIT added (Rudolph QB1 on the depth chart, Rodgers released per the week 12 roster); no team announcement was read, so 'expected', not 'named'.",
-  "13": "Checked 2 Dec ~20:00 UTC. ARI (Slovis expected; Beck, the depth-chart QB1, did not practise with a back injury), CLE (Sanders named; Watson hurt in week 12) and NO (Rattler expected; Shough's shoulder) are sourced. Not entered because still unresolved: SF (Purdy, ankle, limited on Wednesday and listed QB1; Mac Jones started week 12) and LAC (Herbert in the concussion protocol and listed QB1; DJ Uiagalelei started week 12 and starts if Herbert cannot). The injury report decides game statuses."
+  "13": "Checked 2 Dec ~20:00 UTC. ARI (Slovis expected; Beck, the depth-chart QB1, did not practise with a back injury), CLE (Sanders named; Watson hurt in week 12) and NO (Rattler expected; Shough's shoulder) are sourced. Not entered because still unresolved: SF (Purdy, ankle, limited on Wednesday and listed QB1; Mac Jones started week 12) and LAC (Herbert in the concussion protocol and listed QB1; DJ Uiagalelei started week 12 and starts if Herbert cannot). The injury report decides game statuses.",
+  "14": "Checked 9 Dec ~18:30 UTC. NO (Rattler expected; the depth chart still lists Shough, out with his shoulder) is sourced. No other team's expected starter differs from the latest roster or depth chart. Week 13's other entries are now in the play-by-play (Slovis ARI, Sanders CLE, Herbert LAC, Purdy SF). The injury report decides game statuses."
  }
 }
