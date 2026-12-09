@@ -10,6 +10,10 @@
   "local": {
    "at": "2026-12-09 18:50 UTC",
    "note": "table wrapping fix (week 14 page): 0 issues at 1280/768/414/375/320 with the new sticky-column and long-line checks, layout and axe-core; every game, team and selector view also swept at all five widths"
+  },
+  "live": {
+   "at": "2026-12-09 18:59 UTC",
+   "note": "table wrapping fix (public page 8e93ed2): 0 issues on /nfl-team-analytics/ and / at 1280/768/414/375/320 with the new sticky-column and long-line checks, layout and axe-core"
   }
  }
 }
