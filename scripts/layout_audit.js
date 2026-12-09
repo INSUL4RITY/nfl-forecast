@@ -3,6 +3,10 @@
 // the iframe width), opens every <details> (collapsed content is only measurable when open), and reports:
 //   page-hscroll         the page scrolls sideways
 //   overflows-container  an element sticks out of its panel/card/column (and is not inside a horizontal scroll area)
+//   sticky-column-too-wide  a table that scrolls sideways has a sticky first column wider than half the visible width, so the
+//                        scrolled columns slide under it and stay hidden
+//   long-line-in-table   a table cell holds a line of text wider than the visible area (and 480px): it can only be read by
+//                        scrolling sideways, and it widens every column of its table
 //   axe-serious, axe-critical  an axe-core 4 accessibility violation of that impact (axe: true, the default; loaded from
 //                        cdnjs into the iframe). Minor and moderate findings are listed in state.axeMinor, not counted.
 // Usage: await nflcastLayoutAudit({ base: "/nfl-forecast", widths: [1280, 375] })  -> { checked, issues, byKind }
@@ -66,6 +70,51 @@ async function nflcastLayoutAudit({ base = "", widths = [1280, 375], limit = Inf
           seen.add(key);
           state.issues.push({ page: p, width, kind: "overflows-container", detail: `<${el.tagName.toLowerCase()}> "${el.textContent.trim().slice(0, 40)}" sticks out ${by}px of ${a.className || a.tagName} "${head}"` });
         }
+        const rng = doc.createRange();
+        const headOf = (w) => {                                             // nearest heading before the table, for the report
+          for (let n = w, i = 0; n && i < 40; i++) {
+            const p = n.previousElementSibling;
+            if (!p) { n = n.parentElement; continue; }
+            n = p;
+            if (/^H[2-5]$/.test(n.tagName)) return n.textContent.trim().slice(0, 50);
+            const hs = n.querySelectorAll ? n.querySelectorAll("h2,h3,h4,h5") : [];
+            if (hs.length) return hs[hs.length - 1].textContent.trim().slice(0, 50);
+          }
+          return "";
+        };
+        const tseen = new Set();
+        for (const t of doc.querySelectorAll("main table")) {
+          let sc = t.parentElement;
+          while (sc && sc !== doc.body && !/auto|scroll/.test(win.getComputedStyle(sc).overflowX)) sc = sc.parentElement;
+          if (!sc || sc === doc.body || !sc.clientWidth || !t.rows.length) continue;
+          const vis = sc.clientWidth, head = headOf(sc);
+          if (t.getBoundingClientRect().width > vis + 1) {
+            const fc = [...t.rows].map((r) => r.cells[0]).find((c) => c && c.colSpan === 1);
+            const fw = fc ? Math.round(fc.getBoundingClientRect().width) : 0;
+            if (fc && win.getComputedStyle(fc).position === "sticky" && fw > vis / 2 && !tseen.has("s|" + head)) {
+              tseen.add("s|" + head);
+              state.issues.push({ page: p, width, kind: "sticky-column-too-wide", detail: `first column ${fw}px of ${vis}px visible in "${head}"` });
+            }
+          }
+          for (const c of t.querySelectorAll("td, th")) {
+            if (c.textContent.length < 60) continue;
+            rng.selectNodeContents(c);
+            const lines = new Map();                                        // line top -> [left, right]
+            for (const x of rng.getClientRects()) {
+              if (!x.width) continue;
+              const k = Math.round(x.top), l = lines.get(k);
+              lines.set(k, l ? [Math.min(l[0], x.left), Math.max(l[1], x.right)] : [x.left, x.right]);
+            }
+            const lw = Math.round(Math.max(0, ...[...lines.values()].map(([a, b]) => b - a)));
+            if (lw > Math.max(vis, 480) + 1) {
+              if (!tseen.has("l|" + head)) {
+                tseen.add("l|" + head);
+                state.issues.push({ page: p, width, kind: "long-line-in-table", detail: `${lw}px line "${c.textContent.trim().slice(0, 40)}" in "${head}" (${vis}px visible)` });
+              }
+              break;
+            }
+          }
+        }
         if (axe) {
           try {
             for (const v of await nflcastAxe(win, doc)) {
@@ -85,7 +134,7 @@ async function nflcastLayoutAudit({ base = "", widths = [1280, 375], limit = Inf
   }
   const byKind = {};
   for (const i of state.issues) {
-    const k = `${i.width}px ${i.kind}: ${i.detail.replace(/"[^"]*" sticks/, "… sticks").replace(/\d+px/g, "Npx")}`;
+    const k = `${i.width}px ${i.kind}: ${i.detail.replace(/"[^"]*" sticks/, "… sticks").replace(/line "[^"]*" in/, "line in").replace(/\d+px/g, "Npx")}`;
     byKind[k] = (byKind[k] || 0) + 1;
   }
   state.done = true;

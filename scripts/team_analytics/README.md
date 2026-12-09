@@ -64,7 +64,8 @@ Outputs for each week are in [`reports/team_analytics/`](../../reports/team_anal
 ## Page checks
 
 The page is a standard HTML document (`lang="en-GB"`). `scripts/layout_audit.js` checks it at 1280, 768, 414, 375 and 320 px for sideways
-scrolling and overflowing panels, and runs axe-core 4 in the same pass: any serious or critical accessibility violation fails the audit.
+scrolling, overflowing panels, a sticky first column wider than half a scrolling table's visible width (the other columns would
+slide under it) and table text on one line wider than the screen, and runs axe-core 4 in the same pass: any serious or critical accessibility violation fails the audit.
 
 ## Weekly build checklist
 

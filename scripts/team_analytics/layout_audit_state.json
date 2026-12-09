@@ -1,19 +1,15 @@
 {
  "inputs": {
-  "template.html": "16ba19a348954b197c1f0443a1f33b92d94502c83d6be13072e7a9c993a93b14",
+  "template.html": "b0f7bb2d2b8c9be80400d2b33e70b03ae449eb4c278a9e06f561b4bc78eff033",
   "build_html.py": "ccb738f7fcd49e63e7cd7338ed9cd4a3557554f4a796b4302bc8bd081d242a2e",
   "page_extras.py": "948d74d9f21e22bd84ba1b1e6e13f0946ca0b7800e42a64a3ea43a8d1cf112b2",
   "publish_public.py": "cf948d0f5dccf2027e487528fb1a4989c5f65b36f4a1e2e2074a6078d9e1e7fc",
-  "layout_audit.js": "be266bbe1bf54702ee1e30e0b0ab7bbd883b21f957bc85d7fc12428fb37d6d26"
+  "layout_audit.js": "8dbc0e72cb2c9f964ebd9b0e98ae971ac81ca613c45b14127ee107d32b74e962"
  },
  "passed": {
   "local": {
-   "at": "2026-12-09 18:18 UTC",
-   "note": "week 14 build (data through week 13): 0 issues at 1280/768/414/375/320, layout and axe-core"
-  },
-  "live": {
-   "at": "2026-12-09 18:26 UTC",
-   "note": "week 14 build (public page 8b1beb9): 0 issues on /nfl-team-analytics/ and / at 1280/768/414/375/320, layout and axe-core"
+   "at": "2026-12-09 18:50 UTC",
+   "note": "table wrapping fix (week 14 page): 0 issues at 1280/768/414/375/320 with the new sticky-column and long-line checks, layout and axe-core; every game, team and selector view also swept at all five widths"
   }
  }
 }
