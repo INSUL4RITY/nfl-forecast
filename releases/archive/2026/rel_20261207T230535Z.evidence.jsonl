@@ -20,3 +20,4 @@
 {"recorded_at_utc": "2026-12-08T22:48:41.545061+00:00", "token_recorded_at_utc": "2026-12-08T00:20:25.293716+00:00", "tsa_time": null, "type": "rfc3161_verification", "verified": false}
 {"error": "500 Server Error: Internal Server Error for url: https://freetsa.org/tsr", "recorded_at_utc": "2026-12-08T23:47:21.757203+00:00", "type": "attempt", "what": "rfc3161_timestamp"}
 {"error": "500 Server Error: Internal Server Error for url: https://freetsa.org/tsr", "recorded_at_utc": "2026-12-09T00:47:21.445546+00:00", "type": "attempt", "what": "rfc3161_timestamp"}
+{"error": "500 Server Error: Internal Server Error for url: https://freetsa.org/tsr", "recorded_at_utc": "2026-12-09T16:50:57.243072+00:00", "type": "attempt", "what": "rfc3161_timestamp"}
