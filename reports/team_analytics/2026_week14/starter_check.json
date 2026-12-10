@@ -1,7 +1,15 @@
 {
- "checked_utc": "2026-12-09T18:11:03+00:00",
+ "checked_utc": "2026-12-10T21:40:24+00:00",
  "season": 2026,
  "week": 14,
  "teams_checked": 30,
- "issues": []
+ "issues": [
+  {
+   "team": "ATL",
+   "named": "Michael Penix Jr.",
+   "kind": "not_listed_starter",
+   "listed": "Andy Dalton",
+   "text": "ATL: the report names Michael Penix Jr. as the starter, but the latest depth chart lists Andy Dalton as QB1. Confirm with a sourced qb_news entry or wait for the depth chart."
+  }
+ ]
 }
