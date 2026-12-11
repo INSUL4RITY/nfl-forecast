@@ -100,16 +100,16 @@
   "Referees: crew rates from 2024-25 (18 referees); nflverse schedules name the referee for 65 of 193 2026 games (weeks 1, 2, 3, 4, 5); week 14 assignments loaded for 15 games.",
   "Unusual games: rain, snow or 15+ mph wind and under 56 combined dropbacks (bottom 2% of 1359 2021-25 games, median 79, lowest 40): 2 flagged this season, 9 met both tests in 2021-25. 7 quarterbacks threw 2+ interceptions in their team's latest game.",
   "Absences: 775 regulars; 775 linked to a gsis id (775 through the nflverse players table); 0 with no weekly-roster match.",
-  "Injury reports: 32 regulars listed on a report for a game they then played are not flagged.",
-  "Absence classes: 67 on the reserve list, 11 inactive 3+ games, 0 unconfirmed; 71 regulars who missed a game are active on a later roster and not flagged; 23 OL regulars counted out; 14 confirmed absences are new (0-1 games missed), 76 long-term.",
+  "Injury reports: 6 regulars listed on a report for a game they then played are not flagged.",
+  "Absence classes: 70 on the reserve list, 12 inactive 3+ games, 0 unconfirmed; 68 regulars who missed a game are active on a later roster and not flagged; 21 OL regulars counted out; 13 confirmed absences are new (0-1 games missed), 73 long-term.",
   "Duplicate players in absences: 0 (18 players listed at two positions were merged under their most-played position, and 0 duplicate roster ids removed; 0 remain).",
   "Quarterback news (hand-kept, with sources, for what rosters and injury reports cannot show yet): week 14 starters NO Spencer Rattler (expected). Injury reports still decide game statuses.",
-  "Next man up: 174 absences have a listed replacement; 158 matched to his own 2026 sample.",
-  "Arrivals: 39 active players on a new team since week 1 who were regulars elsewhere or play 40%+ of snaps (16 former regulars elsewhere, 2 arrived in weeks 12-14). Departures: 20 former regulars now on another team (1 new). Rosters through week 14.",
-  "Play-caller check against Sam Hoppen's play-caller dataset (read 10 Dec 2026 21:40 UTC), games through week 13: 3 differences in 1146 entries, to verify against a news source (ARI defence weeks 12-13: file Nick Rallis, dataset Teryl Austin; DAL defence weeks 11-13: file Christian Parker, dataset Mike Pettine; NYJ defence weeks 10-12: file Aaron Glenn, dataset Brian Duker). Marked unclear in the file: WAS defence (Daronte Jones or Dan Quinn; the dataset lists Dan Quinn).",
-  "Weather: 13 forecasts, 0 with the roof not listed, 2 indoors, 0 already started, 0 not loaded. History from 922 outdoor games with a usable weather text.",
-  "Status refresh 2026-12-10T21:40:24+00:00: injury reports (latest week 14), weekly rosters and depth charts re-downloaded; absences, next man up, arrivals and quarterback scenarios rebuilt. Team performance numbers are unchanged.",
-  "Starting-QB check FAILED (publishing blocked): ATL: the report names Michael Penix Jr. as the starter, but the latest depth chart lists Andy Dalton as QB1. Confirm with a sourced qb_news entry or wait for the depth chart."
+  "Next man up: 177 absences have a listed replacement; 161 matched to his own 2026 sample.",
+  "Arrivals: 41 active players on a new team since week 1 who were regulars elsewhere or play 40%+ of snaps (16 former regulars elsewhere, 3 arrived in weeks 12-14). Departures: 20 former regulars now on another team (1 new). Rosters through week 14.",
+  "Play-caller check against Sam Hoppen's play-caller dataset (read 11 Dec 2026 21:42 UTC), games through week 13: 3 differences in 1146 entries, to verify against a news source (ARI defence weeks 12-13: file Nick Rallis, dataset Teryl Austin; DAL defence weeks 11-13: file Christian Parker, dataset Mike Pettine; NYJ defence weeks 10-12: file Aaron Glenn, dataset Brian Duker). Marked unclear in the file: WAS defence (Daronte Jones or Dan Quinn; the dataset lists Dan Quinn).",
+  "Weather: 12 forecasts, 0 with the roof not listed, 2 indoors, 1 already started, 0 not loaded. History from 922 outdoor games with a usable weather text.",
+  "Status refresh 2026-12-11T21:43:12+00:00: injury reports (latest week 14), weekly rosters and depth charts re-downloaded; absences, next man up, arrivals and quarterback scenarios rebuilt. Team performance numbers are unchanged.",
+  "Starting-QB check: every expected starter is on his team's active roster and is its depth-chart QB1 (or a sourced named starter)."
  ],
  "sources": [
   {
@@ -212,10 +212,10 @@
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
-   "retrieved_utc": "2026-12-10T21:39:35+00:00",
-   "http_last_modified": "Thu, 10 Dec 2026 07:02:04 GMT",
-   "sha256": "94227304b9d08f3025ebf9eab6466153fc781890e58c10629950230b45928a0c",
-   "bytes": 826590
+   "retrieved_utc": "2026-12-11T21:42:22+00:00",
+   "http_last_modified": "Fri, 11 Dec 2026 17:02:47 GMT",
+   "sha256": "aa3f6dd18c597564a3cd2ea4f369b794f323bd4cdb8471ffa081c77454b1e6b1",
+   "bytes": 854345
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_pass_2026.parquet",
@@ -233,10 +233,10 @@
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
-   "retrieved_utc": "2026-12-10T21:39:35+00:00",
-   "http_last_modified": "Thu, 10 Dec 2026 07:02:04 GMT",
-   "sha256": "94227304b9d08f3025ebf9eab6466153fc781890e58c10629950230b45928a0c",
-   "bytes": 826590
+   "retrieved_utc": "2026-12-11T21:42:22+00:00",
+   "http_last_modified": "Fri, 11 Dec 2026 17:02:47 GMT",
+   "sha256": "aa3f6dd18c597564a3cd2ea4f369b794f323bd4cdb8471ffa081c77454b1e6b1",
+   "bytes": 854345
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
@@ -275,17 +275,17 @@
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
-   "retrieved_utc": "2026-12-10T21:39:35+00:00",
-   "http_last_modified": "Thu, 10 Dec 2026 07:02:04 GMT",
-   "sha256": "94227304b9d08f3025ebf9eab6466153fc781890e58c10629950230b45928a0c",
-   "bytes": 826590
+   "retrieved_utc": "2026-12-11T21:42:22+00:00",
+   "http_last_modified": "Fri, 11 Dec 2026 17:02:47 GMT",
+   "sha256": "aa3f6dd18c597564a3cd2ea4f369b794f323bd4cdb8471ffa081c77454b1e6b1",
+   "bytes": 854345
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
-   "retrieved_utc": "2026-12-10T21:39:34+00:00",
-   "http_last_modified": "Thu, 10 Dec 2026 07:00:56 GMT",
-   "sha256": "356c2afa381a786a78e730bbef2706073057f094d0aaf627ca3cf1fcd3e0eb37",
-   "bytes": 80098
+   "retrieved_utc": "2026-12-11T21:42:21+00:00",
+   "http_last_modified": "Fri, 11 Dec 2026 17:01:04 GMT",
+   "sha256": "4aa3e5b9771a9c64816ed692c5c1daff08e38f6df75e0fd12c53a3ae228ecf3d",
+   "bytes": 80887
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/players/players.parquet",
@@ -296,10 +296,10 @@
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
-   "retrieved_utc": "2026-12-10T21:39:35+00:00",
-   "http_last_modified": "Thu, 10 Dec 2026 07:02:04 GMT",
-   "sha256": "94227304b9d08f3025ebf9eab6466153fc781890e58c10629950230b45928a0c",
-   "bytes": 826590
+   "retrieved_utc": "2026-12-11T21:42:22+00:00",
+   "http_last_modified": "Fri, 11 Dec 2026 17:02:47 GMT",
+   "sha256": "aa3f6dd18c597564a3cd2ea4f369b794f323bd4cdb8471ffa081c77454b1e6b1",
+   "bytes": 854345
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
@@ -324,17 +324,17 @@
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
-   "retrieved_utc": "2026-12-10T21:39:35+00:00",
-   "http_last_modified": "Thu, 10 Dec 2026 07:02:04 GMT",
-   "sha256": "94227304b9d08f3025ebf9eab6466153fc781890e58c10629950230b45928a0c",
-   "bytes": 826590
+   "retrieved_utc": "2026-12-11T21:42:22+00:00",
+   "http_last_modified": "Fri, 11 Dec 2026 17:02:47 GMT",
+   "sha256": "aa3f6dd18c597564a3cd2ea4f369b794f323bd4cdb8471ffa081c77454b1e6b1",
+   "bytes": 854345
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
-   "retrieved_utc": "2026-12-10T21:39:34+00:00",
-   "http_last_modified": "Thu, 10 Dec 2026 07:00:56 GMT",
-   "sha256": "356c2afa381a786a78e730bbef2706073057f094d0aaf627ca3cf1fcd3e0eb37",
-   "bytes": 80098
+   "retrieved_utc": "2026-12-11T21:42:21+00:00",
+   "http_last_modified": "Fri, 11 Dec 2026 17:01:04 GMT",
+   "sha256": "4aa3e5b9771a9c64816ed692c5c1daff08e38f6df75e0fd12c53a3ae228ecf3d",
+   "bytes": 80887
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2021.parquet",
@@ -394,17 +394,17 @@
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
-   "retrieved_utc": "2026-12-10T21:39:35+00:00",
-   "http_last_modified": "Thu, 10 Dec 2026 07:02:04 GMT",
-   "sha256": "94227304b9d08f3025ebf9eab6466153fc781890e58c10629950230b45928a0c",
-   "bytes": 826590
+   "retrieved_utc": "2026-12-11T21:42:22+00:00",
+   "http_last_modified": "Fri, 11 Dec 2026 17:02:47 GMT",
+   "sha256": "aa3f6dd18c597564a3cd2ea4f369b794f323bd4cdb8471ffa081c77454b1e6b1",
+   "bytes": 854345
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
-   "retrieved_utc": "2026-12-10T21:39:36+00:00",
-   "http_last_modified": "Thu, 10 Dec 2026 07:01:18 GMT",
-   "sha256": "f706aae8a01233154f0458a3e52d6705ebde19526bed135c86c6ee266486dde7",
-   "bytes": 3910364
+   "retrieved_utc": "2026-12-11T21:42:23+00:00",
+   "http_last_modified": "Fri, 11 Dec 2026 17:01:12 GMT",
+   "sha256": "51e2f2f551faa5942a679ec2e0b272dd8c182bc07abfe33d7d50326432f2da27",
+   "bytes": 3842294
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
@@ -429,10 +429,10 @@
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
-   "retrieved_utc": "2026-12-10T21:39:35+00:00",
-   "http_last_modified": "Thu, 10 Dec 2026 07:02:04 GMT",
-   "sha256": "94227304b9d08f3025ebf9eab6466153fc781890e58c10629950230b45928a0c",
-   "bytes": 826590
+   "retrieved_utc": "2026-12-11T21:42:22+00:00",
+   "http_last_modified": "Fri, 11 Dec 2026 17:02:47 GMT",
+   "sha256": "aa3f6dd18c597564a3cd2ea4f369b794f323bd4cdb8471ffa081c77454b1e6b1",
+   "bytes": 854345
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
@@ -471,10 +471,10 @@
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
-   "retrieved_utc": "2026-12-10T21:39:35+00:00",
-   "http_last_modified": "Thu, 10 Dec 2026 07:02:04 GMT",
-   "sha256": "94227304b9d08f3025ebf9eab6466153fc781890e58c10629950230b45928a0c",
-   "bytes": 826590
+   "retrieved_utc": "2026-12-11T21:42:22+00:00",
+   "http_last_modified": "Fri, 11 Dec 2026 17:02:47 GMT",
+   "sha256": "aa3f6dd18c597564a3cd2ea4f369b794f323bd4cdb8471ffa081c77454b1e6b1",
+   "bytes": 854345
   },
   {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
@@ -664,5 +664,5 @@
   "TEN": -0.18973896391077016,
   "WAS": -0.06011583127270964
  },
- "status_refreshed_utc": "2026-12-10T21:40:24+00:00"
+ "status_refreshed_utc": "2026-12-11T21:43:12+00:00"
 }

@@ -42,7 +42,12 @@ def expected_starter(info):
     news = next((r for r in rows if r.get("news")), None)        # hand-kept news: trades, signings, named starters
     if news:
         return news
-    down = lambda r: r["roster_status"] == "RES" or r["report_status"] in ("Out", "Doubtful") or bool(r.get("now_team"))   # noqa: E731
+    # A quarterback with no entry on the latest weekly roster (when the team's other rows have one) has left the club:
+    # he cannot be the fallback starter (2026-12-11: Cooper Rush, off ATL's roster since week 6, was named for week 14).
+    have_roster = any(r.get("roster_status") for r in rows)
+    gone = lambda r: have_roster and not r.get("roster_status")   # noqa: E731
+    down = lambda r: (r["roster_status"] == "RES" or r["report_status"] in ("Out", "Doubtful")   # noqa: E731
+                      or bool(r.get("now_team")) or gone(r))
     lat = next((r for r in rows if r["latest_starter"]), None)
     if lat and not down(lat):
         return lat

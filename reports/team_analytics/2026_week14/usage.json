@@ -471,7 +471,7 @@
    "pos": "RB",
    "games": 12,
    "snap_pct": 0.8166666666666668,
-   "status": "rest day (not injured)",
+   "status": "",
    "out": false,
    "targets": 47,
    "tgt_share": 0.11576354679802955,
@@ -1341,8 +1341,8 @@
    "pos": "RB",
    "games": 8,
    "snap_pct": 0.51125,
-   "status": "",
-   "out": false,
+   "status": "out (reserve list)",
+   "out": true,
    "targets": 19,
    "tgt_share": 0.046798029556650245,
    "air_share": 0.0059929174611822395,
@@ -1689,8 +1689,8 @@
    "pos": "RB",
    "games": 10,
    "snap_pct": 0.532,
-   "status": "out/doubtful",
-   "out": true,
+   "status": "limited in practice",
+   "out": false,
    "targets": 23,
    "tgt_share": 0.0625,
    "air_share": -0.019165378670788255,
@@ -1863,7 +1863,7 @@
    "pos": "RB",
    "games": 12,
    "snap_pct": 0.6325,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 58,
    "tgt_share": 0.14320987654320988,
@@ -2907,7 +2907,7 @@
    "pos": "RB",
    "games": 9,
    "snap_pct": 0.615,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 25,
    "tgt_share": 0.06443298969072164,
@@ -3661,7 +3661,7 @@
    "pos": "RB",
    "games": 12,
    "snap_pct": 0.6558333333333334,
-   "status": "",
+   "status": "rest day (not injured)",
    "out": false,
    "targets": 37,
    "tgt_share": 0.11144578313253012,
@@ -3719,7 +3719,7 @@
    "pos": "RB",
    "games": 12,
    "snap_pct": 0.695,
-   "status": "",
+   "status": "rest day (not injured)",
    "out": false,
    "targets": 38,
    "tgt_share": 0.10584958217270195,
@@ -4997,7 +4997,7 @@
    "pos": "WR",
    "games": 10,
    "snap_pct": 0.8019999999999999,
-   "status": "limited in practice",
+   "status": "",
    "out": false,
    "targets": 76,
    "tgt_share": 0.17471264367816092,
@@ -6621,7 +6621,7 @@
    "pos": "WR",
    "games": 12,
    "snap_pct": 0.7866666666666666,
-   "status": "",
+   "status": "limited in practice",
    "out": false,
    "targets": 76,
    "tgt_share": 0.20652173913043478,
@@ -6679,8 +6679,8 @@
    "pos": "WR",
    "games": 10,
    "snap_pct": 0.752,
-   "status": "out/doubtful",
-   "out": true,
+   "status": "limited in practice",
+   "out": false,
    "targets": 81,
    "tgt_share": 0.22010869565217392,
    "air_share": 0.33384853168469864,
@@ -7375,7 +7375,7 @@
    "pos": "WR",
    "games": 11,
    "snap_pct": 0.7072727272727273,
-   "status": "",
+   "status": "limited in practice",
    "out": false,
    "targets": 53,
    "tgt_share": 0.16158536585365854,
@@ -7471,8 +7471,8 @@
    "yaco_att": null,
    "brk_tkl_rush": null,
    "brk_per_car": null,
-   "brk_tkl_rec": null,
-   "drops": null,
+   "brk_tkl_rec": 0.0,
+   "drops": 2.0,
    "yds_total": 134,
    "td_total": 3,
    "i10_tgt": 2,
@@ -9695,7 +9695,7 @@
    "pos": "WR",
    "games": 8,
    "snap_pct": 0.5925,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 35,
    "tgt_share": 0.1,
@@ -9811,7 +9811,7 @@
    "pos": "WR",
    "games": 12,
    "snap_pct": 0.8125,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 54,
    "tgt_share": 0.16265060240963855,
@@ -10683,7 +10683,7 @@
    "pos": "TE",
    "games": 12,
    "snap_pct": 0.6408333333333334,
-   "status": "limited in practice",
+   "status": "did not practise",
    "out": false,
    "targets": 53,
    "tgt_share": 0.1536231884057971,
@@ -10915,7 +10915,7 @@
    "pos": "TE",
    "games": 12,
    "snap_pct": 0.5058333333333334,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 48,
    "tgt_share": 0.11822660098522167,
@@ -10973,7 +10973,7 @@
    "pos": "TE",
    "games": 12,
    "snap_pct": 0.6375000000000001,
-   "status": "",
+   "status": "limited in practice",
    "out": false,
    "targets": 43,
    "tgt_share": 0.10591133004926108,
@@ -11205,7 +11205,7 @@
    "pos": "TE",
    "games": 12,
    "snap_pct": 0.86,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 78,
    "tgt_share": 0.20911528150134048,
@@ -11669,8 +11669,8 @@
    "pos": "TE",
    "games": 11,
    "snap_pct": 0.7463636363636365,
-   "status": "out/doubtful",
-   "out": true,
+   "status": "",
+   "out": false,
    "targets": 48,
    "tgt_share": 0.13043478260869565,
    "air_share": 0.11777434312210201,
@@ -12133,7 +12133,7 @@
    "pos": "TE",
    "games": 8,
    "snap_pct": 0.7725,
-   "status": "questionable",
+   "status": "limited in practice",
    "out": false,
    "targets": 71,
    "tgt_share": 0.18251928020565553,
@@ -12829,7 +12829,7 @@
    "pos": "TE",
    "games": 11,
    "snap_pct": 0.6391666666666667,
-   "status": "",
+   "status": "did not practise",
    "out": false,
    "targets": 36,
    "tgt_share": 0.09448818897637795,
@@ -13411,7 +13411,7 @@
    "pos": "RB",
    "games": 12,
    "snap_pct": 0.8166666666666668,
-   "status": "rest day (not injured)",
+   "status": "",
    "out": false,
    "targets": 47,
    "tgt_share": 0.11576354679802955,
@@ -13643,7 +13643,7 @@
    "pos": "RB",
    "games": 12,
    "snap_pct": 0.6558333333333334,
-   "status": "",
+   "status": "rest day (not injured)",
    "out": false,
    "targets": 37,
    "tgt_share": 0.11144578313253012,
@@ -13817,7 +13817,7 @@
    "pos": "RB",
    "games": 12,
    "snap_pct": 0.695,
-   "status": "",
+   "status": "rest day (not injured)",
    "out": false,
    "targets": 38,
    "tgt_share": 0.10584958217270195,
@@ -13875,7 +13875,7 @@
    "pos": "RB",
    "games": 12,
    "snap_pct": 0.6325,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 58,
    "tgt_share": 0.14320987654320988,
@@ -14223,8 +14223,8 @@
    "pos": "RB",
    "games": 10,
    "snap_pct": 0.532,
-   "status": "out/doubtful",
-   "out": true,
+   "status": "limited in practice",
+   "out": false,
    "targets": 23,
    "tgt_share": 0.0625,
    "air_share": -0.019165378670788255,
@@ -15035,7 +15035,7 @@
    "pos": "WR",
    "games": 12,
    "snap_pct": 0.7866666666666666,
-   "status": "",
+   "status": "limited in practice",
    "out": false,
    "targets": 76,
    "tgt_share": 0.20652173913043478,
@@ -16021,8 +16021,8 @@
    "pos": "WR",
    "games": 10,
    "snap_pct": 0.752,
-   "status": "out/doubtful",
-   "out": true,
+   "status": "limited in practice",
+   "out": false,
    "targets": 81,
    "tgt_share": 0.22010869565217392,
    "air_share": 0.33384853168469864,
@@ -16543,7 +16543,7 @@
    "pos": "RB",
    "games": 9,
    "snap_pct": 0.615,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 25,
    "tgt_share": 0.06443298969072164,
@@ -17065,7 +17065,7 @@
    "pos": "TE",
    "games": 8,
    "snap_pct": 0.7725,
-   "status": "questionable",
+   "status": "limited in practice",
    "out": false,
    "targets": 71,
    "tgt_share": 0.18251928020565553,
@@ -17355,8 +17355,8 @@
    "pos": "RB",
    "games": 8,
    "snap_pct": 0.51125,
-   "status": "",
-   "out": false,
+   "status": "out (reserve list)",
+   "out": true,
    "targets": 19,
    "tgt_share": 0.046798029556650245,
    "air_share": 0.0059929174611822395,
@@ -18805,7 +18805,7 @@
    "pos": "TE",
    "games": 11,
    "snap_pct": 0.6391666666666667,
-   "status": "",
+   "status": "did not practise",
    "out": false,
    "targets": 36,
    "tgt_share": 0.09448818897637795,
@@ -18863,7 +18863,7 @@
    "pos": "TE",
    "games": 12,
    "snap_pct": 0.86,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 78,
    "tgt_share": 0.20911528150134048,
@@ -19095,7 +19095,7 @@
    "pos": "TE",
    "games": 12,
    "snap_pct": 0.6408333333333334,
-   "status": "limited in practice",
+   "status": "did not practise",
    "out": false,
    "targets": 53,
    "tgt_share": 0.1536231884057971,
@@ -19791,7 +19791,7 @@
    "pos": "TE",
    "games": 12,
    "snap_pct": 0.6375000000000001,
-   "status": "",
+   "status": "limited in practice",
    "out": false,
    "targets": 43,
    "tgt_share": 0.10591133004926108,
@@ -19849,7 +19849,7 @@
    "pos": "WR",
    "games": 8,
    "snap_pct": 0.5925,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 35,
    "tgt_share": 0.1,
@@ -20023,7 +20023,7 @@
    "pos": "WR",
    "games": 10,
    "snap_pct": 0.8019999999999999,
-   "status": "limited in practice",
+   "status": "",
    "out": false,
    "targets": 76,
    "tgt_share": 0.17471264367816092,
@@ -21299,7 +21299,7 @@
    "pos": "TE",
    "games": 12,
    "snap_pct": 0.5058333333333334,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 48,
    "tgt_share": 0.11822660098522167,
@@ -21821,7 +21821,7 @@
    "pos": "QB",
    "games": 9,
    "snap_pct": 0.9841666666666667,
-   "status": "limited in practice",
+   "status": "",
    "out": false,
    "targets": 0,
    "tgt_share": 0.0,
@@ -22169,7 +22169,7 @@
    "pos": "WR",
    "games": 12,
    "snap_pct": 0.8125,
-   "status": "did not practise",
+   "status": "limited in practice",
    "out": false,
    "targets": 54,
    "tgt_share": 0.16265060240963855,
@@ -22401,8 +22401,8 @@
    "pos": "TE",
    "games": 11,
    "snap_pct": 0.7463636363636365,
-   "status": "out/doubtful",
-   "out": true,
+   "status": "",
+   "out": false,
    "targets": 48,
    "tgt_share": 0.13043478260869565,
    "air_share": 0.11777434312210201,
@@ -23967,7 +23967,7 @@
    "pos": "WR",
    "games": 11,
    "snap_pct": 0.7072727272727273,
-   "status": "",
+   "status": "limited in practice",
    "out": false,
    "targets": 53,
    "tgt_share": 0.16158536585365854,
@@ -24121,8 +24121,8 @@
    "yaco_att": null,
    "brk_tkl_rush": null,
    "brk_per_car": null,
-   "brk_tkl_rec": null,
-   "drops": null,
+   "brk_tkl_rec": 0.0,
+   "drops": 2.0,
    "yds_total": 134,
    "td_total": 3,
    "i10_tgt": 2,
@@ -27788,7 +27788,7 @@
     {
      "name": "Kyle Pitts",
      "pos": "TE",
-     "status": "limited in practice",
+     "status": "did not practise",
      "cells": [
       {
        "t": 1,
@@ -29168,7 +29168,7 @@
     {
      "name": "Michael Penix Jr.",
      "pos": "QB",
-     "status": "",
+     "status": "out (reserve list)",
      "cells": [
       {
        "t": 0,
@@ -33700,7 +33700,7 @@
     {
      "name": "Darren Waller",
      "pos": "TE",
-     "status": "did not practise",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 2,
@@ -33815,7 +33815,7 @@
     {
      "name": "Chuba Hubbard",
      "pos": "RB",
-     "status": "rest day (not injured)",
+     "status": "",
      "cells": [
       {
        "t": 3,
@@ -33930,7 +33930,7 @@
     {
      "name": "Tommy Tremble",
      "pos": "TE",
-     "status": "",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 5,
@@ -37488,7 +37488,7 @@
     {
      "name": "Tee Higgins",
      "pos": "WR",
-     "status": "limited in practice",
+     "status": "",
      "cells": [
       {
        "t": 6,
@@ -38868,7 +38868,7 @@
     {
      "name": "Joe Burrow",
      "pos": "QB",
-     "status": "limited in practice",
+     "status": "",
      "cells": [
       {
        "t": 0,
@@ -39152,7 +39152,7 @@
     {
      "name": "Harold Fannin Jr.",
      "pos": "TE",
-     "status": "did not practise",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 3,
@@ -49717,7 +49717,7 @@
     {
      "name": "David Montgomery",
      "pos": "RB",
-     "status": "",
+     "status": "out (reserve list)",
      "cells": [
       {
        "t": 3,
@@ -53620,7 +53620,7 @@
     {
      "name": "Parker Washington",
      "pos": "WR",
-     "status": "out/doubtful",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 6,
@@ -53735,7 +53735,7 @@
     {
      "name": "Jakobi Meyers",
      "pos": "WR",
-     "status": "",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 2,
@@ -53850,7 +53850,7 @@
     {
      "name": "Brenton Strange",
      "pos": "TE",
-     "status": "out/doubtful",
+     "status": "",
      "cells": [
       {
        "t": 3,
@@ -54195,7 +54195,7 @@
     {
      "name": "Bhayshul Tuten",
      "pos": "RB",
-     "status": "out/doubtful",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 1,
@@ -57638,7 +57638,7 @@
     {
      "name": "Kyren Williams",
      "pos": "RB",
-     "status": "did not practise",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 3,
@@ -59417,7 +59417,7 @@
     {
      "name": "Tre Harris",
      "pos": "WR",
-     "status": "",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 6,
@@ -61541,7 +61541,7 @@
     {
      "name": "Brock Bowers",
      "pos": "TE",
-     "status": "questionable",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 0,
@@ -72046,7 +72046,7 @@
     {
      "name": "Cam Skattebo",
      "pos": "RB",
-     "status": "did not practise",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 0,
@@ -79223,7 +79223,7 @@
     {
      "name": "Darnell Washington",
      "pos": "TE",
-     "status": "",
+     "status": "did not practise",
      "cells": [
       {
        "t": 2,
@@ -82896,7 +82896,7 @@
     {
      "name": "Deebo Samuel Sr.",
      "pos": "WR",
-     "status": "did not practise",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 7,
@@ -84560,7 +84560,7 @@
     {
      "name": "Chris Godwin Jr.",
      "pos": "WR",
-     "status": "did not practise",
+     "status": "limited in practice",
      "cells": [
       {
        "t": 4,
@@ -84905,7 +84905,7 @@
     {
      "name": "Bucky Irving",
      "pos": "RB",
-     "status": "",
+     "status": "rest day (not injured)",
      "cells": [
       {
        "t": 7,
@@ -86454,7 +86454,7 @@
     {
      "name": "Tony Pollard",
      "pos": "RB",
-     "status": "",
+     "status": "rest day (not injured)",
      "cells": [
       {
        "t": 2,
@@ -89958,7 +89958,7 @@
     {
      "name": "Jayden Daniels",
      "pos": "QB",
-     "status": "limited in practice",
+     "status": "",
      "cells": [
       {
        "t": 0,
@@ -90547,9 +90547,11 @@
   },
   "ATL": {
    "tgt_out_share": 0.0,
-   "car_out_share": 0.0,
+   "car_out_share": 0.035256410256410256,
    "tgt_out_names": [],
-   "car_out_names": []
+   "car_out_names": [
+    "Michael Penix Jr. (4% of carries)"
+   ]
   },
   "BAL": {
    "tgt_out_share": 0.0,
@@ -90620,10 +90622,14 @@
    "car_out_names": []
   },
   "HOU": {
-   "tgt_out_share": 0.0,
-   "car_out_share": 0.0,
-   "tgt_out_names": [],
-   "car_out_names": []
+   "tgt_out_share": 0.046798029556650245,
+   "car_out_share": 0.3563636363636364,
+   "tgt_out_names": [
+    "David Montgomery (5% of targets)"
+   ],
+   "car_out_names": [
+    "David Montgomery (36% of carries)"
+   ]
   },
   "IND": {
    "tgt_out_share": 0.0,
@@ -90632,17 +90638,10 @@
    "car_out_names": []
   },
   "JAX": {
-   "tgt_out_share": 0.41304347826086957,
-   "car_out_share": 0.5211726384364821,
-   "tgt_out_names": [
-    "Parker Washington (22% of targets)",
-    "Brenton Strange (13% of targets)",
-    "Bhayshul Tuten (6% of targets)"
-   ],
-   "car_out_names": [
-    "Parker Washington (1% of carries)",
-    "Bhayshul Tuten (51% of carries)"
-   ]
+   "tgt_out_share": 0.0,
+   "car_out_share": 0.0,
+   "tgt_out_names": [],
+   "car_out_names": []
   },
   "KC": {
    "tgt_out_share": 0.03896103896103896,
@@ -92130,7 +92129,7 @@
     "pos": "TE",
     "games": 12,
     "snap_pct": 0.6408333333333334,
-    "status": "limited in practice",
+    "status": "did not practise",
     "out": false,
     "targets": 53,
     "tgt_share": 0.1536231884057971,
@@ -92802,8 +92801,8 @@
     "pos": "QB",
     "games": 4,
     "snap_pct": 0.9,
-    "status": "",
-    "out": false,
+    "status": "out (reserve list)",
+    "out": true,
     "targets": 0,
     "tgt_share": 0.0,
     "air_share": null,
@@ -94936,7 +94935,7 @@
     "pos": "TE",
     "games": 12,
     "snap_pct": 0.5058333333333334,
-    "status": "did not practise",
+    "status": "limited in practice",
     "out": false,
     "targets": 48,
     "tgt_share": 0.11822660098522167,
@@ -94992,7 +94991,7 @@
     "pos": "RB",
     "games": 12,
     "snap_pct": 0.8166666666666668,
-    "status": "rest day (not injured)",
+    "status": "",
     "out": false,
     "targets": 47,
     "tgt_share": 0.11576354679802955,
@@ -95048,7 +95047,7 @@
     "pos": "TE",
     "games": 12,
     "snap_pct": 0.6375000000000001,
-    "status": "",
+    "status": "limited in practice",
     "out": false,
     "targets": 43,
     "tgt_share": 0.10591133004926108,
@@ -96488,8 +96487,8 @@
     "yaco_att": null,
     "brk_tkl_rush": null,
     "brk_per_car": null,
-    "brk_tkl_rec": null,
-    "drops": null,
+    "brk_tkl_rec": 0.0,
+    "drops": 0.0,
     "yds_total": 0,
     "td_total": 0,
     "i10_tgt": 0,
@@ -96732,7 +96731,7 @@
     "pos": "WR",
     "games": 10,
     "snap_pct": 0.8019999999999999,
-    "status": "limited in practice",
+    "status": "",
     "out": false,
     "targets": 76,
     "tgt_share": 0.17471264367816092,
@@ -97404,7 +97403,7 @@
     "pos": "QB",
     "games": 9,
     "snap_pct": 0.9841666666666667,
-    "status": "limited in practice",
+    "status": "",
     "out": false,
     "targets": 0,
     "tgt_share": 0.0,
@@ -97518,7 +97517,7 @@
     "pos": "TE",
     "games": 12,
     "snap_pct": 0.86,
-    "status": "did not practise",
+    "status": "limited in practice",
     "out": false,
     "targets": 78,
     "tgt_share": 0.20911528150134048,
@@ -102456,8 +102455,8 @@
     "pos": "RB",
     "games": 8,
     "snap_pct": 0.51125,
-    "status": "",
-    "out": false,
+    "status": "out (reserve list)",
+    "out": true,
     "targets": 19,
     "tgt_share": 0.046798029556650245,
     "air_share": 0.0059929174611822395,
@@ -103054,8 +103053,8 @@
     "yaco_att": null,
     "brk_tkl_rush": null,
     "brk_per_car": null,
-    "brk_tkl_rec": null,
-    "drops": null,
+    "brk_tkl_rec": 0.0,
+    "drops": 0.0,
     "yds_total": 7,
     "td_total": 0,
     "i10_tgt": 0,
@@ -104308,8 +104307,8 @@
     "pos": "WR",
     "games": 10,
     "snap_pct": 0.752,
-    "status": "out/doubtful",
-    "out": true,
+    "status": "limited in practice",
+    "out": false,
     "targets": 81,
     "tgt_share": 0.22010869565217392,
     "air_share": 0.33384853168469864,
@@ -104364,7 +104363,7 @@
     "pos": "WR",
     "games": 12,
     "snap_pct": 0.7866666666666666,
-    "status": "",
+    "status": "limited in practice",
     "out": false,
     "targets": 76,
     "tgt_share": 0.20652173913043478,
@@ -104420,8 +104419,8 @@
     "pos": "TE",
     "games": 11,
     "snap_pct": 0.7463636363636365,
-    "status": "out/doubtful",
-    "out": true,
+    "status": "",
+    "out": false,
     "targets": 48,
     "tgt_share": 0.13043478260869565,
     "air_share": 0.11777434312210201,
@@ -104588,8 +104587,8 @@
     "pos": "RB",
     "games": 10,
     "snap_pct": 0.532,
-    "status": "out/doubtful",
-    "out": true,
+    "status": "limited in practice",
+    "out": false,
     "targets": 23,
     "tgt_share": 0.0625,
     "air_share": -0.019165378670788255,
@@ -106045,7 +106044,7 @@
     "team": "KC",
     "pos": "RB",
     "games": 2,
-    "snap_pct": null,
+    "snap_pct": 0.08,
     "status": "",
     "out": false,
     "targets": 0,
@@ -106080,10 +106079,10 @@
     "epa_total": -1.3106470189519448,
     "ryoe_att": null,
     "sep": null,
-    "ybc_att": null,
-    "yaco_att": null,
-    "brk_tkl_rush": null,
-    "brk_per_car": null,
+    "ybc_att": 1.6666666666666667,
+    "yaco_att": 1.3333333333333333,
+    "brk_tkl_rush": 0.0,
+    "brk_per_car": 0.0,
     "brk_tkl_rec": null,
     "drops": null,
     "yds_total": 9,
@@ -106216,7 +106215,7 @@
     "pos": "RB",
     "games": 12,
     "snap_pct": 0.6325,
-    "status": "did not practise",
+    "status": "limited in practice",
     "out": false,
     "targets": 58,
     "tgt_share": 0.14320987654320988,
@@ -107058,7 +107057,7 @@
     "pos": "WR",
     "games": 11,
     "snap_pct": 0.7072727272727273,
-    "status": "",
+    "status": "limited in practice",
     "out": false,
     "targets": 53,
     "tgt_share": 0.16158536585365854,
@@ -108068,7 +108067,7 @@
     "pos": "TE",
     "games": 8,
     "snap_pct": 0.7725,
-    "status": "questionable",
+    "status": "limited in practice",
     "out": false,
     "targets": 71,
     "tgt_share": 0.18251928020565553,
@@ -108442,8 +108441,8 @@
     "yaco_att": null,
     "brk_tkl_rush": null,
     "brk_per_car": null,
-    "brk_tkl_rec": null,
-    "drops": null,
+    "brk_tkl_rec": 0.0,
+    "drops": 2.0,
     "yds_total": 134,
     "td_total": 3,
     "i10_tgt": 2,
@@ -113062,7 +113061,7 @@
     "pos": "RB",
     "games": 9,
     "snap_pct": 0.615,
-    "status": "did not practise",
+    "status": "limited in practice",
     "out": false,
     "targets": 25,
     "tgt_share": 0.06443298969072164,
@@ -113656,12 +113655,12 @@
     "epa_total": -0.061071533557871205,
     "ryoe_att": null,
     "sep": null,
-    "ybc_att": null,
-    "yaco_att": null,
-    "brk_tkl_rush": null,
-    "brk_per_car": null,
-    "brk_tkl_rec": null,
-    "drops": null,
+    "ybc_att": 3.2,
+    "yaco_att": 1.6,
+    "brk_tkl_rush": 0.0,
+    "brk_per_car": 0.0,
+    "brk_tkl_rec": 0.0,
+    "drops": 0.0,
     "yds_total": 27,
     "td_total": 0,
     "i10_tgt": 0,
@@ -116484,7 +116483,7 @@
     "pos": "TE",
     "games": 11,
     "snap_pct": 0.6391666666666667,
-    "status": "",
+    "status": "did not practise",
     "out": false,
     "targets": 36,
     "tgt_share": 0.09448818897637795,
@@ -118224,7 +118223,7 @@
     "pos": "WR",
     "games": 8,
     "snap_pct": 0.5925,
-    "status": "did not practise",
+    "status": "limited in practice",
     "out": false,
     "targets": 35,
     "tgt_share": 0.1,
@@ -119010,7 +119009,7 @@
     "pos": "WR",
     "games": 12,
     "snap_pct": 0.8125,
-    "status": "did not practise",
+    "status": "limited in practice",
     "out": false,
     "targets": 54,
     "tgt_share": 0.16265060240963855,
@@ -119178,7 +119177,7 @@
     "pos": "RB",
     "games": 12,
     "snap_pct": 0.6558333333333334,
-    "status": "",
+    "status": "rest day (not injured)",
     "out": false,
     "targets": 37,
     "tgt_share": 0.11144578313253012,
@@ -119908,7 +119907,7 @@
     "pos": "RB",
     "games": 12,
     "snap_pct": 0.695,
-    "status": "",
+    "status": "rest day (not injured)",
     "out": false,
     "targets": 38,
     "tgt_share": 0.10584958217270195,
@@ -121590,7 +121589,7 @@
     "pos": "QB",
     "games": 6,
     "snap_pct": 0.867,
-    "status": "limited in practice",
+    "status": "",
     "out": false,
     "targets": 0,
     "tgt_share": 0.0,
@@ -121912,6 +121911,36 @@
   },
   {
    "team": "ATL",
+   "player": "Matthew Bergeron",
+   "tgt_share": null,
+   "car_share": null,
+   "targets": null,
+   "carries": null,
+   "tgt_share_l3": null,
+   "car_share_l3": null
+  },
+  {
+   "team": "ATL",
+   "player": "Jawaan Taylor",
+   "tgt_share": null,
+   "car_share": null,
+   "targets": null,
+   "carries": null,
+   "tgt_share_l3": null,
+   "car_share_l3": null
+  },
+  {
+   "team": "ATL",
+   "player": "Michael Penix",
+   "tgt_share": 0.0,
+   "car_share": 0.035256410256410256,
+   "targets": 0,
+   "carries": 11,
+   "tgt_share_l3": null,
+   "car_share_l3": 0.0821917808219178
+  },
+  {
+   "team": "ATL",
    "player": "Jahan Dotson",
    "tgt_share": 0.11014492753623188,
    "car_share": 0.0,
@@ -121942,16 +121971,6 @@
   },
   {
    "team": "BAL",
-   "player": "Olaivavega Ioane",
-   "tgt_share": null,
-   "car_share": null,
-   "targets": null,
-   "carries": null,
-   "tgt_share_l3": null,
-   "car_share_l3": null
-  },
-  {
-   "team": "BAL",
    "player": "Tyler Huntley",
    "tgt_share": 0.0,
    "car_share": 0.019543973941368076,
@@ -121968,16 +121987,6 @@
    "targets": 43,
    "carries": 0,
    "tgt_share_l3": 0.11538461538461539,
-   "car_share_l3": null
-  },
-  {
-   "team": "BUF",
-   "player": "Dion Dawkins",
-   "tgt_share": null,
-   "car_share": null,
-   "targets": null,
-   "carries": null,
-   "tgt_share_l3": null,
    "car_share_l3": null
   },
   {
@@ -122002,13 +122011,13 @@
   },
   {
    "team": "CAR",
-   "player": "Chuba Hubbard",
-   "tgt_share": 0.11576354679802955,
-   "car_share": 0.8028673835125448,
-   "targets": 47,
-   "carries": 224,
-   "tgt_share_l3": 0.11702127659574468,
-   "car_share_l3": 0.863013698630137
+   "player": "Tommy Tremble",
+   "tgt_share": 0.10591133004926108,
+   "car_share": 0.0,
+   "targets": 43,
+   "carries": 0,
+   "tgt_share_l3": 0.0851063829787234,
+   "car_share_l3": null
   },
   {
    "team": "CAR",
@@ -122059,26 +122068,6 @@
    "carries": 189,
    "tgt_share_l3": 0.11702127659574468,
    "car_share_l3": 0.4533333333333333
-  },
-  {
-   "team": "CIN",
-   "player": "Joe Burrow",
-   "tgt_share": 0.0,
-   "car_share": 0.046218487394957986,
-   "targets": 0,
-   "carries": 11,
-   "tgt_share_l3": null,
-   "car_share_l3": 0.05263157894736842
-  },
-  {
-   "team": "CIN",
-   "player": "Tee Higgins",
-   "tgt_share": 0.17471264367816092,
-   "car_share": 0.0,
-   "targets": 76,
-   "carries": 0,
-   "tgt_share_l3": 0.028846153846153848,
-   "car_share_l3": null
   },
   {
    "team": "CLE",
@@ -122252,6 +122241,16 @@
   },
   {
    "team": "HOU",
+   "player": "Aireontae Ersery",
+   "tgt_share": null,
+   "car_share": null,
+   "targets": null,
+   "carries": null,
+   "tgt_share_l3": null,
+   "car_share_l3": null
+  },
+  {
+   "team": "HOU",
    "player": "Trent Brown",
    "tgt_share": null,
    "car_share": null,
@@ -122269,6 +122268,16 @@
    "carries": 0,
    "tgt_share_l3": 0.0196078431372549,
    "car_share_l3": null
+  },
+  {
+   "team": "HOU",
+   "player": "David Montgomery",
+   "tgt_share": 0.046798029556650245,
+   "car_share": 0.3563636363636364,
+   "targets": 19,
+   "carries": 98,
+   "tgt_share_l3": 0.11764705882352941,
+   "car_share_l3": 0.6216216216216216
   },
   {
    "team": "IND",
@@ -122292,6 +122301,26 @@
   },
   {
    "team": "JAX",
+   "player": "Cole Van Lanen",
+   "tgt_share": null,
+   "car_share": null,
+   "targets": null,
+   "carries": null,
+   "tgt_share_l3": null,
+   "car_share_l3": null
+  },
+  {
+   "team": "JAX",
+   "player": "Jakobi Meyers",
+   "tgt_share": 0.20652173913043478,
+   "car_share": 0.006514657980456026,
+   "targets": 76,
+   "carries": 2,
+   "tgt_share_l3": 0.2920353982300885,
+   "car_share_l3": 0.0
+  },
+  {
+   "team": "JAX",
    "player": "Parker Washington",
    "tgt_share": 0.22010869565217392,
    "car_share": 0.006514657980456026,
@@ -122299,16 +122328,6 @@
    "carries": 2,
    "tgt_share_l3": 0.1504424778761062,
    "car_share_l3": 0.0
-  },
-  {
-   "team": "JAX",
-   "player": "Brenton Strange",
-   "tgt_share": 0.13043478260869565,
-   "car_share": 0.0,
-   "targets": 48,
-   "carries": 0,
-   "tgt_share_l3": 0.07079646017699115,
-   "car_share_l3": null
   },
   {
    "team": "JAX",
@@ -122348,16 +122367,6 @@
    "targets": 15,
    "carries": 0,
    "tgt_share_l3": 0.0,
-   "car_share_l3": null
-  },
-  {
-   "team": "LA",
-   "player": "Coleman Shelton",
-   "tgt_share": null,
-   "car_share": null,
-   "targets": null,
-   "carries": null,
-   "tgt_share_l3": null,
    "car_share_l3": null
   },
   {
@@ -122402,12 +122411,12 @@
   },
   {
    "team": "LAC",
-   "player": "Logan Taylor",
-   "tgt_share": null,
-   "car_share": null,
-   "targets": null,
-   "carries": null,
-   "tgt_share_l3": null,
+   "player": "Tre Harris",
+   "tgt_share": 0.16158536585365854,
+   "car_share": 0.0,
+   "targets": 53,
+   "carries": 0,
+   "tgt_share_l3": 0.16666666666666666,
    "car_share_l3": null
   },
   {
@@ -122532,16 +122541,6 @@
   },
   {
    "team": "NO",
-   "player": "David Edwards",
-   "tgt_share": null,
-   "car_share": null,
-   "targets": null,
-   "carries": null,
-   "tgt_share_l3": null,
-   "car_share_l3": null
-  },
-  {
-   "team": "NO",
    "player": "Tyler Shough",
    "tgt_share": 0.0,
    "car_share": 0.06666666666666667,
@@ -122553,16 +122552,6 @@
   {
    "team": "NO",
    "player": "Asim Richards",
-   "tgt_share": null,
-   "car_share": null,
-   "targets": null,
-   "carries": null,
-   "tgt_share_l3": null,
-   "car_share_l3": null
-  },
-  {
-   "team": "NYG",
-   "player": "Francis Mauigoa",
    "tgt_share": null,
    "car_share": null,
    "targets": null,
@@ -122612,7 +122601,7 @@
   },
   {
    "team": "PHI",
-   "player": "Jordan Mailata",
+   "player": "Landon Dickerson",
    "tgt_share": null,
    "car_share": null,
    "targets": null,
@@ -122678,6 +122667,16 @@
    "targets": null,
    "carries": null,
    "tgt_share_l3": null,
+   "car_share_l3": null
+  },
+  {
+   "team": "PIT",
+   "player": "Darnell Washington",
+   "tgt_share": 0.09448818897637795,
+   "car_share": 0.0,
+   "targets": 36,
+   "carries": 0,
+   "tgt_share_l3": 0.05952380952380952,
    "car_share_l3": null
   },
   {
@@ -122761,6 +122760,16 @@
    "car_share_l3": 0.0
   },
   {
+   "team": "TB",
+   "player": "Bucky Irving",
+   "tgt_share": 0.11144578313253012,
+   "car_share": 0.6927710843373494,
+   "targets": 37,
+   "carries": 230,
+   "tgt_share_l3": 0.0891089108910891,
+   "car_share_l3": 0.9
+  },
+  {
    "team": "TEN",
    "player": "Peter Skoronski",
    "tgt_share": null,
@@ -122782,6 +122791,16 @@
   },
   {
    "team": "TEN",
+   "player": "Tony Pollard",
+   "tgt_share": 0.10584958217270195,
+   "car_share": 0.7971014492753623,
+   "targets": 38,
+   "carries": 220,
+   "tgt_share_l3": 0.09090909090909091,
+   "car_share_l3": 0.8571428571428571
+  },
+  {
+   "team": "TEN",
    "player": "Wan'Dale Robinson",
    "tgt_share": 0.15041782729805014,
    "car_share": 0.0036231884057971015,
@@ -122789,36 +122808,6 @@
    "carries": 1,
    "tgt_share_l3": 0.0,
    "car_share_l3": 0.0
-  },
-  {
-   "team": "WAS",
-   "player": "Samuel Cosmi",
-   "tgt_share": null,
-   "car_share": null,
-   "targets": null,
-   "carries": null,
-   "tgt_share_l3": null,
-   "car_share_l3": null
-  },
-  {
-   "team": "WAS",
-   "player": "Jayden Daniels",
-   "tgt_share": 0.0,
-   "car_share": 0.03816793893129771,
-   "targets": 0,
-   "carries": 10,
-   "tgt_share_l3": null,
-   "car_share_l3": 0.03333333333333333
-  },
-  {
-   "team": "WAS",
-   "player": "Lucas Patrick",
-   "tgt_share": null,
-   "car_share": null,
-   "targets": null,
-   "carries": null,
-   "tgt_share_l3": null,
-   "car_share_l3": null
   },
   {
    "team": "WAS",

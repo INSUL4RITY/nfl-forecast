@@ -500,7 +500,7 @@
      "scr_rate": 0.04473,
      "team_epa_play_in_starts": -0.018620622862104533,
      "team_plays_in_starts": 552,
-     "roster_status": "ACT",
+     "roster_status": "RES",
      "now_team": null,
      "report_status": null,
      "practice_status": null,
@@ -582,7 +582,8 @@
    "latest": "00-0039917",
    "primary": "00-0039917",
    "flags": [
-    "Season figures mix quarterbacks."
+    "Season figures mix quarterbacks.",
+    "Latest starter Michael Penix Jr. is on the reserve list: another quarterback is likely to start."
    ]
   },
   "BAL": {
@@ -999,7 +1000,7 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": "Limited Participation in Practice",
+     "practice_status": "Full Participation in Practice",
      "report_week": 14,
      "latest_starter": true,
      "one_q": null,
@@ -1637,9 +1638,9 @@
      "team_plays_in_starts": 698,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": "Questionable",
-     "practice_status": "Full Participation in Practice",
-     "report_week": 13,
+     "report_status": null,
+     "practice_status": null,
+     "report_week": null,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 406,
@@ -1693,7 +1694,6 @@
    "primary": "00-0036355",
    "flags": [
     "Season figures mix quarterbacks.",
-    "Latest starter Justin Herbert was listed Questionable in last week's report (week 13) (full participation in practice).",
     "DJ Uiagalelei: one quarter (week 12, Q1) produced -6.66 of his -10.33 EPA; without it -0.090 per dropback."
    ]
   },
@@ -1966,7 +1966,7 @@
      "scr_rate": 0.02381,
      "team_epa_play_in_starts": -0.19795585280257713,
      "team_plays_in_starts": 160,
-     "roster_status": "ACT",
+     "roster_status": "INA",
      "now_team": null,
      "report_status": null,
      "practice_status": null,
@@ -2025,7 +2025,7 @@
      "scr_rate": 0.08504,
      "team_epa_play_in_starts": 0.04019326916652187,
      "team_plays_in_starts": 570,
-     "roster_status": "ACT",
+     "roster_status": "INA",
      "now_team": null,
      "report_status": "Out",
      "practice_status": "Did Not Participate In Practice",
@@ -2922,7 +2922,7 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": "Limited Participation in Practice",
+     "practice_status": "Full Participation in Practice",
      "report_week": 14,
      "latest_starter": true,
      "one_q": null,

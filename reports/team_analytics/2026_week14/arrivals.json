@@ -70,6 +70,30 @@
   "MIN": [
    {
     "team": "MIN",
+    "name": "Cody White",
+    "pos": "WR",
+    "kind": "trade or move",
+    "prev_team": "LV",
+    "first_week": 13,
+    "status": "ACT",
+    "games_new": 1,
+    "snaps_new": 48,
+    "share_new": 0.63,
+    "last_share": 0.63,
+    "games_prev": 11,
+    "share_prev": 0.22636363636363635,
+    "former_regular": false,
+    "role": "skill",
+    "recent": true,
+    "targets": 20,
+    "epa_tgt": 0.20148927625857507,
+    "rec_yds": 134,
+    "carries": 0,
+    "epa_car": null,
+    "text": "Cody White (WR, from LV, first week 13): 1 game and 48 snaps for MIN (63% of snaps). 2026: 20 targets (+0.201 EPA/target)."
+   },
+   {
+    "team": "MIN",
     "name": "Kirk Cousins",
     "pos": "QB",
     "kind": "trade or move",
@@ -137,6 +161,30 @@
     "pressures": 20,
     "pfr_games": 12,
     "text": "DeForest Buckner (DL, from IND, first week 9): 5 games and 221 snaps for SF (67% of snaps); a regular for IND (83% of snaps in 7 games). 2026: 6 sacks, 16 QB hits, 20 PFR pressures in 12 games with PFR data."
+   },
+   {
+    "team": "SF",
+    "name": "Brandin Cooks",
+    "pos": "WR",
+    "kind": "signed in season",
+    "prev_team": null,
+    "first_week": 3,
+    "status": "ACT",
+    "games_new": 5,
+    "snaps_new": 141,
+    "share_new": 0.43200000000000005,
+    "last_share": 0.44,
+    "games_prev": 0,
+    "share_prev": null,
+    "former_regular": false,
+    "role": "skill",
+    "recent": false,
+    "targets": 10,
+    "epa_tgt": -0.011249608498254293,
+    "rec_yds": 58,
+    "carries": 0,
+    "epa_car": null,
+    "text": "Brandin Cooks (WR, signed in season, first week 3): 5 games and 141 snaps for SF (43% of snaps). 2026: 10 targets (-0.011 EPA/target)."
    }
   ],
   "GB": [
@@ -1279,9 +1327,9 @@
    }
   ]
  },
- "n": 39,
+ "n": 41,
  "n_former_regular": 16,
- "n_recent": 2,
+ "n_recent": 3,
  "n_departures": 20,
  "n_new_departures": 1,
  "share_min": 0.4,

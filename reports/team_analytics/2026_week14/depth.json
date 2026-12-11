@@ -1,6 +1,6 @@
 {
  "depth": {
-  "as_of": "2026-12-10T07:01:10Z",
+  "as_of": "2026-12-11T17:01:01Z",
   "absences": [
    {
     "team": "ARI",
@@ -88,6 +88,54 @@
    },
    {
     "team": "ATL",
+    "player": "Matthew Bergeron",
+    "slot": "LG",
+    "next_up": "Kyle Hinton",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 86,
+    "next_up_games": 7,
+    "next_up_last_share": 0.0
+   },
+   {
+    "team": "ATL",
+    "player": "Jawaan Taylor",
+    "slot": "RT",
+    "next_up": "Ethan Onianwa",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 2,
+    "next_up_games": 1,
+    "next_up_last_share": 0.03
+   },
+   {
+    "team": "ATL",
+    "player": "Michael Penix",
+    "slot": "QB",
+    "next_up": "Andy Dalton",
+    "next_up_rank": 1,
+    "still_first": false,
+    "note": "",
+    "next_up_snaps": 66,
+    "next_up_games": 2,
+    "next_up_last_share": 0.95
+   },
+   {
+    "team": "ATL",
+    "player": "Kendal Daniels",
+    "slot": "LILB",
+    "next_up": "Josh Woods",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 117,
+    "next_up_games": 8,
+    "next_up_last_share": 0.14
+   },
+   {
+    "team": "ATL",
     "player": "Divine Deablo",
     "slot": "RILB",
     "next_up": "Harold Perkins Jr.",
@@ -144,18 +192,6 @@
     "note": "",
     "next_up_snaps": 612,
     "next_up_games": 10,
-    "next_up_last_share": 1.0
-   },
-   {
-    "team": "BAL",
-    "player": "Olaivavega Ioane",
-    "slot": "RG",
-    "next_up": "Chuma Edoga",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 102,
-    "next_up_games": 4,
     "next_up_last_share": 1.0
    },
    {
@@ -232,18 +268,6 @@
    },
    {
     "team": "BUF",
-    "player": "Dion Dawkins",
-    "slot": "LT",
-    "next_up": "Tylan Grable",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 221,
-    "next_up_games": 9,
-    "next_up_last_share": 0.0
-   },
-   {
-    "team": "BUF",
     "player": "Gregory Rousseau",
     "slot": "WLB",
     "next_up": "Michael Hoecht",
@@ -264,6 +288,18 @@
     "note": "",
     "next_up_snaps": 79,
     "next_up_games": 3,
+    "next_up_last_share": 0.0
+   },
+   {
+    "team": "CAR",
+    "player": "Devin Lloyd",
+    "slot": "LILB",
+    "next_up": "Jackson Kuwatch",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 32,
+    "next_up_games": 4,
     "next_up_last_share": 0.0
    },
    {
@@ -292,18 +328,6 @@
    },
    {
     "team": "CAR",
-    "player": "Chuba Hubbard",
-    "slot": "RB",
-    "next_up": "Jonathon Brooks",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 42,
-    "next_up_games": 3,
-    "next_up_last_share": 0.16
-   },
-   {
-    "team": "CAR",
     "player": "Patrick Jones II",
     "slot": "WLB",
     "next_up": "Trevis Gipson",
@@ -313,6 +337,18 @@
     "next_up_snaps": 338,
     "next_up_games": 12,
     "next_up_last_share": 0.34
+   },
+   {
+    "team": "CAR",
+    "player": "Tommy Tremble",
+    "slot": "TE",
+    "next_up": "Darren Waller",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 415,
+    "next_up_games": 12,
+    "next_up_last_share": 0.6
    },
    {
     "team": "CAR",
@@ -397,42 +433,6 @@
     "next_up_snaps": 287,
     "next_up_games": 11,
     "next_up_last_share": 0.29
-   },
-   {
-    "team": "CIN",
-    "player": "Joe Burrow",
-    "slot": "QB",
-    "next_up": "Joe Flacco",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 12,
-    "next_up_games": 3,
-    "next_up_last_share": 0.08
-   },
-   {
-    "team": "CIN",
-    "player": "Demetrius Knight",
-    "slot": "WLB",
-    "next_up": "Jack Kiser",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 8,
-    "next_up_games": 5,
-    "next_up_last_share": 0.0
-   },
-   {
-    "team": "CIN",
-    "player": "Tee Higgins",
-    "slot": "WR",
-    "next_up": "Dohnte Meyers",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 320,
-    "next_up_games": 12,
-    "next_up_last_share": 0.35
    },
    {
     "team": "CIN",
@@ -714,12 +714,12 @@
     "team": "DET",
     "player": "Avonte Maddox",
     "slot": "FS",
-    "next_up": "Chuck Clark",
+    "next_up": "Kerby Joseph",
     "next_up_rank": 1,
     "still_first": false,
     "note": "",
-    "next_up_snaps": 656,
-    "next_up_games": 11,
+    "next_up_snaps": 153,
+    "next_up_games": 3,
     "next_up_last_share": 0.72
    },
    {
@@ -808,6 +808,18 @@
    },
    {
     "team": "HOU",
+    "player": "Aireontae Ersery",
+    "slot": "LT",
+    "next_up": "Trent Brown",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 666,
+    "next_up_games": 11,
+    "next_up_last_share": 1.0
+   },
+   {
+    "team": "HOU",
     "player": "Azeez Al-Shaair",
     "slot": "MLB",
     "next_up": "Henry To'oTo'o",
@@ -844,6 +856,18 @@
    },
    {
     "team": "HOU",
+    "player": "Jake Hansen",
+    "slot": "WLB",
+    "next_up": "Caleb Johnson",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 0,
+    "next_up_games": 0,
+    "next_up_last_share": 0.0
+   },
+   {
+    "team": "HOU",
     "player": "Kayshon Boutte",
     "slot": "WR",
     "next_up": "Nico Collins",
@@ -853,6 +877,18 @@
     "next_up_snaps": 519,
     "next_up_games": 10,
     "next_up_last_share": 0.83
+   },
+   {
+    "team": "HOU",
+    "player": "David Montgomery",
+    "slot": "RB",
+    "next_up": "Woody Marks",
+    "next_up_rank": 1,
+    "still_first": false,
+    "note": "",
+    "next_up_snaps": 425,
+    "next_up_games": 11,
+    "next_up_last_share": 0.53
    },
    {
     "team": "IND",
@@ -880,6 +916,18 @@
    },
    {
     "team": "IND",
+    "player": "Grover Stewart",
+    "slot": "LDT",
+    "next_up": "Tim Smith",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 169,
+    "next_up_games": 12,
+    "next_up_last_share": 0.45
+   },
+   {
+    "team": "IND",
     "player": "Arden Key",
     "slot": "LDE",
     "next_up": "Jaylahn Tuimoloau",
@@ -904,6 +952,42 @@
    },
    {
     "team": "JAX",
+    "player": "Cole Van Lanen",
+    "slot": "LT",
+    "next_up": "Wyatt Milum",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 109,
+    "next_up_games": 10,
+    "next_up_last_share": 0.1
+   },
+   {
+    "team": "JAX",
+    "player": "Antonio Johnson",
+    "slot": "FS",
+    "next_up": "Rayuan Lane III",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 278,
+    "next_up_games": 9,
+    "next_up_last_share": 0.03
+   },
+   {
+    "team": "JAX",
+    "player": "Jakobi Meyers",
+    "slot": "WR",
+    "next_up": "Travis Hunter",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 84,
+    "next_up_games": 11,
+    "next_up_last_share": 0.29
+   },
+   {
+    "team": "JAX",
     "player": "Parker Washington",
     "slot": "WR",
     "next_up": "Brian Thomas Jr.",
@@ -913,18 +997,6 @@
     "next_up_snaps": 362,
     "next_up_games": 12,
     "next_up_last_share": 0.56
-   },
-   {
-    "team": "JAX",
-    "player": "Brenton Strange",
-    "slot": "TE",
-    "next_up": "Nate Boerkircher",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 384,
-    "next_up_games": 12,
-    "next_up_last_share": 0.68
    },
    {
     "team": "JAX",
@@ -1012,30 +1084,6 @@
    },
    {
     "team": "LA",
-    "player": "Kamren Curl",
-    "slot": "SS",
-    "next_up": "Jaylen McCollough",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 279,
-    "next_up_games": 12,
-    "next_up_last_share": 0.36
-   },
-   {
-    "team": "LA",
-    "player": "Coleman Shelton",
-    "slot": "C",
-    "next_up": "Beaux Limmer",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 270,
-    "next_up_games": 7,
-    "next_up_last_share": 1.0
-   },
-   {
-    "team": "LA",
     "player": "Puka Nacua",
     "slot": "WR",
     "next_up": "CJ Daniels",
@@ -1120,15 +1168,15 @@
    },
    {
     "team": "LAC",
-    "player": "Logan Taylor",
-    "slot": "LG",
-    "next_up": "Cole Strange",
+    "player": "Tre Harris",
+    "slot": "WR",
+    "next_up": "Theo Wease Jr.",
     "next_up_rank": 2,
     "still_first": true,
     "note": "",
-    "next_up_snaps": 649,
-    "next_up_games": 11,
-    "next_up_last_share": 1.0
+    "next_up_snaps": 89,
+    "next_up_games": 5,
+    "next_up_last_share": 0.11
    },
    {
     "team": "LAC",
@@ -1155,6 +1203,27 @@
     "next_up_last_share": 1.0
    },
    {
+    "team": "LAC",
+    "player": "Teair Tart",
+    "slot": "LDE",
+    "next_up": null,
+    "next_up_rank": null,
+    "still_first": true,
+    "note": "no other player listed in the slot"
+   },
+   {
+    "team": "LV",
+    "player": "Maxx Crosby",
+    "slot": "WLB",
+    "next_up": "Malcolm Koonce",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 361,
+    "next_up_games": 12,
+    "next_up_last_share": 0.55
+   },
+   {
     "team": "LV",
     "player": "Brock Bowers",
     "slot": "TE",
@@ -1165,18 +1234,6 @@
     "next_up_snaps": 616,
     "next_up_games": 12,
     "next_up_last_share": 0.76
-   },
-   {
-    "team": "LV",
-    "player": "Adam Butler",
-    "slot": "NT",
-    "next_up": "Chris Williams",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 87,
-    "next_up_games": 4,
-    "next_up_last_share": 0.55
    },
    {
     "team": "MIA",
@@ -1408,18 +1465,6 @@
    },
    {
     "team": "NO",
-    "player": "David Edwards",
-    "slot": "LG",
-    "next_up": "Jeremiah Wright",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 166,
-    "next_up_games": 4,
-    "next_up_last_share": 0.0
-   },
-   {
-    "team": "NO",
     "player": "Tyler Shough",
     "slot": "QB",
     "next_up": "Spencer Rattler",
@@ -1444,18 +1489,6 @@
    },
    {
     "team": "NO",
-    "player": "Quincy Riley",
-    "slot": "RCB",
-    "next_up": "Martin Emerson Jr.",
-    "next_up_rank": 1,
-    "still_first": false,
-    "note": "",
-    "next_up_snaps": 313,
-    "next_up_games": 8,
-    "next_up_last_share": 0.86
-   },
-   {
-    "team": "NO",
     "player": "Martin Emerson",
     "slot": "RCB",
     "next_up": "Quincy Riley",
@@ -1477,18 +1510,6 @@
     "next_up_snaps": 403,
     "next_up_games": 7,
     "next_up_last_share": 1.0
-   },
-   {
-    "team": "NYG",
-    "player": "Francis Mauigoa",
-    "slot": "RG",
-    "next_up": "Aaron Stinnie",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 60,
-    "next_up_games": 7,
-    "next_up_last_share": 0.76
    },
    {
     "team": "NYG",
@@ -1624,15 +1645,15 @@
    },
    {
     "team": "PHI",
-    "player": "Jordan Mailata",
-    "slot": "LT",
-    "next_up": "Markel Bell",
+    "player": "Landon Dickerson",
+    "slot": "LG",
+    "next_up": "Willie Lampkin",
     "next_up_rank": 2,
     "still_first": true,
     "note": "",
-    "next_up_snaps": 559,
-    "next_up_games": 10,
-    "next_up_last_share": 1.0
+    "next_up_snaps": 132,
+    "next_up_games": 6,
+    "next_up_last_share": 0.02
    },
    {
     "team": "PHI",
@@ -1743,16 +1764,16 @@
     "next_up_last_share": 0.23
    },
    {
-    "team": "PHI",
-    "player": "Jalyx Hunt",
-    "slot": "SLB",
-    "next_up": "Jonathan Greenard",
-    "next_up_rank": 1,
-    "still_first": false,
+    "team": "PIT",
+    "player": "Jalen Ramsey",
+    "slot": "NB",
+    "next_up": "Brandin Echols",
+    "next_up_rank": 2,
+    "still_first": true,
     "note": "",
-    "next_up_snaps": 272,
-    "next_up_games": 9,
-    "next_up_last_share": 0.46
+    "next_up_snaps": 25,
+    "next_up_games": 6,
+    "next_up_last_share": 0.0
    },
    {
     "team": "PIT",
@@ -1765,6 +1786,30 @@
     "next_up_snaps": 384,
     "next_up_games": 8,
     "next_up_last_share": 1.0
+   },
+   {
+    "team": "PIT",
+    "player": "Darnell Washington",
+    "slot": "TE",
+    "next_up": "Pat Freiermuth",
+    "next_up_rank": 1,
+    "still_first": false,
+    "note": "",
+    "next_up_snaps": 505,
+    "next_up_games": 12,
+    "next_up_last_share": 0.75
+   },
+   {
+    "team": "SEA",
+    "player": "Ernest Jones",
+    "slot": "RILB",
+    "next_up": "Patrick O'Connell",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 14,
+    "next_up_games": 6,
+    "next_up_last_share": 0.14
    },
    {
     "team": "SEA",
@@ -1900,15 +1945,15 @@
    },
    {
     "team": "TB",
-    "player": "Calijah Kancey",
-    "slot": "LDE",
-    "next_up": "Elijah Roberts",
+    "player": "Bucky Irving",
+    "slot": "RB",
+    "next_up": "Josh Williams",
     "next_up_rank": 2,
     "still_first": true,
     "note": "",
-    "next_up_snaps": 138,
-    "next_up_games": 11,
-    "next_up_last_share": 0.18
+    "next_up_snaps": 19,
+    "next_up_games": 1,
+    "next_up_last_share": 0.28
    },
    {
     "team": "TEN",
@@ -1936,6 +1981,30 @@
    },
    {
     "team": "TEN",
+    "player": "Cordale Flott",
+    "slot": "RCB",
+    "next_up": "Micah Robinson",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 176,
+    "next_up_games": 7,
+    "next_up_last_share": 0.0
+   },
+   {
+    "team": "TEN",
+    "player": "Tony Pollard",
+    "slot": "RB",
+    "next_up": "Nicholas Singleton",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 21,
+    "next_up_games": 4,
+    "next_up_last_share": 0.06
+   },
+   {
+    "team": "TEN",
     "player": "Wan'Dale Robinson",
     "slot": "WR",
     "next_up": "Elic Ayomanor",
@@ -1957,18 +2026,6 @@
     "next_up_snaps": 27,
     "next_up_games": 2,
     "next_up_last_share": 0.23
-   },
-   {
-    "team": "WAS",
-    "player": "Samuel Cosmi",
-    "slot": "RG",
-    "next_up": "Matt Gulbin",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 110,
-    "next_up_games": 5,
-    "next_up_last_share": 0.05
    },
    {
     "team": "WAS",
@@ -2005,30 +2062,6 @@
     "next_up_snaps": 490,
     "next_up_games": 12,
     "next_up_last_share": 0.49
-   },
-   {
-    "team": "WAS",
-    "player": "Jayden Daniels",
-    "slot": "QB",
-    "next_up": "Marcus Mariota",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 158,
-    "next_up_games": 5,
-    "next_up_last_share": 0.83
-   },
-   {
-    "team": "WAS",
-    "player": "Lucas Patrick",
-    "slot": "C",
-    "next_up": "Nick Allegretti",
-    "next_up_rank": 2,
-    "still_first": true,
-    "note": "",
-    "next_up_snaps": 289,
-    "next_up_games": 7,
-    "next_up_last_share": 0.0
    },
    {
     "team": "WAS",
@@ -2089,6 +2122,18 @@
     "next_up_snaps": 443,
     "next_up_games": 11,
     "next_up_last_share": 0.74
+   },
+   {
+    "team": "WAS",
+    "player": "Charles Omenihu",
+    "slot": "LDE",
+    "next_up": "Jer'Zhan Newton",
+    "next_up_rank": 2,
+    "still_first": true,
+    "note": "",
+    "next_up_snaps": 120,
+    "next_up_games": 5,
+    "next_up_last_share": 0.39
    }
   ],
   "checks": {
@@ -2401,7 +2446,7 @@
     "ol_dropped": []
    }
   },
-  "ids_repaired": 4
+  "ids_repaired": 3
  },
  "receiving": {
   "teams": {
@@ -2832,6 +2877,48 @@
    "rating": 82.87037037037037,
    "text": "Kei'Trel Clark: 456 snaps, 6 starts, 36 targets as nearest defender (rating 83). Defence in his starts: +0.265 EPA/dropback allowed (207 dropbacks); other games +0.291 (238)"
   },
+  "ATL|Matthew Bergeron": {
+   "group": "OL",
+   "kind": "ol",
+   "snaps": 86,
+   "starts": 1,
+   "other_games": 11,
+   "epa_db_started": -0.41977239499278224,
+   "epa_db_not": -0.16619621827427555,
+   "db_started": 26,
+   "db_not": 403,
+   "sack_started": 0.11538461538461539,
+   "sack_not": 0.04962779156327544,
+   "hs_started": 0.15384615384615385,
+   "hs_not": 0.08188585607940446,
+   "text": "Kyle Hinton: 86 snaps, 1 start; too few dropbacks for a with/without split (26 in his starts, 403 in other games)"
+  },
+  "ATL|Jawaan Taylor": {
+   "group": "OL",
+   "kind": "ol",
+   "snaps": 2,
+   "starts": 0,
+   "other_games": 12,
+   "epa_db_started": null,
+   "epa_db_not": -0.1815644714087305,
+   "db_started": 0,
+   "db_not": 429,
+   "sack_started": null,
+   "sack_not": 0.053613053613053616,
+   "hs_started": null,
+   "hs_not": 0.08624708624708624,
+   "text": "Ethan Onianwa: 2 offensive snaps, no starts yet"
+  },
+  "ATL|Kendal Daniels": {
+   "group": "LB",
+   "kind": "rush",
+   "games": 3,
+   "snaps": 117,
+   "pressures": 0,
+   "sacks": 0.0,
+   "per100": 0.0,
+   "text": "Josh Woods: 117 defensive snaps in 3 games, 0 pressures (0.0 per 100 snaps), 0 sacks"
+  },
   "ATL|Divine Deablo": {
    "group": "LB",
    "kind": "rush",
@@ -2881,22 +2968,6 @@
    "hs_started": 0.1889400921658986,
    "hs_not": 0.13744075829383887,
    "text": "Cam Jurgens: 370 snaps, 6 starts. Team in his starts: -0.123 EPA/dropback, sack rate 6.0% (217 dropbacks); other games +0.209, 6.6% (211 dropbacks)"
-  },
-  "BAL|Olaivavega Ioane": {
-   "group": "OL",
-   "kind": "ol",
-   "snaps": 102,
-   "starts": 1,
-   "other_games": 11,
-   "epa_db_started": 0.15193334094559868,
-   "epa_db_not": 0.03244341675463564,
-   "db_started": 28,
-   "db_not": 400,
-   "sack_started": 0.0,
-   "sack_not": 0.0675,
-   "hs_started": 0.17857142857142858,
-   "hs_not": 0.1625,
-   "text": "Chuma Edoga: 102 snaps, 1 start; too few dropbacks for a with/without split (28 in his starts, 400 in other games)"
   },
   "BAL|Jaylinn Hawkins": {
    "group": "DB",
@@ -2954,22 +3025,6 @@
    "per100": 4.9079754601226995,
    "text": "Ethan Burke: 163 defensive snaps in 7 games, 8 pressures (4.9 per 100 snaps), 3.5 sacks"
   },
-  "BUF|Dion Dawkins": {
-   "group": "OL",
-   "kind": "ol",
-   "snaps": 221,
-   "starts": 3,
-   "other_games": 9,
-   "epa_db_started": 0.2018421252188482,
-   "epa_db_not": 0.1714678132050876,
-   "db_started": 108,
-   "db_not": 330,
-   "sack_started": 0.05555555555555555,
-   "sack_not": 0.051515151515151514,
-   "hs_started": 0.1388888888888889,
-   "hs_not": 0.11818181818181818,
-   "text": "Tylan Grable: 221 snaps, 3 starts. Team in his starts: +0.202 EPA/dropback, sack rate 5.6% (108 dropbacks); other games +0.171, 5.2% (330 dropbacks)"
-  },
   "BUF|Gregory Rousseau": {
    "group": "LB",
    "kind": "rush",
@@ -2995,6 +3050,16 @@
    "hs_started": 0.10869565217391304,
    "hs_not": 0.16738197424892703,
    "text": "Torricelli Simpkins III: 79 snaps, 1 start; too few dropbacks for a with/without split (46 in his starts, 466 in other games)"
+  },
+  "CAR|Devin Lloyd": {
+   "group": "LB",
+   "kind": "rush",
+   "games": 2,
+   "snaps": 32,
+   "pressures": 1,
+   "sacks": 0.0,
+   "per100": 3.125,
+   "text": "Jackson Kuwatch: 32 defensive snaps in 2 games, 1 pressure (3.1 per 100 snaps), 0 sacks"
   },
   "CAR|Damien Lewis": {
    "group": "OL",
@@ -3026,18 +3091,6 @@
    "rating": 93.08333333333333,
    "text": "Chau Smith-Wade: 341 snaps, 6 starts, 25 targets as nearest defender (rating 93). Defence in his starts: +0.128 EPA/dropback allowed (274 dropbacks); other games +0.064 (242)"
   },
-  "CAR|Chuba Hubbard": {
-   "group": "RB",
-   "kind": "skill",
-   "pos": "RB",
-   "games": 3,
-   "snap_pct": 0.21666666666666667,
-   "targets": 5,
-   "epa_tgt": -0.1500681753211204,
-   "carries": 11,
-   "epa_car": -0.26218694335691045,
-   "text": "Jonathon Brooks: 3 games, 21.7% of snaps, 5 targets (too few for a rate), 11 carries (-0.262 EPA/carry, \u00b10.53). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
-  },
   "CAR|Patrick Jones II": {
    "group": "LB",
    "kind": "rush",
@@ -3047,6 +3100,18 @@
    "sacks": 3.0,
    "per100": 2.366863905325444,
    "text": "Trevis Gipson: 338 defensive snaps in 10 games, 8 pressures (2.4 per 100 snaps), 3 sacks"
+  },
+  "CAR|Tommy Tremble": {
+   "group": "WR/TE",
+   "kind": "skill",
+   "pos": "TE",
+   "games": 12,
+   "snap_pct": 0.5058333333333334,
+   "targets": 48,
+   "epa_tgt": 0.42237977642284236,
+   "carries": 0,
+   "epa_car": null,
+   "text": "Darren Waller: 12 games, 50.6% of snaps, 48 targets (+0.422 EPA/target, \u00b10.39). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
   },
   "CAR|Akayleb Evans": {
    "group": "DB",
@@ -3135,18 +3200,6 @@
    "sacks": 0.0,
    "per100": 0.6968641114982579,
    "text": "James Lynch: 287 defensive snaps in 2 games, 2 pressures (0.7 per 100 snaps), 0 sacks"
-  },
-  "CIN|Tee Higgins": {
-   "group": "WR/TE",
-   "kind": "skill",
-   "pos": "WR",
-   "games": 12,
-   "snap_pct": 0.4075,
-   "targets": 33,
-   "epa_tgt": 0.2794401819617707,
-   "carries": 2,
-   "epa_car": 0.895173191151116,
-   "text": "Dohnte Meyers: 12 games, 40.8% of snaps, 33 targets (+0.279 EPA/target, \u00b10.55), 2 carries (too few for a rate). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
   },
   "CIN|Jonathan Allen": {
    "group": "DL/EDGE",
@@ -3399,16 +3452,16 @@
   "DET|Avonte Maddox": {
    "group": "DB",
    "kind": "db",
-   "snaps": 656,
-   "starts": 10,
-   "other_games": 2,
-   "epa_db_started": 0.11985541308787775,
-   "epa_db_not": 0.08825351955351188,
-   "db_started": 440,
-   "db_not": 117,
-   "targets": 39,
-   "rating": 32.8525641025641,
-   "text": "Chuck Clark: 656 snaps, 10 starts, 39 targets as nearest defender (rating 33). Defence in his starts: +0.120 EPA/dropback allowed (440 dropbacks); other games +0.088 (117)"
+   "snaps": 153,
+   "starts": 3,
+   "other_games": 9,
+   "epa_db_started": 0.03912024445338316,
+   "epa_db_not": 0.13881122847727853,
+   "db_started": 143,
+   "db_not": 414,
+   "targets": 2,
+   "rating": 66.66666666666666,
+   "text": "Kerby Joseph: 153 snaps, 3 starts. Defence in his starts: +0.039 EPA/dropback allowed (143 dropbacks); other games +0.139 (414)"
   },
   "DET|Thomas Harper": {
    "group": "DB",
@@ -3500,6 +3553,22 @@
    "hs_not": 0.32608695652173914,
    "text": "Anthony Belton: 685 snaps, 11 starts; too few dropbacks for a with/without split (443 in his starts, 46 in other games)"
   },
+  "HOU|Aireontae Ersery": {
+   "group": "OL",
+   "kind": "ol",
+   "snaps": 666,
+   "starts": 10,
+   "other_games": 2,
+   "epa_db_started": 0.17112905225711408,
+   "epa_db_not": 0.21529335918904277,
+   "db_started": 426,
+   "db_not": 84,
+   "sack_started": 0.04225352112676056,
+   "sack_not": 0.10714285714285714,
+   "hs_started": 0.11032863849765258,
+   "hs_not": 0.17857142857142858,
+   "text": "Trent Brown: 666 snaps, 10 starts; too few dropbacks for a with/without split (426 in his starts, 84 in other games)"
+  },
   "HOU|Azeez Al-Shaair": {
    "group": "LB",
    "kind": "rush",
@@ -3548,6 +3617,18 @@
    "epa_car": 0.6382652850734303,
    "text": "Nico Collins: 10 games, 77.3% of snaps, 75 targets (+0.438 EPA/target, \u00b10.37), 2 carries (too few for a rate). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
   },
+  "HOU|David Montgomery": {
+   "group": "RB",
+   "kind": "skill",
+   "pos": "RB",
+   "games": 11,
+   "snap_pct": 0.5818181818181819,
+   "targets": 32,
+   "epa_tgt": -0.08359387644177804,
+   "carries": 124,
+   "epa_car": -0.116558497165299,
+   "text": "Woody Marks: 11 games, 58.2% of snaps, 32 targets (-0.084 EPA/target, \u00b10.49), 124 carries (-0.117 EPA/carry, \u00b10.16). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
+  },
   "IND|Jalen Travis": {
    "group": "OL",
    "kind": "ol",
@@ -3573,6 +3654,16 @@
    "sacks": 0.0,
    "per100": 0.0,
    "text": "Austin Ajiake: 152 defensive snaps in 5 games, 0 pressures (0.0 per 100 snaps), 0 sacks"
+  },
+  "IND|Grover Stewart": {
+   "group": "DL/EDGE",
+   "kind": "rush",
+   "games": 1,
+   "snaps": 169,
+   "pressures": 1,
+   "sacks": 0.0,
+   "per100": 0.591715976331361,
+   "text": "Tim Smith: 169 defensive snaps in 1 game, 1 pressure (0.6 per 100 snaps), 0 sacks"
   },
   "IND|Arden Key": {
    "group": "DL/EDGE",
@@ -3600,6 +3691,48 @@
    "hs_not": null,
    "text": "Cole Van Lanen: 701 snaps, 12 starts; too few dropbacks for a with/without split (432 in his starts, 0 in other games)"
   },
+  "JAX|Cole Van Lanen": {
+   "group": "OL",
+   "kind": "ol",
+   "snaps": 109,
+   "starts": 1,
+   "other_games": 11,
+   "epa_db_started": 0.24535277927167376,
+   "epa_db_not": 0.15060207565274536,
+   "db_started": 22,
+   "db_not": 410,
+   "sack_started": 0.13636363636363635,
+   "sack_not": 0.041463414634146344,
+   "hs_started": 0.18181818181818182,
+   "hs_not": 0.14146341463414633,
+   "text": "Wyatt Milum: 109 snaps, 1 start; too few dropbacks for a with/without split (22 in his starts, 410 in other games)"
+  },
+  "JAX|Antonio Johnson": {
+   "group": "DB",
+   "kind": "db",
+   "snaps": 278,
+   "starts": 5,
+   "other_games": 7,
+   "epa_db_started": -0.13421932556512298,
+   "epa_db_not": 0.04296527841797127,
+   "db_started": 211,
+   "db_not": 274,
+   "targets": 19,
+   "rating": 76.20614035087719,
+   "text": "Rayuan Lane III: 278 snaps, 5 starts, 19 targets as nearest defender (rating 76). Defence in his starts: -0.134 EPA/dropback allowed (211 dropbacks); other games +0.043 (274)"
+  },
+  "JAX|Jakobi Meyers": {
+   "group": "WR/TE",
+   "kind": "skill",
+   "pos": "WR",
+   "games": 9,
+   "snap_pct": 0.12000000000000001,
+   "targets": 16,
+   "epa_tgt": -0.11447380532877685,
+   "carries": 5,
+   "epa_car": 0.2959753805490709,
+   "text": "Travis Hunter: 9 games, 12.0% of snaps, 16 targets (-0.114 EPA/target, \u00b10.80), 5 carries (too few for a rate). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
+  },
   "JAX|Parker Washington": {
    "group": "WR/TE",
    "kind": "skill",
@@ -3611,18 +3744,6 @@
    "carries": 0,
    "epa_car": null,
    "text": "Brian Thomas Jr.: 11 games, 47.5% of snaps, 33 targets (+0.177 EPA/target, \u00b10.55). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
-  },
-  "JAX|Brenton Strange": {
-   "group": "WR/TE",
-   "kind": "skill",
-   "pos": "TE",
-   "games": 10,
-   "snap_pct": 0.5066666666666667,
-   "targets": 18,
-   "epa_tgt": 0.5721469426805234,
-   "carries": 0,
-   "epa_car": null,
-   "text": "Nate Boerkircher: 10 games, 50.7% of snaps, 18 targets (+0.572 EPA/target, \u00b10.64). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
   },
   "JAX|Eric Murray": {
    "group": "DB",
@@ -3709,36 +3830,6 @@
    "carries": 0,
    "epa_car": null,
    "text": "Rashee Rice: 9 games, 60.0% of snaps, 56 targets (+0.244 EPA/target, \u00b10.43). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
-  },
-  "LA|Kamren Curl": {
-   "group": "DB",
-   "kind": "db",
-   "snaps": 279,
-   "starts": 4,
-   "other_games": 8,
-   "epa_db_started": -0.07237502132911337,
-   "epa_db_not": -0.04415213003135432,
-   "db_started": 167,
-   "db_not": 285,
-   "targets": 9,
-   "rating": 155.787037037037,
-   "text": "Jaylen McCollough: 279 snaps, 4 starts. Defence in his starts: -0.072 EPA/dropback allowed (167 dropbacks); other games -0.044 (285)"
-  },
-  "LA|Coleman Shelton": {
-   "group": "OL",
-   "kind": "ol",
-   "snaps": 270,
-   "starts": 4,
-   "other_games": 8,
-   "epa_db_started": 0.10713264959820089,
-   "epa_db_not": 0.09429238207800168,
-   "db_started": 129,
-   "db_not": 339,
-   "sack_started": 0.05426356589147287,
-   "sack_not": 0.035398230088495575,
-   "hs_started": 0.15503875968992248,
-   "hs_not": 0.13569321533923304,
-   "text": "Beaux Limmer: 270 snaps, 4 starts. Team in his starts: +0.107 EPA/dropback, sack rate 5.4% (129 dropbacks); other games +0.094, 3.5% (339 dropbacks)"
   },
   "LA|Puka Nacua": {
    "group": "WR/TE",
@@ -3830,21 +3921,17 @@
    "per100": 3.314917127071823,
    "text": "Troy Dye: 181 defensive snaps in 10 games, 6 pressures (3.3 per 100 snaps), 2.5 sacks"
   },
-  "LAC|Logan Taylor": {
-   "group": "OL",
-   "kind": "ol",
-   "snaps": 649,
-   "starts": 11,
-   "other_games": 1,
-   "epa_db_started": -0.16325586503304185,
-   "epa_db_not": 0.13297033255590937,
-   "db_started": 421,
-   "db_not": 35,
-   "sack_started": 0.08788598574821853,
-   "sack_not": 0.17142857142857143,
-   "hs_started": 0.17577197149643706,
-   "hs_not": 0.17142857142857143,
-   "text": "Cole Strange: 649 snaps, 11 starts; too few dropbacks for a with/without split (421 in his starts, 35 in other games)"
+  "LAC|Tre Harris": {
+   "group": "WR/TE",
+   "kind": "skill",
+   "pos": "WR",
+   "games": 3,
+   "snap_pct": 0.27199999999999996,
+   "targets": 5,
+   "epa_tgt": 0.8357999315336844,
+   "carries": 0,
+   "epa_car": null,
+   "text": "Theo Wease Jr.: 3 games, 27.2% of snaps, 5 targets (too few for a rate)"
   },
   "LAC|Travis Burke": {
    "group": "OL",
@@ -3878,6 +3965,16 @@
    "hs_not": 0.18681318681318682,
    "text": "Kayode Awosika: 272 snaps, 5 starts. Team in his starts: -0.064 EPA/dropback, sack rate 8.7% (183 dropbacks); other games -0.192, 9.9% (273 dropbacks)"
   },
+  "LV|Maxx Crosby": {
+   "group": "DL/EDGE",
+   "kind": "rush",
+   "games": 11,
+   "snaps": 361,
+   "pressures": 15,
+   "sacks": 3.5,
+   "per100": 4.1551246537396125,
+   "text": "Malcolm Koonce: 361 defensive snaps in 11 games, 15 pressures (4.2 per 100 snaps), 3.5 sacks"
+  },
   "LV|Brock Bowers": {
    "group": "WR/TE",
    "kind": "skill",
@@ -3889,16 +3986,6 @@
    "carries": 1,
    "epa_car": 0.5902471028966829,
    "text": "Michael Mayer: 12 games, 78.9% of snaps, 58 targets (+0.266 EPA/target, \u00b10.36), 1 carry (too few for a rate). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
-  },
-  "LV|Adam Butler": {
-   "group": "DL/EDGE",
-   "kind": "rush",
-   "games": 2,
-   "snaps": 61,
-   "pressures": 2,
-   "sacks": 1.0,
-   "per100": 3.278688524590164,
-   "text": "Chris Williams: 61 defensive snaps in 2 games, 2 pressures (3.3 per 100 snaps), 1 sack"
   },
   "MIA|Chris Johnson": {
    "group": "DB",
@@ -4104,22 +4191,6 @@
    "hs_not": 0.13656387665198239,
    "text": "Matt Pryor: 354 snaps, 6 starts. Team in his starts: +0.087 EPA/dropback, sack rate 9.0% (222 dropbacks); other games +0.193, 5.7% (227 dropbacks)"
   },
-  "NO|David Edwards": {
-   "group": "OL",
-   "kind": "ol",
-   "snaps": 166,
-   "starts": 3,
-   "other_games": 9,
-   "epa_db_started": 0.0999840612037317,
-   "epa_db_not": -0.012723207597783262,
-   "db_started": 121,
-   "db_not": 414,
-   "sack_started": 0.04132231404958678,
-   "sack_not": 0.07246376811594203,
-   "hs_started": 0.11570247933884298,
-   "hs_not": 0.1497584541062802,
-   "text": "Jeremiah Wright: 166 snaps, 3 starts. Team in his starts: +0.100 EPA/dropback, sack rate 4.1% (121 dropbacks); other games -0.013, 7.2% (414 dropbacks)"
-  },
   "NO|Asim Richards": {
    "group": "OL",
    "kind": "ol",
@@ -4135,20 +4206,6 @@
    "hs_started": 0.14285714285714285,
    "hs_not": 0.1407766990291262,
    "text": "Kelvin Banks Jr.: 483 snaps, 7 starts. Team in his starts: +0.025 EPA/dropback, sack rate 8.5% (329 dropbacks); other games -0.006, 3.4% (206 dropbacks)"
-  },
-  "NO|Quincy Riley": {
-   "group": "DB",
-   "kind": "db",
-   "snaps": 313,
-   "starts": 5,
-   "other_games": 7,
-   "epa_db_started": 0.0503134285279322,
-   "epa_db_not": 0.17748932549308388,
-   "db_started": 200,
-   "db_not": 247,
-   "targets": 29,
-   "rating": 72.91666666666666,
-   "text": "Martin Emerson Jr.: 313 snaps, 5 starts, 29 targets as nearest defender (rating 73). Defence in his starts: +0.050 EPA/dropback allowed (200 dropbacks); other games +0.177 (247)"
   },
   "NO|Martin Emerson": {
    "group": "DB",
@@ -4173,22 +4230,6 @@
    "sacks": 1.0,
    "per100": 0.9925558312655087,
    "text": "Micah McFadden: 403 defensive snaps in 6 games, 4 pressures (1.0 per 100 snaps), 1 sack"
-  },
-  "NYG|Francis Mauigoa": {
-   "group": "OL",
-   "kind": "ol",
-   "snaps": 60,
-   "starts": 1,
-   "other_games": 11,
-   "epa_db_started": 0.16684887479735283,
-   "epa_db_not": 0.10716271049748874,
-   "db_started": 40,
-   "db_not": 433,
-   "sack_started": 0.025,
-   "sack_not": 0.07621247113163972,
-   "hs_started": 0.225,
-   "hs_not": 0.16628175519630484,
-   "text": "Aaron Stinnie: 60 snaps, 1 start; too few dropbacks for a with/without split (40 in his starts, 433 in other games)"
   },
   "NYG|Jermaine Eluemunor": {
    "group": "OL",
@@ -4324,21 +4365,21 @@
    "hs_not": 0.15454545454545454,
    "text": "Markel Bell: 559 snaps, 9 starts. Team in his starts: -0.059 EPA/dropback, sack rate 8.7% (358 dropbacks); other games -0.058, 7.3% (110 dropbacks)"
   },
-  "PHI|Jordan Mailata": {
+  "PHI|Landon Dickerson": {
    "group": "OL",
    "kind": "ol",
-   "snaps": 559,
-   "starts": 9,
-   "other_games": 3,
-   "epa_db_started": -0.05908158582552078,
-   "epa_db_not": -0.058067966334517315,
-   "db_started": 358,
-   "db_not": 110,
-   "sack_started": 0.08659217877094973,
-   "sack_not": 0.07272727272727272,
-   "hs_started": 0.1564245810055866,
-   "hs_not": 0.15454545454545454,
-   "text": "Markel Bell: 559 snaps, 9 starts. Team in his starts: -0.059 EPA/dropback, sack rate 8.7% (358 dropbacks); other games -0.058, 7.3% (110 dropbacks)"
+   "snaps": 132,
+   "starts": 2,
+   "other_games": 10,
+   "epa_db_started": -0.023279825105115986,
+   "epa_db_not": -0.06802102368882315,
+   "db_started": 96,
+   "db_not": 372,
+   "sack_started": 0.041666666666666664,
+   "sack_not": 0.09408602150537634,
+   "hs_started": 0.15625,
+   "hs_not": 0.15591397849462366,
+   "text": "Willie Lampkin: 132 snaps, 2 starts; too few dropbacks for a with/without split (96 in his starts, 372 in other games)"
   },
   "PHI|Riq Woolen": {
    "group": "DB",
@@ -4430,15 +4471,19 @@
    "epa_car": null,
    "text": "Eli Stowers: 4 games, 21.0% of snaps, 9 targets (too few for a rate)"
   },
-  "PHI|Jalyx Hunt": {
-   "group": "LB",
-   "kind": "rush",
-   "games": 7,
-   "snaps": 272,
-   "pressures": 4,
-   "sacks": 2.0,
-   "per100": 1.4705882352941175,
-   "text": "Jonathan Greenard: 272 defensive snaps in 7 games, 4 pressures (1.5 per 100 snaps), 2 sacks"
+  "PIT|Jalen Ramsey": {
+   "group": "DB",
+   "kind": "db",
+   "snaps": 25,
+   "starts": 0,
+   "other_games": 12,
+   "epa_db_started": null,
+   "epa_db_not": -0.0017922041994488476,
+   "db_started": 0,
+   "db_not": 494,
+   "targets": 2,
+   "rating": 58.333333333333336,
+   "text": "Brandin Echols: 25 defensive snaps, no starts yet"
   },
   "PIT|Mason McCormick": {
    "group": "OL",
@@ -4455,6 +4500,28 @@
    "hs_started": 0.13135593220338984,
    "hs_not": 0.15,
    "text": "Spencer Anderson: 384 snaps, 6 starts. Team in his starts: -0.123 EPA/dropback, sack rate 6.4% (236 dropbacks); other games +0.038, 7.1% (240 dropbacks)"
+  },
+  "PIT|Darnell Washington": {
+   "group": "WR/TE",
+   "kind": "skill",
+   "pos": "TE",
+   "games": 12,
+   "snap_pct": 0.6516666666666667,
+   "targets": 50,
+   "epa_tgt": 0.31490668576208264,
+   "carries": 5,
+   "epa_car": 1.9405034895188311,
+   "text": "Pat Freiermuth: 12 games, 65.2% of snaps, 50 targets (+0.315 EPA/target, \u00b10.38), 5 carries (too few for a rate). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
+  },
+  "SEA|Ernest Jones": {
+   "group": "LB",
+   "kind": "rush",
+   "games": 2,
+   "snaps": 14,
+   "pressures": 0,
+   "sacks": 0.0,
+   "per100": 0.0,
+   "text": "Patrick O'Connell: 14 defensive snaps in 2 games, 0 pressures (0.0 per 100 snaps), 0 sacks"
   },
   "SEA|Abraham Lucas": {
    "group": "OL",
@@ -4614,16 +4681,6 @@
    "epa_car": -0.16013422792504614,
    "text": "Tez Johnson: 10 games, 40.2% of snaps, 26 targets (+0.462 EPA/target, \u00b10.62), 5 carries (too few for a rate). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
   },
-  "TB|Calijah Kancey": {
-   "group": "DL/EDGE",
-   "kind": "rush",
-   "games": 2,
-   "snaps": 138,
-   "pressures": 1,
-   "sacks": 0.0,
-   "per100": 0.7246376811594203,
-   "text": "Elijah Roberts: 138 defensive snaps in 2 games, 1 pressure (0.7 per 100 snaps), 0 sacks"
-  },
   "TEN|Peter Skoronski": {
    "group": "OL",
    "kind": "ol",
@@ -4656,6 +4713,32 @@
    "hs_not": 0.125,
    "text": "James Hudson III: 141 snaps, 1 start; too few dropbacks for a with/without split (28 in his starts, 424 in other games)"
   },
+  "TEN|Cordale Flott": {
+   "group": "DB",
+   "kind": "db",
+   "snaps": 176,
+   "starts": 3,
+   "other_games": 9,
+   "epa_db_started": 0.26166015338681814,
+   "epa_db_not": 0.2640712531477547,
+   "db_started": 117,
+   "db_not": 349,
+   "targets": 10,
+   "rating": 158.33333333333331,
+   "text": "Micah Robinson: 176 snaps, 3 starts, 10 targets as nearest defender (rating 158). Defence in his starts: +0.262 EPA/dropback allowed (117 dropbacks); other games +0.264 (349)"
+  },
+  "TEN|Tony Pollard": {
+   "group": "RB",
+   "kind": "skill",
+   "pos": "RB",
+   "games": 4,
+   "snap_pct": 0.0825,
+   "targets": 0,
+   "epa_tgt": null,
+   "carries": 9,
+   "epa_car": -0.2122412223860932,
+   "text": "Nicholas Singleton: 4 games, 8.2% of snaps, 9 carries (too few for a rate)"
+  },
   "TEN|Wan'Dale Robinson": {
    "group": "WR/TE",
    "kind": "skill",
@@ -4667,22 +4750,6 @@
    "carries": 0,
    "epa_car": null,
    "text": "Elic Ayomanor: 12 games, 64.1% of snaps, 45 targets (+0.301 EPA/target, \u00b10.48). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
-  },
-  "WAS|Samuel Cosmi": {
-   "group": "OL",
-   "kind": "ol",
-   "snaps": 110,
-   "starts": 2,
-   "other_games": 10,
-   "epa_db_started": -0.13920214645725398,
-   "epa_db_not": 0.08861346255305692,
-   "db_started": 87,
-   "db_not": 401,
-   "sack_started": 0.06896551724137931,
-   "sack_not": 0.05486284289276808,
-   "hs_started": 0.1839080459770115,
-   "hs_not": 0.1371571072319202,
-   "text": "Matt Gulbin: 110 snaps, 2 starts; too few dropbacks for a with/without split (87 in his starts, 401 in other games)"
   },
   "WAS|Amik Robertson": {
    "group": "DB",
@@ -4721,22 +4788,6 @@
    "targets": 19,
    "rating": 83.22368421052632,
    "text": "Quan Martin: 490 snaps, 7 starts, 19 targets as nearest defender (rating 83). Defence in his starts: +0.143 EPA/dropback allowed (319 dropbacks); other games +0.007 (170)"
-  },
-  "WAS|Lucas Patrick": {
-   "group": "OL",
-   "kind": "ol",
-   "snaps": 289,
-   "starts": 4,
-   "other_games": 8,
-   "epa_db_started": 0.13070364175995405,
-   "epa_db_not": 0.005750188395053574,
-   "db_started": 165,
-   "db_not": 323,
-   "sack_started": 0.024242424242424242,
-   "sack_not": 0.07430340557275542,
-   "hs_started": 0.11515151515151516,
-   "hs_not": 0.1609907120743034,
-   "text": "Nick Allegretti: 289 snaps, 4 starts. Team in his starts: +0.131 EPA/dropback, sack rate 2.4% (165 dropbacks); other games +0.006, 7.4% (323 dropbacks)"
   },
   "WAS|Daron Payne": {
    "group": "DL/EDGE",
@@ -4793,6 +4844,16 @@
    "carries": 0,
    "epa_car": null,
    "text": "Stefon Diggs: 11 games, 62.4% of snaps, 77 targets (+0.187 EPA/target, \u00b10.36). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
+  },
+  "WAS|Charles Omenihu": {
+   "group": "DL/EDGE",
+   "kind": "rush",
+   "games": 4,
+   "snaps": 120,
+   "pressures": 3,
+   "sacks": 0.0,
+   "per100": 2.5,
+   "text": "Jer'Zhan Newton: 120 defensive snaps in 4 games, 3 pressures (2.5 per 100 snaps), 0 sacks"
   }
  }
 }

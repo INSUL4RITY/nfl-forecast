@@ -82,6 +82,12 @@ def render(T: pd.DataFrame, meta: dict, out_png: Path) -> str | None:
             subprocess.run(cmd, capture_output=True, timeout=90, check=False)
         except (OSError, subprocess.TimeoutExpired) as e:
             return f"screenshot failed: {e}"
+        import time
+        for _ in range(40):                                      # the browser can return before the file is written (seen 2026-12-11)
+            if shot.exists() and shot.stat().st_size >= 2000:
+                time.sleep(0.5)                                  # let the write finish
+                break
+            time.sleep(0.5)
         if not shot.exists() or shot.stat().st_size < 2000:
             return "screenshot failed: no image written"
         shutil.copyfile(shot, out_png)
