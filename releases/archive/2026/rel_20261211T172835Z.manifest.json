@@ -1,0 +1,64 @@
+{
+ "game_ids": [
+  "2026_14_ATL_CLE",
+  "2026_14_CHI_MIA",
+  "2026_14_DEN_NYJ",
+  "2026_14_HOU_WAS",
+  "2026_14_IND_PHI",
+  "2026_14_KC_CIN",
+  "2026_14_NO_CAR",
+  "2026_14_TB_BAL",
+  "2026_14_TEN_DET",
+  "2026_14_LAC_LV",
+  "2026_14_LA_SF",
+  "2026_14_NYG_SEA",
+  "2026_14_BUF_GB",
+  "2026_14_PIT_JAX"
+ ],
+ "generated_at_utc": "2026-12-11T17:28:35.670755+00:00",
+ "information_cutoff_utc": "2026-12-11T17:28:35.670755+00:00",
+ "input_snapshots": {
+  "depth_charts": {
+   "content_sha256": "35c558293833e25945d5818116af418ea99d46a5d1a42dae2be2bfee16c1e9b0",
+   "http_last_modified": "Fri, 11 Dec 2026 17:01:12 GMT",
+   "last_confirmed_at_utc": "2026-12-11T17:26:14.933714+00:00",
+   "observed_at_utc": "2026-12-11T17:26:14.933714+00:00"
+  },
+  "injuries": {
+   "content_sha256": "b2ae5d28ec089c53352dfe1af039fad105b483c4015abe0f4231b1beb849d752",
+   "http_last_modified": "Fri, 11 Dec 2026 17:01:04 GMT",
+   "last_confirmed_at_utc": "2026-12-11T17:26:14.568692+00:00",
+   "observed_at_utc": "2026-12-11T17:26:14.568692+00:00"
+  },
+  "pbp_ep_scale": {
+   "applied": true,
+   "check_team_error_mean": 0.0056,
+   "check_team_error_sd": 0.008,
+   "ok": true,
+   "plays_converted": 7713,
+   "plays_old_values": 26060,
+   "reference_snapshot": "pbp_2026__observed_20261116T194534Z.parquet",
+   "season": 2026
+  },
+  "schedules": {
+   "content_sha256": "d5b19d2ebae9838559829653a668ca3c341e64548b7f3cddfa7f7d8fee4ede2b",
+   "http_last_modified": "Fri, 11 Dec 2026 17:15:50 GMT",
+   "last_confirmed_at_utc": "2026-12-11T17:26:11.807759+00:00",
+   "observed_at_utc": "2026-12-11T17:26:11.807759+00:00"
+  }
+ },
+ "manifest_created_at_utc": "2026-12-11T17:29:01.831722+00:00",
+ "model_version": {
+  "code_hash": "b53ef6e66a8e78acab24533f7fb43660c8312bc0f0b314fc5bd98b9f131abb50",
+  "oof_source_run": "locked_20260924T234835Z",
+  "production_config_sha256_at_archiving": "93370fd999d74861e7ac08a4d9522756fc384a2be04d04c60dad10fefd9f23f8",
+  "qb_start_rates": "v3_start_practice_listed_through_2025",
+  "stage": "production_v1.1"
+ },
+ "note": "Manifest creation time is when this archive entry was made; it is not a publication time.",
+ "release_path": "releases/2026/week_14/rel_20261211T172835Z.json",
+ "run_id": "rel_20261211T172835Z",
+ "schema_version": 3,
+ "sha256": "98abe67e3f0948c9a3fcfc81022ce0a5294257709870bbca9f801f94c3972ebb",
+ "size_bytes": 279424
+}
