@@ -94,6 +94,15 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
   weeks 3-6 / week 7 on (`manifest.json` `season_record.by_week`); Method has "How the system fits together"
   (`components/ArchitectureDiagram.tsx`); Performance has "Big and small favourites" (`performance.json` `favourite_size`,
   this season + 2019-25 from `reports/research/favourite_size_history_2026-12-08.json`). Display only; no P4 line.
+- **Backtest history at the frozen penalty (user, 2026-12-12):** the frozen Model line uses ridge alpha 100; the locked
+  walk-forward run chose 1000 in most folds, so its gap-band and favourites history did not describe the published
+  model. Displayed 2019-25 history comes from `reports/research/history_at_frozen_penalty.py`
+  (`gap_band_history_2026-12-12.json`, `favourite_size_history_2026-12-12.json`); never quote the 58% for the 3-4 band
+  or call any gap band a stronger pick (all are 48-53%). Any new backtest figure for display must use the artifact's
+  own penalty. Details and 2027 fixes: `docs/research_2027.md` A17-A19, B35, C11.
+- **Author and reviewer summary (user, 2026-12-12):** the site, README and `LICENSE` name the author, Craig Fernandes
+  (all rights reserved; keep the URL and repo name). The About page has a temporary "Summary for reviewers"
+  (`components/ReviewerSummary.tsx`, for job applications): leave it until the user asks for it to be removed.
 - **Private trial P1 (user, 2026-12-02):** research only, never on the site, never sets a pick. Frozen artifacts and
   timestamped recordings live in git-ignored `private_trial/`; `scripts/operate.ps1` starts
   `reports/research/private_trial/record_p1.py` detached after each cycle (user-approved; records every 3 h or near a

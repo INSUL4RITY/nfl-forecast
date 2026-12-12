@@ -1,0 +1,252 @@
+{
+ "source": "walk-forward v1.0 Model line recipe (football-only ridge, core_qb), ridge penalty fixed at the frozen model's alpha = 100, 2019-2025, final horizon (actual starter as the QB proxy); rebuilt 2026-12-12 from the current processed data",
+ "lines": "nflverse untimed lines (about closing)",
+ "retrospective": true,
+ "penalty": 100.0,
+ "note": "Replaces the history taken from locked run locked_20260924T234835Z, whose folds chose alpha = 1000 in six of seven seasons while the frozen model uses 100. Same recipe and data; only the penalty now matches the model that publishes. See reports/research/penalty_audit_2026-12-12.json.",
+ "bands": {
+  "0-1": {
+   "all": {
+    "n": 568,
+    "model_side": 273,
+    "rate": 0.4806,
+    "ci95": [
+     0.4398,
+     0.5217
+    ]
+   },
+   "lt7": {
+    "n": 419,
+    "model_side": 203,
+    "rate": 0.4845,
+    "ci95": [
+     0.437,
+     0.5323
+    ]
+   },
+   "ge7": {
+    "n": 149,
+    "model_side": 70,
+    "rate": 0.4698,
+    "ci95": [
+     0.3914,
+     0.5497
+    ]
+   }
+  },
+  "1-2": {
+   "all": {
+    "n": 514,
+    "model_side": 249,
+    "rate": 0.4844,
+    "ci95": [
+     0.4415,
+     0.5276
+    ]
+   },
+   "lt7": {
+    "n": 370,
+    "model_side": 180,
+    "rate": 0.4865,
+    "ci95": [
+     0.436,
+     0.5373
+    ]
+   },
+   "ge7": {
+    "n": 144,
+    "model_side": 69,
+    "rate": 0.4792,
+    "ci95": [
+     0.3992,
+     0.5602
+    ]
+   }
+  },
+  "2-3": {
+   "all": {
+    "n": 348,
+    "model_side": 183,
+    "rate": 0.5259,
+    "ci95": [
+     0.4734,
+     0.5778
+    ]
+   },
+   "lt7": {
+    "n": 253,
+    "model_side": 125,
+    "rate": 0.4941,
+    "ci95": [
+     0.433,
+     0.5553
+    ]
+   },
+   "ge7": {
+    "n": 95,
+    "model_side": 58,
+    "rate": 0.6105,
+    "ci95": [
+     0.51,
+     0.7025
+    ]
+   }
+  },
+  "3-4": {
+   "all": {
+    "n": 230,
+    "model_side": 116,
+    "rate": 0.5043,
+    "ci95": [
+     0.4402,
+     0.5684
+    ]
+   },
+   "lt7": {
+    "n": 157,
+    "model_side": 79,
+    "rate": 0.5032,
+    "ci95": [
+     0.4258,
+     0.5804
+    ]
+   },
+   "ge7": {
+    "n": 73,
+    "model_side": 37,
+    "rate": 0.5068,
+    "ci95": [
+     0.3947,
+     0.6183
+    ]
+   }
+  },
+  "4+": {
+   "all": {
+    "n": 257,
+    "model_side": 135,
+    "rate": 0.5253,
+    "ci95": [
+     0.4643,
+     0.5855
+    ]
+   },
+   "lt7": {
+    "n": 159,
+    "model_side": 86,
+    "rate": 0.5409,
+    "ci95": [
+     0.4634,
+     0.6165
+    ]
+   },
+   "ge7": {
+    "n": 98,
+    "model_side": 49,
+    "rate": 0.5,
+    "ci95": [
+     0.4029,
+     0.5971
+    ]
+   }
+  }
+ },
+ "by_period": {
+  "2019-21": {
+   "3+": {
+    "n": 233,
+    "model_side": 113,
+    "rate": 0.485,
+    "ci95": [
+     0.4216,
+     0.5489
+    ]
+   },
+   "4+": {
+    "n": 130,
+    "model_side": 67,
+    "rate": 0.5154,
+    "ci95": [
+     0.4303,
+     0.5996
+    ]
+   },
+   "all": {
+    "n": 807,
+    "model_side": 421,
+    "rate": 0.5217,
+    "ci95": [
+     0.4872,
+     0.556
+    ]
+   }
+  },
+  "2022-24": {
+   "3+": {
+    "n": 186,
+    "model_side": 103,
+    "rate": 0.5538,
+    "ci95": [
+     0.482,
+     0.6234
+    ]
+   },
+   "4+": {
+    "n": 90,
+    "model_side": 50,
+    "rate": 0.5556,
+    "ci95": [
+     0.4527,
+     0.6538
+    ]
+   },
+   "all": {
+    "n": 826,
+    "model_side": 400,
+    "rate": 0.4843,
+    "ci95": [
+     0.4503,
+     0.5183
+    ]
+   }
+  },
+  "2025": {
+   "3+": {
+    "n": 68,
+    "model_side": 35,
+    "rate": 0.5147,
+    "ci95": [
+     0.3983,
+     0.6295
+    ]
+   },
+   "4+": {
+    "n": 37,
+    "model_side": 18,
+    "rate": 0.4865,
+    "ci95": [
+     0.3345,
+     0.6411
+    ]
+   },
+   "all": {
+    "n": 284,
+    "model_side": 135,
+    "rate": 0.4754,
+    "ci95": [
+     0.418,
+     0.5334
+    ]
+   }
+  }
+ },
+ "all": {
+  "n": 1917,
+  "model_side": 956,
+  "rate": 0.4987,
+  "ci95": [
+   0.4763,
+   0.5211
+  ]
+ }
+}

@@ -69,6 +69,9 @@ small, .small { font-size: 0.82rem; }
 
 main { padding: 28px 0 56px; }
 .site-footer { border-top: 1px solid var(--rule); padding: 20px 0 40px; color: var(--muted); font-size: 0.82rem; }
+.site-credit { margin-top: 8px; color: var(--ink-2); }
+.reviewer ul { margin: 0 0 12px; padding-left: 1.2em; }
+.reviewer li { margin-bottom: 8px; }
 
 /* page head */
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }

@@ -623,15 +623,16 @@ def gap_band(gap: float, big: bool, biggest: bool) -> str:
 
 def _band_history() -> dict | None:
     """Retrospective 2019-2025 rate of the Model line's side by gap band and line size (display only, item B2; bands
-    under 1, 1-2 and 2-3 added 2026-11-24)."""
-    p = REPORTS_DIR / "research" / "gap_band_history_2026-11-24.json"
+    under 1, 1-2 and 2-3 added 2026-11-24). Corrected 2026-12-12: rebuilt with the frozen model's own ridge penalty
+    (reports/research/history_at_frozen_penalty.py); the earlier file came from folds with a ten times heavier penalty."""
+    p = REPORTS_DIR / "research" / "gap_band_history_2026-12-12.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def _favourite_size_history() -> dict | None:
-    """Retrospective 2019-2025 margins by size of the market favourite (display only; user 2026-12-08;
-    reports/research/favourite_size_history.py)."""
-    p = REPORTS_DIR / "research" / "favourite_size_history_2026-12-08.json"
+    """Retrospective 2019-2025 margins by size of the market favourite (display only; user 2026-12-08). Corrected
+    2026-12-12: rebuilt with the frozen model's own ridge penalty (reports/research/history_at_frozen_penalty.py)."""
+    p = REPORTS_DIR / "research" / "favourite_size_history_2026-12-12.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 

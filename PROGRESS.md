@@ -585,6 +585,24 @@ market lines, QB availability, injury display, weather display). A changed artif
   yet; the retry picks them up when it recovers. Their publication evidence is unchanged (GitHub push-run records and
   matching Internet Archive copies). No public claim was wrong (the site shows a timestamp only when one verifies), so
   no correction was recorded.
+- Audit, correction and display additions (user 2026-12-12; no model, pick, grading or release change; freeze-check OK).
+  **Finding:** the frozen v1.0 Model line uses ridge penalty alpha = 100, but the locked walk-forward run behind the
+  site's 2019-25 history (gap-band rates, favourites by size, the 1.152 stretch) chose alpha = 1000 in six of seven
+  folds. Accuracy is the same either way (margin RMSE 13.016 vs 12.983; market 12.718), the behaviour is not: margins
+  0.83 vs 0.76 x the market's, underdog side 68% vs 76%, and the 3-4 point gap band is 50.4% (116-114) at the frozen
+  penalty, not 58%. `reports/research/history_at_frozen_penalty.py` rebuilds the history with the frozen penalty
+  (`gap_band_history_2026-12-12.json`, `favourite_size_history_2026-12-12.json`, comparison in
+  `penalty_audit_2026-12-12.json`); `export_web` now reads those files (the earlier files stay in the repo). Site
+  wording updated (home tiles, Performance gap bands and favourites, Method "Correction, 12 December 2026"). No
+  forecast or record was wrong, so no entry in `releases/corrections.jsonl`; this season's records are unchanged.
+  Also recorded for 2027 (`docs/research_2027.md` A17-A19, B35, C11): the penalty rule counted weeks 1-2 of 2026 as a
+  full validation season; the stats-only win probability is calibrated on margins from the heavier penalty; a second
+  stretch arm x 1.045 pre-specified before the Sunday games of week 14; a direct margin model as a lead.
+  **Author and licence (user):** the site footer, About page and README name Craig Fernandes; `LICENSE` (all rights
+  reserved; public for review). **Summary for reviewers (user; temporary, for applications):** About page panel
+  `components/ReviewerSummary.tsx` (numbers read from the exported data); remove when the user says so.
+  Operations check the same day: task Ready, 203 tests pass, deploys green, every private-trial recording since
+  2026-12-08 has a GitHub hash stamp (FreeTSA still returns HTTP 500).
 ## 3. Tests and checks (2026-09-25)
 - Live head-to-head (2026-10-13, user request; display only): `picks.head_to_head` compares combined, stats-only and market
   on the same finished, publicly verifiable games by week (margin error, winner correct) plus the vs-line records of the

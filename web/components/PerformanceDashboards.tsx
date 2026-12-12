@@ -62,16 +62,16 @@ function FavouriteSize({ d }: { d: FavouriteSizeData }) {
     <div className="panel" id="favourite-size">
       <h2>Big and small favourites</h2>
       <p className="small ink2" style={{ marginTop: 0 }}>By size of the market favourite: how much the favourite actually won by, against what the
-        market line and the model line expected. Every margin is from the favourite&apos;s side, so &quot;Model line 9.6&quot; means the model line
-        expected the favourite to win by 9.6 points on average. &quot;Model on underdog side&quot;: how often the model line expected less of the
+        market line and the model line expected. Every margin is from the favourite&apos;s side, so &quot;Model line 9.0&quot; means the model line
+        expected the favourite to win by 9.0 points on average. &quot;Model on underdog side&quot;: how often the model line expected less of the
         favourite than the market line did. &quot;Miss&quot;: average miss on the final margin. Level market lines are left out.</p>
       {s && s.all.n > 0 && <FavTableView t={s} caption={`This season (${s.all.n} games, final pre-game forecasts)`} />}
-      {h && <FavTableView t={h} caption={`2019–25 backtest (${h.all.n} games; retrospective: actual starting QB, lines about closing)`} />}
+      {h && <FavTableView t={h} caption={`2019–25 backtest (${h.all.n} games; retrospective: same penalty setting as the frozen model, actual starting QB, lines about closing)`} />}
       {h && h.model_per_market_point != null && (
         <p className="small ink2" style={{ marginBottom: 0 }}><b>What this shows.</b> The model line&apos;s margins run about
           {" "}{Math.round(h.model_per_market_point * 100)}% of the size of the market line&apos;s (2019–25{s?.model_per_market_point != null
             ? `; ${Math.round(s.model_per_market_point * 100)}% this season` : ""}), while actual margins follow the market line. Ridge
-          regression, the method behind the model line, pulls every estimate towards zero, so the model line nearly always expects
+          regression, the method behind the model line, pulls every estimate towards zero, so the model line usually expects
           less of a favourite than the market does: in 2019–25 it sat on the underdog&apos;s side of the market line in {pct(h.all.model_on_underdog)} of
           games{big ? `, and ${pct(big.model_on_underdog)} when the favourite was 10 points or more` : ""}. A difference from the market line on a
           favourite is therefore partly this pull, not new information. Rescaling the model line&apos;s margin is on the list for the 2027
