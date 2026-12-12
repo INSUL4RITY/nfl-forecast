@@ -16,8 +16,8 @@ export default function Methodology() {
             line it falls on, locked 24 hours before kickoff, and the headline record is its record. It is the frozen v1.0 model.</dd>
           <dt><b>Reference: the market line and the market-adjusted line</b></dt>
           <dd style={{ margin: "0 0 8px" }}>The market line is the consensus point spread. The market-adjusted line is a market view: the
-            market line nudged by the football data, so it nearly always agrees with the market. It is the most accurate on the final
-            margin, but its agreement with the market is by design, not a second opinion. It set the model pick in weeks 3–6 only.</dd>
+            market line nudged by the football data, so it nearly always agrees with the market. It is about as accurate as the market line on
+            the final margin; its agreement with the market is by design, not a second opinion. It set the model pick in weeks 3–6 only.</dd>
           <dt><b>Trial: the model v2 line</b></dt>
           <dd style={{ margin: "0 0 8px" }}>A candidate for the 2027 model: the model line plus penalties, special teams, non-QB injuries,
             turnover and close-game regression, 3rd/4th-down rates, QB scrambles, 4th-down decisions, time of possession, fatigue from the
@@ -51,8 +51,8 @@ export default function Methodology() {
             opponent-adjusted ratings, the expected starting QB&apos;s rating and experience, change versus the QBs behind the team&apos;s recent stats,
             rest, byes, venue and roof. It is also the fallback when no market line exists.</p></div>
           <div><h3>Combined (selected)</h3><p className="small">Starts from the market line and learns a regularised correction:
-            M̂ = M₀ + g(X), T̂ = T₀ + h(X). Strong regularisation (chosen on earlier seasons) keeps it close to the line unless football information
-            has shown value. A direct formulation and a gradient-boosting variant were tested and not selected.</p></div>
+            M̂ = M₀ + g(X), T̂ = T₀ + h(X). Strong regularisation (chosen on earlier seasons) keeps it very close to the line: this season it has
+            stayed within about half a point of it. A direct formulation and a gradient-boosting variant were tested and not selected.</p></div>
         </div>
       </div>
 
@@ -62,7 +62,8 @@ export default function Methodology() {
           <li>A completed game only counts once its data would have been available (kickoff + 12 hours) before the forecast cutoff. This applies to team form,
             the league averages used for shrinkage, and opponent-adjusted ratings, which are re-fitted for every information state.</li>
           <li>Validation is walk-forward: each season is predicted by models trained on earlier seasons only. Settings were chosen on 2019–21,
-            the models were developed on 2022–24, and 2025 was held back and evaluated once after all choices were frozen.</li>
+            the models were developed on 2022–24, and 2025 was held back and evaluated once, after the model choices were fixed. The published
+            model was then fitted on every season including 2025, with its penalty settings chosen at that fit.</li>
           <li>Probability calibration and interval widths are learned from earlier seasons&apos; out-of-fold predictions only.</li>
           <li>Neutral-situation filters use the pre-play score and quarter, not a market-informed win probability. Spread-derived
             win-probability columns are removed on ingestion.</li>
@@ -200,6 +201,18 @@ export default function Methodology() {
           Neither model line includes them (both rate teams from their games; quarterback changes are handled separately), so
           they show where the lines may be working from an out-of-date roster. A roster-change input is on the list for 2027,
           to be tested on unseen seasons first.</p>
+        <p className="small"><b>Wording corrections and record order, 12 December 2026 (later)</b> (display only; no model,
+          pick, grading or release change). After an independent review of the site and repository. <b>Record order:</b> the
+          home page and the About page now give the official record as published first and the model line record second
+          (the model line record applies today&apos;s rule to every week, including weeks 3–6 when it did not yet set the pick).
+          <b> Statements reworded</b> because they said more than the evidence shows: the market-adjusted line is about as
+          accurate as the market line, not more accurate, and stays within about half a point of it; the 2025 test was run
+          after the model choices were fixed, and the published model was fitted afterwards on every season with its own
+          penalty settings; in the backtests the win chance from the stats-only model (shown since week 7) scored worse than
+          the market-adjusted one; line movement after the lock is so far within what chance would give. <b>File
+          fingerprints:</b> the fingerprint recorded with each forecast&apos;s publication evidence was of the file&apos;s text
+          with Windows line endings converted, not of the file itself. The older entries are left as recorded and covered by a
+          correction record; new entries record the fingerprint of the file itself. Publication times were not affected.</p>
         <p className="small"><b>Correction, 12 December 2026: backtest history rebuilt at the frozen model&apos;s setting</b> (display
           only; no model, pick, grading or release change; this season&apos;s records are unchanged). The model line has one setting
           for how strongly its estimates are pulled towards an average game (the ridge penalty). The frozen model uses 100. The

@@ -287,6 +287,7 @@ def record_github_runs(publication_evidence: dict) -> int:
         _append(ev, {"type": "github_push_run", "first_public_evidence_utc": e["first_public_evidence_utc"], "run_id": e["run_id"],
                      "run_url": e["run_url"], "pushed_commit": e["pushed_commit"], "commit_adding_file": e["commit_adding_file"],
                      "file_sha256_at_commit": e["file_sha256_at_commit"],
+                     **({"sha256_of": e["sha256_of"]} if "sha256_of" in e else {}),
                      "proves": "GitHub received a push containing the file at this time (GitHub server clock)"})
         n += 1
     return n

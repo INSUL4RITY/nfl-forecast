@@ -1,11 +1,13 @@
 # Insularity NFL Forecast (`nflcast` pipeline)
 
-A reproducible pipeline that forecasts expected scores, margin and total (and, later, outcome
-probabilities) for every NFL regular-season and playoff game. Numbers come from code run on
+A reproducible pipeline that forecasts expected scores, margin, total and win probabilities for every NFL
+regular-season and playoff game. Numbers come from code run on
 real data. Nothing is hand-authored. The only market inputs are the point spread and the total.
 Moneylines, prices and betting returns are excluded by design and enforced in code.
 
 **Live site: https://insul4rity.github.io/nfl-forecast/** · Status and results are in [PROGRESS.md](PROGRESS.md).
+
+[![Tests](https://github.com/INSUL4RITY/nfl-forecast/actions/workflows/tests.yml/badge.svg)](https://github.com/INSUL4RITY/nfl-forecast/actions/workflows/tests.yml)
 
 **Author:** Craig Fernandes · © 2026, all rights reserved (see [LICENSE](LICENSE)).
 
@@ -20,7 +22,8 @@ Moneylines, prices and betting returns are excluded by design and enforced in co
   - automated publishing every 30 minutes;
   - a static Next.js site.
 - **How it is kept honest:**
-  - **Frozen model.** It was fixed before the season (`configs/model_freeze.yaml`) and is never retrained mid-season.
+  - **Frozen model.** It was frozen on 25 September 2026, after week 2 (`configs/model_freeze.yaml`), and has not
+    been retrained since.
   - **Immutable releases.** Every forecast is a timestamped file that is never edited. Errors are recorded as
     corrections.
   - **Independent publication proof.** Publication times come from GitHub's own records and RFC 3161 trusted
@@ -28,9 +31,10 @@ Moneylines, prices and betting returns are excluded by design and enforced in co
 - **How it is tested:**
   - walk-forward validation (each season predicted only from earlier seasons);
   - paired comparisons on identical games with block-bootstrap intervals;
-  - pass rules written and timestamped **before** results are computed.
+  - pass rules written down **before** results are computed (with trusted timestamps from 16 November 2026).
 - **Results, reported as they are:**
-  - The market line is hard to beat. The model line beats Elo and other simple baselines, but not the market.
+  - The market line is hard to beat. The model line beats Elo and other simple baselines
+    ([audit](docs/audit-2026-11.md)), but not the market.
   - Several ideas failed their pre-registered tests and are documented, not hidden. One example is better injury
     inputs: `reports/research/absences_v1_evaluation_2026-11-21.md`.
   - The live 2026 record is on the site and is not edited.
@@ -90,7 +94,12 @@ cd web; npm install; npx next build   # static site in web/out/
 | `docs/` | data sources and availability, methodology |
 | `reports/` | generated audit and backtest reports |
 | `releases/` | immutable forecast releases (JSON) |
+| `reports/research/private_trial/` | research-only candidate lines: never shown on the site and never set a pick. Their recordings stay off the repo; only a fingerprint is timestamped (the "Hash stamp" workflow) |
 | `data/` | local raw/processed data (ignored by git; re-creatable with `ingest` + `build`) |
+
+## About the commit history
+Most commits are automated `Publish:` commits from the scheduled run. Each one is the public record of a forecast or
+of its evidence, so the history is kept exactly as it is.
 
 ## Licence
 © 2026 Craig Fernandes. All rights reserved. The repository is public so the work can be read, reviewed and verified;

@@ -28,6 +28,10 @@ from nflcast.config import RELEASE_PATH_RE, RELEASES_DIR, ROOT, utc_now
 
 EVIDENCE_FILE = RELEASES_DIR / "publication_evidence.json"
 CORRECTIONS_FILE = RELEASES_DIR / "corrections.jsonl"
+# Entries recorded before 2026-12-12 hold the SHA-256 of the file's TEXT after CRLF -> LF conversion (git output was read
+# in text mode), not of the file's bytes. They are never edited; this correction records it. New entries carry
+# "sha256_of": "file_bytes".
+HASH_CORRECTION_ID = "evidence-hash:line-endings-2026"
 
 
 def _run(args: list[str]) -> subprocess.CompletedProcess:
@@ -57,6 +61,11 @@ def _push_runs(slug: str) -> list[dict]:
     return sorted((json.loads(line) for line in r.stdout.splitlines() if line.strip()), key=lambda x: x["created_at"])
 
 
+def blob_bytes(commit: str, path: str) -> bytes:
+    """The file exactly as stored in that commit: bytes, with no newline conversion."""
+    return subprocess.run(["git", "show", f"{commit}:{path}"], cwd=ROOT, capture_output=True).stdout
+
+
 def _is_ancestor(a: str, b: str) -> bool:
     return _run(["git", "merge-base", "--is-ancestor", a, b]).returncode == 0
 
@@ -78,14 +87,14 @@ def update_evidence() -> dict:
         if not added:
             continue
         add_commit = added[-1]
-        blob = _run(["git", "show", f"{add_commit}:{f}"]).stdout
+        blob = blob_bytes(add_commit, f)
         for run in runs:
             if _is_ancestor(add_commit, run["head_sha"]):
                 ev["files"][f] = {
                     "first_public_evidence_utc": run["created_at"].replace("Z", "+00:00"),
                     "evidence": "github_actions_push_run", "run_id": run["id"], "run_url": run["html_url"],
                     "pushed_commit": run["head_sha"], "commit_adding_file": add_commit,
-                    "file_sha256_at_commit": hashlib.sha256(blob.encode("utf-8")).hexdigest(),
+                    "file_sha256_at_commit": hashlib.sha256(blob).hexdigest(), "sha256_of": "file_bytes",
                 }
                 changed = True
                 break

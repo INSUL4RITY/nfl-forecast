@@ -1,7 +1,7 @@
 # nflcast — persistent project rules
 
 Read `PROGRESS.md` first (status, model version, schedule, data locations, next steps). Specification:
-`C:\Users\Craig\Downloads\NFL_Forecasting_Claude_Build_Brief.md`. Live site: https://insul4rity.github.io/nfl-forecast/
+`NFL_Forecasting_Claude_Build_Brief.md` (in the user's Downloads folder, not in the repo). Live site: https://insul4rity.github.io/nfl-forecast/
 (public repo INSUL4RITY/nfl-forecast). Public name: **Insularity NFL Forecast** (dark theme only); the internal package and
 CLI stay `nflcast`; keep the URL and repo name (published evidence and links point at them).
 
@@ -103,6 +103,16 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
 - **Author and reviewer summary (user, 2026-12-12):** the site, README and `LICENSE` name the author, Craig Fernandes
   (all rights reserved; keep the URL and repo name). The About page has a temporary "Summary for reviewers"
   (`components/ReviewerSummary.tsx`, for job applications): leave it until the user asks for it to be removed.
+- **Review fixes (user, 2026-12-12, later):** (1) Public statements must not say more than the record: the model was
+  frozen on 25 September 2026 after week 2 (never "before the season"); the market-adjusted line is "about as accurate
+  as the market line" (never "the most accurate"); the 2025 test came after the model CHOICES were fixed, and the
+  published model was fitted afterwards with its own penalties; the stats-only win chance is not "well calibrated";
+  line movement is described by its sign test. (2) Evidence fingerprints: new entries in
+  `releases/publication_evidence.json` hash the file's bytes (`"sha256_of": "file_bytes"`); older entries hold the hash
+  of LF-converted text, are never edited, and are covered by correction `evidence-hash:line-endings-2026`. (3)
+  `operate.publish` retries a commit whose push failed. (4) Tests also run on GitHub (`.github/workflows/tests.yml`).
+  (5) Tracked docs carry no local folder paths, no backup-repository name and no notes on why wording was changed;
+  `.claude/launch.json` and `reports/claims_verification.md` are local, git-ignored files.
 - **Private trial P1 (user, 2026-12-02):** research only, never on the site, never sets a pick. Frozen artifacts and
   timestamped recordings live in git-ignored `private_trial/`; `scripts/operate.ps1` starts
   `reports/research/private_trial/record_p1.py` detached after each cycle (user-approved; records every 3 h or near a
@@ -120,7 +130,7 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
 - Venv: `.\.venv\Scripts\python.exe -m nflcast <cmd>` from the project folder (refresh PATH from User+Machine env first in
   PowerShell), or `nflcast.cmd <cmd>` from any folder (give the user this form).
 - Public pages must never show internal codes or player IDs; map them to plain English in `web/` (verify-claims checks this).
-- **Neutral public wording (user, 2026-10-09; the site is on a data-science CV):** no betting/gambling terms on public pages
+- **Neutral public wording (user, 2026-10-09):** no betting/gambling terms on public pages
   (no "bet", "betting", "pick'em", "bookmakers", "cover", "push", "against the spread"). Use "market line", "even", "level with
   the line", "vs market line", "for analysis and education only". Internal code names may stay. Labels (user, 2026-10-13, changed
   2026-10-19): the headline label is "Model pick"; "Model line"/"Model total" are the STATS-ONLY (independent) numbers and
@@ -131,7 +141,9 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
   "Model line, all weeks" (model line / Big / Biggest gaps); market-adjusted record only on Performance; the v2 trial's
   record is NOT shown on the site (user tracks it manually). 2026-11-24 (user: "one official line and keep the trial separate"): week cards show only the official numbers; the v2 trial line is on game pages only, in a "Trial line (not official)" panel with its definition (`Pick.TrialPanel`), and the Method page opens with "Which line is official". Performance gap records add bands under 1, 1-2 and 2-3 points (`gap_band_history_2026-11-24.json`); record tiles read right-wrong-level; old venue names are mapped for display (`format.stadiumName`). 2026-11-22 (user): the model
   line (stats only, all weeks) is the headline record tile; the official record as published (weeks 3-6 market-adjusted,
-  never regraded) stays as a labelled tile ("Official record as published").
+  never regraded) stays as a labelled tile ("Official record as published"). 2026-12-12 (user, after an independent
+  review; replaces the order above): the official record as published comes FIRST on the home page and in the reviewer
+  summary; the model line record (today's rule applied to every week) comes second, with the weeks 3-6 split shown.
 - After any display change, run `scripts/layout_audit.js` in the browser on the local build (widths 1280, 768, 414, 375, 320)
   and on the live site after deploy: 0 issues required. Wrap every table in `.table-wrap` (cells do not wrap by default).
 - The user accepts that updates pause while the PC is off; never recreate or back-date missed forecasts.

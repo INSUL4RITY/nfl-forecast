@@ -77,7 +77,9 @@ export default function PerformancePage() {
         <b>Plain-English verdict.</b> The market point spread and total are very hard to beat. The combined model (market + football) is
         statistically indistinguishable from the market alone: marginally better in 2022–24, marginally worse on the untouched 2025 test.
         The football-only model, which never sees the market, is clearly better than naive baselines but about 0.3 points of margin error
-        worse than the market. Probabilities are well calibrated and the 80%/95% ranges cover close to 80%/95% of outcomes.
+        worse than the market. In these backtests the market-adjusted model&apos;s
+        probabilities were well calibrated and the 80%/95% ranges cover close to 80%/95% of outcomes. The win chance shown on the site
+        since week 7 comes from the stats-only model, which scored worse in the same backtests (see the live calibration below).
       </div>
 
       {lc && lm && (
@@ -260,9 +262,10 @@ export default function PerformancePage() {
         </div>
       )}
 
-      <p className="small muted">The 2025 locked test was run once, on {perf.locked?.manifest.generated_at_utc?.slice(0, 10)}, after the production model was frozen.
-        Later changes (quarterback availability, validation and publication handling in releases) affect live forecasts only; the evaluated model
-        itself is unchanged. Any future evaluation of a revised model on 2025 will be labelled a re-evaluation, not an untouched test.</p>
+      <p className="small muted">The 2025 locked test was run once, on {perf.locked?.manifest.generated_at_utc?.slice(0, 10)}, after the model choices (model type and inputs) were fixed.
+        The published model was fitted afterwards on every season including 2025, with penalty settings chosen at that fit, so it follows the
+        same recipe but is not the identical fitted model. Later changes (quarterback availability, validation and publication handling in
+        releases) affect live forecasts only. Any future evaluation of a revised model on 2025 will be labelled a re-evaluation, not an untouched test.</p>
       <p className="small muted">Evaluation runs: walk-forward {perf.walk_forward?.run_id} · locked test {perf.locked?.run_id} (code {perf.locked?.manifest.code_hash?.slice(0, 12)}).
         Full reports: reports/backtest/LATEST.md and reports/locked_test/LATEST.md in the repository.</p>
     </>

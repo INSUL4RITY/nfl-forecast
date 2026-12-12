@@ -114,7 +114,7 @@ tested, result noted · **lead** = tested as an exploratory arm, promising but n
 | D5 | One-month The Odds API backfill of timed spreads and totals, 2020-2025 | parked | ~40,000 credits for 3 points per game, US region (~80,000 with EU for Pinnacle). Needed for A4, A7 and C1 on timed lines. The 100K plan ($59, price seen 2026-11-03) covers this plus D2 on US books. User decision; buy in February. |
 | D6 | Paid charting data (PFF) for pressure / coverage / player grades | parked | User asked 2026-11-23. PFF sells consumer subscriptions (PFF+) and separate data/API licences for teams and media; check the licence before using any of it as a model input, and never republish its data on the public site. Ask the user before any paid service (CLAUDE.md). Test the free sources first (nflverse NGS, PFR advanced stats 2018+, FTN charting 2022+) to see whether pressure data helps at all. |
 | D3 | Team analytics report fixes (arrivals, Friday refresh, edge screen on shrunk values, small samples) | open | Analytics branch only; see the week 9 review hand-off. |
-| D4 | CV update with the full-season result and the v2 trial outcome | open | After the Super Bowl. |
+| D4 | Update the project summary with the full-season result and the v2 trial outcome | open | After the Super Bowl. |
 
 Sources: PROGRESS.md (sections 6-8 and session notes), the pre-registrations in `reports/research/`, and the 2026
 discussions with the user (week 3 to week 9). Add new ideas here, not only in chat.

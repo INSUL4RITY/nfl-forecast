@@ -105,12 +105,27 @@ PUBLISH_TRIGGERS = ["releases", "reports/prospective"]
 PUBLISH_PATHS = PUBLISH_TRIGGERS + ["web/public/data"]
 
 
+def _unpushed() -> int:
+    """Commits on HEAD that origin/main does not have (0 if that cannot be read)."""
+    r = _git("rev-list", "--count", "origin/main..HEAD")
+    try:
+        return int(r.stdout.strip()) if r.returncode == 0 else 0
+    except ValueError:
+        return 0
+
+
 def publish(note: str) -> bool:
     """Commit and push published outputs, only when a release, evidence, correction or scored result changed."""
     if _git("remote", "get-url", "origin").returncode != 0:
         _log("publish: no git remote 'origin'; skipped")
         return False
     if not _git("status", "--porcelain", "--", *PUBLISH_TRIGGERS).stdout.strip():
+        # A commit whose push failed earlier would otherwise wait for the next release (bug fix 2026-12-12).
+        n = _unpushed()
+        if n:
+            p = _git("push", "origin", "HEAD:main")
+            _log(f"publish: retried push of {n} unpushed commit(s): exit={p.returncode} {p.stderr.strip()[-300:]}")
+            return p.returncode == 0
         _log("publish: no new release, evidence or results; nothing pushed")
         return False
     _git("add", "--", *PUBLISH_PATHS)

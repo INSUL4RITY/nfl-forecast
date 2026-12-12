@@ -1,7 +1,7 @@
 """Shared helpers for the big-gap research (PLAN.md, brief of 2026-11-20). Research only: imports `nflcast`, never edits it.
 
 Run every script from the worktree root with the worktree's src first on the path, e.g.
-    $env:PYTHONPATH = "src"; & "C:\\Users\\Craig\\NFL MODEL PROJECTIONS\\.venv\\Scripts\\python.exe" reports\\research\\gap_absences\\a1_timing.py
+    $env:PYTHONPATH = "src"; & ".venv\\Scripts\\python.exe" reports\\research\\gap_absences\\a1_timing.py
 (the venv's editable install points at the main folder; PYTHONPATH makes `nflcast.config.ROOT` the worktree).
 """
 

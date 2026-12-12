@@ -47,7 +47,7 @@ function RecordSplit({ r }: { r: SeasonRecord }) {
       <p className="small" style={{ margin: "0 0 4px", fontWeight: 700 }}>Why the two records differ</p>
       <div className="table-wrap" tabIndex={0}><table>
         <thead><tr><th className="wrap">Record</th>{cols.map(([c]) => <th key={c} className="r">{c}</th>)}</tr></thead>
-        <tbody>{row("Model line (headline)", "model_line")}{row("Official record as published", "official")}</tbody>
+        <tbody>{row("Official record as published", "official")}{row("Model line, every week", "model_line")}</tbody>
       </table></div>
       <p className="small muted" style={{ margin: "4px 0 0" }}>From week {RULE_WEEK} both records count the same picks. The whole difference
         is weeks 3–6, when the official pick followed the market-adjusted line.</p>
@@ -56,7 +56,7 @@ function RecordSplit({ r }: { r: SeasonRecord }) {
 }
 
 /** Records as one row of tiles ("Scoreboard rail", the site's own header design, user 2026-11-22): the official model
- *  pick (season and the week on screen), the model line's own record at each lock, and the gap bands 3–4 and 4+ points
+ *  pick (season and the week on screen; the official record comes first, user 2026-12-12), the model line's own record at each lock, and the gap bands 3–4 and 4+ points
  *  (not overlapping) with their 95% range and the retrospective 2019–25 rate for the same band. */
 function Records({ r, week, weekLabel }: { r: SeasonRecord; week: WLP | null; weekLabel: string }) {
   const s = r.stats_only && r.stats_only.weeks.length ? r.stats_only : null;
@@ -73,21 +73,23 @@ function Records({ r, week, weekLabel }: { r: SeasonRecord; week: WLP | null; we
   return (
     <section className="records" aria-label="Records against the market line">
       <div className="tiles">
-        {s && <Tile label="Model line · season" x={s.spread} />}
-        <Tile label={`Model pick · ${weekLabel}`} x={week} />
-        {s && band("3-4")}
-        {s && band("4+")}
         <Tile label="Official record as published" x={r.spread}>
           <span className="small muted">Weeks 3–6 used the market-adjusted line</span>
         </Tile>
+        {s && <Tile label="Model line · every week" x={s.spread}>
+          <span className="small muted">Today&apos;s rule applied to all weeks</span>
+        </Tile>}
+        <Tile label={`Model pick · ${weekLabel}`} x={week} />
+        {s && band("3-4")}
+        {s && band("4+")}
       </div>
       <RecordSplit r={r} />
       <p className="small muted records-note">Records read right–wrong–level against the market line (level: the result finished
         exactly on the line; left out of the percentage). Publicly verifiable forecasts only ({weeksText(r.weeks)}).
-        Model line (headline): the side of the locked line the stats-only model fell on, every week; it has been the model
-        pick since week 7. Gap tiles: games where the model line was 3–4 or 4+ points from the locked line; 2019–25 is
-        retrospective (same penalty setting as the frozen model; corrected 12 December 2026). Official record as published: the model pick exactly as graded at the time; in weeks 3–6 it followed
-        the market-adjusted line (the rule then) and those weeks are not regraded. A check that settles faster than results:{" "}
+        Official record as published: the model pick exactly as graded at the time; in weeks 3–6 it followed the market-adjusted
+        line (the rule then) and those weeks are not regraded. Model line, every week: the side of the locked line the stats-only
+        model fell on, including weeks 3–6 when it did not yet set the pick; it has set the model pick since week 7. Gap tiles: games where the model line was 3–4 or 4+ points from the locked line; 2019–25 is
+        retrospective (same penalty setting as the frozen model; corrected 12 December 2026). A further check:{" "}
         <Link href="/performance/#line-movement">how the market line moved after each lock</Link>.</p>
     </section>
   );

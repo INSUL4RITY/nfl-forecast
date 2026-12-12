@@ -1,7 +1,7 @@
 # Progress log — nflcast
 
-Spec: `C:\Users\Craig\Downloads\NFL_Forecasting_Claude_Build_Brief.md`. Rules: `CLAUDE.md`. Live site:
-https://insul4rity.github.io/nfl-forecast/ (public repo INSUL4RITY/nfl-forecast). Last updated 2026-09-25 (session 7).
+Spec: `NFL_Forecasting_Claude_Build_Brief.md` (in the user's Downloads folder, not in the repo). Rules: `CLAUDE.md`. Live site:
+https://insul4rity.github.io/nfl-forecast/ (public repo INSUL4RITY/nfl-forecast). Last updated 2026-12-12.
 Market feed: **v2 from 2026-09-25 13:23 UTC** — The Odds API (median of US bookmakers, spreads/totals only) when valid and
 fresh, nflverse schedule line as fallback. Forecasts before `rel_20260925T132351Z` used nflverse lines and are unchanged.
 
@@ -30,7 +30,7 @@ market lines, QB availability, injury display, weather display). A changed artif
   audit, practice-aware start rates with 90% intervals, designation-pending handling; durable archive (write-once manifests,
   FreeTSA RFC 3161 tokens, GitHub push-run copies, Internet Archive copies, integrity check); weather snapshot + injury-version
   collection; separate pre-specified feature-group evaluations (weather and non-QB injuries **not promoted**).
-- Session 4 (this): private off-PC backup (`INSUL4RITY/nfl-forecast-data`); QB drift investigation
+- Session 4 (this): private off-PC backup (a private GitHub repository); QB drift investigation
   (`reports/qb_availability/drift_investigation.md`: no data/calculation error; no retune); `verify-claims` re-verification;
   model freeze; client-side "locked at kickoff" label when the site is stale; CLAUDE.md.
 - Session 5 (finishing, display/operations only; model untouched, freeze-check OK):
@@ -44,7 +44,7 @@ market lines, QB availability, injury display, weather display). A changed artif
     Underlying data and validation logic unchanged. `verify-claims` now fails if any built game page shows such a code
     (272 pages clean); 2 new tests.
   - Path error fixed: `nflcast.cmd` launcher runs any command from any folder (the earlier error was the relative
-    `.\.venv\...` path typed in `C:\Users\Craig`).
+    `.\.venv\...` path typed in the home folder).
   - Full-slate check (dry run, nothing written): the first cycle after week 3's last kickoff produces a validated forecast
     for all 16 week-4 games, even with every source deliberately stale (problems flagged, documented fallbacks used).
 - Session 6 (final checks; display only, model untouched):
@@ -196,7 +196,7 @@ market lines, QB availability, injury display, weather display). A changed artif
     a light inset ring).
   - **Name: "Insularity NFL Forecast"** (header, title, About, README, alert titles). URL and repo unchanged; the
     internal package/CLI stays `nflcast`.
-  - Built in a separate git worktree (C:\Users\Craig\nflwt, data copied, own node_modules) so the scheduled task kept
+  - Built in a separate git worktree (a folder outside the project, data copied, own node_modules) so the scheduled task kept
     publishing; paused only to merge. Layout audit 0 issues (295 pages x 5 widths). Independent 4-reviewer pass found
     11 distinct issues, all fixed: week 3 regrade (now not regraded), verify-claims gaps (publication label of the locked
     pick, unstored labels not re-derived, results tables not recomputed), retro footnote over-counting, results counts,
@@ -267,7 +267,7 @@ market lines, QB availability, injury display, weather display). A changed artif
   `manifest.season_record.stats_only` (spread, big gaps >= 3 pts, totals) over publicly verifiable locked picks, shown as a
   second strip under the season record; verify-claims recomputes each game's grade. At creation (weeks 3-5, week 5 to
   date): stats-only ATS 18-12-2, big gaps 6-1, totals 13-19; official model pick 15-15-2.
-- Neutral wording (2026-10-09, user request for a degree-apprenticeship CV): public pages no longer use betting terms
+- Neutral wording (2026-10-09, user request): public pages no longer use betting terms
   ("Model pick" -> "Model lean vs market", "Pick'em" -> "Even", "Against the spread" -> "Vs market line", pushes ->
   "level with the line", disclaimers -> "For analysis and education only"). Text only; numbers, rules and data unchanged.
 - Spreads only + Biggest gap (2026-10-18, user: "remove winner record and ensure we only track spreads. add a biggest
@@ -475,7 +475,7 @@ market lines, QB availability, injury display, weather display). A changed artif
   (`ep-scale:revised-2026-pbp`); earlier releases stay as published. 2027: refit on one EPA version (research A12).
 
 - Big-gap research (user brief 2026-11-20, Part A; offline, nothing published or frozen changed; branch
-  research/gaps-2026-11, worktree C:/Users/Craig/nflwt-gaps): PLAN.md; A1 diagnosis
+  research/gaps-2026-11, worktree nflwt-gaps, outside the project folder): PLAN.md; A1 diagnosis
   (reports/research/gap_diagnosis_2026-11-20.md, scripts and outputs in reports/research/gap_absences/): final injury
   statuses were in our data at 92 of 116 lock-24h team-locks but 0 of 10 at Thursday games; at those locks practice-only
   rows get a flat 13.5% charge (DNP regulars played 66%, 15% before Thursday games; full-practice regulars 99%); frozen
@@ -603,6 +603,28 @@ market lines, QB availability, injury display, weather display). A changed artif
   `components/ReviewerSummary.tsx` (numbers read from the exported data); remove when the user says so.
   Operations check the same day: task Ready, 203 tests pass, deploys green, every private-trial recording since
   2026-12-08 has a GitHub hash stamp (FreeTSA still returns HTTP 500).
+- Review fixes (user 2026-12-12, later; from an independent read-only review passed on by the analytics session and
+  approved by the user item by item; no model, pick, grading or release change; freeze-check OK).
+  **Public wording** reworded where it said more than the record: README (frozen on 25 September after week 2, not
+  "before the season"; pass rules timestamped from 16 November; win probabilities are no longer "later"), Method (the
+  market-adjusted line is about as accurate as the market line and stays within about half a point of it; the 2025
+  test came after the model choices were fixed and the published model was fitted afterwards with its own penalties),
+  Performance (backtest calibration refers to the market-adjusted model; the stats-only chance shown since week 7
+  scored worse), line movement (a sign test decides the wording; "Avg chance gained"), repo description.
+  **Record order (user decision, replaces 2026-11-22):** the official record as published comes first on the home page
+  and in the reviewer summary; the model line record (today's rule applied to every week) second.
+  **Evidence fingerprints (bug):** `file_sha256_at_commit` in `releases/publication_evidence.json` was the SHA-256 of
+  the file's text after CRLF -> LF conversion (git output read in text mode), not of the file's bytes. Old entries are
+  left as recorded (add-only) and covered by correction `evidence-hash:line-endings-2026`; new entries hash the bytes
+  and carry `"sha256_of": "file_bytes"`; verify-claims checks both kinds; `.gitattributes` keeps `releases/**` byte
+  for byte. Publication times and archive manifests were not affected.
+  **Publishing (bug):** `operate.publish` now pushes a commit whose earlier push failed (seen 2026-11-04 09:48 UTC),
+  instead of waiting for the next release.
+  **Home page:** one line saying what the site is and who built it, linking to the reviewer summary.
+  **Repository:** tests run on GitHub (`.github/workflows/tests.yml`, badge in the README); local folder paths, the
+  private backup repository's name and notes about why wording changed removed from the docs;
+  `.claude/launch.json` and `reports/claims_verification.md` are local files now (git-ignored). The research folder
+  `private_trial` keeps its name (user); the README says what it is. Tests 210.
 ## 3. Tests and checks (2026-09-25)
 - Live head-to-head (2026-10-13, user request; display only): `picks.head_to_head` compares combined, stats-only and market
   on the same finished, publicly verifiable games by week (margin error, winner correct) plus the vs-line records of the
@@ -629,7 +651,7 @@ market lines, QB availability, injury display, weather display). A changed artif
 - `python -m nflcast verify-claims`: **38/38 passed** (no internal codes on 272 game pages; retrospective weather + untimed lines labelled in reports and the built
   site; every GitHub push time re-fetched and matching; no publication before generation; 77 exported verification labels
   recomputed from evidence; corrections complete; all RFC 3161 tokens verify against the files; all Web Archive copies match).
-  Report: `reports/claims_verification.md`.
+  Report: `reports/claims_verification.md` (written locally by each run; not kept in the repo).
 - `python -m nflcast backup`: private repo verified, all files present with identical git blob hashes.
 - Demonstration (Task Scheduler, 02:14–02:15 UTC): refresh → collect → backup push → frozen-model release
   `rel_20260925T021501Z` → manifest + trusted timestamp → push → GitHub evidence + Web Archive copy → push → site build;
@@ -664,7 +686,7 @@ market lines, QB availability, injury display, weather display). A changed artif
 | Schedule/market-line snapshots | `data/raw/schedules/all/` | local + **private backup** |
 | The Odds API snapshots (points only) + request/credit log | `data/raw/odds_api/<year>/odds_*.json`, `data/raw/odds_api/state.json` | local + **private backup** |
 | API key | `.env` (git-ignored) | local only, never published |
-| Private backup repo (working copy) | `data/backup_repo/` → github.com/INSUL4RITY/nfl-forecast-data (private) | private |
+| Private backup repo (working copy) | `data/backup_repo/` → a private GitHub repository | private |
 | Manual inputs | `data/manual/` (QB overrides, venues) | public repo |
 | Logs | `logs/operate.log` | local only |
 Not backed up off-PC (re-downloadable or derivable): other raw nflverse snapshots (depth charts, rosters, pbp), processed tables.
@@ -701,8 +723,8 @@ Note: depth-chart and roster snapshot *history* is not re-downloadable either; i
 7. Prospective sample is tiny so far; weekly results are noisy.
 
 ## 8. Exact next steps
-- Weekly (optional, ≈5 min, from any folder): `& "C:\Users\Craig\NFL MODEL PROJECTIONS\nflcast.cmd" verify-claims` and
-  `... nflcast.cmd backup` (both should pass); `Get-Content "C:\Users\Craig\NFL MODEL PROJECTIONS\logs\operate.log" -Tail 5`
+- Weekly (optional, ≈5 min, from any folder): `& "<project folder>\nflcast.cmd" verify-claims` and
+  `... nflcast.cmd backup` (both should pass); `Get-Content "<project folder>\logs\operate.log" -Tail 5`
   (should end "operate: done"); glance at the site.
 - Do NOT change model code/configs; do not add features. Operational bug fixes only (they must not touch `configs/production.yaml`,
   `configs/settings.yaml` or the frozen artifact; freeze-check enforces this).
