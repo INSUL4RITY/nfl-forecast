@@ -1,0 +1,594 @@
+{
+ "written": "2026-12-12",
+ "frozen_alpha": 100.0,
+ "feature_set": "core_qb",
+ "folds": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "lines": "nflverse untimed lines (about closing)",
+ "retrospective": true,
+ "by_penalty": {
+  "1": {
+   "games": 1960,
+   "margin_rmse": 13.038,
+   "margin_mae": 10.107,
+   "market_rmse": 12.718,
+   "market_mae": 9.822,
+   "actual_per_model_point": 1.0055,
+   "model_per_market_point": 0.8494,
+   "model_on_underdog": 0.6582,
+   "side_of_line": {
+    "n": 1917,
+    "model_side": 941,
+    "rate": 0.4909,
+    "ci95": [
+     0.4685,
+     0.5132
+    ]
+   },
+   "weight_on_model_in_blend": 0.0047,
+   "bands": {
+    "0-1": {
+     "n": 529,
+     "model_side": 241,
+     "rate": 0.4556,
+     "ci95": [
+      0.4136,
+      0.4982
+     ]
+    },
+    "1-2": {
+     "n": 471,
+     "model_side": 222,
+     "rate": 0.4713,
+     "ci95": [
+      0.4267,
+      0.5165
+     ]
+    },
+    "2-3": {
+     "n": 395,
+     "model_side": 205,
+     "rate": 0.519,
+     "ci95": [
+      0.4698,
+      0.5678
+     ]
+    },
+    "3-4": {
+     "n": 229,
+     "model_side": 122,
+     "rate": 0.5328,
+     "ci95": [
+      0.4681,
+      0.5963
+     ]
+    },
+    "4+": {
+     "n": 293,
+     "model_side": 151,
+     "rate": 0.5154,
+     "ci95": [
+      0.4583,
+      0.572
+     ]
+    }
+   }
+  },
+  "10": {
+   "games": 1960,
+   "margin_rmse": 13.034,
+   "margin_mae": 10.108,
+   "market_rmse": 12.718,
+   "market_mae": 9.822,
+   "actual_per_model_point": 1.0183,
+   "model_per_market_point": 0.8439,
+   "model_on_underdog": 0.6597,
+   "side_of_line": {
+    "n": 1917,
+    "model_side": 948,
+    "rate": 0.4945,
+    "ci95": [
+     0.4722,
+     0.5169
+    ]
+   },
+   "weight_on_model_in_blend": -0.0067,
+   "bands": {
+    "0-1": {
+     "n": 561,
+     "model_side": 259,
+     "rate": 0.4617,
+     "ci95": [
+      0.4208,
+      0.5031
+     ]
+    },
+    "1-2": {
+     "n": 479,
+     "model_side": 235,
+     "rate": 0.4906,
+     "ci95": [
+      0.4461,
+      0.5353
+     ]
+    },
+    "2-3": {
+     "n": 351,
+     "model_side": 177,
+     "rate": 0.5043,
+     "ci95": [
+      0.4522,
+      0.5562
+     ]
+    },
+    "3-4": {
+     "n": 256,
+     "model_side": 137,
+     "rate": 0.5352,
+     "ci95": [
+      0.474,
+      0.5953
+     ]
+    },
+    "4+": {
+     "n": 270,
+     "model_side": 140,
+     "rate": 0.5185,
+     "ci95": [
+      0.4591,
+      0.5774
+     ]
+    }
+   }
+  },
+  "30": {
+   "games": 1960,
+   "margin_rmse": 13.029,
+   "margin_mae": 10.105,
+   "market_rmse": 12.718,
+   "market_mae": 9.822,
+   "actual_per_model_point": 1.0266,
+   "model_per_market_point": 0.8406,
+   "model_on_underdog": 0.6673,
+   "side_of_line": {
+    "n": 1917,
+    "model_side": 955,
+    "rate": 0.4982,
+    "ci95": [
+     0.4758,
+     0.5205
+    ]
+   },
+   "weight_on_model_in_blend": -0.0112,
+   "bands": {
+    "0-1": {
+     "n": 564,
+     "model_side": 269,
+     "rate": 0.477,
+     "ci95": [
+      0.436,
+      0.5182
+     ]
+    },
+    "1-2": {
+     "n": 494,
+     "model_side": 240,
+     "rate": 0.4858,
+     "ci95": [
+      0.442,
+      0.5298
+     ]
+    },
+    "2-3": {
+     "n": 344,
+     "model_side": 175,
+     "rate": 0.5087,
+     "ci95": [
+      0.4561,
+      0.5612
+     ]
+    },
+    "3-4": {
+     "n": 249,
+     "model_side": 135,
+     "rate": 0.5422,
+     "ci95": [
+      0.4801,
+      0.6029
+     ]
+    },
+    "4+": {
+     "n": 266,
+     "model_side": 136,
+     "rate": 0.5113,
+     "ci95": [
+      0.4515,
+      0.5708
+     ]
+    }
+   }
+  },
+  "100": {
+   "games": 1960,
+   "margin_rmse": 13.016,
+   "margin_mae": 10.094,
+   "market_rmse": 12.718,
+   "market_mae": 9.822,
+   "actual_per_model_point": 1.0448,
+   "model_per_market_point": 0.8331,
+   "model_on_underdog": 0.6781,
+   "side_of_line": {
+    "n": 1917,
+    "model_side": 956,
+    "rate": 0.4987,
+    "ci95": [
+     0.4763,
+     0.5211
+    ]
+   },
+   "weight_on_model_in_blend": -0.0111,
+   "bands": {
+    "0-1": {
+     "n": 568,
+     "model_side": 273,
+     "rate": 0.4806,
+     "ci95": [
+      0.4398,
+      0.5217
+     ]
+    },
+    "1-2": {
+     "n": 514,
+     "model_side": 249,
+     "rate": 0.4844,
+     "ci95": [
+      0.4415,
+      0.5276
+     ]
+    },
+    "2-3": {
+     "n": 348,
+     "model_side": 183,
+     "rate": 0.5259,
+     "ci95": [
+      0.4734,
+      0.5778
+     ]
+    },
+    "3-4": {
+     "n": 230,
+     "model_side": 116,
+     "rate": 0.5043,
+     "ci95": [
+      0.4402,
+      0.5684
+     ]
+    },
+    "4+": {
+     "n": 257,
+     "model_side": 135,
+     "rate": 0.5253,
+     "ci95": [
+      0.4643,
+      0.5855
+     ]
+    }
+   }
+  },
+  "300": {
+   "games": 1960,
+   "margin_rmse": 12.996,
+   "margin_mae": 10.075,
+   "market_rmse": 12.718,
+   "market_mae": 9.822,
+   "actual_per_model_point": 1.0799,
+   "model_per_market_point": 0.8144,
+   "model_on_underdog": 0.698,
+   "side_of_line": {
+    "n": 1917,
+    "model_side": 953,
+    "rate": 0.4971,
+    "ci95": [
+     0.4748,
+     0.5195
+    ]
+   },
+   "weight_on_model_in_blend": -0.004,
+   "bands": {
+    "0-1": {
+     "n": 598,
+     "model_side": 286,
+     "rate": 0.4783,
+     "ci95": [
+      0.4385,
+      0.5183
+     ]
+    },
+    "1-2": {
+     "n": 498,
+     "model_side": 240,
+     "rate": 0.4819,
+     "ci95": [
+      0.4383,
+      0.5258
+     ]
+    },
+    "2-3": {
+     "n": 358,
+     "model_side": 185,
+     "rate": 0.5168,
+     "ci95": [
+      0.4651,
+      0.5681
+     ]
+    },
+    "3-4": {
+     "n": 228,
+     "model_side": 121,
+     "rate": 0.5307,
+     "ci95": [
+      0.466,
+      0.5944
+     ]
+    },
+    "4+": {
+     "n": 235,
+     "model_side": 121,
+     "rate": 0.5149,
+     "ci95": [
+      0.4513,
+      0.578
+     ]
+    }
+   }
+  },
+  "1000": {
+   "games": 1960,
+   "margin_rmse": 12.983,
+   "margin_mae": 10.058,
+   "market_rmse": 12.718,
+   "market_mae": 9.822,
+   "actual_per_model_point": 1.1601,
+   "model_per_market_point": 0.7632,
+   "model_on_underdog": 0.7571,
+   "side_of_line": {
+    "n": 1917,
+    "model_side": 958,
+    "rate": 0.4997,
+    "ci95": [
+     0.4774,
+     0.5221
+    ]
+   },
+   "weight_on_model_in_blend": 0.0082,
+   "bands": {
+    "0-1": {
+     "n": 567,
+     "model_side": 269,
+     "rate": 0.4744,
+     "ci95": [
+      0.4336,
+      0.5156
+     ]
+    },
+    "1-2": {
+     "n": 548,
+     "model_side": 273,
+     "rate": 0.4982,
+     "ci95": [
+      0.4565,
+      0.5399
+     ]
+    },
+    "2-3": {
+     "n": 351,
+     "model_side": 173,
+     "rate": 0.4929,
+     "ci95": [
+      0.4409,
+      0.545
+     ]
+    },
+    "3-4": {
+     "n": 232,
+     "model_side": 133,
+     "rate": 0.5733,
+     "ci95": [
+      0.5089,
+      0.6352
+     ]
+    },
+    "4+": {
+     "n": 219,
+     "model_side": 110,
+     "rate": 0.5023,
+     "ci95": [
+      0.4366,
+      0.5679
+     ]
+    }
+   }
+  },
+  "3000": {
+   "games": 1960,
+   "margin_rmse": 13.031,
+   "margin_mae": 10.081,
+   "market_rmse": 12.718,
+   "market_mae": 9.822,
+   "actual_per_model_point": 1.3083,
+   "model_per_market_point": 0.6692,
+   "model_on_underdog": 0.8332,
+   "side_of_line": {
+    "n": 1917,
+    "model_side": 973,
+    "rate": 0.5076,
+    "ci95": [
+     0.4852,
+     0.5299
+    ]
+   },
+   "weight_on_model_in_blend": 0.0048,
+   "bands": {
+    "0-1": {
+     "n": 504,
+     "model_side": 249,
+     "rate": 0.494,
+     "ci95": [
+      0.4506,
+      0.5376
+     ]
+    },
+    "1-2": {
+     "n": 500,
+     "model_side": 246,
+     "rate": 0.492,
+     "ci95": [
+      0.4484,
+      0.5357
+     ]
+    },
+    "2-3": {
+     "n": 378,
+     "model_side": 190,
+     "rate": 0.5026,
+     "ci95": [
+      0.4525,
+      0.5528
+     ]
+    },
+    "3-4": {
+     "n": 245,
+     "model_side": 130,
+     "rate": 0.5306,
+     "ci95": [
+      0.4681,
+      0.5921
+     ]
+    },
+    "4+": {
+     "n": 290,
+     "model_side": 158,
+     "rate": 0.5448,
+     "ci95": [
+      0.4873,
+      0.6012
+     ]
+    }
+   }
+  }
+ },
+ "frozen_selection_rule": {
+  "chosen_by_fold": {
+   "2019": 1000.0,
+   "2020": 1000.0,
+   "2021": 1000.0,
+   "2022": 1000.0,
+   "2023": 1000.0,
+   "2024": 1000.0,
+   "2025": 100.0
+  },
+  "games": 1960,
+  "margin_rmse": 12.984,
+  "margin_mae": 10.062,
+  "market_rmse": 12.718,
+  "market_mae": 9.822,
+  "actual_per_model_point": 1.1461,
+  "model_per_market_point": 0.7703,
+  "model_on_underdog": 0.7485,
+  "side_of_line": {
+   "n": 1917,
+   "model_side": 959,
+   "rate": 0.5003,
+   "ci95": [
+    0.4779,
+    0.5226
+   ]
+  },
+  "weight_on_model_in_blend": 0.0108,
+  "bands": {
+   "0-1": {
+    "n": 563,
+    "model_side": 271,
+    "rate": 0.4813,
+    "ci95": [
+     0.4403,
+     0.5226
+    ]
+   },
+   "1-2": {
+    "n": 551,
+    "model_side": 275,
+    "rate": 0.4991,
+    "ci95": [
+     0.4575,
+     0.5407
+    ]
+   },
+   "2-3": {
+    "n": 345,
+    "model_side": 165,
+    "rate": 0.4783,
+    "ci95": [
+     0.4261,
+     0.5309
+    ]
+   },
+   "3-4": {
+    "n": 233,
+    "model_side": 134,
+    "rate": 0.5751,
+    "ci95": [
+     0.5109,
+     0.6369
+    ]
+   },
+   "4+": {
+    "n": 225,
+    "model_side": 114,
+    "rate": 0.5067,
+    "ci95": [
+     0.4418,
+     0.5713
+    ]
+   }
+  }
+ },
+ "rule_score_train_2016_2024": {
+  "chosen": 100.0,
+  "team_points_rmse_by_alpha": {
+   "1": 9.2607,
+   "3": 9.2531,
+   "10": 9.2416,
+   "30": 9.2328,
+   "100": 9.2279,
+   "300": 9.2279,
+   "1000": 9.2345,
+   "3000": 9.2592,
+   "10000": 9.3332,
+   "30000": 9.471
+  }
+ },
+ "rule_score_train_2016_2025": {
+  "chosen": 300.0,
+  "team_points_rmse_by_alpha": {
+   "1": 9.1189,
+   "3": 9.117,
+   "10": 9.1142,
+   "30": 9.1117,
+   "100": 9.1096,
+   "300": 9.1092,
+   "1000": 9.114,
+   "3000": 9.1367,
+   "10000": 9.2136,
+   "30000": 9.3581
+  }
+ },
+ "stretch_factor_at_frozen_penalty": 1.0448
+}

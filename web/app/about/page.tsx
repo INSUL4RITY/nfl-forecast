@@ -1,10 +1,15 @@
+import ReviewerSummary from "@/components/ReviewerSummary";
+
 export default function About() {
   return (
     <>
       <div className="page-head"><div>
         <div className="small muted" style={{ fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>Project case study</div>
         <h1>About Insularity NFL Forecast</h1>
+        <div className="meta-line">Built and run by <b>Craig Fernandes</b></div>
       </div></div>
+      {/* temporary summary for reviewers (user 2026-12-12); remove when the user says so */}
+      <ReviewerSummary />
       <div className="panel" style={{ maxWidth: 820 }}>
         <p>Insularity NFL Forecast is a sports-analytics portfolio project: a reproducible pipeline that forecasts every NFL game and publishes its
           forecasts before kickoff, then scores them honestly. The aim is prediction quality and transparency. The site shows projected outcomes,

@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Insularity NFL Forecast",
   description: DESC,
+  authors: [{ name: "Craig Fernandes" }],
+  creator: "Craig Fernandes",
   openGraph: {
     type: "website", url: SITE, siteName: "Insularity NFL Forecast", title: "Insularity NFL Forecast", description: DESC,
     locale: "en_GB",
@@ -49,6 +51,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Forecasts are produced by a Python pipeline and published as versioned files; this site only displays them.
             Only the market point spread and total are used as market inputs; no prices. For analysis and education only.
             Data: <a href="https://github.com/nflverse">nflverse</a> (CC-BY 4.0).
+            <div className="site-credit">Built by <Link href="/about/">Craig Fernandes</Link>. © 2026 Craig Fernandes, all rights
+              reserved. <a href="https://github.com/INSUL4RITY/nfl-forecast">Source code on GitHub</a>.</div>
           </div>
         </footer>
       </body>

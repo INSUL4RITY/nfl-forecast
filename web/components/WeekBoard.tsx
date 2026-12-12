@@ -86,7 +86,7 @@ function Records({ r, week, weekLabel }: { r: SeasonRecord; week: WLP | null; we
         exactly on the line; left out of the percentage). Publicly verifiable forecasts only ({weeksText(r.weeks)}).
         Model line (headline): the side of the locked line the stats-only model fell on, every week; it has been the model
         pick since week 7. Gap tiles: games where the model line was 3–4 or 4+ points from the locked line; 2019–25 is
-        retrospective. Official record as published: the model pick exactly as graded at the time; in weeks 3–6 it followed
+        retrospective (same penalty setting as the frozen model; corrected 12 December 2026). Official record as published: the model pick exactly as graded at the time; in weeks 3–6 it followed
         the market-adjusted line (the rule then) and those weeks are not regraded. A check that settles faster than results:{" "}
         <Link href="/performance/#line-movement">how the market line moved after each lock</Link>.</p>
     </section>
@@ -194,7 +194,8 @@ export default function WeekBoard({ doc, teams, manifest }: { doc: WeekDoc; team
           <p key={r} className="small ink2" style={{ marginBottom: 6 }}>{pickExplain(r)}</p>))}
         <p className="small muted" style={{ marginBottom: 0 }}>Gap records: the model line&apos;s side of the locked line in
           games where it was 3–4 points and 4 or more points from that line, shown separately, with a 95% range. Beside each, the
-          rate for the same band in 2019–2025 (retrospective walk-forward forecasts against untimed, roughly closing, lines).
+          rate for the same band in 2019–2025 (retrospective walk-forward forecasts with the frozen model&apos;s penalty setting, against
+          untimed, roughly closing, lines).
           {hb?.["3-4"] && hb["4+"] && <> In that history the 3–4 point band finished on the model line&apos;s side {pc0(hb["3-4"].all.rate ?? 0)} of the
           time (95% range {pc0(hb["3-4"].all.ci95?.[0] ?? 0)}–{pc0(hb["3-4"].all.ci95?.[1] ?? 0)}, {hb["3-4"].all.n} games) and
           the 4+ band {pc0(hb["4+"].all.rate ?? 0)} ({pc0(hb["4+"].all.ci95?.[0] ?? 0)}–{pc0(hb["4+"].all.ci95?.[1] ?? 0)},{" "}

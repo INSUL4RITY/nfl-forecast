@@ -200,6 +200,21 @@ export default function Methodology() {
           Neither model line includes them (both rate teams from their games; quarterback changes are handled separately), so
           they show where the lines may be working from an out-of-date roster. A roster-change input is on the list for 2027,
           to be tested on unseen seasons first.</p>
+        <p className="small"><b>Correction, 12 December 2026: backtest history rebuilt at the frozen model&apos;s setting</b> (display
+          only; no model, pick, grading or release change; this season&apos;s records are unchanged). The model line has one setting
+          for how strongly its estimates are pulled towards an average game (the ridge penalty). The frozen model uses 100. The
+          2019–25 backtest that supplied the history figures on this site let each season choose its own value and used 1000 in six
+          of seven seasons. Accuracy is almost the same either way (root-mean-square margin error 13.02 against 12.98 points; the
+          market line 12.72), but margins are smaller with the heavier setting, so the gap bands held different games. The history
+          has been rebuilt with the same recipe at the frozen model&apos;s setting. <b>Gap bands:</b> the 3–4 point band was right 50%
+          of the time (116 of 230 games; 95% range 44–57%), not the 58% shown before, and the 4+ point band 53% (135 of 257;
+          46–59%). Every band is between 48% and 53% and no range excludes 50%. By period, gaps of 3+ points were right 48.5%
+          (2019–21), 55.4% (2022–24) and 51.5% (2025) of the time, and gaps of 4+ points 51.5%, 55.6% and 48.6%; the figures in the
+          notes of 6 and 18 October below came from the earlier backtest. <b>Big and small favourites:</b> the model line&apos;s
+          margins run about 81% of the size of the market line&apos;s (76% before), and it sat on the underdog&apos;s side of the line in
+          68% of games (75% before). In short: the size of the gap has not been a guide to how often the model line&apos;s side was
+          right. Found in an audit on 12 December 2026; the comparison across settings is in{" "}
+          <code style={{ overflowWrap: "anywhere" }}>reports/research/penalty_audit_2026-12-12.json</code>.</p>
         <p className="small"><b>Display additions, 8 December 2026</b> (display only; no model, pick, grading or release change).
           <b> Performance:</b> how big the misses are, a rolling 20-game average miss, accuracy by game type and total-points accuracy,
           all from the final pre-game forecast of each publicly verifiable game. <b>Team ratings:</b> power rankings with movement and
@@ -317,7 +332,8 @@ export default function Methodology() {
           the difference (called &quot;edge&quot; until 21 November 2026; tiny under 0.5 points, about a coin flip; small 0.5–1.5; moderate 1.5–3; large 3 or more) and the <b>stats-only</b>
           line, which is the football-only model with no market input, at the lock and now. <b>Big gap</b> marks a game where the stats-only
           margin was at least 3 points from the line when the pick was locked. In the backtests the result finished on the stats-only side of
-          the line in 52.2% (2019–21), 57.5% (2022–24) and 51.5% (2025) of such games: not a reliable signal, and the 2026 sample is small.
+          the line in 52.2% (2019–21), 57.5% (2022–24) and 51.5% (2025) of such games (earlier backtest; see the correction of 12 December
+          2026): not a reliable signal, and the 2026 sample is small.
           It is a prompt to check why the market disagrees, not a recommendation. From 6 October 2026 releases also store how each group of
           inputs adds up to the stats-only margin (Details page); earlier releases did not, so older games do not show it.</p>
         <p className="small"><b>Stats-only tracking record, 9 October 2026</b> (display only; not the official model pick and not part
@@ -329,7 +345,7 @@ export default function Methodology() {
           totals record; the home page shows the model pick record for the season and for the week on screen. <b>Biggest gap</b> marks
           a game where the stats-only margin was at least 4 points from the locked line (about 1 game in 10 in the backtests), with its
           own tracking record. Larger gaps were not more accurate in the backtests: the result finished on the stats-only side in 49.1%
-          (2019–21), 53.7% (2022–24) and 47.1% (2025) of such games. Like Big gap, it is a prompt to check why the market disagrees, not a
+          (2019–21), 53.7% (2022–24) and 47.1% (2025) of such games (earlier backtest; see the correction of 12 December 2026). Like Big gap, it is a prompt to check why the market disagrees, not a
           recommendation.</p>
         <p className="small"><b>Wording, 9 and 13 October 2026:</b> betting terms were replaced with neutral forecasting terms, since the site is a
           forecasting and analytics project. The numbers and rules did not change. From 19 October &quot;Model line&quot; means the stats-only

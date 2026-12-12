@@ -13,13 +13,16 @@ const small = (n: number | null | undefined) => (n != null && n > 0 && n < SMALL
  *  line by gap band (not overlapping; under 1, 1–2 and 2–3 added 2026-11-24) and line size, 2026 against the
  *  retrospective 2019–2025 rate. */
 export default function GapBands({ bands, hist }: { bands: Partial<Record<GapBand, Record<LineSize, WLP>>>; hist?: BandHistory | null }) {
+  // how many 2019–25 bands (all lines) have a 95% range that excludes 50%
+  const clear = BANDS.filter(([b]) => { const c = hist?.bands?.[b]?.all?.ci95; return c != null && (c[0] > 0.5 || c[1] < 0.5); }).length;
   return (
     <div className="panel">
       <h2>Gap records in context</h2>
       <p className="small ink2" style={{ marginTop: 0 }}>How often the result finished on the model line&apos;s side of the market line,
         by how far the model line was from it (separate bands: under 1 point, 1–2, 2–3, 3–4 and 4 or more), split by the size of
         the line. 2026: the
-        locked line of each publicly verifiable model pick. 2019–2025: retrospective walk-forward forecasts of the same model against
+        locked line of each publicly verifiable model pick. 2019–2025: retrospective walk-forward forecasts of the same model, with the
+        same penalty setting as the frozen model (corrected 12 December 2026; see Method), against
         untimed (roughly closing) lines, with the actual starting quarterback; somewhat optimistic. Level results are left out. 95%
         ranges are Wilson intervals; a range that includes 50% is no better than a coin flip. Games count every graded game in the
         band, level results included; bands with fewer than 30 games are marked small samples.</p>
@@ -39,9 +42,10 @@ export default function GapBands({ bands, hist }: { bands: Partial<Record<GapBan
             </tr>);
         }))}</tbody>
       </table></div>
-      <p className="small muted" style={{ marginTop: 6, marginBottom: 0 }}>Read the bands together: in 2019–25 only the 3–4 point band
-        stood above 50%, and the bands either side of it did not, so a single band at 58% may itself be partly chance. Small 2026
-        samples should not be read as a signal: with five games the 95% range runs from roughly 10% to 90%. For analysis and
+      <p className="small muted" style={{ marginTop: 6, marginBottom: 0 }}>Read the bands together: {clear === 0
+        ? "in 2019–25 no band stood clearly apart from 50% (every 95% range for all lines includes it), so the size of the gap has not been a guide to how often the model line's side was right."
+        : `in 2019–25 ${clear} of the five bands had a 95% range (all lines) that excluded 50%; one band standing apart from its neighbours may itself be partly chance.`}{" "}
+        Small 2026 samples should not be read as a signal: with five games the 95% range runs from roughly 10% to 90%. For analysis and
         education only.</p>
     </div>
   );

@@ -7,6 +7,8 @@ Moneylines, prices and betting returns are excluded by design and enforced in co
 
 **Live site: https://insul4rity.github.io/nfl-forecast/** · Status and results are in [PROGRESS.md](PROGRESS.md).
 
+**Author:** Craig Fernandes · © 2026, all rights reserved (see [LICENSE](LICENSE)).
+
 ## For reviewers (in brief)
 
 - **What it is:** an end-to-end forecasting system for every NFL game in the 2026 season, built and run by me with
@@ -89,6 +91,11 @@ cd web; npm install; npx next build   # static site in web/out/
 | `reports/` | generated audit and backtest reports |
 | `releases/` | immutable forecast releases (JSON) |
 | `data/` | local raw/processed data (ignored by git; re-creatable with `ingest` + `build`) |
+
+## Licence
+© 2026 Craig Fernandes. All rights reserved. The repository is public so the work can be read, reviewed and verified;
+it may not be copied or reused without permission. See [LICENSE](LICENSE). Third-party data and libraries keep their
+own licences.
 
 ## Data attribution
 Data: nflverse (CC-BY-4.0). FTN charting: "FTN Data via nflverse" (CC-BY-SA 4.0), if/when used.
