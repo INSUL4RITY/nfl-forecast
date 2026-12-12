@@ -4,17 +4,17 @@
 changed artifact or config blocks publishing. Weekly health checks:
 
 The launcher `nflcast.cmd` works from **any** folder (it switches to the project folder first). Running
-`.\.venv\Scripts\python.exe ...` from another folder (e.g. `C:\Users\Craig`) fails with "not recognized": that relative path
+`.\.venv\Scripts\python.exe ...` from another folder (e.g. the home folder) fails with "not recognized": that relative path
 only exists inside the project folder.
 
 ```powershell
-& "C:\Users\Craig\NFL MODEL PROJECTIONS\nflcast.cmd" freeze-check     # frozen artifact + configs unchanged
-& "C:\Users\Craig\NFL MODEL PROJECTIONS\nflcast.cmd" verify-claims    # labels, public-page wording, GitHub evidence, archive
-& "C:\Users\Craig\NFL MODEL PROJECTIONS\nflcast.cmd" backup           # private off-PC backup sync + verification
-Get-Content "C:\Users\Craig\NFL MODEL PROJECTIONS\logs\operate.log" -Tail 5   # healthy run ends with "operate: done"
+& "<project folder>\nflcast.cmd" freeze-check     # frozen artifact + configs unchanged
+& "<project folder>\nflcast.cmd" verify-claims    # labels, public-page wording, GitHub evidence, archive
+& "<project folder>\nflcast.cmd" backup           # private off-PC backup sync + verification
+Get-Content "<project folder>\logs\operate.log" -Tail 5   # healthy run ends with "operate: done"
 ```
 
-Off-PC backup: private GitHub repository `INSUL4RITY/nfl-forecast-data` (weather snapshots, injury snapshots/versions,
+Off-PC backup: a private GitHub repository (weather snapshots, injury snapshots/versions,
 schedule/market-line snapshots). Pushed every cycle; verified against the GitHub API (privacy + identical blob hashes).
 
 **PC off / asleep / logged out:** updates simply pause; the public site stays up with the last published forecasts. After you
@@ -57,7 +57,7 @@ and went while the PC was off (the free API has no line history), and forecasts 
 
 ## Market feed (The Odds API, from 2026-09-25)
 The key lives only in the git-ignored project file `.env` (`ODDS_API_KEY=...`), which every nflcast process loads at start,
-including the scheduled task after a restart. To enter or replace it: open `C:\Users\Craig\NFL MODEL PROJECTIONS\.env` in
+including the scheduled task after a restart. To enter or replace it: open `<project folder>\.env` in
 Notepad and set the line `ODDS_API_KEY=<your key>` (no quotes), then save. Never paste it into chat, commits or the site.
 Each cycle logs `operate: odds fetched=... reason=... credits_remaining=...` (never the key). Rules and budget:
 `docs/data_sources.md`, settings: `configs/market_feed.yaml`. If the API is unavailable, stale or low on credits, the nflverse

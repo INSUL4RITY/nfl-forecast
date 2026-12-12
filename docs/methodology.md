@@ -38,7 +38,9 @@
 | C | residual ridge (selected, feature set core_qb), residual + injuries, residual without personnel, direct, residual HGB | all within noise of market; HGB and direct are worse |
 
 Selection rule and frozen choice: `configs/production.yaml`. The locked 2025 test was run once after freezing:
-combined margin RMSE 12.29 vs market 12.24 (difference not significant). The choice was not changed after seeing it.
+combined margin RMSE 12.29 vs market 12.24 (difference not significant). The model choice was not changed after seeing it.
+(On 19 October 2026 the official pick moved from the market-adjusted line to the football-only line: a choice of which
+published line sets the pick, not a model change; see the Method page.)
 
 ## Probabilities and intervals
 - P(home | no tie) = logistic(predicted margin), fitted on out-of-fold predictions; P(tie) = smoothed REG tie rate since 2017.

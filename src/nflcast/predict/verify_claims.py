@@ -230,6 +230,31 @@ def picks_checks() -> list[tuple[str, bool, str]]:
              not h2h_bad and n_h2h == len(h2h_pub), "; ".join(h2h_bad) or f"{n_h2h} weeks")]
 
 
+def evidence_hash_checks(evidence: dict | None = None, blob=None, corrections: list[dict] | None = None) -> list[tuple[str, bool, str]]:
+    """Every recorded file fingerprint must match the file as committed. Entries marked "sha256_of": "file_bytes" hold the
+    SHA-256 of the bytes. Older entries hold the SHA-256 of the text after CRLF -> LF conversion; they are never edited and
+    must be covered by the correction PUB.HASH_CORRECTION_ID."""
+    import hashlib
+    files = (evidence or PUB.load_evidence())["files"]
+    blob = blob or PUB.blob_bytes
+    corrected = any(c["id"] == PUB.HASH_CORRECTION_ID for c in (PUB.load_corrections() if corrections is None else corrections))
+    bad, old, new = [], 0, 0
+    for path, e in sorted(files.items()):
+        raw = blob(e["commit_adding_file"], path)
+        if e.get("sha256_of") == "file_bytes":
+            new += 1
+            ok = hashlib.sha256(raw).hexdigest() == e["file_sha256_at_commit"]
+        else:
+            old += 1
+            ok = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == e["file_sha256_at_commit"]
+        if not ok:
+            bad.append(path.split("/")[-1])
+    return [("recorded file fingerprints match the committed files", not bad,
+             "; ".join(bad[:5]) or f"{new} of the file's bytes, {old} older entries of its text with LF line endings"),
+            ("older text-based fingerprints are covered by a correction record", old == 0 or corrected,
+             PUB.HASH_CORRECTION_ID if corrected or old == 0 else f"{old} older entries and no correction {PUB.HASH_CORRECTION_ID}")]
+
+
 def market_feed_checks() -> list[tuple[str, bool, str]]:
     """The Odds API feed: key never stored/published, no prices kept, no post-kickoff or post-cutoff lines used."""
     import os
@@ -308,6 +333,9 @@ def run(download_web_archive: bool = True) -> list[dict]:
         rel = json.loads((ROOT / path).read_text(encoding="utf-8"))
         _check(R, f"publication not before generation: {path.split('/')[-1]}",
                datetime.fromisoformat(e["first_public_evidence_utc"]) >= datetime.fromisoformat(rel["generated_at_utc"]))
+
+    for name, ok, detail in evidence_hash_checks(ev):
+        _check(R, name, ok, detail)
 
     # ---------------- site labels recomputed from evidence; corrections complete
     corrections = {c["id"] for c in PUB.load_corrections()}

@@ -1,6 +1,6 @@
 # PLAN: big model-vs-market gaps (2027 research + display now)
 
-User brief of 20 Nov 2026. Branch `research/gaps-2026-11`, worktree `C:\Users\Craig\nflwt-gaps`, created from `main` at
+User brief of 20 Nov 2026. Branch `research/gaps-2026-11`, worktree `nflwt-gaps` (a folder outside the project), created from `main` at
 7885669. The scheduled task keeps publishing from the main folder. Nothing in this plan changes:
 - the frozen v1.0 model;
 - the v2.2 trial;

@@ -31,7 +31,7 @@ colours and mark, and are original layouts.
   forecasts locked 24 h before kickoff".
 - Right: a small chart of the season's model-line record by week, a running line like the logo's.
 - Records become a table-like ledger beneath.
-- *Most analytical; suits the CV angle.*
+- *Most analytical.*
 
 **After you choose.**
 1. Build it in the worktree.

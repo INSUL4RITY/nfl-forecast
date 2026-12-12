@@ -8,7 +8,8 @@ const REPO = "https://github.com/INSUL4RITY/nfl-forecast";
  *  The numbers are read from the exported data, so they stay current with each publication. */
 export default function ReviewerSummary() {
   const perf = getPerformance();
-  const rec = getManifest().season_record?.stats_only?.spread;
+  const season = getManifest().season_record;
+  const official = season?.spread, rec = season?.stats_only?.spread;
   const weeks: { n: number; abs_error: { stats_only: number; market: number } }[] = perf?.live_head_to_head ?? [];
   const n = weeks.reduce((a, w) => a + w.n, 0);
   // abs_error holds each week's TOTAL miss, so the season average is the sum of totals over the number of games
@@ -29,8 +30,10 @@ export default function ReviewerSummary() {
         <li><b>Results, as they are.</b>{" "}
           {n > 0 && model != null && market != null
             ? <>Over {n} games so far, the model line (football statistics only) has missed the final margin by {model.toFixed(2)} points
-              on average and the market line by {market.toFixed(2)}.{rec ? <> Against the market line its side has been
-              right {rec.win} times and wrong {rec.loss}, with {rec.push} level.</> : null}{" "}</>
+              on average and the market line by {market.toFixed(2)}.{official && rec ? <> Against the market line, the official
+              pick as published has been right {official.win} times and wrong {official.loss}, with {official.push} level. The model
+              line applied to every week stands at {rec.win}–{rec.loss}–{rec.push}; the two differ only in weeks 3–6, when the
+              official pick followed a different line.</> : null}{" "}</>
             : null}
           The market line is very hard to beat, and this project reports that plainly.</li>
         <li><b>What did not work.</b> Several ideas failed tests whose pass rules were written down in advance (better injury inputs, a
