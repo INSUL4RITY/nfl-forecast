@@ -82,23 +82,39 @@
    "title": "NFL.com: Panthers fire defensive coordinator Ejiro Evero; Todd Wash to serve as interim DC",
    "date": "2026-10-30",
    "url": "https://www.nfl.com/news/panthers-fire-defensive-coordinator-ejiro-evero"
+  },
+  "S17": {
+   "title": "NFL.com: Cardinals fire DC Nick Rallis midway through fourth season in Arizona (Teryl Austin interim DC)",
+   "date": "2026-11-23",
+   "url": "https://nfl.com/news/cardinals-fire-dc-nick-rallis"
+  },
+  "S18": {
+   "title": "Dallas Cowboys: Mike Pettine to take over as Cowboys defensive play-caller, Christian Parker remains DC",
+   "date": "2026-11-18",
+   "url": "https://www.dallascowboys.com/news/mike-pettine-to-take-over-as-cowboys-defensive-play-caller-christian-parker-remains-dc"
+  },
+  "S19": {
+   "title": "New York Jets: DC Brian Duker had playcalling 'lead' against Buffalo Bills",
+   "date": "2026-11-16",
+   "url": "https://www.newyorkjets.com/news/jets-defensive-coordinator-brian-duker-had-playcalling-lead-against-buffalo-bills-11-16-2026"
   }
  },
  "staff": {
   "ARI": {
    "hc": "Mike LaFleur",
    "oc": "Nathaniel Hackett",
-   "dc": "Nick Rallis",
+   "dc": "Teryl Austin (interim)",
    "stc": "Michael Ghobrial",
    "off_caller": "Mike LaFleur",
    "off_conf": "confirmed",
    "off_note": null,
-   "def_caller": "Nick Rallis",
+   "def_caller": "Teryl Austin",
    "def_conf": "assumed",
    "def_note": null,
    "src": [
     "S1",
-    "S4"
+    "S4",
+    "S17"
    ]
   },
   "ATL": {
@@ -221,12 +237,13 @@
    "off_caller": "Brian Schottenheimer",
    "off_conf": "confirmed",
    "off_note": null,
-   "def_caller": "Christian Parker",
-   "def_conf": "assumed",
+   "def_caller": "Mike Pettine",
+   "def_conf": "confirmed",
    "def_note": null,
    "src": [
     "S1",
-    "S4"
+    "S4",
+    "S18"
    ]
   },
   "DEN": {
@@ -483,12 +500,13 @@
    "off_caller": "Frank Reich",
    "off_conf": "confirmed",
    "off_note": null,
-   "def_caller": "Aaron Glenn",
-   "def_conf": "confirmed",
+   "def_caller": "Brian Duker",
+   "def_conf": "reported",
    "def_note": null,
    "src": [
     "S1",
-    "S8"
+    "S8",
+    "S19"
    ]
   },
   "PHI": {
@@ -623,16 +641,18 @@
     "since_week": null
    },
    "def": {
-    "games": 13,
-    "plays": 813,
-    "blitz_rate": 0.32134831460674157,
-    "charted_db": 445,
-    "epa_blitz": 0.2565663014484614,
-    "epa_noblitz": 0.2894508320495914,
-    "epa": 0.11031659713248888,
-    "sr": 0.45264452644526443,
-    "h2_minus_h1": 0.013416509506102958,
-    "since_week": null
+    "caller": "Teryl Austin",
+    "weeks": "12-13",
+    "games": 2,
+    "plays": 109,
+    "blitz_rate": 0.265625,
+    "charted_db": 64,
+    "epa_blitz": 0.46457145888212487,
+    "epa_noblitz": -0.24831596698505498,
+    "epa": -0.004751012113711091,
+    "sr": 0.44954128440366975,
+    "h2_minus_h1": -0.22576683917312396,
+    "since_week": 12
    }
   },
   "ATL": {
@@ -841,16 +861,18 @@
     "since_week": null
    },
    "def": {
-    "games": 13,
-    "plays": 855,
-    "blitz_rate": 0.23694779116465864,
-    "charted_db": 498,
-    "epa_blitz": 0.24678407252430443,
-    "epa_noblitz": 0.25224821373760126,
-    "epa": 0.1521543448223461,
-    "sr": 0.4853801169590643,
-    "h2_minus_h1": 0.07904587976866422,
-    "since_week": null
+    "caller": "Mike Pettine",
+    "weeks": "11-13",
+    "games": 3,
+    "plays": 186,
+    "blitz_rate": 0.2222222222222222,
+    "charted_db": 99,
+    "epa_blitz": 0.19734371733706116,
+    "epa_noblitz": 0.315969613900546,
+    "epa": 0.1876935683375595,
+    "sr": 0.553763440860215,
+    "h2_minus_h1": -0.06788842457303987,
+    "since_week": 11
    }
   },
   "DEN": {
@@ -1277,16 +1299,18 @@
     "since_week": null
    },
    "def": {
-    "games": 12,
-    "plays": 773,
-    "blitz_rate": 0.35135135135135137,
-    "charted_db": 444,
-    "epa_blitz": 0.19684558066063895,
-    "epa_noblitz": 0.12034066221321277,
-    "epa": 0.06438711667675867,
-    "sr": 0.46571798188874514,
-    "h2_minus_h1": 0.07214346701217605,
-    "since_week": null
+    "caller": "Brian Duker",
+    "weeks": "10-13",
+    "games": 3,
+    "plays": 186,
+    "blitz_rate": 0.26126126126126126,
+    "charted_db": 111,
+    "epa_blitz": 0.10421722176676582,
+    "epa_noblitz": -0.0329654366496849,
+    "epa": 0.08471397787732617,
+    "sr": 0.44623655913978494,
+    "h2_minus_h1": 0.20154159016963583,
+    "since_week": 10
    }
   },
   "PHI": {
@@ -1481,6 +1505,39 @@
  },
  "splits": [
   {
+   "team": "ARI",
+   "side": "def",
+   "rows": [
+    {
+     "caller": "Nick Rallis",
+     "weeks": "1-11",
+     "games": 11,
+     "plays": 704,
+     "blitz_rate": 0.33070866141732286,
+     "charted_db": 381,
+     "epa_blitz": 0.22850211354074487,
+     "epa_noblitz": 0.3885686342246047,
+     "epa": 0.12813246276861928,
+     "sr": 0.453125,
+     "h2_minus_h1": 0.05492042679401106
+    },
+    {
+     "caller": "Teryl Austin",
+     "weeks": "12-13",
+     "games": 2,
+     "plays": 109,
+     "blitz_rate": 0.265625,
+     "charted_db": 64,
+     "epa_blitz": 0.46457145888212487,
+     "epa_noblitz": -0.24831596698505498,
+     "epa": -0.004751012113711091,
+     "sr": 0.44954128440366975,
+     "h2_minus_h1": -0.22576683917312396
+    }
+   ],
+   "note": "Rallis was fired on 23 Nov after the week 11 loss at Kansas City; senior defensive assistant Austin is interim DC"
+  },
+  {
    "team": "CAR",
    "side": "def",
    "rows": [
@@ -1512,6 +1569,39 @@
     }
    ],
    "note": "Evero was fired on 30 Oct after the week 8 loss at Green Bay; defensive line coach Wash is interim DC and calls the defence"
+  },
+  {
+   "team": "DAL",
+   "side": "def",
+   "rows": [
+    {
+     "caller": "Christian Parker",
+     "weeks": "1-10",
+     "games": 10,
+     "plays": 669,
+     "blitz_rate": 0.24060150375939848,
+     "charted_db": 399,
+     "epa_blitz": 0.258114153921381,
+     "epa_noblitz": 0.23605498663348654,
+     "epa": 0.14227348447282487,
+     "sr": 0.4663677130044843,
+     "h2_minus_h1": 0.12093858969364688
+    },
+    {
+     "caller": "Mike Pettine",
+     "weeks": "11-13",
+     "games": 3,
+     "plays": 186,
+     "blitz_rate": 0.2222222222222222,
+     "charted_db": 99,
+     "epa_blitz": 0.19734371733706116,
+     "epa_noblitz": 0.315969613900546,
+     "epa": 0.1876935683375595,
+     "sr": 0.553763440860215,
+     "h2_minus_h1": -0.06788842457303987
+    }
+   ],
+   "note": "Senior defensive assistant Pettine took over defensive play-calling from Parker after the week 10 loss to San Francisco (announced 18 Nov); Parker stays as DC"
   },
   {
    "team": "DEN",
@@ -1580,6 +1670,39 @@
     }
    ],
    "note": "Ryans took defensive play-calling from Burke after an 0-4 start (announced 7 Oct); Burke stays as DC"
+  },
+  {
+   "team": "NYJ",
+   "side": "def",
+   "rows": [
+    {
+     "caller": "Aaron Glenn",
+     "weeks": "1-9",
+     "games": 9,
+     "plays": 587,
+     "blitz_rate": 0.3813813813813814,
+     "charted_db": 333,
+     "epa_blitz": 0.21799693820333438,
+     "epa_noblitz": 0.18136542001300698,
+     "epa": 0.057946237318486866,
+     "sr": 0.47189097103918226,
+     "h2_minus_h1": 0.03396905336969051
+    },
+    {
+     "caller": "Brian Duker",
+     "weeks": "10-13",
+     "games": 3,
+     "plays": 186,
+     "blitz_rate": 0.26126126126126126,
+     "charted_db": 111,
+     "epa_blitz": 0.10421722176676582,
+     "epa_noblitz": -0.0329654366496849,
+     "epa": 0.08471397787732617,
+     "sr": 0.44623655913978494,
+     "h2_minus_h1": 0.20154159016963583
+    }
+   ],
+   "note": "DC Duker had the lead on defensive calls from the week 10 game against Buffalo, with Glenn giving input on the headset (Glenn, 16 Nov); no later change found"
   }
  ],
  "league": {
