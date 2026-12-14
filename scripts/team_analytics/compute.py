@@ -48,6 +48,7 @@ import arrivals  # noqa: E402
 import game_weather  # noqa: E402
 import ep_scale  # noqa: E402
 import ep_harmonise  # noqa: E402
+import ep_state  # noqa: E402
 import caller_check  # noqa: E402
 import unusual  # noqa: E402
 
@@ -118,8 +119,19 @@ PBP_COLS = [
 ]
 
 
-def load_pbp(season: int, through_week: int | None = None) -> pd.DataFrame:
+def _ep_history(season: int) -> dict:
+    """Original-scale play-by-play of the previous seasons, for ep_state (cached files, never re-downloaded)."""
+    cols = ep_state.NEEDS + ["two_point_conversion_prob", "epa"]
+    return {s: (lambda f: f[[c for c in cols if c in f.columns]])(fetch(f"pbp/play_by_play_{s}.parquet"))
+            for s in range(season - ep_state.TRAIN_SEASONS, season)}
+
+
+def load_pbp(season: int, through_week: int | None = None, original_ep: bool = False) -> pd.DataFrame:
+    """original_ep: also rebuild `ep` on the original valuation for plays after the last original-scale snapshot
+    (ep_state.py; the report's own build asks for it, the studies and helpers do not read `ep` for the current season)."""
     p = fetch(f"pbp/play_by_play_{season}.parquet")
+    if original_ep:
+        p = ep_state.restore(p, season, lambda: _ep_history(season))
     p = p[[c for c in PBP_COLS if c in p.columns]]
     p = p[p.season_type == "REG"].copy()
     if through_week is not None:
@@ -515,7 +527,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     qc: list[str] = []
 
-    p = add_unit_flags(load_pbp(S, W))
+    p = add_unit_flags(load_pbp(S, W, original_ep=True))
     ep_cols = ["play_type", "ep", "epa", "two_point_conversion_prob", "ep_scale"]
     ep_warn, ep_qc = ep_scale.check({s: (lambda f: f[[c for c in ep_cols if c in f]])(fetch(f"pbp/play_by_play_{s}.parquet"))
                                      for s in range(args.first_history, S + 1)})
@@ -525,6 +537,9 @@ def main():
         if not ep_harmonise.STATUS["ok"]:
             ep_warn = ("The 2026 EP-scale conversion no longer matches the archived original-scale plays within the forecast's "
                        "limits (Method, quality checks): nflverse may have changed the scale again. Treat EPA figures with care.")
+    if ep_state.STATUS:
+        qc.append(ep_state.qc_line(ep_state.STATUS))
+        ep_warn = " ".join(x for x in (ep_warn, ep_state.warning(ep_state.STATUS)) if x) or None
     if ep_warn:
         print("WARNING:", ep_warn, flush=True)
     teams = sorted(p.posteam.dropna().unique())
@@ -1088,10 +1103,19 @@ def main():
     seasons_pbp = {s: H_p for s, H_p in ((s, add_unit_flags(load_pbp(s))) for s in hist_seasons)}
     seasons_pbp[S] = p
     fat = ctx.fatigue_study(seasons_pbp, build_drives)
-    refs = referees.build(seasons_pbp, fetch("schedules/games.parquet"), S, W, PRESNAP)
-    qc.append(f"Referees: crew rates from {refs['pool']} ({len(refs['refs'])} referees); nflverse schedules name the referee for "
-              f"{refs['cur_games_with_ref']} of {refs['cur_games']} {S} games (weeks {', '.join(map(str, refs['cur_weeks_with_ref'])) or 'none'}); "
-              + referees.qc_tail(refs, W))
+    try:                                    # the officials file only fills names the schedule lacks: never stop a build for it
+        officials = fetch("officials/officials.parquet")
+    except (requests.RequestException, OSError, ValueError) as e:
+        officials = None
+        print("WARNING: nflverse officials file not loaded:", type(e).__name__, flush=True)
+    refs = referees.build(seasons_pbp, fetch("schedules/games.parquet"), S, W, PRESNAP, officials)
+    qc.append(f"Referees: crew rates from {refs['pool']} ({len(refs['refs'])} referees); the {S} referee is named for "
+              f"{refs['cur_games_with_ref']} of {refs['cur_games']} games (weeks {referees.weeks_text(refs['cur_weeks_with_ref']) or 'none'}): "
+              f"{refs['cur_games_from_schedule']} from the nflverse schedules and {refs['cur_games_from_officials']} from the nflverse "
+              f"officials file (NFL game books"
+              + ("" if refs["officials_loaded"] else "; not loaded in this build")
+              + (f"; its spelling {', '.join(f'{a} is shown as {b}' for a, b in sorted(refs['spelling'].items()))}" if refs["spelling"] else "")
+              + "); " + referees.qc_tail(refs, W))
     (out_dir / "referees.json").write_text(json.dumps(refs, indent=1, default=str), encoding="utf-8")
     UN = unusual.build(seasons_pbp, hist_seasons, p, pf, adj, G, Q, S, W)
     qc.append(unusual.qc_line(UN))

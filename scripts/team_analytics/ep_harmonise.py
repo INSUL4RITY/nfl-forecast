@@ -10,8 +10,13 @@ the original scale. The forecast solved this in `main` (src/nflcast/data/ep_scal
     (IDENTITY columns equal, missing equal to missing);
   * any other play (later games, or plays nflverse edited) has `epa` and `qb_epa` converted with the frozen
     per-play-type line old = a + b * new from that file; `success` is re-derived as epa > 0. Its other valuation
-    columns (ep, wp, cpoe, xyac, pass_oe) stay as published;
+    columns (ep, wp, cpoe, xyac) stay as published (compute.py rebuilds `ep` for those plays: ep_state.py);
   * a column `ep_scale` says which: "old" or "converted".
+
+One deliberate difference from the forecast, which does not read these columns: `xpass` and `pass_oe` (AS_PUBLISHED) are
+never taken from the archive. nflverse re-published them on a rebuilt expected-dropback model from 20 Nov 2026 (nflfastR
+PR 636), and the old model's values do not exist for later plays, so the archived values would leave pass rate over
+expected on two models within one season. Every 2026 play keeps the published value instead (2026-12-14).
 
 The reference snapshot is main's raw file, checked against its recorded sha256 and copied (never linked) into this
 worktree's cache the first time. Each call re-checks the frozen line on the overlapping plays (team offence EPA per play,
@@ -42,6 +47,7 @@ IDENTITY = ["desc", "play_type", "posteam", "defteam", "down", "ydstogo", "yardl
             "two_point_attempt"]
 _VALUATION_RE = re.compile(r"(^|_)(ep|epa|wp|wpa)(_|$)|_prob$|^xyac_|^(success|cp|cpoe|xpass|pass_oe)$")
 CONVERTED_COLS = ("epa", "qb_epa")
+AS_PUBLISHED = ("xpass", "pass_oe")      # one expected-dropback model for the whole season (see the module docstring)
 STATUS: dict = {}
 
 
@@ -142,6 +148,8 @@ def harmonise(df: pd.DataFrame, season: int) -> pd.DataFrame:
     lim = cfg["check"]
     ok = sd is not None and sd <= lim["team_error_sd_max"] and abs(mean) <= lim["team_error_mean_max"]
     for c in vals:
+        if c in AS_PUBLISHED:
+            continue
         if c in CONVERTED_COLS:
             out[c] = np.where(out._old, out[f"{c}_ref"], _convert(out[c], grp, maps))
         else:
@@ -156,7 +164,7 @@ def harmonise(df: pd.DataFrame, season: int) -> pd.DataFrame:
               "plays_old_values": n_old, "plays_converted": int(len(out) - n_old),
               "check_team_error_sd": None if sd is None else round(sd, 4),
               "check_team_error_mean": None if mean is None else round(mean, 4), "ok": ok,
-              "limits": lim, "source": SOURCE}
+              "limits": lim, "source": SOURCE, "as_published": [c for c in AS_PUBLISHED if c in vals]}
     return out
 
 
@@ -172,4 +180,7 @@ def qc_line(st: dict) -> str:
             f"re-derived as EPA > 0; their other valuation columns as published). Residual check on the overlapping plays, team "
             f"offence EPA per play converted vs archived: sd {st['check_team_error_sd']:.4f}, mean "
             f"{st['check_team_error_mean']:+.4f} ({verdict} the forecast's limits: sd {st['limits']['team_error_sd_max']}, "
-            f"mean {st['limits']['team_error_mean_max']}). Same conversion as the forecast ({st['source']}).")
+            f"mean {st['limits']['team_error_mean_max']}). Same conversion as the forecast ({st['source']})."
+            + (" Pass rate over expected is the exception: every 2026 play uses the expected pass rate nflverse publishes now "
+               "(its expected-dropback model was rebuilt from 20 Nov, nflfastR PR 636), so the season is on one model rather "
+               "than the archived values for early weeks and the rebuilt ones after." if st.get("as_published") else ""))

@@ -1,10 +1,13 @@
 """Referee crews: accepted penalties per game in games each referee worked (crew = the referee's crew).
 
 The referee for each game comes from the nflverse schedules (`referee`), which are complete for 2023-25 and, this
-season, cover only the games listed there. This week's assignments are not in nflverse: they are read from the
-hand-kept referees_<season>.json (same pattern as win_rates_<season>.json, with source and date) or shown as
-"assignment not loaded". Penalty counts use the same rules as the team tables: one penalty per play (nflfastR),
-declined and offsetting penalties excluded.
+season, stop after week 5. Games the schedule leaves blank are filled from the nflverse officials file, which nflverse
+rebuilt from the NFL game books in December 2026 (every played game back to 2001, updated daily). That file spells a
+few names differently ("Ronald Torbert" for the schedule's "Ron Torbert"); the schedule's spelling is kept, learnt
+from the games both sources name (spelling()). This week's assignments are in neither source, because game books exist
+only after a game: they are read from the hand-kept referees_<season>.json (same pattern as win_rates_<season>.json,
+with source and date) or shown as "assignment not loaded". Penalty counts use the same rules as the team tables: one
+penalty per play (nflfastR), declined and offsetting penalties excluded.
 """
 from __future__ import annotations
 
@@ -14,6 +17,58 @@ from pathlib import Path
 import pandas as pd
 
 POOL = (2024, 2025)
+REFEREE = "Referee"                    # the crew chief's position in the officials file
+SPELLING_MIN_GAMES, SPELLING_MIN_SHARE = 5, 0.8
+
+
+def spelling(sched_ref: pd.Series, off_ref: pd.Series) -> dict:
+    """officials-file name -> the schedule's spelling of the same referee, from the games both sources name.
+
+    A name is mapped only when the two sources pair it with one schedule name in at least SPELLING_MIN_SHARE of at least
+    SPELLING_MIN_GAMES shared games, so an occasional real disagreement about who worked a game maps nothing."""
+    both = pd.DataFrame({"s": sched_ref, "o": off_ref}).dropna()
+    out = {}
+    for name, g in both.groupby("o"):
+        top = g.s.value_counts()
+        if len(g) >= SPELLING_MIN_GAMES and top.iloc[0] / len(g) >= SPELLING_MIN_SHARE and top.index[0] != name:
+            out[name] = top.index[0]
+    return out
+
+
+def named(sched_all: pd.DataFrame, officials: pd.DataFrame | None = None, seasons=None) -> pd.DataFrame:
+    """Per game_id: `referee` and its `source` ("schedule", or "officials" where the schedule has no name).
+
+    `seasons`: learn the schedule's spelling from these seasons only. The schedule itself changed some spellings over the
+    years ("Ronald Torbert" until 2022, "Ron Torbert" since), so the seasons the report uses are the ones to follow."""
+    ref = sched_all.drop_duplicates("game_id").set_index("game_id").referee
+    ref = ref.where(ref.map(lambda r: isinstance(r, str) and bool(r.strip())))
+    out = pd.DataFrame({"referee": ref.map(lambda r: r.strip() if isinstance(r, str) else r)})
+    out["source"] = out.referee.map(lambda r: "schedule" if isinstance(r, str) else None)
+    need = {"game_id", "position", "official_name"}
+    if officials is None or not need <= set(officials.columns):
+        return out
+    o = officials[(officials.position == REFEREE) & officials.official_name.notna()].drop_duplicates("game_id")
+    o = o.set_index("game_id").official_name.str.strip()
+    recent = out.index if seasons is None else sched_all[sched_all.season.isin(list(seasons))].game_id
+    alias = spelling(out.referee[out.index.isin(recent)], o)
+    fill = out.index[out.referee.isna() & out.index.isin(o.index)]
+    out.loc[fill, "referee"] = [alias.get(n, n) for n in o.reindex(fill)]
+    out.loc[fill, "source"] = "officials"
+    out.attrs["spelling"] = alias
+    return out
+
+
+def weeks_text(weeks) -> str:
+    """[1, 2, 3, 5] -> '1-3, 5'."""
+    w = sorted(set(int(x) for x in weeks))
+    runs, i = [], 0
+    while i < len(w):
+        j = i
+        while j + 1 < len(w) and w[j + 1] == w[j] + 1:
+            j += 1
+        runs.append(str(w[i]) if i == j else f"{w[i]}-{w[j]}")
+        i = j + 1
+    return ", ".join(runs)
 
 
 def assignments(sched_all: pd.DataFrame, season: int, week: int) -> dict:
@@ -48,8 +103,10 @@ def game_penalties(p: pd.DataFrame, presnap: set) -> pd.DataFrame:
     return g.fillna(0)
 
 
-def build(seasons_pbp: dict, sched_all: pd.DataFrame, season: int, week: int, presnap: set) -> dict:
-    ref = sched_all.set_index("game_id").referee
+def build(seasons_pbp: dict, sched_all: pd.DataFrame, season: int, week: int, presnap: set,
+          officials: pd.DataFrame | None = None) -> dict:
+    names = named(sched_all, officials, set(POOL) | {season})
+    ref = names.referee
     rows = []
     for s in list(POOL) + [season]:
         if s not in seasons_pbp:
@@ -72,9 +129,15 @@ def build(seasons_pbp: dict, sched_all: pd.DataFrame, season: int, week: int, pr
     league = {c: float(pool[c].mean()) for c in cols}
     league["total_cur"] = float(cur.total.mean()) if len(cur) else None
     sched_cur = sched_all[(sched_all.season == season) & (sched_all.game_type == "REG") & (sched_all.week <= week)]
+    cur_named = names.reindex(sched_cur.game_id)
+    has = cur_named.referee.notna().values
     out_rows = [{"referee": r, **{k: (None if pd.isna(v) else (int(v) if k.startswith("games") else float(v))) for k, v in x.items()}}
                 for r, x in by.sort_values("total", ascending=False).iterrows()]
     return {"refs": out_rows, "league": league, "pool": f"{POOL[0]}-{str(POOL[1])[-2:]}", "season": season,
-            "cur_games_with_ref": int(sched_cur.referee.notna().sum()), "cur_games": int(len(sched_cur)),
-            "cur_weeks_with_ref": sorted(int(w) for w in sched_cur[sched_cur.referee.notna()].week.unique()),
+            "cur_games_with_ref": int(has.sum()), "cur_games": int(len(sched_cur)),
+            "cur_games_from_schedule": int((cur_named.source == "schedule").sum()),
+            "cur_games_from_officials": int((cur_named.source == "officials").sum()),
+            "cur_weeks_with_ref": sorted(int(w) for w in sched_cur[has].week.unique()),
+            "cur_weeks_text": weeks_text(sched_cur[has].week.unique()),
+            "officials_loaded": officials is not None, "spelling": names.attrs.get("spelling", {}),
             **assignments(sched_all, season, week)}

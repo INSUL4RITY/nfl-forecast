@@ -52,7 +52,8 @@ reads or changes the forecasting model, and it uses no market data (spread, tota
 | `backtest_line_absences.py`, `line_absence_backtest.json` | Kept for history: the first version counted a starter as missing when he played under half the snaps, so it included in-game injuries (-0.047) |
 | `game_variance_test.json` | Test of game-level variance in the matchup shrinkage (2021-25): no gain, so it stays off |
 | `layout_audit_state.py`, `layout_audit_state.json` | Whether a browser layout audit is needed: fingerprints of the page-shaping files at the last build that passed the local and live audits (lets the unattended refresh skip it for data-only changes) |
-| `ep_scale.py`, `ep_harmonise.py`, `ep_scale_2026.yaml` | Puts 2026 play-by-play back on the original EP valuation exactly as the forecast does (archived values for plays in the last original-scale snapshot, the forecast's frozen line for later plays; `ep_scale_2026.yaml` is a verbatim copy of main's `configs/ep_scale.yaml`), checks the residual each build, and warns if any season is still on a revised scale |
+| `ep_scale.py`, `ep_harmonise.py`, `ep_scale_2026.yaml` | Puts 2026 play-by-play back on the original EP valuation exactly as the forecast does (archived values for plays in the last original-scale snapshot, the forecast's frozen line for later plays; `ep_scale_2026.yaml` is a verbatim copy of main's `configs/ep_scale.yaml`), checks the residual each build, and warns if any season is still on a revised scale. One difference from the forecast: `xpass` and `pass_oe` are never taken from the archive, so pass rate over expected uses nflverse's current expected-dropback model for the whole season |
+| `ep_state.py` | Rebuilds `ep` on the original valuation for plays after the last original-scale snapshot, from the game state, so "EP at drive start" and "points over start EP" are on one scale all season. Fitted at each build to the previous five seasons' cached play-by-play (fixed seed, nothing stored) and checked against the archived 2026 values |
 | `caller_check.py` | Compares the hand-kept play-caller file with Sam Hoppen's public dataset and lists differences to verify |
 | `publish_public.py` | Copies the newest report to the public page, with its preview image and glossary |
 | `og_card.py` | Open Graph and Twitter card tags and the 1200 x 630 preview image (top of that week's ratings), screenshotted by headless Edge or Chrome at build time |
@@ -73,8 +74,9 @@ slide under it) and table text on one line wider than the screen, and runs axe-c
    (nflverse), and the injury report and the reserve list (RES on the weekly roster) are current. Rest days ('not injury related - resting
    player') are shown but never counted as a concern; a personal matter stays one.
 2. Update the hand-kept files: `qb_news_<season>.json` (named starters the rosters cannot show yet), `referees_<season>.json`
-   (Football Zebras), `referee_rates_<season>.json` (Hashtag Football), `ngs_trends_<season>.json` (NFL.com Next Gen Trends,
-   `ngs_trends.py`).
+   (Football Zebras: the coming week's assignments only; referees of games already played come from the nflverse schedules and,
+   where those are blank, the nflverse officials file), `referee_rates_<season>.json` (Hashtag Football), `ngs_trends_<season>.json`
+   (NFL.com Next Gen Trends, `ngs_trends.py`).
 3. `compute.py --season 2026 --through-week <W> --refresh`, then `refresh_status.py --season 2026 --through-week <W>` (statuses,
    page and per-game Markdown).
 4. `python -m pytest -q`, then `layout_audit_state.py check`; if it says AUDIT NEEDED, run the browser audit (layout and axe-core,

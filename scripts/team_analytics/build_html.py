@@ -2608,8 +2608,9 @@ def main():
         C("home_minus_away", "Home minus away", "s2", 0, "Positive = more penalties on the home team"),
         C("games_cur", f"Games {REF['season']}", "int", 0), C("total_cur", f"Penalties/game {REF['season']}", "n1", 0),
     ], "total", f"Crew = the referee's crew in those games (crews change a little each season). League average {REF['league']['total']:.1f} accepted "
-       f"penalties per game in {REF['pool']}. nflverse names the {REF['season']} referee for {REF['cur_games_with_ref']} of {REF['cur_games']} games so far "
-       f"(weeks {', '.join(map(str, REF['cur_weeks_with_ref']))}). Context only: penalty rates also depend on the teams.", rows="refs", first="Referee"))
+       f"penalties per game in {REF['pool']}. The {REF['season']} columns cover the games so far with a named referee: "
+       f"{REF['cur_games_with_ref']} of {REF['cur_games']} (weeks {REF.get('cur_weeks_text') or ', '.join(map(str, REF['cur_weeks_with_ref']))}). "
+       f"Context only: penalty rates also depend on the teams.", rows="refs", first="Referee"))
     # B: consolidated comparison, consistent team order
     B = [
         ("Record and ratings", [C("record", "Record", "str", 0), C("rating_pg", "Overall rating", "s1", 1), C("stab_rating_pg", "With 2025 prior", "s1", 1),
@@ -3011,9 +3012,13 @@ the named starter then replaces the rule, his own 2026 sample counts every team 
 with no sample. The team rows are not changed: they still describe the quarterbacks who played.</li>
 <li><b>Big plays allowed by position</b>: completions of 20+ yards and yards after the catch allowed to the receiver's weekly-roster position, per target and per game.</li>
 <li><b>Referee crews</b>: accepted penalties per game (same rules as the team tables) in the games each referee worked in {esc(REF['pool'])}; the referee comes from the
-nflverse schedules, which name him for {REF['cur_games_with_ref']} of {REF['cur_games']} {REF['season']} games so far. This week's assignments come from a hand-kept file with
+nflverse schedules{(", which name him for " + str(REF['cur_games_with_ref']) + " of " + str(REF['cur_games']) + " " + str(REF['season']) + " games so far") if not REF.get('officials_loaded') else
+(" and, for games the schedule leaves blank, from the nflverse officials file (built from the NFL game books, so only for games already played): "
+ + str(REF['cur_games_with_ref']) + " of " + str(REF['cur_games']) + " " + str(REF['season']) + " games so far are named, " + str(REF['cur_games_from_schedule'])
+ + " by the schedule and " + str(REF['cur_games_from_officials']) + " by the officials file")}. This week's assignments come from a hand-kept file with
 its source and date ({'loaded' if REF['assign_loaded'] else 'not loaded yet'}).{(" This season's rates per referee (accepted flags and yards per game, both teams) are copied by hand from "
-+ esc(REF['season_rates']['source']['title']) + " (" + esc(REF['season_rates']['source']['updated']) + "), because nflverse names few of this season's referees; "
++ esc(REF['season_rates']['source']['title']) + " (" + esc(REF['season_rates']['source']['updated']) + ")"
++ (", because nflverse names few of this season's referees; " if not REF.get('cur_games_from_officials') else ", a second source kept beside this report's own count; ")
 + esc(REF['season_rates']['check'])) if REF.get('season_rates') else ""}</li>
 <li><b>Absences</b>: snap-count players are linked to rosters through the nflverse players table (PFR id to gsis id), then the roster's own PFR id, then team and name.
 Each player's status is his latest weekly-roster row. A regular inactive (INA) for each of the team's last three games with no injury designation counts as out
