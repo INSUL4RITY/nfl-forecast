@@ -1,19 +1,15 @@
 {
  "inputs": {
   "template.html": "b0f7bb2d2b8c9be80400d2b33e70b03ae449eb4c278a9e06f561b4bc78eff033",
-  "build_html.py": "ccb738f7fcd49e63e7cd7338ed9cd4a3557554f4a796b4302bc8bd081d242a2e",
+  "build_html.py": "1cafe9261918c0f8e4bbe6a8f4c9a1d30160dfb67b6fa9e1dff00f9cdf41edeb",
   "page_extras.py": "948d74d9f21e22bd84ba1b1e6e13f0946ca0b7800e42a64a3ea43a8d1cf112b2",
   "publish_public.py": "cf948d0f5dccf2027e487528fb1a4989c5f65b36f4a1e2e2074a6078d9e1e7fc",
   "layout_audit.js": "8dbc0e72cb2c9f964ebd9b0e98ae971ac81ca613c45b14127ee107d32b74e962"
  },
  "passed": {
   "local": {
-   "at": "2026-12-09 18:50 UTC",
-   "note": "table wrapping fix (week 14 page): 0 issues at 1280/768/414/375/320 with the new sticky-column and long-line checks, layout and axe-core; every game, team and selector view also swept at all five widths"
-  },
-  "live": {
-   "at": "2026-12-09 18:59 UTC",
-   "note": "table wrapping fix (public page 8e93ed2): 0 issues on /nfl-team-analytics/ and / at 1280/768/414/375/320 with the new sticky-column and long-line checks, layout and axe-core"
+   "at": "2026-12-14 14:35 UTC",
+   "note": "week 14 play-caller update (upcoming-change label), 5 widths, 0 issues"
   }
  }
 }

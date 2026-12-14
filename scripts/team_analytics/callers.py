@@ -117,6 +117,9 @@ def build(p: pd.DataFrame, pf: pd.DataFrame, season: int, through_week: int) -> 
         current[t] = cur
         staff[t] = {k: c[k] for k in ("hc", "oc", "dc", "stc")}
         staff[t].update({f"{side}_{k}": c[side].get(k) for side in ("off", "def") for k in ("caller", "conf", "note")})
+        for side in ("off", "def"):                              # a change that starts after the report's last game week:
+            up = sorted((x for x in c[side].get("changes", []) if x["from_week"] > through_week), key=lambda x: x["from_week"])
+            staff[t][f"{side}_upcoming"] = {"from_week": up[0]["from_week"], "previous": up[0]["previous"]} if up else None
         staff[t]["src"] = sorted({s for side in ("off", "def") for s in c[side]["src"]},
                                  key=lambda s: int(s[1:]))
     league = {side: {k: (None if pd.isna(v) else float(v)) for k, v in full[side].astype(float).mean().items()}

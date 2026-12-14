@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "checked": "2026-11-11",
+ "checked": "2026-12-14",
  "how_to_update": "Hand-kept. Re-check at each weekly rollover: search for play-calling changes and coordinator firings since 'checked', add a 'changes' entry with the first week the new caller called plays (from the schedule, not the announcement date), add its source, and update 'checked'. Confidence: confirmed = a 2026 report says this person calls the plays; reported = named as the play-caller in 2026 preview coverage with no change found since; assumed = only the coordinator title is known (shown as not confirmed); unclear = sources conflict.",
  "sources": {
   "S1": {"title": "ESPN: Who calls plays for every NFL team in 2026? (republished by ABC7)", "date": "2026-09-03", "url": "https://abc7news.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/"},
@@ -21,7 +21,8 @@
   "S16": {"title": "NFL.com: Panthers fire defensive coordinator Ejiro Evero; Todd Wash to serve as interim DC", "date": "2026-10-30", "url": "https://www.nfl.com/news/panthers-fire-defensive-coordinator-ejiro-evero"},
   "S17": {"title": "NFL.com: Cardinals fire DC Nick Rallis midway through fourth season in Arizona (Teryl Austin interim DC)", "date": "2026-11-23", "url": "https://nfl.com/news/cardinals-fire-dc-nick-rallis"},
   "S18": {"title": "Dallas Cowboys: Mike Pettine to take over as Cowboys defensive play-caller, Christian Parker remains DC", "date": "2026-11-18", "url": "https://www.dallascowboys.com/news/mike-pettine-to-take-over-as-cowboys-defensive-play-caller-christian-parker-remains-dc"},
-  "S19": {"title": "New York Jets: DC Brian Duker had playcalling 'lead' against Buffalo Bills", "date": "2026-11-16", "url": "https://www.newyorkjets.com/news/jets-defensive-coordinator-brian-duker-had-playcalling-lead-against-buffalo-bills-11-16-2026"}
+  "S19": {"title": "New York Jets: DC Brian Duker had playcalling 'lead' against Buffalo Bills", "date": "2026-11-16", "url": "https://www.newyorkjets.com/news/jets-defensive-coordinator-brian-duker-had-playcalling-lead-against-buffalo-bills-11-16-2026"},
+  "S20": {"title": "The Athletic (via Hawaii Tribune-Herald): Chargers fire OC Mike McDaniel after falling to 1-11 and out of playoff contention", "date": "2026-12-08", "url": "https://www.hawaiitribune-herald.com/2026/12/08/sports/chargers-fire-oc-mike-mcdaniel-after-falling-to-1-11-and-out-of-playoff-contention/"}
  },
  "teams": {
   "ARI": {"hc": "Mike LaFleur", "oc": "Nathaniel Hackett", "dc": "Teryl Austin (interim)", "stc": "Michael Ghobrial",
@@ -66,8 +67,9 @@
           "off": {"caller": "Andy Reid", "conf": "confirmed", "src": ["S1"]}, "def": {"caller": "Steve Spagnuolo", "conf": "reported", "src": ["S4", "S13"]}},
   "LV":  {"hc": "Klint Kubiak", "oc": "Andrew Janocko", "dc": "Rob Leonard", "stc": "Joe DeCamillis",
           "off": {"caller": "Klint Kubiak", "conf": "confirmed", "src": ["S1"]}, "def": {"caller": "Rob Leonard", "conf": "assumed", "src": ["S4"]}},
-  "LAC": {"hc": "Jim Harbaugh", "oc": "Mike McDaniel", "dc": "Chris O'Leary", "stc": "Ryan Ficken",
-          "off": {"caller": "Mike McDaniel", "conf": "confirmed", "src": ["S1"]}, "def": {"caller": "Chris O'Leary", "conf": "assumed", "src": ["S4"]}},
+  "LAC": {"hc": "Jim Harbaugh", "oc": "Shane Day (interim play-caller)", "dc": "Chris O'Leary", "stc": "Ryan Ficken",
+          "off": {"caller": "Shane Day", "conf": "confirmed", "src": ["S1", "S20"],
+                  "changes": [{"from_week": 14, "caller": "Shane Day", "previous": "Mike McDaniel", "note": "McDaniel was fired on 7 Dec after the week 13 loss at Tampa Bay; quarterbacks coach and passing game coordinator Day took over offensive play-calling"}]}, "def": {"caller": "Chris O'Leary", "conf": "assumed", "src": ["S4"]}},
   "LA":  {"hc": "Sean McVay", "oc": "Nathan Scheelhaase", "dc": "Chris Shula", "stc": "Bubba Ventrone",
           "off": {"caller": "Sean McVay", "conf": "confirmed", "src": ["S1"]}, "def": {"caller": "Chris Shula", "conf": "reported", "src": ["S4", "S13"]}},
   "MIA": {"hc": "Jeff Hafley", "oc": "Bobby Slowik", "dc": "Sean Duggan", "stc": "Chris Tabor",

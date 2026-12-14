@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "through_week": 13,
- "checked": "2026-11-11",
+ "checked": "2026-12-14",
  "sources": {
   "S1": {
    "title": "ESPN: Who calls plays for every NFL team in 2026? (republished by ABC7)",
@@ -97,6 +97,11 @@
    "title": "New York Jets: DC Brian Duker had playcalling 'lead' against Buffalo Bills",
    "date": "2026-11-16",
    "url": "https://www.newyorkjets.com/news/jets-defensive-coordinator-brian-duker-had-playcalling-lead-against-buffalo-bills-11-16-2026"
+  },
+  "S20": {
+   "title": "The Athletic (via Hawaii Tribune-Herald): Chargers fire OC Mike McDaniel after falling to 1-11 and out of playoff contention",
+   "date": "2026-12-08",
+   "url": "https://www.hawaiitribune-herald.com/2026/12/08/sports/chargers-fire-oc-mike-mcdaniel-after-falling-to-1-11-and-out-of-playoff-contention/"
   }
  },
  "staff": {
@@ -111,6 +116,8 @@
    "def_caller": "Teryl Austin",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4",
@@ -128,6 +135,8 @@
    "def_caller": "Jeff Ulbrich",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -144,6 +153,8 @@
    "def_caller": "Jesse Minter",
    "def_conf": "confirmed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S11"
@@ -160,6 +171,8 @@
    "def_caller": "Jim Leonhard",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -176,6 +189,8 @@
    "def_caller": "Todd Wash",
    "def_conf": "confirmed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S16"
@@ -192,6 +207,8 @@
    "def_caller": "Dennis Allen",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -208,6 +225,8 @@
    "def_caller": "Al Golden",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -224,6 +243,8 @@
    "def_caller": "Mike Rutenberg",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -240,6 +261,8 @@
    "def_caller": "Mike Pettine",
    "def_conf": "confirmed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4",
@@ -257,6 +280,8 @@
    "def_caller": "Vance Joseph",
    "def_conf": "reported",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4",
@@ -275,6 +300,8 @@
    "def_caller": "Kelvin Sheppard",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -291,6 +318,8 @@
    "def_caller": "Jonathan Gannon",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -307,6 +336,8 @@
    "def_caller": "DeMeco Ryans",
    "def_conf": "confirmed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S7"
@@ -323,6 +354,8 @@
    "def_caller": "Lou Anarumo",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -339,6 +372,8 @@
    "def_caller": "Anthony Campanile",
    "def_conf": "reported",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4",
@@ -356,6 +391,8 @@
    "def_caller": "Steve Spagnuolo",
    "def_conf": "reported",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4",
@@ -373,6 +410,8 @@
    "def_caller": "Chris Shula",
    "def_conf": "reported",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4",
@@ -381,18 +420,24 @@
   },
   "LAC": {
    "hc": "Jim Harbaugh",
-   "oc": "Mike McDaniel",
+   "oc": "Shane Day (interim play-caller)",
    "dc": "Chris O'Leary",
    "stc": "Ryan Ficken",
-   "off_caller": "Mike McDaniel",
+   "off_caller": "Shane Day",
    "off_conf": "confirmed",
    "off_note": null,
    "def_caller": "Chris O'Leary",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": {
+    "from_week": 14,
+    "previous": "Mike McDaniel"
+   },
+   "def_upcoming": null,
    "src": [
     "S1",
-    "S4"
+    "S4",
+    "S20"
    ]
   },
   "LV": {
@@ -406,6 +451,8 @@
    "def_caller": "Rob Leonard",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -422,6 +469,8 @@
    "def_caller": "Jeff Hafley",
    "def_conf": "confirmed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S10"
@@ -438,6 +487,8 @@
    "def_caller": "Brian Flores",
    "def_conf": "reported",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4",
@@ -455,6 +506,8 @@
    "def_caller": "Zak Kuhr",
    "def_conf": "reported",
    "def_note": "Called the defence from week 2 of 2025; promoted to DC for 2026",
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -471,6 +524,8 @@
    "def_caller": "Brandon Staley",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -487,6 +542,8 @@
    "def_caller": "Dennard Wilson",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -503,6 +560,8 @@
    "def_caller": "Brian Duker",
    "def_conf": "reported",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S8",
@@ -520,6 +579,8 @@
    "def_caller": "Vic Fangio",
    "def_conf": "reported",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4",
@@ -537,6 +598,8 @@
    "def_caller": "Patrick Graham",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4"
@@ -553,6 +616,8 @@
    "def_caller": "Mike Macdonald",
    "def_conf": "reported",
    "def_note": "Primary defensive play-caller in 2025; no 2026 change found",
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S12"
@@ -569,6 +634,8 @@
    "def_caller": "Raheem Morris",
    "def_conf": "assumed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4",
@@ -586,6 +653,8 @@
    "def_caller": "Todd Bowles",
    "def_conf": "reported",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S4",
@@ -603,6 +672,8 @@
    "def_caller": "Robert Saleh",
    "def_conf": "confirmed",
    "def_note": null,
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S9"
@@ -619,6 +690,8 @@
    "def_caller": "Daronte Jones or Dan Quinn",
    "def_conf": "unclear",
    "def_note": "Quinn called the defence in 2025; Jones was expected to take it over, not confirmed",
+   "off_upcoming": null,
+   "def_upcoming": null,
    "src": [
     "S1",
     "S14"

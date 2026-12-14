@@ -293,10 +293,14 @@ def takeaways(T, mm, A, meta, ARR):
 CONF_TXT = {"confirmed": "", "reported": "", "assumed": "not confirmed", "unclear": "unclear"}
 
 
-def caller_label(name, conf, since):
-    extra = [f"since wk {since}"] if since else []
+def caller_label(name, conf, since, upcoming=None):
+    """`upcoming`: a change that starts after the last week in the report (callers.py), so every week so far
+    was called by `upcoming['previous']`, whose tendencies the tables show."""
+    extra = [f"from wk {upcoming['from_week']}"] if upcoming else [f"since wk {since}"] if since else []
     if CONF_TXT.get(conf):
         extra.append(CONF_TXT[conf])
+    if upcoming:
+        return f"{name} ({', '.join(extra)}; until then {upcoming['previous']})"
     return f"{name} ({', '.join(extra)})" if extra else name
 
 
@@ -308,8 +312,10 @@ def apply_callers(T: pd.DataFrame, CL: dict) -> pd.DataFrame:
         for k in ("hc", "oc", "dc", "stc"):
             T.loc[t, k] = s[k]
         for side in ("off", "def"):
-            T.loc[t, f"{side}_caller"] = caller_label(s[f"{side}_caller"], s[f"{side}_conf"], cur[side]["since_week"])
-            T.loc[t, f"{side}_caller_weeks"] = f"{cur[side]['since_week']}-{CL['through_week']}" if cur[side]["since_week"] else "all"
+            up = s.get(f"{side}_upcoming")
+            T.loc[t, f"{side}_caller"] = caller_label(s[f"{side}_caller"], s[f"{side}_conf"], cur[side]["since_week"], up)
+            T.loc[t, f"{side}_caller_weeks"] = (f"{cur[side]['since_week'] or 1}-{CL['through_week']}" if up
+                                                else f"{cur[side]['since_week']}-{CL['through_week']}" if cur[side]["since_week"] else "all")
             for k, v in cur[side].items():
                 if k not in ("caller", "weeks", "since_week"):
                     T.loc[t, f"c_{side}_{k}"] = np.nan if v is None else v
@@ -2425,7 +2431,8 @@ def main():
         C("oc", "Off. coordinator", "str", 0), C("dc", "Def. coordinator", "str", 0), C("stc", "Special teams coord.", "str", 0),
         C("caller_src", "Sources", "str", 0, "Numbered sources listed under this table"),
     ], "team", "Hand-kept from the sources below; 'not confirmed' means only the coordinator's title is known. "
-                 "'since wk' marks a mid-season change: that unit's tendencies below use only the current caller's weeks.", desc=False))
+                 "'since wk' marks a mid-season change: that unit's tendencies below use only the current caller's weeks. "
+                 "'from wk' marks a change from the coming week: the tendencies below are the previous caller's.", desc=False))
     tables.append(table("coach_gm", "Game management (head coach)", [
         C("hc", "Head coach", "str", 0),
         C("fd_decisions", "4th-down decisions", "int", 0, "4th downs with win probability 20-80% and more than 2:00 left in the half"),
