@@ -1,0 +1,244 @@
+{
+ "what": "Re-check of the frozen EP-scale conversion (configs/ep_scale.yaml); read-only, nothing refitted or saved",
+ "reference_snapshot": "pbp_2026__observed_20261116T194534Z.parquet",
+ "fit_snapshot": "pbp_2026__observed_20261117T182854Z.parquet",
+ "latest_snapshot": "pbp_2026__observed_20261214T120451Z.parquet",
+ "latest_plays": 36071,
+ "value_changes_weeks_1_3": [
+  {
+   "snapshot": "pbp_2026__observed_20261116T194534Z.parquet",
+   "plays": 8311,
+   "mean_ep": 1.9932,
+   "mean_abs_epa": 0.8213,
+   "mean_wp": 0.50996,
+   "kickoff_epa": 0.2447,
+   "two_point_probabilities": [
+    0.474
+   ]
+  },
+  {
+   "snapshot": "pbp_2026__observed_20261117T182854Z.parquet",
+   "plays": 8311,
+   "mean_ep": 1.5952,
+   "mean_abs_epa": 0.6703,
+   "mean_wp": 0.51014,
+   "kickoff_epa": -0.0634,
+   "two_point_probabilities": [
+    0.49
+   ]
+  },
+  {
+   "snapshot": "pbp_2026__observed_20261123T211535Z.parquet",
+   "plays": 8311,
+   "mean_ep": 1.6072,
+   "mean_abs_epa": 0.6473,
+   "mean_wp": 0.51014,
+   "kickoff_epa": -0.056,
+   "two_point_probabilities": [
+    0.49,
+    0.58
+   ]
+  }
+ ],
+ "limits": {
+  "team_error_sd_max": 0.015,
+  "team_error_mean_max": 0.01
+ },
+ "check_on_fit_snapshot": {
+  "plays_matched": 25773,
+  "team_error_sd": 0.0043,
+  "team_error_mean": -0.0,
+  "team_error_max": 0.0093,
+  "team_game_error_sd": 0.0145,
+  "success_differs_share": 0.0118
+ },
+ "check_on_latest_snapshot": {
+  "plays_matched": 25762,
+  "team_error_sd": 0.008,
+  "team_error_mean": 0.0056,
+  "team_error_max": 0.0238,
+  "team_game_error_sd": 0.0218,
+  "success_differs_share": 0.0344
+ },
+ "pipeline_status_latest": {
+  "applied": true,
+  "season": 2026,
+  "reference_snapshot": "pbp_2026__observed_20261116T194534Z.parquet",
+  "plays_old_values": 26060,
+  "plays_converted": 10011,
+  "check_team_error_sd": 0.008,
+  "check_team_error_mean": 0.0056,
+  "ok": true
+ },
+ "frozen_minus_refit": {
+  "note": "refit = least squares on the latest values, same recipe as the frozen line; measurement only",
+  "refit_plays": 25762,
+  "refit_maps": {
+   "kickoff": [
+    0.309438,
+    1.299975
+   ],
+   "td": [
+    -0.132501,
+    1.169182
+   ],
+   "pass": [
+    0.009291,
+    1.257711
+   ],
+   "run": [
+    -0.020089,
+    1.26271
+   ],
+   "punt": [
+    0.1239,
+    1.242676
+   ],
+   "field_goal": [
+    0.116835,
+    1.411798
+   ],
+   "extra_point": [
+    0.027697,
+    0.98251
+   ],
+   "no_play": [
+    -0.01329,
+    1.244857
+   ],
+   "other": [
+    -0.013401,
+    1.031026
+   ]
+  },
+  "frozen_maps": {
+   "kickoff": [
+    0.317153,
+    1.266606
+   ],
+   "td": [
+    -0.12868,
+    1.155526
+   ],
+   "pass": [
+    0.000934,
+    1.234748
+   ],
+   "run": [
+    0.001933,
+    1.221786
+   ],
+   "punt": [
+    0.00553,
+    1.261881
+   ],
+   "field_goal": [
+    0.115135,
+    1.406483
+   ],
+   "extra_point": [
+    0.027697,
+    0.98251
+   ],
+   "no_play": [
+    -0.006368,
+    1.187789
+   ],
+   "other": [
+    -0.011345,
+    1.104199
+   ]
+  },
+  "converted_share_of_pass_run_plays": 0.279,
+  "first_converted_week": 11,
+  "converted_weeks": {
+   "offence_epa_per_play": {
+    "teams": 32,
+    "mean": 0.0057,
+    "sd": 0.0022,
+    "max_abs": 0.01,
+    "spread_of_stat_sd": 0.105
+   },
+   "defence_epa_per_play": {
+    "teams": 32,
+    "mean": 0.0057,
+    "sd": 0.0025,
+    "max_abs": 0.0096,
+    "spread_of_stat_sd": 0.108
+   },
+   "offence_pass_epa_per_play": {
+    "teams": 32,
+    "mean": -0.0076,
+    "sd": 0.0026,
+    "max_abs": 0.0132,
+    "spread_of_stat_sd": 0.163
+   },
+   "offence_rush_epa_per_play": {
+    "teams": 32,
+    "mean": 0.0228,
+    "sd": 0.0031,
+    "max_abs": 0.0303,
+    "spread_of_stat_sd": 0.099
+   }
+  },
+  "season_to_date": {
+   "offence_epa_per_play": {
+    "teams": 32,
+    "mean": 0.0016,
+    "sd": 0.0006,
+    "max_abs": 0.0029,
+    "spread_of_stat_sd": 0.091
+   },
+   "defence_epa_per_play": {
+    "teams": 32,
+    "mean": 0.0016,
+    "sd": 0.0007,
+    "max_abs": 0.0028,
+    "spread_of_stat_sd": 0.071
+   },
+   "net_epa_per_play": {
+    "mean": 0.0,
+    "sd": 0.0008,
+    "max_abs": 0.0021
+   }
+  }
+ },
+ "other_inputs_fit_snapshot_vs_latest": {
+  "plays_in_both": 26246,
+  "overtime_plays": 267,
+  "columns": {
+   "wp": {
+    "plays": 26096,
+    "moved_more_than_0.001": 7
+   },
+   "cp": {
+    "plays": 9413,
+    "moved_more_than_0.001": 2
+   },
+   "qb_kneel": {
+    "plays": 26246,
+    "differ": 0
+   },
+   "qb_spike": {
+    "plays": 26246,
+    "differ": 0
+   },
+   "fixed_drive": {
+    "plays": 26246,
+    "differ": 450
+   },
+   "drive_time_of_possession": {
+    "plays": 26246,
+    "differ": 0
+   },
+   "air_yards": {
+    "plays": 26246,
+    "differ": 1
+   },
+   "success": {
+    "plays": 26246,
+    "differ": 818
+   }
+  }
+ }
+}

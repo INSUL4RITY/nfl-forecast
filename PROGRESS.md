@@ -1,7 +1,7 @@
 # Progress log — nflcast
 
 Spec: `NFL_Forecasting_Claude_Build_Brief.md` (in the user's Downloads folder, not in the repo). Rules: `CLAUDE.md`. Live site:
-https://insul4rity.github.io/nfl-forecast/ (public repo INSUL4RITY/nfl-forecast). Last updated 2026-12-12.
+https://insul4rity.github.io/nfl-forecast/ (public repo INSUL4RITY/nfl-forecast). Last updated 2026-12-14.
 Market feed: **v2 from 2026-09-25 13:23 UTC** — The Odds API (median of US bookmakers, spreads/totals only) when valid and
 fresh, nflverse schedule line as fallback. Forecasts before `rel_20260925T132351Z` used nflverse lines and are unchanged.
 
@@ -625,6 +625,28 @@ market lines, QB availability, injury display, weather display). A changed artif
   private backup repository's name and notes about why wording changed removed from the docs;
   `.claude/launch.json` and `reports/claims_verification.md` are local files now (git-ignored). The research folder
   `private_trial` keeps its name (user); the README says what it is. Tests 210.
+- nflverse late-2026 releases checked (user 2026-12-14; nflfastR 7.0.0, nflseedR 2.1.0, nfl4th 2.0.0 and the
+  round-up post of 2026-12-14; notes only: no model, data, config, pick, grading or release change).
+  **EP values changed a second time:** the 2026 play-by-play moved to nflverse's rebuilt EP model in the snapshot
+  observed 2026-11-23T21:15:35Z (two-point probability by distance, e.g. 0.58; mean EP of the weeks 1-3 plays
+  1.595 -> 1.607), six days after the frozen conversion line was fitted on the 2026-11-17 values. The line was kept
+  (never refit this season; reported to the user 2026-12-14, no change requested).
+  `reports/research/ep_scale_recheck.py` -> `ep_scale_recheck_2026-12-14.json` (snapshot observed
+  2026-12-14T12:04:51Z): the line's own check is team error sd 0.008, mean +0.0056, max 0.024 (limits sd 0.015, mean
+  0.01; the same check on the 17 November values: sd 0.004, mean 0.000, max 0.009); team-game sd 0.022 (0.015);
+  success differs on 3.4% of plays (1.2%). Against a line fitted to the current values (measurement only, not
+  saved): weeks 11+ offence and defence EPA/play +0.0057 for every team (team sd 0.002-0.003), rush +0.023, pass
+  -0.008; season to date net EPA/play per team sd 0.0008, max 0.0021. A further change that breaks the limits raises
+  the existing desktop alert.
+  **Not in the downloads yet:** the new win-probability models (`wp` moved on 7 of 26,096 plays between the 17
+  November and 14 December files, which hold 267 overtime plays). Only v2's garbage-time filter and the matchup
+  display's neutral-situation filter read `wp`.
+  **Unaffected:** past seasons (one snapshot each from 2026-09-24, never downloaded again); in the 2026 file
+  `fixed_drive` changed on 450 plays, kneels, spikes and drive time of possession on none. The project downloads
+  nflverse data files, so the package releases need no install (nflreadpy stays pinned at 0.1.5).
+  Method page: dated note above the 12 December notes and one sentence under Data sources. Research list: A12
+  updated; B36 (nfl4th decision quality), B37 (situation-only pass rate over expected), C12 (playoff picture), D7
+  (nflverse source changes to re-check) and D8 (nflverse update schedule) added.
 ## 3. Tests and checks (2026-09-25)
 - Live head-to-head (2026-10-13, user request; display only): `picks.head_to_head` compares combined, stats-only and market
   on the same finished, publicly verifiable games by week (margin error, winner correct) plus the vs-line records of the

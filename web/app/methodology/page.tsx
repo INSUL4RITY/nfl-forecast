@@ -201,6 +201,16 @@ export default function Methodology() {
           Neither model line includes them (both rate teams from their games; quarterback changes are handled separately), so
           they show where the lines may be working from an out-of-date roster. A roster-change input is on the list for 2027,
           to be tested on unseen seasons first.</p>
+        <p className="small"><b>Expected-points data revised again by nflverse, noted 14 December 2026</b> (data check only; no
+          model, pick, grading or release change). nflverse revised this season&apos;s expected-points values a second time on
+          23 November 2026, six days after the conversion line of 17 November was fitted, as part of rebuilding its
+          expected-points model for every season. The line was kept as it is. Checked on 14 December on the weeks 1–10 plays
+          held in both versions, the typical team error in EPA per play is 0.008 with an average offset of +0.006 (0.004 and
+          0.000 on the same check when the line was fitted), inside the limits set on 17 November (0.015 and 0.01). The offset
+          is almost the same for every team: against a line fitted to the revised values, no team&apos;s net EPA per play this
+          season differs by more than 0.002. The seasons the model was trained on are the copies downloaded in September and
+          are not affected. nflverse&apos;s new win-probability values had not reached this project&apos;s data on 14 December; the
+          official model line does not use them, and the trial line uses them only for its garbage-time filter.</p>
         <p className="small"><b>Wording corrections and record order, 12 December 2026 (later)</b> (display only; no model,
           pick, grading or release change). After an independent review of the site and repository. <b>Record order:</b> the
           home page and the About page now give the official record as published first and the model line record second
@@ -414,7 +424,9 @@ export default function Methodology() {
             converted back with a fixed straight line per play type, fitted on the 2026 plays present in both versions. Fitted on weeks 1-5
             and tested on weeks 6-10, the typical team error in EPA per play was 0.007 (0.024 without the conversion; teams differ by
             about 0.14). The model, its weights and features
-            did not change. Releases made with the revised values before the fix stay as published (corrections log).</li>
+            did not change. Releases made with the revised values before the fix stay as published (corrections log). nflverse revised the
+            values again on 23 November 2026; the line was kept and is checked again at every update (see the note dated
+            14 December 2026).</li>
           <li><b>Injury reports:</b> only the final weekly report survives historically, so early-week injury information cannot be backtested.</li>
           <li><b>Weather:</b> archived operational forecasts exist only from about April 2026, so weather is not in the historical model.</li>
           <li><b>Coordinators and play-callers:</b> not available in any free feed; not modelled.</li>
