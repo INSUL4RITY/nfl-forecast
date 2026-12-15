@@ -1,7 +1,7 @@
 """Is a browser layout audit needed for this build? Lets the unattended status refresh skip it when nothing that shapes the
 page has changed since the last audited build.
 
-The page's layout comes from template.html, build_html.py and page_extras.py; the public copy adds publish_public.py; the audit itself is
+The page's layout comes from template.html, build_html.py, page_extras.py and position_plan.py; the public copy adds publish_public.py; the audit itself is
 scripts/layout_audit.js. Their SHA-256 hashes are stored in layout_audit_state.json after an audit passes. A later run whose
 files hash the same does not need a new browser audit (data-only refreshes); any change means it does.
 
@@ -23,6 +23,7 @@ ROOT = HERE.parents[1]
 STATE = HERE / "layout_audit_state.json"
 INPUTS = {"template.html": HERE / "template.html", "build_html.py": HERE / "build_html.py",
           "page_extras.py": HERE / "page_extras.py",       # heatmap, trajectory and 'What predicts' data (2026-12-08)
+          "position_plan.py": HERE / "position_plan.py",   # 'How each offence can move the ball' (2026-12-15)
           "publish_public.py": HERE / "publish_public.py", "layout_audit.js": ROOT / "scripts" / "layout_audit.js"}
 
 

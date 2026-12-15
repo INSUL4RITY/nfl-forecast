@@ -21,6 +21,7 @@ import game_weather  # noqa: E402
 import glossary  # noqa: E402
 import og_card  # noqa: E402
 import page_extras  # noqa: E402
+import position_plan  # noqa: E402
 import qb_check  # noqa: E402
 import reliability  # noqa: E402
 
@@ -961,10 +962,10 @@ def team_badges(MM: dict, team: str) -> dict:
 
 
 # raw (not opponent-adjusted) tables whose rows get a schedule flag; the adjusted ratings already account for the schedule
-SOS_TABLES = {"off": {"eff_off", "drives_off", "pass_off", "receiving", "tgt_pos_off", "zones_off", "rush_off", "run_dir_off", "expl_off",
+SOS_TABLES = {"off": {"pos_yds_off", "eff_off", "drives_off", "pass_off", "receiving", "tgt_pos_off", "zones_off", "rush_off", "run_dir_off", "expl_off",
                       "press_off", "rank_rb", "rank_wr", "rank_te"},
               "def": {"eff_def", "drives_def", "pass_def", "tgt_pos_def", "zones_def", "rush_def", "run_dir_def", "expl_def", "press_def",
-                      "big_pos_def"}}
+                      "big_pos_def", "pos_yds_def"}}
 SOS_SD = 1.0
 
 
@@ -1376,8 +1377,11 @@ def add_box_scores(games: list, G: pd.DataFrame) -> None:
         g["box"] = {"game": RBSDM + g["id"], "last": {t: RBSDM + last[t] for t in (g["away"], g["home"]) if t in last}}
 
 
-def build_matchups(T, nxt, MM, A, mm, notes, PL, US, QBS, REF, ARR, UN, WX=None, NG=None, HC=None):
+def build_matchups(T, nxt, MM, A, mm, notes, PL, US, QBS, REF, ARR, UN, WX=None, NG=None, HC=None, PP=None):
     games = []
+    st_pg, st_rk = T.st_epa_pg.to_dict(), rank(T.st_epa_pg).to_dict()
+    starters = {t: expected_starter(QBS.get(t, {})) for t in T.index}
+    backups = {t: bool(q and ROLE and is_backup(q)) for t, q in starters.items()}
     mm_by = {m["game"]: m for m in mm}
     lg_go = T.fd_go_rate.mean()
     for _, g in nxt.iterrows():
@@ -1524,6 +1528,8 @@ def build_matchups(T, nxt, MM, A, mm, notes, PL, US, QBS, REF, ARR, UN, WX=None,
             "when": f"{g.weekday} {g.gameday}, {g.gametime} ET", "venue": f"{g.stadium} ({g.roof if isinstance(g.roof, str) and g.roof else 'roof not listed'})",
             "neutral": neutral, "div": bool(g.div_game == 1),
             "rest": {a: None if pd.isna(g.away_rest) else int(g.away_rest), h: None if pd.isna(g.home_rest) else int(g.home_rest)},
+            "plan": position_plan.game_plan(PP, a, h, neutral, US["team_players"], US.get("newcomers", {}), starters, backups, st_pg, st_rk,
+                                            ((WX or {}).get("games", {}).get(g.game_id) or {}).get("text")),
             "sides": sides, "st": st, "coach": coach, "expect": exp, "cautions": cautions, "final": final,
             "gsum": game_sheet(a, h, next((r for r in mm if r["game"] == f"{a} at {h}"), None), A, QBS, CAL_RUN.get("cal"), sides,
                                ((WX or {}).get("games", {}).get(g.game_id) or {}).get("text"), T),
@@ -1955,6 +1961,11 @@ def main():
     PL = json.loads((d / "players.json").read_text(encoding="utf-8"))
     US = json.loads((d / "usage.json").read_text(encoding="utf-8"))
     au = {(u["team"], u["player"]): u for u in US["absent_usage"]}
+    PP = json.loads((d / position_plan.FILE).read_text(encoding="utf-8")) if (d / position_plan.FILE).exists() else None
+    if PP:                                          # yards per game by position group (season, raw), for the by-position tables
+        for m in ("rush_yds", "rec_yds_WR", "rec_yds_TE", "rec_yds_RB"):
+            for sd in ("off", "def"):
+                T[f"{sd}_pg_{m}"] = pd.Series(PP["measures"][m][sd]["raw"])
     A["usage"] = [usage_text(au.get((t, n), {})) for t, n in zip(A.team, A.player)]
     T = apply_players(T, PL)
     nxt_up = {(r["team"], r["player"]): r for r in DP["depth"]["absences"]}
@@ -2601,6 +2612,20 @@ def main():
                      C(f"def_epa_tgt_{pos}", f"EPA/target, {nm}", "epa", -1)]
     tables.append(table("big_pos_def", "Big plays allowed by position", big_cols, "def_rate20_WR",
                         "20+ yard receptions and yards after the catch allowed to each position (receiver's weekly-roster position).", desc=False))
+    if PP:
+        for sd, d_, verb, tip in (("def", -1, "allowed", "allowed per game to"), ("off", 1, "gained", "gained per game by")):
+            yc = [C(f"{sd}_pg_rush_yds", "Rushing yds/game, backs", "n1", d_, f"Rushing yards {tip} everyone but quarterbacks"),
+                  C(f"{sd}_rb_ypc", "Yards/carry, backs", "n1", d_, "Yards per carry, quarterback runs excluded"),
+                  C("def_ybc_allowed" if sd == "def" else "ybc_per_att", "Before contact/carry (yd)", "n1", d_, "Rushing yards before contact per carry (PFR)"),
+                  C("def_yac_allowed" if sd == "def" else "yac_per_att", "After contact/carry (yd)", "n1", d_, "Rushing yards after contact per carry (PFR)")]
+            for pos, nm in (("WR", "WRs"), ("TE", "TEs"), ("RB", "RBs")):
+                yc += [C(f"{sd}_pg_rec_yds_{pos}", f"Receiving yds/game, {nm}", "n1", d_, f"Receiving yards {tip} {nm}"),
+                       C(f"{sd}_ypt_{pos}", f"Yards/target, {nm}", "n1", d_, f"Receiving yards per target to {nm}"),
+                       C(f"{sd}_yac_rec_{pos}", f"YAC/catch, {nm} (yd)", "n1", d_, f"Yards after the catch per completion to {nm}")]
+            tables.append(table(f"pos_yds_{sd}", f"Yards {verb} by position", yc, f"{sd}_pg_rush_yds",
+                                f"Who each {'defence gives yards to' if sd == 'def' else 'offence gets its yards from'}: raw season figures by weekly-roster position. In a 2021-25 test a "
+                                "defence's yards allowed to each position group said something about its next game; yards after contact, yards after the catch to tight ends and backs, and "
+                                "receiving touchdowns by position did not (Method).", desc=sd == "off"))
     tables.append(table("refs", f"Referee crews: accepted penalties per game, {REF['pool']}", [
         C("games", f"Games {REF['pool']}", "int", 0), C("total", "Penalties/game", "n1", 0), C("yards", "Penalty yards/game", "n1", 0),
         C("off_holding", "Off. holding/game", "n2", 0), C("dpi", "DPI/game", "n2", 0), C("presnap", "Pre-snap/game", "n2", 0),
@@ -2704,7 +2729,7 @@ def main():
 
     tables = finish_tables(tables, T, not wr_probs, bool((A.last_report_week == meta["through_week"] + 1).any()))
     HCT = hot_cold(T, G)
-    games = build_matchups(T, nxt, MM, A, mm, notes, PL, US, CTX["qb"], REF, ARR, UN, WX, NG, HCT)
+    games = build_matchups(T, nxt, MM, A, mm, notes, PL, US, CTX["qb"], REF, ARR, UN, WX, NG, HCT, PP)
     add_box_scores(games, G)
     pen_types_js = PEN_T.to_dict("records")
     # embed only the team fields the page or the per-game export reads (table columns, sample sizes, keys named in the
@@ -2766,6 +2791,7 @@ def main():
     page = page.replace("{{WEEK}}", str(meta["through_week"] + 1)).replace("{{THRU}}", str(meta["through_week"]))
     page = page.replace("{{WEEKS_WORD}}", WK["word"]).replace("{{WEEKS_WORD_CAP}}", WK["word"].capitalize())
     page = page.replace("{{METHOD}}", method_html(meta, T, A, data["wr"], REF, ARR, UN, WX, MM))
+    page = page.replace("{{PLAN_NOTE}}", esc(position_plan.note()))
     page = page.replace("{{EDGE_NOTE}}", edge_note(CAL)).replace("{{CAL_NOTE}}", cal_note(CAL)).replace("{{TARGET_NOTE}}", target_note())
     png = d / og_card.IMAGE
     og_problem = og_card.render(T, meta, png)
@@ -2963,6 +2989,7 @@ in the last game plus a short week; <i>minor</i> = one of those, or a top-8 thre
 {line_method()}
 {qb_change_method()}
 {edge_target_method()}
+{position_plan.method()}
 <h3>Workload and fatigue</h3>
 <p>Team snaps come from PFR snap counts (the most snaps any player on the unit played). Possession time, plays and three-and-outs come from nflfastR drives. Real rest is wall-clock time between the
 last play of one defensive drive and the first play of the next in the same half, so it includes kicks and stoppages. The fatigue study pools {meta['history_seasons'][0]}-{meta['season']} play-by-play. It regresses EPA (and success)

@@ -49,6 +49,7 @@ import game_weather  # noqa: E402
 import ep_scale  # noqa: E402
 import ep_harmonise  # noqa: E402
 import ep_state  # noqa: E402
+import position_plan  # noqa: E402
 import caller_check  # noqa: E402
 import unusual  # noqa: E402
 
@@ -1144,6 +1145,10 @@ def main():
     PLj = players.build(S, W, absences, fetch)
     # offensive player usage, game logs and position rankings (play-by-play)
     USj = usage.build(p, S, W, absences, fetch)
+    # yards by position group, offence and defence, for the matchup section
+    PP = position_plan.build(p, S, W, fetch)
+    qc.append(position_plan.qc_line(PP))
+    (out_dir / position_plan.FILE).write_text(json.dumps(PP, indent=1), encoding="utf-8")
     # next-man-up quality: the replacement's own 2026 sample
     sn_reg = snaps[(snaps.week <= W) & (snaps.game_type == "REG")].assign(team=lambda x: x.team.replace({"LAR": "LA"}))
     DPj["nextup"] = nextup.build(DPj["depth"]["absences"], absences, sn_reg, p, PLj, USj)

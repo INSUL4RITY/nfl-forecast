@@ -1,0 +1,432 @@
+{
+ "fitted_on": [
+  2021,
+  2025
+ ],
+ "cut_weeks": [
+  4,
+  16
+ ],
+ "measures": {
+  "epa_tgt_RB": {
+   "b_off": 0.19,
+   "b_def": 0.118,
+   "home": -0.024,
+   "ci_def": [
+    -0.15,
+    0.408
+   ],
+   "team_games": 1900,
+   "league": 0.008,
+   "rmse_league": 0.5665,
+   "rmse_offence": 0.5693,
+   "rmse_both": 0.5692,
+   "gap_bottom8_top8": -0.002,
+   "sd_expected": 0.016,
+   "holds": false
+  },
+  "epa_tgt_TE": {
+   "b_off": 0.472,
+   "b_def": 0.239,
+   "home": -0.029,
+   "ci_def": [
+    -0.008,
+    0.506
+   ],
+   "team_games": 1907,
+   "league": 0.2,
+   "rmse_league": 0.5706,
+   "rmse_offence": 0.5703,
+   "rmse_both": 0.5702,
+   "gap_bottom8_top8": 0.035,
+   "sd_expected": 0.042,
+   "holds": false
+  },
+  "epa_tgt_WR": {
+   "b_off": 0.598,
+   "b_def": 0.256,
+   "home": 0.019,
+   "ci_def": [
+    -0.062,
+    0.608
+   ],
+   "team_games": 1918,
+   "league": 0.224,
+   "rmse_league": 0.4109,
+   "rmse_offence": 0.4077,
+   "rmse_both": 0.4076,
+   "gap_bottom8_top8": 0.046,
+   "sd_expected": 0.052,
+   "holds": false
+  },
+  "rec_td_RB": {
+   "b_off": 0.325,
+   "b_def": -0.156,
+   "home": -0.007,
+   "ci_def": [
+    -0.439,
+    0.13
+   ],
+   "team_games": 1918,
+   "league": 0.183,
+   "rmse_league": 0.4358,
+   "rmse_offence": 0.436,
+   "rmse_both": 0.4361,
+   "gap_bottom8_top8": -0.019,
+   "sd_expected": 0.025,
+   "holds": false
+  },
+  "rec_td_TE": {
+   "b_off": 0.335,
+   "b_def": -0.16,
+   "home": -0.006,
+   "ci_def": [
+    -0.608,
+    0.307
+   ],
+   "team_games": 1918,
+   "league": 0.352,
+   "rmse_league": 0.6291,
+   "rmse_offence": 0.6307,
+   "rmse_both": 0.6308,
+   "gap_bottom8_top8": 0.037,
+   "sd_expected": 0.032,
+   "holds": false
+  },
+  "rec_td_WR": {
+   "b_off": 0.749,
+   "b_def": 0.177,
+   "home": 0.076,
+   "ci_def": [
+    -0.213,
+    0.584
+   ],
+   "team_games": 1918,
+   "league": 0.914,
+   "rmse_league": 0.9433,
+   "rmse_offence": 0.9282,
+   "rmse_both": 0.9294,
+   "gap_bottom8_top8": -0.025,
+   "sd_expected": 0.16,
+   "holds": false
+  },
+  "rec_yds_RB": {
+   "b_off": 0.753,
+   "b_def": 0.509,
+   "home": -0.29,
+   "ci_def": [
+    0.28,
+    0.81
+   ],
+   "team_games": 1918,
+   "league": 34.974,
+   "rmse_league": 25.711,
+   "rmse_offence": 25.3345,
+   "rmse_both": 25.2631,
+   "gap_bottom8_top8": 4.755,
+   "sd_expected": 5.069,
+   "holds": true
+  },
+  "rec_yds_TE": {
+   "b_off": 0.998,
+   "b_def": 0.485,
+   "home": -0.0,
+   "ci_def": [
+    0.114,
+    0.82
+   ],
+   "team_games": 1918,
+   "league": 49.752,
+   "rmse_league": 34.6905,
+   "rmse_offence": 33.3096,
+   "rmse_both": 33.2647,
+   "gap_bottom8_top8": 7.822,
+   "sd_expected": 10.082,
+   "holds": true
+  },
+  "rec_yds_WR": {
+   "b_off": 0.891,
+   "b_def": 0.452,
+   "home": 4.253,
+   "ci_def": [
+    0.188,
+    0.714
+   ],
+   "team_games": 1918,
+   "league": 153.02,
+   "rmse_league": 63.811,
+   "rmse_offence": 60.409,
+   "rmse_both": 60.381,
+   "gap_bottom8_top8": 16.448,
+   "sd_expected": 20.668,
+   "holds": true
+  },
+  "rush_td": {
+   "b_off": 0.644,
+   "b_def": 0.314,
+   "home": 0.052,
+   "ci_def": [
+    0.011,
+    0.649
+   ],
+   "team_games": 1918,
+   "league": 0.713,
+   "rmse_league": 0.8689,
+   "rmse_offence": 0.8607,
+   "rmse_both": 0.8604,
+   "gap_bottom8_top8": 0.185,
+   "sd_expected": 0.121,
+   "holds": true
+  },
+  "rush_yaco": {
+   "b_off": 0.452,
+   "b_def": -0.019,
+   "home": 0.012,
+   "ci_def": [
+    -0.331,
+    0.272
+   ],
+   "team_games": 1918,
+   "league": 1.762,
+   "rmse_league": 0.8253,
+   "rmse_offence": 0.8247,
+   "rmse_both": 0.8247,
+   "gap_bottom8_top8": 0.027,
+   "sd_expected": 0.065,
+   "holds": false
+  },
+  "rush_ybc": {
+   "b_off": 0.586,
+   "b_def": 0.954,
+   "home": 0.0,
+   "ci_def": [
+    0.532,
+    1.336
+   ],
+   "team_games": 1918,
+   "league": 2.549,
+   "rmse_league": 1.0778,
+   "rmse_offence": 1.0711,
+   "rmse_both": 1.0667,
+   "gap_bottom8_top8": 0.304,
+   "sd_expected": 0.171,
+   "holds": true
+  },
+  "rush_yds": {
+   "b_off": 0.765,
+   "b_def": 0.726,
+   "home": 0.65,
+   "ci_def": [
+    0.541,
+    0.943
+   ],
+   "team_games": 1918,
+   "league": 96.826,
+   "rmse_league": 47.748,
+   "rmse_offence": 47.0212,
+   "rmse_both": 46.4722,
+   "gap_bottom8_top8": 19.646,
+   "sd_expected": 11.413,
+   "holds": true
+  },
+  "rush_ypc": {
+   "b_off": 0.538,
+   "b_def": 0.57,
+   "home": 0.014,
+   "ci_def": [
+    0.221,
+    0.909
+   ],
+   "team_games": 1918,
+   "league": 4.297,
+   "rmse_league": 1.3382,
+   "rmse_offence": 1.3334,
+   "rmse_both": 1.3293,
+   "gap_bottom8_top8": 0.314,
+   "sd_expected": 0.175,
+   "holds": true
+  },
+  "yac_RB": {
+   "b_off": 0.331,
+   "b_def": 0.042,
+   "home": -0.11,
+   "ci_def": [
+    -0.258,
+    0.354
+   ],
+   "team_games": 1876,
+   "league": 7.886,
+   "rmse_league": 3.6704,
+   "rmse_offence": 3.6745,
+   "rmse_both": 3.6786,
+   "gap_bottom8_top8": -0.306,
+   "sd_expected": 0.179,
+   "holds": false
+  },
+  "yac_TE": {
+   "b_off": 0.459,
+   "b_def": 0.04,
+   "home": -0.123,
+   "ci_def": [
+    -0.339,
+    0.45
+   ],
+   "team_games": 1889,
+   "league": 4.896,
+   "rmse_league": 2.7386,
+   "rmse_offence": 2.7244,
+   "rmse_both": 2.7269,
+   "gap_bottom8_top8": 0.251,
+   "sd_expected": 0.281,
+   "holds": false
+  },
+  "yac_WR": {
+   "b_off": 0.615,
+   "b_def": 0.564,
+   "home": 0.065,
+   "ci_def": [
+    0.268,
+    0.854
+   ],
+   "team_games": 1916,
+   "league": 4.281,
+   "rmse_league": 2.0457,
+   "rmse_offence": 2.0225,
+   "rmse_both": 2.0145,
+   "gap_bottom8_top8": 0.539,
+   "sd_expected": 0.376,
+   "holds": true
+  },
+  "ypt_RB": {
+   "b_off": 0.219,
+   "b_def": 0.152,
+   "home": -0.113,
+   "ci_def": [
+    -0.127,
+    0.431
+   ],
+   "team_games": 1900,
+   "league": 5.828,
+   "rmse_league": 3.2738,
+   "rmse_offence": 3.2812,
+   "rmse_both": 3.2802,
+   "gap_bottom8_top8": 0.098,
+   "sd_expected": 0.117,
+   "holds": false
+  },
+  "ypt_TE": {
+   "b_off": 0.686,
+   "b_def": 0.252,
+   "home": -0.069,
+   "ci_def": [
+    0.008,
+    0.535
+   ],
+   "team_games": 1907,
+   "league": 7.224,
+   "rmse_league": 3.2476,
+   "rmse_offence": 3.2397,
+   "rmse_both": 3.2373,
+   "gap_bottom8_top8": 0.188,
+   "sd_expected": 0.314,
+   "holds": true
+  },
+  "ypt_WR": {
+   "b_off": 0.614,
+   "b_def": 0.389,
+   "home": 0.184,
+   "ci_def": [
+    0.064,
+    0.725
+   ],
+   "team_games": 1918,
+   "league": 8.023,
+   "rmse_league": 2.5667,
+   "rmse_offence": 2.5329,
+   "rmse_both": 2.5315,
+   "gap_bottom8_top8": 0.429,
+   "sd_expected": 0.413,
+   "holds": true
+  }
+ },
+ "funnel": {
+  "team_games": 1918,
+  "proe_per_sd_run_defence": {
+   "pts": 0.51,
+   "ci": [
+    0.13,
+    0.89
+   ]
+  },
+  "proe_per_sd_pass_defence": {
+   "pts": -0.14,
+   "ci": [
+    -0.56,
+    0.31
+   ]
+  },
+  "whole_game_pass_share_per_sd_run_defence": {
+   "pts": 0.62,
+   "ci": [
+    0.26,
+    1.05
+   ]
+  },
+  "proe_vs_top8_run_defence": -0.35,
+  "proe_vs_bottom8_run_defence": -2.62
+ },
+ "backups": {
+  "team_games": 2328,
+  "backup_games": 552,
+  "backup_road_games": 281,
+  "backup_vs_top8_run_defence_games": 140,
+  "road": {
+   "starters": -0.01,
+   "starters_ci": [
+    -0.033,
+    0.016
+   ],
+   "extra_for_backups": -0.028,
+   "extra_ci": [
+    -0.083,
+    0.018
+   ]
+  },
+  "top8_run_defence": {
+   "starters": -0.046,
+   "starters_ci": [
+    -0.073,
+    -0.018
+   ],
+   "extra_for_backups": 0.011,
+   "extra_ci": [
+    -0.046,
+    0.067
+   ]
+  }
+ },
+ "scored_last": {
+  "player_games": 11492,
+  "raw_scored_last": 0.347,
+  "raw_not": 0.237,
+  "extra_at_equal_opportunity": 0.025,
+  "ci": [
+   0.005,
+   0.047
+  ],
+  "tight_ends": {
+   "scored_last": 0.284,
+   "n": 469,
+   "not": 0.21
+  }
+ },
+ "special_teams": {
+  "games": 959,
+  "margin_per_st_epa": 0.47,
+  "ci": [
+   0.16,
+   0.77
+  ],
+  "sd_of_gap": 2.57
+ }
+}

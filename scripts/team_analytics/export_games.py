@@ -14,6 +14,8 @@ import json
 import math
 from pathlib import Path
 
+import position_plan
+
 ROOT = Path(__file__).resolve().parents[2]
 LINK = "https://claude.ai/artifact/YKV6tGCKPRt2mWPFrY5mht"
 
@@ -174,6 +176,14 @@ def main():
             L.append(f"{S_['season']} so far: {fmt(sr['flags_pg'], 'n1')} accepted flags and {fmt(sr['yds_pg'], 'n1')} penalty yards per game (both teams) in "
                      f"{sr['games']} games, {sr['rank']} of {S_['n']} referees; league {fmt(S_['league']['flags_pg'], 'n1')} flags per game "
                      f"(source: {S_['source']['title']}, {S_['source']['updated']}).")
+        if g.get("plan"):
+            L += ["", "## How each offence can move the ball", position_plan.note()]
+            for s in g["plan"]["sides"]:
+                L += ["", f"### {s['off']} with the ball against {s['def']}"] + [f"- {x}" for x in s["lines"]]
+                L += ["", f"| Yards | {s['off']} gains (rank) | {s['def']} allows (rank, 1 = least) | Expected here | League | Lean |", "|---|---|---|---|---|---|"]
+                L += [f"| {r['lab']} | {fmt(r['o'], r['f'])} ({ordn(r['o_rank'])}) | {fmt(r['d'], r['f'])} ({ordn(r['d_rank'])}) | "
+                      + (fmt(r["exp"], r["f"]) if "exp" in r else "season figures only") + f" | {fmt(r['lg'], r['f'])} | {r.get('lean', '')} |" for r in s["rows"]]
+            L += [""] + [f"- {x}" for x in g["plan"]["lines"]]
         L += ["", "## Biggest edges (report screen)"] + [f"- {e['what']}: {e['detail']} · edge to {e['favours']} (score {e['score']:+.1f})" for e in g.get("edges", [])] + [""]
         L += ["## Expected in this matchup"] + [f"- {x}" for x in g.get("expect", [])] + [""]
         for sd in g["sides"]:

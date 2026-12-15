@@ -39,6 +39,7 @@ def td_rate(kind: str, yl: pd.Series) -> pd.Series:
     b = pd.cut(yl, TD_EDGES, labels=TD_LABELS).astype(str)
     R = TDX["rates"][kind]
     return b.map(lambda x: R[x]["rate"] if x in R else 0.0).astype(float)
+NEW_WEEKS, NEW_TOUCHES = 3, 40      # a newcomer: on the roster for at most this many weeks, with this many targets and carries elsewhere
 TGT_FLAG, CAR_FLAG = 0.20, 0.35   # a caution when players now out had this share of targets / carries
 
 
@@ -234,10 +235,32 @@ def build(p: pd.DataFrame, season: int, through_week: int, absences: pd.DataFram
     td.sort(key=lambda r: -(r["xtd"] or 0))
     usage_by = {(r["team"], r["id"]): r for r in P.replace({np.nan: None}).to_dict("records")}
     return {"rb": rb, "wr": wr, "te": te, "td": td, "td_min": TD_LIST_MIN_XTD, "logs": logs, "teams": teams, "team_players": team_players, "rb_min": RB_MIN, "rec_min": REC_MIN,
-            "tgt_flag": TGT_FLAG, "car_flag": CAR_FLAG,
+            "tgt_flag": TGT_FLAG, "car_flag": CAR_FLAG, "newcomers": newcomers(P, ros, through_week),
             "absent_usage": [{"team": t, "player": a_name, **{k: usage_by.get((t, g), {}).get(k) for k in
                               ("tgt_share", "car_share", "targets", "carries", "tgt_share_l3", "car_share_l3")}}
                              for t, a_name, g in _absent_ids(absences, sn, gsis_of)]}
+
+
+def newcomers(P: pd.DataFrame, ros: pd.DataFrame, through_week: int) -> dict:
+    """Backs, receivers and tight ends who joined their current team in its last NEW_WEEKS weeks after a real role elsewhere
+    this season: the team's season figures hold little or nothing of them."""
+    last = ros.sort_values("week").drop_duplicates("gsis_id", keep="last").set_index("gsis_id")
+    out = {}
+    for g, x in P[P.pos.isin(["RB", "WR", "TE"])].groupby("id"):
+        if g not in last.index or last.loc[g, "status"] != "ACT":
+            continue
+        now = last.loc[g, "team"]
+        mine = ros[ros.gsis_id == g].sort_values("week")
+        away = mine[mine.team != now].week.max()                       # the current spell starts after his last week elsewhere
+        first = mine[(mine.team == now) & (mine.week > (away if pd.notna(away) else 0))].week.min()
+        old = x[x.team != now]
+        touches = int((old.targets + old.carries).sum())
+        if pd.isna(first) or first <= through_week - NEW_WEEKS + 1 or touches < NEW_TOUCHES:
+            continue
+        out.setdefault(now, []).append({"name": str(x.name.iloc[0]), "pos": x.pos.iloc[0], "from": ", ".join(old.team), "first_week": int(first),
+                                        "carries": int(old.carries.sum()), "rush_yds": int(old.rush_yds.sum()),
+                                        "targets": int(old.targets.sum()), "rec_yds": int(old.rec_yds.sum())})
+    return {t: sorted(v, key=lambda r: -(r["carries"] + r["targets"])) for t, v in out.items()}
 
 
 def _absent_ids(absences, sn, gsis_of):

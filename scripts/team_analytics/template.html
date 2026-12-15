@@ -344,6 +344,7 @@ td .rk .mk { margin-left: 1px; }
   <p class="lead">Quarterback and protection are separated where the data allows: hit/sack versus clean-pocket EPA, sacks per pressure (partly the quarterback), drops and YAC over expected (receivers). How often each defence plays man, zone, single-high or split-safety comes from Next Gen Stats (Defence section); results split by coverage are not shown, because they did not hold up in testing.</p>
   <div data-table="pass_off"></div>
   <div data-table="receiving"></div>
+  <div data-table="pos_yds_off"></div>
   <div data-table="tgt_pos_off"></div>
   <div data-table="zones_off"></div>
   <h3 class="sub" id="protection">Pass protection</h3>
@@ -388,6 +389,7 @@ td .rk .mk { margin-left: 1px; }
   <div data-table="drives_def"></div>
   <h3 class="sub" id="coverage">Pass defence and coverage</h3>
   <div data-table="pass_def"></div>
+  <div data-table="pos_yds_def"></div>
   <div data-table="tgt_pos_def"></div>
   <div data-table="big_pos_def"></div>
   <div data-table="zones_def"></div>
@@ -1365,6 +1367,23 @@ function renderReport(g) {
   h += `<h4 class="rh">8. Confidence and uncertainty</h4><p>${esc(R.confidence)}</p></div>`;
   return h;
 }
+// how each offence can move the ball: yards by position group against what the defence allows, and who gets the ball
+const PLAN_NOTE = `{{PLAN_NOTE}}`;
+function planBlock(g) {
+  const P = g.plan; if (!P) return "";
+  const li = xs => `<ul>${xs.map(x => { const i = x.indexOf(": "), j = x.indexOf(". "); const k = i > 0 && (j < 0 || i < j) ? i + 1 : j > 0 && j < 60 ? j + 1 : 0; return `<li>${k ? `<b>${esc(x.slice(0, k))}</b>${esc(x.slice(k))}` : esc(x)}</li>`; }).join("")}</ul>`;
+  let h = `<h3 class="part">How each offence can move the ball</h3><p class="tnote">${PLAN_NOTE}</p>`;
+  for (const s of P.sides) {
+    h += `<h3>${esc(s.off)} with the ball against ${esc(s.def)}</h3><div class="callout gsum">${li(s.lines)}</div>
+      <div class="table-wrap"><table class="mt mu"><thead><tr><th>Yards</th><th>${esc(s.off)} gains</th><th>${esc(s.def)} allows</th><th>Expected here</th><th>League</th><th>Leans</th></tr></thead><tbody>`;
+    for (const [k, lab] of [["route", "Where the yards go"], ["how", "How they come"]]) {
+      h += `<tr class="grp"><td colspan="6">${lab}</td></tr>` + s.rows.filter(r => r.g === k).map(r => `<tr><td>${esc(r.lab)}</td><td>${esc(fmt(r.o, r.f))}${rk(r.o_rank)}</td><td>${esc(fmt(r.d, r.f))}${rk(r.d_rank)}</td>
+        <td>${r.exp !== undefined ? `<b>${esc(fmt(r.exp, r.f))}</b>` : `<span class="muted">season figures only</span>`}</td><td>${esc(fmt(r.lg, r.f))}</td><td>${leanPill(r.lean)}</td></tr>`).join("");
+    }
+    h += `</tbody></table></div>`;
+  }
+  return h + `<p class="tnote">Small grey numbers are ranks: 1 = gains the most for the offence, allows the least for the defence.</p>` + (P.lines.length ? `<div class="callout gsum">${li(P.lines)}</div>` : "");
+}
 // a flagged game: the team's figures with and without it, and its leading passer's line
 function unusualBlock(u) {
   const row = (lab, a, b, c) => `<tr><td>${esc(lab)}</td><td>${fmt(a, "epa")}</td><td>${fmt(b, "epa")}</td><td>${fmt(c, "epa")}</td></tr>`;
@@ -1386,6 +1405,7 @@ function renderGame(id) {
     : `<h4 class="rh">${esc(s.h)}</h4>${s.note ? `<p class="tnote">${esc(s.note)}</p>` : ""}<ul>${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}</div>`;
   h += `<div class="table-wrap"><table><thead><tr><th>Team</th><th>Record</th><th>Overall rating</th><th>With 2025 prior</th><th>Offence (adj.)</th><th>Defence (adj.)</th><th>Special teams</th><th title="Opponent-adjusted net EPA/play over the team's last four games, and the change from its season figure">Net EPA last 4 (change)</th><th style="text-align:left">QB starts</th></tr></thead><tbody>${[A, H].map(t =>
     `<tr><td class="tm">${t}${t === H ? "<small>home</small>" : ""}</td><td>${rec(S[t].record)}</td><td>${fmt(S[t].rating, "s1")}${rk(S[t].rating_rank)}</td><td>${ord(S[t].stab_rank)}</td><td>${ord(S[t].off_rank)}</td><td>${ord(S[t].def_rank)}</td><td>${ord(S[t].st_rank)}</td><td title="weeks ${esc(g.form[t].weeks)}">${fmt(g.form[t].net_l4, "epa")} <span class="rk">${fmt(g.form[t].net_change, "epa")}</span></td><td class="note">${esc(S[t].qb)}</td></tr>`).join("")}</tbody></table></div>`;
+  h += planBlock(g);
   for (const t of [A, H]) for (const u of (g.unusual || {})[t] || []) h += unusualBlock(u);
   if (g.note) h += `<div class="callout">${g.note}</div>`;
   if (g.post) h += `<div class="callout"><b>After the game.</b> ${g.post}</div>`;
