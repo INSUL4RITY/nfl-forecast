@@ -2,10 +2,10 @@
  "season": 2026,
  "how_to_update": "Hand-kept. Referee assignments are published during the week (Football Zebras usually posts them by Thursday). Add the week under 'weeks' as {\"<nflverse game_id>\": \"Referee Name\"}, using the name as nflverse schedules spell it, and set source.url, source.title and source.retrieved. Leave a week out until it is published: the report then shows 'assignment not loaded'.",
  "source": {
-  "title": "Football Zebras, 'Week 14 referee assignments' (Cameron Filipe, 8 Dec 2026)",
-  "url": "https://www.footballzebras.com/2026/12/week-14-referee-assignments-2026/",
-  "retrieved": "2026-12-09",
-  "note": "Carl Cheffers and Shawn Hochuli are off this week. There may be substitutions from the regular crew personnel each week."
+  "title": "Football Zebras, 'Week 15 referee assignments' (Cameron Filipe, 15 Dec 2026)",
+  "url": "https://www.footballzebras.com/2026/12/week-15-referee-assignments-2026/",
+  "retrieved": "2026-12-16",
+  "note": "Brad Rogers is off this week. There may be substitutions from the regular crew personnel each week."
  },
  "weeks": {
   "9": {
@@ -106,6 +106,24 @@
    "2026_14_NYG_SEA": "Clay Martin",
    "2026_14_BUF_GB": "Adrian Hill",
    "2026_14_PIT_JAX": "Ron Torbert"
+  },
+  "15": {
+   "2026_15_SF_LAC": "Adrian Hill",
+   "2026_15_SEA_PHI": "Brad Allen",
+   "2026_15_CHI_BUF": "Carl Cheffers",
+   "2026_15_CIN_CAR": "John Hussey",
+   "2026_15_MIA_GB": "Ron Torbert",
+   "2026_15_JAX_HOU": "Clay Martin",
+   "2026_15_CLE_NYG": "Clete Blakeman",
+   "2026_15_BAL_PIT": "Alex Moore",
+   "2026_15_NO_TB": "Shawn Hochuli",
+   "2026_15_IND_TEN": "Alan Eck",
+   "2026_15_ATL_WAS": "Craig Wrolstad",
+   "2026_15_NYJ_ARI": "Scott Novak",
+   "2026_15_DEN_LV": "Bill Vinovich",
+   "2026_15_DAL_LA": "Land Clark",
+   "2026_15_DET_MIN": "Alex Kemp",
+   "2026_15_NE_KC": "Shawn Smith"
   }
  },
  "previous_sources": [
@@ -160,6 +178,12 @@
    "url": "https://www.footballzebras.com/2026/12/week-13-referee-assignments-2026/",
    "retrieved": "2026-12-02",
    "note": "Brad Allen, Clete Blakeman and Adrian Hill are off this week. There may be substitutions from the regular crew personnel each week."
+  },
+  {
+   "title": "Football Zebras, 'Week 14 referee assignments' (Cameron Filipe, 8 Dec 2026)",
+   "url": "https://www.footballzebras.com/2026/12/week-14-referee-assignments-2026/",
+   "retrieved": "2026-12-09",
+   "note": "Carl Cheffers and Shawn Hochuli are off this week. There may be substitutions from the regular crew personnel each week."
   }
  ]
 }
