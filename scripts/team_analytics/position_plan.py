@@ -240,9 +240,12 @@ def qb_line(o: str, q: dict | None, P: dict, hsign: int, backup: bool) -> str | 
     tot = sum(x["n"] for x in v.values())
     if not tot:
         return f"Quarterback: {q['name']} has no {P['season']} dropbacks, so there is nothing of his own to judge."
-    txt = f"Quarterback: {q['name']}, {tot} dropbacks this season" + (
+    season = int(q.get("dropbacks_season") or 0)
+    neutral = max(season - tot, 0)                       # the home and road split leaves out games at neutral sites
+    txt = f"Quarterback: {q['name']}, {tot + neutral} dropbacks this season" + (
         " (" + _join([f"{v[k]['n']} {w}" + (f" at {v[k]['epa']:+.2f} EPA each" if v[k]["n"] >= VENUE_MIN else "")
-                      for k, w in (("home", "at home"), ("road", "on the road")) if k in v]) + ")")
+                      for k, w in (("home", "at home"), ("road", "on the road")) if k in v]
+                     + ([f"{neutral} at neutral sites"] if neutral else [])) + ")")
     if hsign:
         side, word = ("home", "at home") if hsign > 0 else ("road", "on the road")
         n = v.get(side, {}).get("n", 0)

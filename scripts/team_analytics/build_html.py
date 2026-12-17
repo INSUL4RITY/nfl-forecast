@@ -21,6 +21,7 @@ import game_weather  # noqa: E402
 import glossary  # noqa: E402
 import og_card  # noqa: E402
 import page_extras  # noqa: E402
+import page_summary  # noqa: E402
 import position_plan  # noqa: E402
 import qb_check  # noqa: E402
 import reliability  # noqa: E402
@@ -47,6 +48,12 @@ SAMPLE_MIN = {
     "off_deep_epa": ("off_deep_att", 15), "off_deep_comp": ("off_deep_att", 15),
     "def_deep_epa": ("def_deep_att", 15), "def_deep_comp": ("def_deep_att", 15),
     "def_qb_run_epa": ("def_qb_runs", 8), "off_epa_qb_run": ("off_qb_runs", 8),
+    # a play-caller's tendencies need four games under him before they are ranked or labelled (2026-12-16)
+    **{f"c_off_{k}": ("c_off_games", page_summary.TENDENCY_MIN) for k in
+       ("pace_sec", "early_pass_rate", "proe", "pa_rate", "screen_rate", "epa", "sr", "h2_minus_h1")},
+    **{f"c_def_{k}": ("c_def_games", page_summary.TENDENCY_MIN) for k in
+       ("blitz_rate", "epa_blitz", "epa_noblitz", "epa", "sr", "h2_minus_h1")},
+    **{f"net_vs_{k}": (f"g_vs_{k}", page_summary.TENDENCY_MIN) for k in ("strong", "average", "weak")},
 }
 PLAYER_MIN = {"epa_tgt": ("targets", 10), "ypt": ("targets", 10), "sr_tgt": ("targets", 10), "catch_rate": ("targets", 10),
               "adot": ("targets", 10), "yac_pr": ("rec", 10), "yacoe_pr": ("rec", 10), "sep": ("targets", 10),
@@ -78,7 +85,10 @@ SAMPLE_LABEL = {"targets": "targets", "carries": "carries", "rec": "catches", "d
                 "def_n_after_to": "plays after a turnover", "def_n_after_three_out": "plays after a three-and-out",
                 "fd_decisions": "4th-down decisions", "fd_clear_go_n": "clear go spots", "off_scrambles": "scrambles",
                 "def_scrambles": "scrambles faced", "fg_att": "FG attempts", "off_deep_att": "deep attempts",
-                "def_deep_att": "deep attempts faced", "def_qb_runs": "QB designed runs faced", "off_qb_runs": "QB designed runs"}
+                "def_deep_att": "deep attempts faced", "def_qb_runs": "QB designed runs faced", "off_qb_runs": "QB designed runs",
+                "c_off_games": "games under this play-caller", "c_def_games": "games under this play-caller",
+                "g_vs_strong": "games against the top third", "g_vs_average": "games against the middle third", "g_vs_weak": "games against the bottom third",
+                "games": "games"}
 # sample size shown in the tooltip of other rate columns: (prefix of the key, n column, what it counts)
 N_RULES = [
     ("rz_td_rate", "rz_trips", "red-zone trips"), ("g2g", "g2g_trips", "goal-to-go trips"), ("d3_conv", "d3_n", "third downs"),
@@ -206,6 +216,8 @@ def finish_tables(tables, T, wr_ok, practice_ok=True):
                 c["n"], c["min"] = PLAYER_MIN[c["k"]]
             if t["rows"] in ("rb", "wr", "te", "td"):
                 c = player_col_rule(c)
+            if t["rows"] == "refs" and c["k"] not in ("games", "games_cur", "total_cur"):      # a referee's past games: under 30 is a small sample
+                c["n"], c["min"] = "games", page_summary.SMALL_GROUP
             if t["rows"] == "teams":
                 if c["k"] in REL_COLS:
                     c["b"] = f"rel__{c['k']}"
@@ -294,10 +306,12 @@ def takeaways(T, mm, A, meta, ARR):
 CONF_TXT = {"confirmed": "", "reported": "", "assumed": "not confirmed", "unclear": "unclear"}
 
 
-def caller_label(name, conf, since, upcoming=None):
+def caller_label(name, conf, since, upcoming=None, games=None):
     """`upcoming`: a change that starts after the last week in the report (callers.py), so every week so far
     was called by `upcoming['previous']`, whose tendencies the tables show."""
     extra = [f"from wk {upcoming['from_week']}"] if upcoming else [f"since wk {since}"] if since else []
+    if since and not upcoming and games:
+        extra.append(page_summary.games_word(int(games)))
     if CONF_TXT.get(conf):
         extra.append(CONF_TXT[conf])
     if upcoming:
@@ -314,7 +328,7 @@ def apply_callers(T: pd.DataFrame, CL: dict) -> pd.DataFrame:
             T.loc[t, k] = s[k]
         for side in ("off", "def"):
             up = s.get(f"{side}_upcoming")
-            T.loc[t, f"{side}_caller"] = caller_label(s[f"{side}_caller"], s[f"{side}_conf"], cur[side]["since_week"], up)
+            T.loc[t, f"{side}_caller"] = caller_label(s[f"{side}_caller"], s[f"{side}_conf"], cur[side]["since_week"], up, cur[side].get("games"))
             T.loc[t, f"{side}_caller_weeks"] = (f"{cur[side]['since_week'] or 1}-{CL['through_week']}" if up
                                                 else f"{cur[side]['since_week']}-{CL['through_week']}" if cur[side]["since_week"] else "all")
             for k, v in cur[side].items():
@@ -475,6 +489,8 @@ def derive(T: pd.DataFrame, G: pd.DataFrame, meta: dict):
         T[f"{side}_n_expl_scr"] = T[f"{side}_n_explosive"] - T[f"{side}_n_expl_pass"] - T[f"{side}_n_expl_run"]
         T[f"{side}_expl_pass_share"] = T[f"{side}_n_expl_pass"] / T[f"{side}_n_explosive"]
     T[[c for c in T.columns if c.startswith("pd_")]] = T[[c for c in T.columns if c.startswith("pd_")]].fillna(0)
+    if "home" in G:
+        T["road_games"] = G[~G.home.astype(bool)].groupby("team").size().reindex(T.index).fillna(0)
     T["record"] = T.w.astype(int).astype(str) + "-" + T.l.astype(int).astype(str) + np.where(T.t > 0, "-" + T.t.astype(int).astype(str), "")
     T["one_score"] = T.one_w.astype(int).astype(str) + "-" + T.one_l.astype(int).astype(str)
     T["three_pt"] = T.three_w.astype(int).astype(str) + "-" + T.three_l.astype(int).astype(str)
@@ -610,6 +626,7 @@ def mismatches(T, nxt, MM, QBS=None):
     whose reported starter differs from the quarterbacks behind its figures say so in the detail."""
     QBS = QBS or {}
     rows = []
+    vol = page_summary.volumes(T)
     for _, g in nxt.iterrows():
         h, a = g.home_team, g.away_team
         edges, F = [], {}
@@ -629,13 +646,16 @@ def mismatches(T, nxt, MM, QBS=None):
                 news = (QBS.get(o) or {}).get("news")
                 note = (f"; built with the quarterbacks who played before {news['starter']} (week news), so treat it with care"
                         if news and key in PASS_KEYS else "")
+                kept = float(m["off"]["w"][o] * m["off"]["eff"][o] + m["def"]["w"][d] * m["def"]["eff"][d])
                 edges.append((score, lab.format(o=o, d=d), det(T, o, d) + note, o if zf >= 0 else d,
                               round(float(m["off"]["w"][o]), 2), round(float(m["def"]["w"][d]), 2), key,
-                              int(m["off"]["n"].get(o, 0)), int(m["def"]["n"].get(d, 0))))
-        edges = sorted(edges, key=lambda e: -abs(e[0]))[:3]
-        rows.append({"game": f"{a} at {h}", "day": str(g.gameday), "f": F, "edges": [
-            {"score": round(float(e[0]), 2), "what": e[1], "detail": e[2], "favours": e[3], "w_off": e[4], "w_def": e[5], "m": e[6],
-             "n_off": e[7], "n_def": e[8], "conf": conf_label((e[4] + e[5]) / 2), "pred": PRED_WORDS.get(edge_group(e[6]) or "", "")} for e in edges]})
+                              int(m["off"]["n"].get(o, 0)), int(m["def"]["n"].get(d, 0)),
+                              page_summary.edge_points(key, float(zf), kept, vol, ETG), o, d))
+        edges = sorted(edges, key=lambda e: -abs(e[0]))
+        full = [{"score": round(float(e[0]), 2), "what": e[1], "detail": e[2], "favours": e[3], "w_off": e[4], "w_def": e[5], "m": e[6],
+                 "n_off": e[7], "n_def": e[8], "conf": conf_label((e[4] + e[5]) / 2), "pred": PRED_WORDS.get(edge_group(e[6]) or "", ""),
+                 "pts": None if e[9] is None else round(e[9], 1), "off": e[10], "def": e[11]} for e in edges]
+        rows.append({"game": f"{a} at {h}", "day": str(g.gameday), "f": F, "edges": full[:3], "all": full})
     return rows
 
 
@@ -720,14 +740,20 @@ def coaching_profile(t, T):
     zgo = (r.fd_go_rate - T.fd_go_rate.mean()) / T.fd_go_rate.std()
     agg = "aggressive" if zgo >= 0.75 else ("conservative" if zgo <= -0.75 else "typical")
     lean = "pass-leaning" if r.c_off_proe >= 3 else ("run-leaning" if r.c_off_proe <= -3 else "balanced")
-    zb = (r.c_def_blitz_rate - T.c_def_blitz_rate.mean()) / T.c_def_blitz_rate.std()
+    settled = T.c_def_blitz_rate[[page_summary.enough_games(T, x, "def") for x in T.index]]      # callers with four or more games
+    zb = (r.c_def_blitz_rate - settled.mean()) / settled.std()
     bl = "blitz-heavy" if zb >= 0.75 else ("rarely blitzes" if zb <= -0.75 else "average blitz rate")
+    og, dg = page_summary.caller_games(T, t, "off"), page_summary.caller_games(T, t, "def")
+    if og is not None and og < page_summary.TENDENCY_MIN:
+        lean = f"too few games to label ({page_summary.games_word(og)} under this play-caller)"
+    if dg is not None and dg < page_summary.TENDENCY_MIN:
+        bl = f"too few games to label ({page_summary.games_word(dg)} under this play-caller)"
     nn = lambda v: None if pd.isna(v) else float(v)
     return {"agg": agg, "lean": lean, "blitz": bl, "go": nn(r.fd_go_rate), "n4": int(r.fd_decisions),
             "clear_n": nn(r.fd_clear_go_n), "clear": nn(r.fd_clear_go_rate), "agree": nn(r.fd_agree_rate),
             "proe": nn(r.c_off_proe), "pace": nn(r.c_off_pace_sec), "blitz_rate": nn(r.c_def_blitz_rate),
             "off_caller": r.off_caller, "def_caller": r.def_caller, "stc": r.stc,
-            "off_weeks": r.off_caller_weeks, "def_weeks": r.def_caller_weeks,
+            "off_weeks": r.off_caller_weeks, "def_weeks": r.def_caller_weeks, "off_games": og, "def_games": dg,
             "pen_pg": float((r.pen_off_n + r.pen_def_n + r.pen_st_n) / r.games), "h2": nn(r.net_h2_minus_h1),
             "one_score": r.one_score}
 
@@ -999,6 +1025,12 @@ NGS_LABELS = {  # column -> (label, unit); usage shares unless noted
 def load_ngs(season):
     f = Path(__file__).resolve().parent / f"ngs_trends_{season}.json"
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
+def caller_scope(T, t, side) -> str:
+    """Next Gen usage covers the whole season: say so when someone else called most of it."""
+    n = page_summary.caller_games(T, t, side)
+    return "" if n is None else f" (whole season; the current play-caller has called {page_summary.games_word(n)})"
 
 
 def ngs_signature(rec, side, n=5):
@@ -1316,8 +1348,10 @@ def game_sheet(a: str, h: str, mmrow: dict | None, A: pd.DataFrame, QBS: dict, C
             items.append(f"{sd['off']} offence against the {sd['def']} defence: expected {r['exp']:.2f} points per drive (league {r['lg']:.2f}; n {r['no']:,} / {r['nd']:,} drives).")
     if T is not None and "c_off_pace_sec" in T:
         pr = rank(T.c_off_pace_sec, False)
-        items.append("Pace: " + ", ".join(f"{t} {T.c_off_pace_sec[t]:.0f} s between snaps ({ordinal(int(pr[t]))} fastest)" for t in (a, h)
-                                           if pd.notna(T.c_off_pace_sec.get(t))) + ".")
+        items.append("Pace: " + ", ".join(f"{t} {T.c_off_pace_sec[t]:.0f} s between snaps ("
+                                           + (f"{ordinal(int(pr[t]))} fastest" if page_summary.enough_games(T, t, "off") else
+                                              f"{page_summary.games_word(page_summary.caller_games(T, t, 'off'))} under a new play-caller, too few to rank") + ")"
+                                           for t in (a, h) if pd.notna(T.c_off_pace_sec.get(t))) + ".")
     if wx:
         items.append(f"Weather: {wx.split(').')[0] + ').' if ').' in wx else wx}")
     if items:
@@ -1416,8 +1450,8 @@ def build_matchups(T, nxt, MM, A, mm, notes, PL, US, QBS, REF, ARR, UN, WX=None,
             ex = {r["lab"]: r for grp in groups for r in grp["rows"]}
             sides.append({"off": o, "def": d, "home": o == h, "groups": groups, "exp_epa": ex["EPA per play"]["exp"],
                           "starter": starter_line(o, QBS.get(o, {})),
-                          "scheme": ({"off": ngs_signature(NG["teams"].get(o), "off_"), "def": ngs_signature(NG["teams"].get(d), "def_")}
-                                     if NG else None),
+                          "scheme": ({"off": ngs_signature(NG["teams"].get(o), "off_") + caller_scope(T, o, "off"),
+                                      "def": ngs_signature(NG["teams"].get(d), "def_") + caller_scope(T, d, "def")} if NG else None),
                           "exp_ppd": ex["Points per drive"]["exp"], "conf_epa": ex["EPA per play"]["conf"]})
         st = []
         for lab, col, f, dd in ST_ROWS:
@@ -1447,7 +1481,7 @@ def build_matchups(T, nxt, MM, A, mm, notes, PL, US, QBS, REF, ARR, UN, WX=None,
                 exp.append(f"{e['what']}: edge to {e['favours']} ({e['detail']}).")
         for t, opp in [(a, h), (h, a)]:
             c = coach[t]
-            if c["lean"] != "balanced":
+            if c["lean"] in ("pass-leaning", "run-leaning"):
                 exp.append(f"{t} is {c['lean']} on neutral early downs (pass rate over expected {c['proe']:+.1f} points); "
                            f"{opp} ranks {ordinal(rank(T.def_adj_epa_db, False)[opp])} against the pass and "
                            f"{ordinal(rank(T.def_adj_epa_rush, False)[opp])} against the run (adjusted).")
@@ -1469,7 +1503,7 @@ def build_matchups(T, nxt, MM, A, mm, notes, PL, US, QBS, REF, ARR, UN, WX=None,
                 cautions.append(lc)
             hc = (HC or {}).get(t)
             if hc:
-                cautions.append(f"{t} is {hc['trend'].lower()} ({hc['last4']} in its last four): {hc['verdict'].lower()} (rating with the 2025 prior "
+                cautions.append(f"{t} {'has no streak' if hc['trend'] == 'No streak' else 'is ' + hc['trend'].lower()} ({hc['last4']} in its last four): {hc['verdict'].lower()} (rating with the 2025 prior "
                                 f"{ordinal(hc['stab_rank'])}, luck index {hc['luck_index']:+.2f} wins, one-score games {hc['one_score']}). In 2021-25 a "
                                 f"four-game swing did not carry into the rest of the season; see Hot and cold teams.")
             if QBS.get(t, {}).get("news"):
@@ -1525,7 +1559,7 @@ def build_matchups(T, nxt, MM, A, mm, notes, PL, US, QBS, REF, ARR, UN, WX=None,
             final = f"Final: {a} {int(g.away_score)}, {h} {int(g.home_score)}"
         games.append({
             "id": g.game_id, "label": label, "away": a, "home": h,
-            "when": f"{g.weekday} {g.gameday}, {g.gametime} ET", "venue": f"{g.stadium} ({g.roof if isinstance(g.roof, str) and g.roof else 'roof not listed'})",
+            "when": page_summary.kickoff(g.gameday, g.gametime)["text"], "venue": f"{g.stadium} ({g.roof if isinstance(g.roof, str) and g.roof else 'roof not listed'})",
             "neutral": neutral, "div": bool(g.div_game == 1),
             "rest": {a: None if pd.isna(g.away_rest) else int(g.away_rest), h: None if pd.isna(g.home_rest) else int(g.home_rest)},
             "plan": position_plan.game_plan(PP, a, h, neutral, US["team_players"], US.get("newcomers", {}), starters, backups, st_pg, st_rk,
@@ -1684,7 +1718,10 @@ def find_mismatches(o, d, T, MM, QBX):
             f"EPA per dropback against five-plus rushers ({ordinal(vb)}) and {v(o, 'off_epa_noblitz', 'epa')} against four or fewer.",
             "The blitz forces quick decisions; quarterbacks who handle it find the vacated zones for big gains." if fav == o else
             "Extra rushers get home against a passing game that has struggled to adjust protections or throw hot.",
-            [QBX.get(o, {}).get("caution"), f"Samples: about {int(T.loc[o, 'off_n_blitz'])} blitzed dropbacks for {o}."], None, "limited")
+            [QBX.get(o, {}).get("caution"), f"Samples: about {int(T.loc[o, 'off_n_blitz'])} blitzed dropbacks for {o}.",
+             None if page_summary.caller_games(T, d, "def") is None else
+             f"The current {d} play-caller has called {page_summary.games_word(page_summary.caller_games(T, d, 'def'))}; the blitz rate is the whole season's."],
+            None, "limited")
     # 9 red zone
     zo, zd = r("off_rz_td_rate", True), rd("def_rz_td_rate", False)
     if (zo <= 8 and zd >= 25) or (zo >= 25 and zd <= 8):
@@ -1769,10 +1806,12 @@ def penalty_hypotheses(o, d, T, g_home, roof):
     H = []
     rk = lambda col, t: int(rank(T[col], True)[t])          # 1 = highest rate
     away_o = o != g_home
-    if (away_o and rk("pd_fs_away_per100", o) <= 8 and T.loc[o, "pd_fs_away_per100"] > T.loc[o, "pd_fs_home_per100"]):
+    road = int(T.loc[o, "road_games"]) if "road_games" in T else 0
+    if (away_o and road >= page_summary.TENDENCY_MIN and rk("pd_fs_away_per100", o) <= 8
+            and T.loc[o, "pd_fs_away_per100"] > T.loc[o, "pd_fs_home_per100"]):
         H.append({"team": o, "risk": "False starts on the road",
                   "evidence": f"{o} false starts {T.loc[o, 'pd_fs_away_per100']:.2f} per 100 road snaps ({ordinal(rk('pd_fs_away_per100', o))} most) vs {T.loc[o, 'pd_fs_home_per100']:.2f} at home.",
-                  "caveat": f"Crowd effect depends on the venue ({roof or 'roof not listed'}); road samples are three or four games."})
+                  "caveat": f"Crowd effect depends on the venue ({roof or 'roof not listed'}); the road figure covers {road} games."})
     if rk("pd_off_holding_per100db", o) <= 8 and rk("def_pressure_rate", d) <= 10:
         H.append({"team": o, "risk": "Holding against a strong pass rush",
                   "evidence": f"{o} offensive holding {T.loc[o, 'pd_off_holding_per100db']:.2f} per 100 dropbacks ({ordinal(rk('pd_off_holding_per100db', o))} most); {d} pressure rate {fmt(T.loc[d, 'def_pressure_rate'], 'pct')} ({ordinal(rk('def_pressure_rate', d))}); {d} draws {T.loc[d, 'pd_off_holding_drawn_per100db']:.2f} holds per 100 dropbacks.",
@@ -1847,6 +1886,8 @@ def travel_history_line(h, study) -> str:
     k, clear = travel_groups_clear(study)
     base = (f"History ({study['seasons'][0]}-{study['seasons'][1]}): away teams on this kind of trip ({h['group']}) did "
             f"{h['vs_same']:+.1f} points vs same-time-zone trips (95% CI {h['vs_lo']:+.1f} to {h['vs_hi']:+.1f}; {h['n']} games).")
+    if h["n"] < page_summary.SMALL_GROUP:
+        return base + f" Small sample: under {page_summary.SMALL_GROUP} games, so this says nothing reliable."
     if h["group"] in clear:
         return base + f" This is one of {k} trip types tested and still stands out once that is allowed for."
     if h["vs_lo"] <= 0 <= h["vs_hi"]:
@@ -1923,6 +1964,56 @@ def structured_reports(T, nxt, MM, games, qbs, trv, study, fat):
     return out
 
 
+ALERTS = '<div id="alerts">'      # warnings go here, above every section (never inside a collapsed panel)
+
+
+def quiet_items(g: dict, R: dict, study: dict) -> tuple[list, list, list]:
+    """Rest, travel and workload lines split into those worth reading and those with nothing to flag."""
+    show, work, quiet = [], [], []
+    clear = travel_groups_clear(study)[1]
+    for t in (g["away"], g["home"]):
+        w = R["workload"][t]
+        (quiet if w["level"] == "none" else work).append({"team": t, "level": w["level"], "lines": w["lines"]})
+        flagged = [x for x in R["travel"].get(t) or [] if x.startswith("Coming off a bye") or x.startswith("Neutral site")
+                   or (x.startswith("History") and any(f"({c})" in x for c in clear))]
+        rest = [x for x in R["travel"].get(t) or [] if x not in flagged]
+        if flagged:
+            show.append({"team": t, "lines": flagged})
+        if rest:
+            quiet.append({"team": t, "level": "", "lines": rest})
+    return show, work, quiet
+
+
+def short_view(games: list, reports: dict, mm: list, T, A, Q, qbs: dict, WX, CAL, watch: dict, study: dict) -> None:
+    """Adds each game's opening summary, its tested and untested mismatches, the quarterback notes and the items with nothing to
+    flag (page_summary.py). Everything else on the game stays as it was, for the collapsed panels."""
+    by = {m["game"]: m for m in mm}
+    ok = ["confirmed: reserve list", "listed Out/Doubtful", "inactive 3+ games"]
+    for g in games:
+        a, h = g["away"], g["home"]
+        row, R = by.get(g["label"], {"f": {}, "all": []}), reports[g["id"]]
+        mis = page_summary.split_mismatches(row["all"], R["mismatches"], player_matchups(g["sides"]), CAL, NOTABLE["v"])
+        out, qc = {}, []
+        for t in (a, h):
+            new = A[(A.team == t) & A.status_class.isin(ok) & (A.term == "new") & (A.share >= 0.5) & (A.position != "QB")]
+            new = new.sort_values("share", ascending=False).drop_duplicates("player")
+            if len(new):
+                out[t] = [", ".join(f"{x.player} ({x.position})" for x in new.head(4).itertuples())
+                          + (f" and {len(new) - 4} more" if len(new) > 4 else "")]
+            c = qb_change(t, qbs.get(t, {}))
+            if c and t not in watch:
+                qc.append(f"{t} start {c['name']}, {'a rookie' if c['cls'] == 'rookie' else 'a backup' if c['cls'] == 'veteran backup' else 'who joined during the season'}.")
+        g["watch"] = [page_summary.watch_note(t, watch[t], qbs.get(t, {}).get("qbs", []), Q, int(T.loc[t, "off_dropbacks"]))
+                      for t in (a, h) if t in watch]
+        new_callers = page_summary.caller_lines(T, a) + page_summary.caller_lines(T, h)
+        gp = page_summary.game_points(row["f"], a, h, g["neutral"], ETG)
+        g["sum"] = page_summary.summary(a, h, gp, mis, g.get("plan"), out, qc, new_callers, ((WX or {}).get("games") or {}).get(g["id"]), NOTABLE["v"])
+        g["mis"] = mis
+        show, work, quiet = quiet_items(g, R, study)
+        g["rest_flags"], g["work_flags"], g["quiet"] = show, work, quiet
+        g["shortlist"] = [{"t": m["title"], "score": m["score"], "pts": m["pts"]} for m in mis["main"][:2]]
+
+
 # ------------------------------------------------------------------------------------------ page
 def main():
     ap = argparse.ArgumentParser()
@@ -1995,6 +2086,9 @@ def main():
     CTX = json.loads((d / "context.json").read_text())
     mm = mismatches(T, nxt, MM, CTX["qb"])
     TRV = pd.read_csv(d / "travel_next_week.csv").replace({np.nan: None}).to_dict("records")
+    for r in TRV:
+        r["uk"] = page_summary.kickoff(r["gameday"], r["gametime"])["uk"]
+    CTX["travel"] = page_summary.order_study(CTX["travel"])
     PEN_T = pd.read_csv(d / "penalties_by_type.csv")
     order = list(T.sort_values("rating_pg", ascending=False).index)
 
@@ -2453,7 +2547,7 @@ def main():
         C("two_pt_att", "2-pt tries", "int", 0), C("two_pt_rate", "2-pt try rate after TDs", "pct", 0),
         C("eoh_drives", "End-of-half drives", "int", 0), C("eoh_ppd", "End-of-half pts/drive", "n2", 1, "Drives starting in the last 2:00 of the first half (31 s or more left)"),
         C("net_h2_minus_h1", "2nd-half minus 1st-half net EPA", "epa", 1),
-        C("bye_week", "Bye week", "int", 0), C("net_after_bye", "Net EPA after bye (1 game)", "epa", 1),
+        C("bye_week", "Bye week", "int", 0), C("net_after_bye", "Net EPA after bye (1 game)", "epa", 0),
         C("one_score", "One-score record", "str", 0),
     ], "fd_agree_rate", "The head coach owns these calls even when he calls no plays."))
     tables.append(table("coach_off", "Offensive play-calling", [
@@ -2776,7 +2870,10 @@ def main():
             "ctx": {"fatigue": CTX["fatigue"], "travel": {**CTX["travel"], "travel_clear": travel_groups_clear(CTX["travel"])[1]}, "qb": CTX["qb"], "penalty_groups": CTX["penalty_groups"]},
             "trv": TRV, "pen_types": pen_types_js, "cats": cats, "D": D, "E": E, "F": F, "dis": dis, "notes": notes, "order": order,
             "names": T.team_name.to_dict(), "depth_as_of": DP["depth"]["as_of"], "players": PL["teams"], "players_league": PL["league"],
+            "findings": page_summary.findings(T, mm, STREAKS, CAL, meta["through_week"] + 1), "notable": NOTABLE["v"],
             "usage": {**trim_usage(US, tables), "hotcold": list(HCT.values())}, "callers": {"sources": CL["sources"], "splits": CL["splits"], "checked": CL["checked"], "league": CL["league"]}}
+    short_view(data["games"], data["reports"], mm, T, A, Q, CTX["qb"], WX, CAL,
+               page_summary.load_watch(meta["season"], meta["through_week"] + 1), CTX["travel"])
     nxt_w = meta["through_week"] + 1
     n_rep = A.loc[A.last_report_week == nxt_w, "team"].nunique()
     data["meta"]["inj_note"] = (f"{n_rep} teams already have a week {nxt_w} injury report in the data; other statuses come from each team's latest report and roster."
@@ -2806,10 +2903,9 @@ def main():
     elif sc["issues"]:
         for i in sc["issues"]:
             print("STARTING-QB CHECK FAILED:", i["text"])
-        page = page.replace('<div class="tk" id="tk"></div>', qb_check.banner_html(sc["issues"]) + '<div class="tk" id="tk"></div>', 1)
+        page = page.replace(ALERTS, ALERTS + qb_check.banner_html(sc["issues"]), 1)
     if meta.get("ep_scale_warning"):
-        page = page.replace('<div class="tk" id="tk"></div>', f'<div class="callout warn"><b>EPA scale changed.</b> {esc(meta["ep_scale_warning"])}</div>\n  '
-                            '<div class="tk" id="tk"></div>', 1)
+        page = page.replace(ALERTS, ALERTS + f'<div class="callout warn"><b>EPA scale changed.</b> {esc(meta["ep_scale_warning"])}</div>', 1)
     (d / "report.html").write_text(page, encoding="utf-8")
     print("wrote", d / "report.html", f"{len(page) / 1e6:.2f} MB")
 
@@ -2979,12 +3075,14 @@ effects minus their average sampling variance (method of moments). {cal_method(m
 When τ² is close to zero, the measure has no reliable team-to-team signal yet and the expectation stays at the league average.{no_signal(MM)}
 No earlier season's results enter a team's effects, and no score or result is forecast.</p>
 <h3>Matchup report rules</h3>
-<p>Eleven mismatch types are scanned in both directions for every game: rushing vs run defence, passing vs pass defence, strong protection vs weak rush, weak protection vs elite rush,
-mobile quarterback vs scramble containment, explosive passing vs deep-ball defence, four-man pressure vs protection, blitz rate vs passing against five-plus rushers, red zone, turnovers,
-and tackling vs yards after contact and catch. A finding needs one unit in roughly the top 8-10 and the other in the bottom 8-10 for that pairing. Each finding lists its evidence, the mechanism,
-what could neutralise it, and whether a more specific split supports it: run direction (inside vs outside), deep attempts, or the likely quarterback's own numbers. Confidence is
-<i>strong</i> only when both ranks are extreme and the shrinkage step keeps at least half of each team's record, <i>moderate</i> when it keeps at least a third, otherwise <i>limited</i>.
-Penalty vulnerabilities are hypotheses built from rates per opportunity (per 100 snaps or dropbacks) and fouls drawn by the opponent. Workload levels: <i>plausible</i> = a top-8 defensive snap count
+{page_summary.method(CAL_RUN.get("cal"), ETG)}
+<p><b>Season splits that were not tested.</b> Other pairings are scanned for a top-8 to top-10 unit against a bottom-8 to bottom-10 one: mobile quarterback vs scramble containment, four-man pressure vs protection, blitz rate vs
+passing against five-plus rushers, red zone, turnovers, tackling vs yards after contact and catch, run direction, deep throws by air yards, and results by position (tight ends, yards after the catch). They failed the
+backtest or were never part of it, so they are listed in their own closed panel and never count as a mismatch.</p>
+<p><b>Play-callers.</b> A tendency (pass-leaning, blitz-heavy and so on) is labelled only from {page_summary.TENDENCY_MIN} games under the person who calls the plays now; below that the figure is shown without a label or a rank. When a
+play-caller is new this season, the page says how many games he has called.</p>
+<p><b>What is hidden.</b> Workload, travel and penalty checks with nothing to report are listed under "Checked, nothing to flag" in each game.</p>
+<p>Penalty vulnerabilities are hypotheses built from rates per opportunity (per 100 snaps or dropbacks) and fouls drawn by the opponent. Workload levels: <i>plausible</i> = a top-8 defensive snap count
 in the last game plus a short week; <i>minor</i> = one of those, or a top-8 three-and-out or quick-turnaround rate on a short week.</p>
 {line_method()}
 {qb_change_method()}

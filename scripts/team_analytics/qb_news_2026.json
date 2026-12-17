@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "checked": "2026-12-09",
+ "checked": "2026-12-16",
  "how_to_update": "Hand-kept. Each Tuesday, before the build, add the coming week's quarterback news that the nflverse rosters and injury reports cannot show yet: trades, signings, benchings and starters named by the team or reported by a named reporter. One entry per team under the week number: 'starter' (the name as nflverse spells it), 'conf' ('named' = the team or a reporter says he is the starter; 'expected' = the coach or a reporter says he is expected or could start), 'sources' (who, what, when in UTC), and 'unavailable' (quarterbacks in the team's season figures who will not play for it, with why). Never add a starter without a source. The injury report still decides game statuses; this file only covers what it cannot.",
  "weeks": {
   "10": {
@@ -351,11 +351,67 @@
    }
   }
  },
+ "watch_how_to": "Quarterbacks whose status is still open, shown on the page as a note. One entry per team under the week number: 'player' (the listed starter), 'next' (who plays if he does not), 'text' (what is known, in one or two sentences) and 'sources' (who, what, when, url). A note never changes the expected starter and never settles the starting-quarterback check. Once the starter is known, add a 'weeks' entry if one is needed (the note then disappears by itself) or delete the note.",
+ "watch": {
+  "15": {
+   "JAX": {
+    "player": "Trevor Lawrence",
+    "next": "Quinn Ewers",
+    "text": "Trevor Lawrence is in the concussion protocol after Monday's win over Pittsburgh. Coach Liam Coen said on Wednesday that he is getting better each day, but he has not been cleared. Quinn Ewers starts if he can't play.",
+    "sources": [
+     {
+      "who": "Jaguars Wire (Paul Bretl), on Yahoo Sports",
+      "what": "Coen on Wednesday: Lawrence is still in the protocol and 'getting better each day, it seems like'; he attended meetings; the team turns to Ewers if he is not cleared",
+      "when": "2026-12-16 19:14 UTC",
+      "url": "https://sports.yahoo.com/nfl/articles/coen-latest-week-15-injury-191421423.html"
+     },
+     {
+      "who": "Jacksonville Jaguars (John Shipley)",
+      "what": "Lawrence entered the concussion protocol after the week 14 game; backup Quinn Ewers starts against Houston if Lawrence can't",
+      "when": "2026-12-16 09:53 (time zone not shown)",
+      "url": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers"
+     }
+    ]
+   },
+   "MIA": {
+    "player": "Kyle McCord",
+    "next": "Malik Willis",
+    "text": "Miami has not named a starter. Malik Willis (groin) is back at practice from injured reserve and is splitting the practice snaps with Kyle McCord, who has started the last five games.",
+    "sources": [
+     {
+      "who": "South Florida Sun Sentinel (David Furones), on Yahoo Sports",
+      "what": "Coach Jeff Hafley did not name a starter; McCord and Willis split practice about evenly, and it depends on how Willis's groin responds",
+      "when": "2026-12-16 18:43 UTC",
+      "url": "https://sports.yahoo.com/nfl/articles/dolphins-qb-situation-flux-another-184300444.html"
+     }
+    ]
+   },
+   "NE": {
+    "player": "Tommy DeVito",
+    "next": "Behren Morton",
+    "text": "Tommy DeVito (ribs) missed Tuesday's practice and returned on Wednesday, so he is on course to start on Monday. Behren Morton is next.",
+    "sources": [
+     {
+      "who": "NBC Sports (Kyle Dvorchak)",
+      "what": "DeVito returned to practice on Wednesday after missing Tuesday's session",
+      "when": "2026-12-16",
+      "url": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-16/devito-ribs-returns-to-practice-on-wednesday"
+     },
+     {
+      "who": "CBS Sports (RotoWire)",
+      "what": "DeVito in line to practise on Wednesday; Morton takes any snaps he can't",
+      "when": "2026-12-16 18:49 UTC",
+      "url": "https://www.cbssports.com/fantasy/football/news/patriots-tommy-devito-on-track-to-practice-wednesday/"
+     }
+    ]
+   }
+  }
+ },
  "notes": {
   "11": "Checked 19 Nov: no trade, signing or named starter the rosters cannot show. Week 10's new starters (Beck ARI, McCord MIA, Mendoza LV, Cousins MIN, Brissett BAL) are now in the play-by-play. Mayfield (TB, foot) and Geno Smith (NYJ, ankle) were reported likely to play; the injury report decides.",
   "12": "Checked 25 Nov 18:30 UTC. NE (DeVito for the injured Maye) and SEA (Darnold expected back from his quad injury; Drew Lock started weeks 9-10) are sourced. Not entered, because no dated 2026 source was found: the depth charts list Mason Rudolph first at PIT (Rodgers started week 11), Anthony Richardson at IND (Daniel Jones started week 11) and Carson Beck at ARI (Josh Johnson started week 11). The page flags those through the depth-chart caution; the injury report decides game statuses. Update 27 Nov 19:10 UTC: PIT added (Rudolph QB1 on the depth chart, Rodgers released per the week 12 roster); no team announcement was read, so 'expected', not 'named'.",
   "13": "Checked 2 Dec ~20:00 UTC. ARI (Slovis expected; Beck, the depth-chart QB1, did not practise with a back injury), CLE (Sanders named; Watson hurt in week 12) and NO (Rattler expected; Shough's shoulder) are sourced. Not entered because still unresolved: SF (Purdy, ankle, limited on Wednesday and listed QB1; Mac Jones started week 12) and LAC (Herbert in the concussion protocol and listed QB1; DJ Uiagalelei started week 12 and starts if Herbert cannot). The injury report decides game statuses.",
   "14": "Checked 9 Dec ~18:30 UTC. NO (Rattler expected; the depth chart still lists Shough, out with his shoulder) is sourced. No other team's expected starter differs from the latest roster or depth chart. Week 13's other entries are now in the play-by-play (Slovis ARI, Sanders CLE, Herbert LAC, Purdy SF). The injury report decides game statuses.",
-  "15": "Checked 16 Dec ~19:10 UTC. ARI (Slovis named by his coach; the depth chart still lists Beck) and NO (Rattler expected; Shough ruled out by his coach) are sourced. Not entered because still unresolved: JAX (Trevor Lawrence in the concussion protocol since the week 14 game; his coach said Quinn Ewers starts if Lawrence is not cleared in time) and NE (Tommy DeVito, ribs, did not practise on Tuesday; his coach 'would imagine' he plays; Behren Morton is next). The injury report decides game statuses."
+  "15": "Checked 16 Dec ~19:10 UTC, and all 32 starters again at ~23:45 UTC. ARI (Slovis named by his coach; the depth chart still lists Beck) and NO (Rattler expected; Shough ruled out by his coach) are sourced. Still open, so shown as notes under 'watch': JAX (Trevor Lawrence in the concussion protocol; Quinn Ewers next), MIA (no starter named between McCord and Willis) and NE (DeVito, ribs, back at practice on Wednesday; Behren Morton next). KC: Patrick Mahomes tweaked a hamstring in week 14 and says he will play; practice starts on Thursday. Confirmed by their coaches this week: PHI (Milton), PIT (Rudolph), ATL (Dalton). The injury report decides game statuses."
  }
 }

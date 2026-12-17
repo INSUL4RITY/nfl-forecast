@@ -213,7 +213,7 @@ def conditions(r: dict) -> tuple[str, str | None]:
 def history_text(group: str, H: dict) -> str:
     x, b = H["groups"][group], H["groups"][BASE]
     y0, y1 = H["years"]
-    return (f"In {y0}-{str(y1)[-2:]} games with {BUCKETS[group]} ({x['games']} games), teams passed on {x['pass_rate']:.1%} of plays in close games "
+    return (f"In {y0}-{str(y1)[-2:]} games with {BUCKETS[group]} ({x['games']} games{', a small sample' if x['games'] < 30 else ''}), teams passed on {x['pass_rate']:.1%} of plays in close games "
             f"({b['pass_rate']:.1%} with {BUCKETS[BASE]}), EPA/dropback {x['epa_db']:+.3f} ({b['epa_db']:+.3f}), EPA/rush {x['epa_rush']:+.3f} ({b['epa_rush']:+.3f}). "
             "Raw averages, not adjusted for teams.")
 

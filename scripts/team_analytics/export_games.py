@@ -137,6 +137,11 @@ def main():
             L += ["**Starting quarterback check failed (not for publication until resolved).**"] + [f"- {i['text']}" for i in flagged] + [""]
         if M.get("ep_scale_warning"):
             L += [f"**EPA scale changed.** {M['ep_scale_warning']}", ""]
+        for w in g.get("watch") or []:
+            L += [f"**{w['team']} quarterback not settled.** {w['text']} {w['means']} Sources: " + "; ".join(f"{x['who']}, {x['when']} ({x['url']})" for x in w["sources"]) + ".", ""]
+        if g.get("sum"):
+            p = g["sum"].get("points")
+            L += ["## In short"] + ([p["head"], p["why"], p["limit"]] if p else []) + [f"- {lab}: " + " / ".join(xs) for lab, xs in g["sum"]["lines"]] + [""]
         if g.get("note"):
             L += ["## Latest news noted in the report", g["note"], ""]
         s = g.get("summary", {})
@@ -184,7 +189,8 @@ def main():
                 L += [f"| {r['lab']} | {fmt(r['o'], r['f'])} ({ordn(r['o_rank'])}) | {fmt(r['d'], r['f'])} ({ordn(r['d_rank'])}) | "
                       + (fmt(r["exp"], r["f"]) if "exp" in r else "season figures only") + f" | {fmt(r['lg'], r['f'])} | {r.get('lean', '')} |" for r in s["rows"]]
             L += [""] + [f"- {x}" for x in g["plan"]["lines"]]
-        L += ["", "## Biggest edges (report screen)"] + [f"- {e['what']}: {e['detail']} · edge to {e['favours']} (score {e['score']:+.1f})" for e in g.get("edges", [])] + [""]
+        L += ["", "## Biggest gaps (the four tested measures)"] + [f"- {e['what']}: {e['detail']} · favours {e['favours']} (score {e['score']:+.1f}"
+                                                                     + (f", about {e['pts']:.0f} points a game" if e.get("pts") is not None else "") + ")" for e in g.get("edges", [])] + [""]
         L += ["## Expected in this matchup"] + [f"- {x}" for x in g.get("expect", [])] + [""]
         for sd in g["sides"]:
             L += [f"## {sd['off']} offence vs {sd['def']} defence", "| Metric | Off. (rank) | Def. (rank) | Expected in matchup | League | Lean | Confidence |", "|---|---|---|---|---|---|---|"]
@@ -210,13 +216,16 @@ def main():
             if sd.get("scheme"):
                 L += [f"How they play (Next Gen Stats, description only): {sd['off']} offence: {sd['scheme']['off']}. "
                       f"{sd['def']} defence: {sd['scheme']['def']}.", ""]
-        if R.get("mismatches"):
-            L.append("## Mismatches (evidence, mechanism, neutralisers)")
-            for x in R["mismatches"]:
-                L.append(f"- **{x['kind']}** ({x.get('offence')} offence vs {x.get('defence')} defence), favours {x['favours']}, confidence {x['conf']}: {x['evidence']} "
-                         f"Mechanism: {x['mechanism']}" + (f" Matchup-specific: {x['specific']}" if x.get("specific") else "")
-                         + (" Neutralisers: " + " ".join(x["neutralisers"]) if x.get("neutralisers") else ""))
+        mis = g.get("mis") or {}
+        for key, head in (("main", "Main mismatches (measures that passed the 2021-25 backtest, gap score 1.0 or more)"),
+                          ("small", "Smaller gaps (same measures, under 1.0: right little more than half the time)")):
+            L.append("## " + head)
+            L += [f"- **{x['title']}** (gap score {x['score']:.2f}; {x['pts']}): {x['evidence']}."
+                  + (f" How it could show: {x['mechanism']}" if x.get("mechanism") else "") + (f" By quarterback: {x['qb']}" if x.get("qb") else "")
+                  + (" What could cancel it: " + " ".join(x["neutralisers"]) if x.get("neutralisers") else "") for x in mis.get(key, [])] or ["None."]
             L.append("")
+        if mis.get("untested"):
+            L += ["## Season splits that failed the test or were never tested (never count as a mismatch)"] + [f"- {x}" for x in mis["untested"]] + [""]
         kinds = tuple(f"{x['kind']} (" for x in R.get("mismatches", []))
         extra = [c for c in R.get("counter", []) if isinstance(c, str) and not c.startswith(kinds or ("\0",))]
         if extra:

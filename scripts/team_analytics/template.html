@@ -6,7 +6,8 @@
 <title>NFL Week {{WEEK}} Team Analytics</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: single reading column (max 1180px) with a sticky section bar; wide tables scroll inside their own frame.
+/* Layout: one section on screen at a time, picked in the sticky section bar; long sections show one part at a time. The page uses the
+   full width of a laptop screen (text keeps a readable line length); wide tables scroll inside their own frame.
    Palette follows the Insularity site (dark only, user decision). */
 :root {
   --page: #0b0f17; --surface: #141a25; --surface-2: #1b2230; --ink: #e8ecf3; --ink-2: #aab3c3; --muted: #8a94a6;
@@ -24,15 +25,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1840px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 1100px) { .wrap { padding-left: 32px; padding-right: 32px; } }
+[hidden] { display: none !important; }
 header.top { background: var(--surface); border-bottom: 2px solid var(--rule-strong); }
 header.top .wrap { padding-block: 22px 18px; display: grid; gap: 6px; }
 .brand { font-weight: 800; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--ink-2); text-transform: uppercase; }
 h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.02em; margin: 0; line-height: 1.15; text-wrap: balance; }
 h2 { font-size: 1.35rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 h3 { font-size: 1.02rem; margin: 18px 0 6px; text-wrap: balance; }
-p { margin: 0 0 10px; max-width: 78ch; }
-ul { margin: 0 0 10px; padding-left: 20px; max-width: 86ch; }
+p { margin: 0 0 10px; max-width: 92ch; }
+ul { margin: 0 0 10px; padding-left: 20px; max-width: 100ch; }
 li { margin-bottom: 4px; }
 code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
 pre { position: relative; font-family: var(--font-mono); font-size: 0.82rem; background: var(--surface-2); border: 1px solid var(--rule); padding: 10px 12px; overflow-x: auto; border-radius: 6px; }
@@ -43,18 +46,25 @@ nav.sections .wrap { display: flex; gap: 2px; overflow-x: auto; padding-block: 6
 @media (max-width: 640px) { nav.sections { position: static; } nav.sections .wrap { flex-wrap: wrap; gap: 0; } nav.sections a { padding: 4px 7px; font-size: 0.8rem; } }
 nav.sections a { white-space: nowrap; color: var(--ink-2); padding: 5px 9px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
 nav.sections a:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+nav.sections a[aria-current="true"] { background: var(--ink); color: var(--on-ink); }
 main .wrap { padding-block: 10px 60px; }
-section { padding-top: 30px; border-top: 1px solid var(--rule); margin-top: 30px; scroll-margin-top: 50px; }
-section:first-child { border-top: 0; margin-top: 0; }
+section { padding-top: 18px; scroll-margin-top: 44px; }
+body.all section { border-top: 1px solid var(--rule); margin-top: 30px; padding-top: 30px; }
 .sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .sec-num { font-family: var(--font-mono); color: var(--muted); font-size: 0.85rem; }
 .lead { color: var(--ink-2); }
-.callout { background: var(--info-bg); border: 1px solid var(--info-border); border-radius: 8px; padding: 12px 14px; margin: 12px 0; max-width: 90ch; }
+.callout { background: var(--info-bg); border: 1px solid var(--info-border); border-radius: 8px; padding: 12px 14px; margin: 12px 0; max-width: 130ch; }
 .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); }
-.callout.fresh { max-width: none; margin-top: 16px; }
+.fresh { color: var(--ink-2); font-size: 0.88rem; margin-top: 14px; }
+.byline { margin: 2px 0 0; color: var(--ink-2); } .byline strong { color: var(--ink); }
+.what { font-size: 1.05rem; margin: 2px 0 0; max-width: none; } .ai { color: var(--ink-2); font-size: 0.9rem; margin: 0; max-width: none; }
+.finds { list-style: none; counter-reset: f; margin: 6px 0 16px; padding: 0; max-width: none; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.finds li { counter-increment: f; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; margin: 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.finds li::before { content: counter(f); font-family: var(--font-mono); color: var(--accent); font-size: 0.9rem; font-weight: 700; }
+.finds b { font-size: 1.12rem; line-height: 1.35; } .finds p { margin: 0; color: var(--ink-2); } .finds a { font-weight: 600; font-size: 0.9rem; }
 .hm td { text-align: center; min-width: 2.7em; color: var(--ink); }
 .hm td:first-child { text-align: left; }
-.tj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 1000px; margin: 8px 0; }
+.tj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 1500px; margin: 8px 0; }
 @media (max-width: 700px) { .tj-grid { grid-template-columns: 1fr; } }
 .tj-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 8px 4px; min-width: 0; }
 .tj-box h4 { margin: 0 0 2px; font-size: 0.9rem; }
@@ -99,11 +109,40 @@ td.sn small { font-style: normal; margin-left: 3px; }
 .subnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
 .subnav a { font-size: 0.8rem; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; }
 .subnav a:hover { color: var(--ink); text-decoration: none; border-color: var(--rule-strong); }
-h3.sub { font-size: 1.12rem; margin-top: 30px; padding-top: 14px; border-top: 1px dashed var(--rule); scroll-margin-top: 56px; }
+.subnav a[aria-current="true"] { color: var(--ink); border-color: var(--accent); background: var(--surface-2); font-weight: 600; }
+h3.sub { font-size: 1.12rem; margin-top: 14px; padding-top: 4px; scroll-margin-top: 56px; }
+body.all h3.sub { margin-top: 30px; padding-top: 14px; border-top: 1px dashed var(--rule); }
 .anchor { scroll-margin-top: 56px; }
 details.full { margin: 10px 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); padding: 0 12px; }
 details.full > summary { cursor: pointer; padding: 9px 0; color: var(--ink-2); font-weight: 600; font-size: 0.9rem; }
-details.full[open] > summary { border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+details.full[open] > summary { border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
+details.full > summary h3 { display: inline; margin: 0; font-size: inherit; color: inherit; }
+details.tbl h3 { display: none; }
+details.gd { margin: 8px 0; } details.gd > summary { color: var(--ink); font-size: 0.95rem; } details.gd[open] { padding-bottom: 10px; }
+details.gd > summary .cnt { color: var(--muted); font-weight: 400; font-size: 0.84rem; margin-left: 6px; }
+details.key { margin: 0 0 14px; font-size: 0.8rem; color: var(--muted); } details.key > summary { cursor: pointer; } details.key p { margin: 4px 0 0; max-width: 110ch; }
+/* matchups: the list of games beside the chosen game on a laptop, under it on a phone */
+.mu-grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.mu-grid > * { min-width: 0; }
+@media (min-width: 1100px) { .mu-grid { grid-template-columns: 320px minmax(0, 1fr); } .mu-list { order: -1; } .controls.mu-pick { display: none; }
+  .mu-scroll { position: sticky; top: 52px; max-height: calc(100vh - 64px); overflow-y: auto; padding-right: 4px; } }
+.mu-list h3 { margin-top: 0; }
+.gl { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: none; }
+@media (min-width: 640px) and (max-width: 1099px) { .gl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gl li { margin: 0; min-width: 0; }
+.gl button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 1px; width: 100%; padding: 8px 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; font-size: 0.86rem; line-height: 1.4; }
+.gl button:hover { border-color: var(--rule-strong); } .gl button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gl button[aria-pressed="true"] { border-color: var(--accent); background: var(--info-bg); }
+.gl .t { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; } .gl .t b { font-size: 0.95rem; } .gl .p { color: var(--accent); font-weight: 600; }
+.gl .k, .gl .m { color: var(--ink-2); font-size: 0.8rem; }
+.short { background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 10px; padding: 16px 18px; margin: 12px 0 16px; display: grid; gap: 16px 32px; }
+@media (min-width: 1250px) { .short { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.short > div { min-width: 0; } .short .big { font-size: 1.3rem; font-weight: 700; line-height: 1.3; margin: 0 0 8px; } .short .why { color: var(--ink-2); font-size: 0.92rem; }
+.short .lim { color: var(--muted); font-size: 0.84rem; margin-bottom: 0; }
+.short dl { margin: 0; display: grid; gap: 10px; } .short dt { color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; } .short dd { margin: 0; font-size: 0.92rem; }
+.short dd + dd { margin-top: 3px; } .short table th { white-space: normal; }
+.two { display: grid; gap: 4px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 620px), 1fr)); } .two > * { min-width: 0; }
+.tag.smallg { border-color: var(--warn-ink); color: var(--warn-ink); margin-left: 6px; } tr.smallg td { color: var(--muted); font-style: italic; }
 .tk { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin: 10px 0 16px; }
 .tk .card { display: grid; gap: 6px; align-content: start; }
 .tk .card b.h { font-size: 1rem; line-height: 1.35; color: var(--ink); }
@@ -127,7 +166,7 @@ table.mu th { white-space: normal; }
 table.mu td:first-child { white-space: normal; min-width: 9em; }
 table.mu td .muted { white-space: normal; }
 td.note { white-space: normal; width: 24em; min-width: 14em; text-align: left; }
-@media (max-width: 700px) { th:first-child:not([colspan]), td:first-child:not([colspan]) { white-space: normal; width: 1px; min-width: 7.5em; } td:first-child:not([colspan]) .rec { white-space: normal; } }
+@media (max-width: 700px) { th:first-child:not([colspan]), td:first-child:not([colspan]) { white-space: normal; width: 1px; min-width: 7.5em; } td:first-child:not([colspan]) .rec { white-space: normal; } td:first-child:not([colspan]) > small { display: block; margin-left: 0; } td:first-child:not([colspan]) > small > * { margin-left: 0; } }
 .legend { color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 640px) { .chart-controls .grp { width: 100%; } .chart-controls select { flex: 1 1 0; min-width: 0; } }
 td.tm { font-weight: 700; }
@@ -260,27 +299,32 @@ td .rk .mk { margin-left: 1px; }
 <header class="top" id="top"><div class="wrap">
   <div class="brand">Insularity NFL Forecast · team analytics</div>
   <h1>NFL Week {{WEEK}} Team Analytics, 2026</h1>
+  <p class="byline">By <strong>Craig Fernandes</strong></p>
+  <p class="what">A weekly look at how well each of the 32 NFL teams is really playing, and where this week's games favour one side.</p>
+  <p class="ai">Code written with Claude Code, an AI coding assistant; I set the questions, the validation design and the tests, and checked every result.</p>
   <div class="meta" id="meta-line"></div>
 </div></header>
 <nav class="sections" aria-label="Sections"><div class="wrap">
-  <a href="#summary">Takeaways</a><a href="#rankings">Rankings &amp; chart</a><a href="#matchups">Matchups</a><a href="#offence">Offence</a>
+  <a href="#summary">Overview</a><a href="#matchups">Matchups</a><a href="#rankings">Rankings &amp; chart</a><a href="#offence">Offence</a>
   <a href="#defence">Defence</a><a href="#stc">Special teams &amp; coaching</a><a href="#situational">Situational</a><a href="#profiles">Team profiles</a><a href="#predicts">What predicts</a><a href="#method">Method</a>
 </div></nav>
 
-<nav class="mnav" aria-label="Page shortcuts"><details id="mnav-menu"><summary>Sections</summary><nav aria-label="Sections menu"><a href="#summary">Takeaways</a><a href="#rankings">Rankings &amp; chart</a><a href="#matchups">Matchups</a><a href="#offence">Offence</a><a href="#defence">Defence</a><a href="#stc">Special teams &amp; coaching</a><a href="#situational">Situational</a><a href="#profiles">Team profiles</a><a href="#predicts">What predicts</a><a href="#method">Method</a></nav></details><a class="totop" href="#top">Top</a></nav>
+<nav class="mnav" aria-label="Page shortcuts"><details id="mnav-menu"><summary>Sections</summary><nav aria-label="Sections menu"><a href="#summary">Overview</a><a href="#matchups">Matchups</a><a href="#rankings">Rankings &amp; chart</a><a href="#offence">Offence</a><a href="#defence">Defence</a><a href="#stc">Special teams &amp; coaching</a><a href="#situational">Situational</a><a href="#profiles">Team profiles</a><a href="#predicts">What predicts</a><a href="#method">Method</a></nav></details><a class="totop" href="#top">Top</a></nav>
 <main><div class="wrap">
-<div class="callout fresh" id="fresh"></div>
+<div id="alerts"></div>
 
 <section id="summary">
-  <div class="sec-head"><span class="sec-num">1</span><h2>Week {{WEEK}} takeaways</h2></div>
-  <p class="lead">Built from play-by-play efficiency, not from records or market expectations. {{WEEKS_WORD_CAP}} weeks is a real sample but a small one: treat every ranking as an estimate with wide error bars.</p>
-  <div class="tk" id="tk"></div>
+  <div class="sec-head"><h2>Three things to know this week</h2></div>
+  <ol class="finds" id="finds"></ol>
   <div class="notes" id="notes-summary"></div>
+  <p class="lead">These come from every play of the season so far, not from win-loss records. {{WEEKS_WORD_CAP}} weeks is still a small sample, so treat every ranking as an estimate.</p>
+  <details class="full"><summary>More from this week, with the numbers</summary><div class="tk" id="tk"></div></details>
   <details class="full"><summary>More lists: strongest units, regression candidates, schedules</summary><div class="grid" id="f-grid"></div></details>
+  <p class="fresh" id="fresh"></p>
 </section>
 
-<section id="rankings">
-  <div class="sec-head"><span class="sec-num">2</span><h2>Rankings and team chart</h2></div>
+<section id="rankings" hidden>
+  <div class="sec-head"><h2>Rankings and team chart</h2></div>
   <nav class="subnav" aria-label="In this section: Rankings"><a href="#rk">Team rankings</a><a href="#chart">Team chart</a><a href="#heatmap">Identity heatmap</a><a href="#form">Recent form</a><a href="#trajectory">Trajectory</a><a href="#power-full">Full power rankings</a></nav>
   <h3 class="sub" id="rk">Team rankings</h3>
   <div class="controls" id="rk-controls"></div>
@@ -310,27 +354,34 @@ td .rk .mk { margin-left: 1px; }
   <div id="dis-rank"></div>
 </section>
 
-<section id="matchups">
-  <div class="sec-head"><span class="sec-num">3</span><h2>Week {{WEEK}} matchups</h2></div>
-  <p class="lead">Each game side by side: every offence against the defence it faces, special teams, and coaching tendencies. Pick a game, or use the cards at the bottom of this section.</p>
-  <details class="full"><summary>How to read this: expected values, shrinkage and confidence</summary><p>"Expected in this matchup" adds the offence's and the defence's opponent-adjusted effects to the league average, plus home field.
+<section id="matchups" hidden>
+  <div class="sec-head"><h2>Week {{WEEK}} matchups</h2></div>
+  <p class="lead">Pick a game for a short summary. Everything behind it is in the panels underneath. Kickoff times are UK time, with US Eastern time in brackets.</p>
+  <details class="full"><summary>How to read the scores, points and expected values</summary>
+  <p><b>Gap score.</b> How far apart two units are, once each is compared with the rest of the league and noisy numbers are pulled back towards average. 0 is level. Under 0.5 is next to nothing. In 2021-25, gaps of 1.0 or more went the right way for that unit about two times in three; gaps of 0.5 to 1.0 were right little more than half the time.</p>
+  <p><b>Points.</b> What that gap is worth in one game. For the two teams overall, it is what gaps that size were worth on the scoreboard in 2021-25. For passing and the run game, it is the expected points per play above or below an average matchup, times a normal number of plays. For big passing plays, it is the points that gap added to the offence's score in 2021-25. Pass rush against protection has no points figure of its own, because it works through the passing gap. The unit gaps are parts of the overall gap, so don't add them up.</p>
+  <p><b>Main mismatches.</b> Only the four measures that passed the 2021-25 backtest can be one: passing, the run game, pass rush against protection, and big passing plays. Splits that failed or were never tested, such as tight ends or yards after the catch, are in their own panel.</p>
+  <p><b>Expected values.</b> "Expected in this matchup" adds the offence's and the defence's opponent-adjusted effects to the league average, plus home field.
   Each effect is first pulled towards the league average in proportion to how little data supports it (empirical-Bayes shrinkage), so a unit with few plays or noisy results moves the expectation very little.
   Confidence describes how much of each team's own record survives that shrinkage: moderate, low, very low, or no signal yet. Nothing here is a score or a result forecast,
   {{CAL_NOTE}}. Coaching labels describe what each staff has done in 2026 on small samples: 20-40 fourth-down decisions per team.</p></details>
-  <div class="controls"><label for="game-sel">Game</label><select id="game-sel"></select></div>
-  <div id="game"></div>
-  <h3>All week {{WEEK}} games at a glance</h3>
-  <p class="tnote">The three largest unit-versus-unit edges in each game, scored on the shrunk matchup effects: each unit's effect times the share of it that survives shrinkage, in standard deviations, added for the two units ({{EDGE_NOTE}}). A measure with no reliable team-to-team signal cannot become a headline edge; stability is how much of each team's record survives that shrinkage, and n is the offence's and the defence's sample.{{TARGET_NOTE}} Select a card to open the game.</p>
-  <div class="mm" id="mm"></div>
+  <div class="controls mu-pick"><label for="game-sel">Game</label><select id="game-sel"></select></div>
+  <div class="mu-grid">
+    <div id="game"></div>
+    <div class="mu-list"><div class="mu-scroll"><h3>All week {{WEEK}} games</h3>
+      <p class="tnote">Blue: who the numbers favour, and by how much, home field included. Under it: any main mismatch, with its gap score.</p>
+      <ul class="gl" id="mm"></ul></div></div>
+  </div>
+  <details class="full"><summary>How the gap scores are worked out</summary><p class="tnote">Each unit's effect times the share of it that survives shrinkage, in standard deviations, added for the two units ({{EDGE_NOTE}}). A measure with no reliable team-to-team signal cannot become a main mismatch; stability is how much of each team's record survives that shrinkage, and n is the offence's and the defence's sample.{{TARGET_NOTE}}</p></details>
 </section>
 
-<section id="offence">
-  <div class="sec-head"><span class="sec-num">4</span><h2>Offence</h2></div>
+<section id="offence" hidden>
+  <div class="sec-head"><h2>Offence</h2></div>
   <nav class="subnav" aria-label="In this section: Offence"><a href="#efficiency">Efficiency</a><a href="#drives">Drives</a><a href="#passing">Passing</a><a href="#protection">Protection</a><a href="#qbs">Quarterbacks</a><a href="#usage">Players</a><a href="#rushing">Rushing</a><a href="#explosive">Explosives</a></nav>
-  <div class="callout"><b>EPA and DVOA are different measures.</b> EPA (expected points added) values each play by the change in nflfastR's expected points from before to after the snap,
+  <details class="full"><summary>EPA and DVOA are different measures</summary><p>EPA (expected points added) values each play by the change in nflfastR's expected points from before to after the snap,
   from down, distance, field position and time. It is open, play-by-play and unadjusted unless an adjustment is applied. DVOA (FTN) compares each play's success with a league baseline
   for the same situation, then adjusts for opponent and removes some luck-driven outcomes. DVOA is proprietary, is not in nflverse and is not shown here.
-  The opponent-adjusted columns are EPA and success rate adjusted by a published regression (Method), not DVOA.</div>
+  The opponent-adjusted columns are EPA and success rate adjusted by a published regression (Method), not DVOA.</p></details>
   <h3 class="sub" id="efficiency">Efficiency</h3>
   <div data-table="eff_off"></div>
   <div id="dis-eff"></div>
@@ -355,10 +406,10 @@ td .rk .mk { margin-left: 1px; }
   <div class="controls"><button class="btn" id="qb-all" aria-pressed="false" type="button">Show all passers</button><span class="meta" id="qb-count"></span></div>
   <div id="qb-table"></div>
   <div id="qb-notes"></div>
-  <div id="qb-press"></div>
-  <h4 class="rh">Quarterback situations: where team figures mix passers</h4>
+  <details class="full"><summary>Quarterbacks under pressure</summary><div id="qb-press"></div></details>
+  <details class="full"><summary>Quarterback situations: where team figures mix passers</summary>
   <p class="tnote">Team passing figures elsewhere include every quarterback who played. This table splits them, so a returning starter or a backup can be judged on his own games. Status comes from the latest roster and injury report.</p>
-  <div id="qb-sit"></div>
+  <div id="qb-sit"></div></details>
   <h3 class="sub" id="usage">Offensive players: usage, game logs and rankings</h3>
   <p class="lead">Who gets the ball for each offence: targets, carries and their share of the team's, the last three games beside the season, and each player's status. A player now out who took a large share of the targets or carries matters more than his snap share suggests. Shares of the work settle quickly; per-target and per-carry efficiency is mostly noise over a few games (see Method).</p>
   <div class="controls"><label for="use-team">Offence</label><select id="use-team"></select></div>
@@ -379,8 +430,8 @@ td .rk .mk { margin-left: 1px; }
   <div id="dis-expl"></div>
 </section>
 
-<section id="defence">
-  <div class="sec-head"><span class="sec-num">5</span><h2>Defence</h2></div>
+<section id="defence" hidden>
+  <div class="sec-head"><h2>Defence</h2></div>
   <nav class="subnav" aria-label="In this section: Defence"><a href="#def-eff">Efficiency</a><a href="#coverage">Coverage</a><a href="#pressure">Pressure</a><a href="#run-def">Run defence</a><a href="#def-expl">Explosives allowed</a></nav>
   <p class="legend">Defence tables show what each defence allows: for EPA, success and yards, lower is better (▼); for sacks, pressure and takeaways, higher is better (▲). Ranks are always 1 = best defence.</p>
   <h3 class="sub" id="def-eff">Efficiency and drives</h3>
@@ -411,8 +462,8 @@ td .rk .mk { margin-left: 1px; }
   <div data-table="expl_def"></div>
 </section>
 
-<section id="stc">
-  <div class="sec-head"><span class="sec-num">6</span><h2>Special teams and coaching</h2></div>
+<section id="stc" hidden>
+  <div class="sec-head"><h2>Special teams and coaching</h2></div>
   <nav class="subnav" aria-label="In this section: Special teams and coaching"><a href="#coaching">Coaching</a><a href="#specialteams">Special teams</a></nav>
   <h3 class="sub" id="coaching">Coaching: who decides what</h3>
   <p class="lead">Each tendency is credited to the person who owns that decision. The head coach owns game management (fourth downs, two-point tries, end of half) even when he calls no plays; the play-callers own the play choices; the special-teams coordinator owns the units, with the head coach making the risky calls. These are observed decisions, not judgements of coaching quality.</p>
@@ -430,8 +481,8 @@ td .rk .mk { margin-left: 1px; }
   <div data-table="st"></div>
 </section>
 
-<section id="situational">
-  <div class="sec-head"><span class="sec-num">7</span><h2>Situational</h2></div>
+<section id="situational" hidden>
+  <div class="sec-head"><h2>Situational</h2></div>
   <nav class="subnav" aria-label="In this section: Situational"><a href="#turnovers">Turnovers</a><a href="#luck">Luck</a><a href="#penalties">Penalties</a><a href="#refs">Referees</a><a href="#workload">Workload</a><a href="#travel">Rest &amp; travel</a><a href="#schedule">Schedule</a><a href="#depth">Depth &amp; injuries</a></nav>
   <h3 class="sub" id="turnovers">Turnovers, margin and sustainability</h3>
   <p class="lead">Expected values use FTN's interception-worthy charting and fumble counts. A large gap between actual and expected margin suggests regression is possible, not certain.</p>
@@ -464,7 +515,7 @@ td .rk .mk { margin-left: 1px; }
   <div id="trv-table"></div>
   <div id="travel-study"></div>
   <h3 class="sub" id="schedule">Strength of schedule and quality of opposition</h3>
-  <p class="lead">Opponent strength is the opponents' opponent-adjusted net EPA per play, not their records. Tiers are league thirds of that rating. Results against tiers rest on two or three games each.</p>
+  <p class="lead">Opponent strength is the opponents' opponent-adjusted net EPA per play, not their records. Tiers are league thirds of that rating. Results against each tier rest on a handful of games, so read them as background.</p>
   <div data-table="sos"></div>
   <h3 class="sub" id="depth">Depth, injuries and personnel</h3>
   <p class="lead">Confirmed absences (reserve list, Out/Doubtful, or inactive for each of the last three games) are kept apart from Questionable and unexplained absences. Absences are weighted by snap share, not by an invented point value. A report for a game the player then played is not counted. <span id="inj-note"></span></p>
@@ -474,8 +525,8 @@ td .rk .mk { margin-left: 1px; }
   <div id="abs-table"></div>
 </section>
 
-<section id="profiles">
-  <div class="sec-head"><span class="sec-num">8</span><h2>Team profiles</h2></div>
+<section id="profiles" hidden>
+  <div class="sec-head"><h2>Team profiles</h2></div>
   <nav class="subnav" aria-label="In this section: Team profiles"><a href="#identity">Identity</a><a href="#comparison">Comparison</a><a href="#overunder">Over/under</a><a href="#sustainable">Sustainable</a><a href="#exploitable">Exploitable</a></nav>
   <h3 class="sub" id="identity">Team identity and underlying weaknesses</h3>
   <p class="lead">Each answer is generated from the rankings, so every statement carries its number and rank.</p>
@@ -499,14 +550,14 @@ td .rk .mk { margin-left: 1px; }
   <details class="full"><summary>Open the exploitable teams</summary><div class="cat-list" id="expl-list"></div></details>
 </section>
 
-<section id="predicts">
-  <div class="sec-head"><span class="sec-num">9</span><h2>What predicts</h2></div>
+<section id="predicts" hidden>
+  <div class="sec-head"><h2>What predicts</h2></div>
   <p class="lead">Which numbers on this page carry information about what comes next, not just about what has happened. Every figure here comes from an out-of-sample test or fit on earlier seasons that the report already runs; nothing is fitted to 2026 results.</p>
   <div id="pr"></div>
 </section>
 
-<section id="method">
-  <div class="sec-head"><span class="sec-num">10</span><h2>Data, validation and method</h2></div>
+<section id="method" hidden>
+  <div class="sec-head"><h2>Data, validation and method</h2></div>
   {{METHOD}}
   <div class="notes" id="notes-method"></div>
 </section>
@@ -527,6 +578,7 @@ td .rk .mk { margin-left: 1px; }
     <li>Box-score links go to <a href="https://rbsdm.com/box_scores/">rbsdm.com</a> by Ben Baldwin and Sebastian Carl (links only; nothing is copied).</li>
     <li>Play-callers cross-checked against <a href="https://github.com/samhoppen/NFL_public">Sam Hoppen's public dataset</a> (no licence stated; read at build time, not copied).</li>
   </ul>
+  <p><button type="button" class="btn sm" id="show-all" aria-pressed="false">Show every section on one page</button> <span class="meta">For printing, or for searching the whole page.</span></p>
   <p>Metric definitions shared with the Insularity NFL Forecast: <a href="glossary.html">glossary</a>. No market data. For analysis and education only. Generated by scripts/team_analytics in the nflcast project.</p>
 </div></footer>
 
@@ -592,7 +644,8 @@ function rankOf(rows, k, d, c) {
   const sorted = [...vals].sort((a, b) => d === 1 ? b - a : a - b);
   return {n: vals.length, q: v => num(v) ? sorted.indexOf(v) + 1 : null};
 }
-const KEY_COLS = 9;      // wide tables show this many columns until "More columns" is pressed
+const KEY_COLS = 9;      // wide tables show at least this many columns until "More columns" is pressed; more where the screen has room
+const keyCols = host => Math.max(KEY_COLS, Math.floor(((host.clientWidth || window.innerWidth - 64) - 170) / 104));
 
 function renderTable(spec, host, rows) {
   rows = rows || TEAMS;
@@ -600,7 +653,7 @@ function renderTable(spec, host, rows) {
   const colByKey = Object.fromEntries(spec.cols.map(c => [c.k, c]));
   if (sortKey !== "order" && colByKey[sortKey] && spec.desc === null) desc = colByKey[sortKey].d !== -1;
   const rankers = Object.fromEntries(spec.cols.filter(c => c.d !== 0 && c.f !== "str").map(c => [c.k, rankOf(rows, c.k, c.d, c)]));
-  const wide = spec.cols.length > KEY_COLS + 1;
+  const KC = keyCols(host), wide = spec.cols.length > KC + 1;
   function draw() {
     let rs = [...rows];
     const sk = colByKey[sortKey];
@@ -612,7 +665,7 @@ function renderTable(spec, host, rows) {
       if (!num(x)) return 1; if (!num(y)) return -1;
       return desc ? y - x : x - y;
     });
-    const cols = !wide || all ? spec.cols : spec.cols.filter((c, i) => i < KEY_COLS || c.k === sortKey);
+    const cols = !wide || all ? spec.cols : spec.cols.filter((c, i) => i < KC || c.k === sortKey);
     const hasRec = spec.cols.some(c => c.k === "record");
     let h = `<h3>${esc(spec.title)}</h3><div class="table-wrap"><table><thead><tr><th scope="col">${esc(spec.first || "Team")}</th>`;
     for (const c of cols) {
@@ -647,7 +700,7 @@ function renderTable(spec, host, rows) {
     }
     h += "</tbody></table></div>";
     if (wide) h += `<p class="more"><button type="button" class="btn sm more-btn" aria-expanded="${all}">${all ? "Fewer columns" : `More columns (${spec.cols.length - cols.length} hidden)`}</button></p>`;
-    h += `<p class="tnote">${esc(spec.note || "")} Small grey numbers are league ranks (1 = best). Blue marks the top five, red the bottom five (light fill: top and bottom three). ▲ higher is better, ▼ lower is better; unmarked columns are context. Italic values with n= are below the sample minimum and get no rank. Low/Medium/High pills: how much of the figure is likely to last, from its fitted shrinkage weight (High 50% or more, Medium 20-50%, Low under 20%). Hover a header for its definition, a cell for its sample size. n/a = not available.</p>`;
+    h += `${spec.note ? `<p class="tnote">${esc(spec.note)}</p>` : ""}<details class="key"><summary>Key: ranks, colours and small samples</summary><p>Small grey numbers are league ranks (1 = best). Blue marks the top five, red the bottom five (light fill: top and bottom three). ▲ higher is better, ▼ lower is better; unmarked columns are context. Italic values with n= are below the sample minimum and get no rank. Low/Medium/High pills: how much of the figure is likely to last, from its fitted shrinkage weight (High 50% or more, Medium 20-50%, Low under 20%). Hover a header for its definition, a cell for its sample size. n/a = not available.</p></details>`;
     host.innerHTML = h;
     host.querySelectorAll("th button").forEach(b => b.addEventListener("click", () => {
       const k = b.dataset.k, c = colByKey[k];
@@ -677,14 +730,82 @@ function openTo(id) {
   const d = el.closest("details") || (el.nextElementSibling && el.nextElementSibling.tagName === "DETAILS" ? el.nextElementSibling : null);
   if (d && !d.open) d.open = true;
 }
-window.addEventListener("hashchange", () => openTo(decodeURIComponent(location.hash.slice(1))));
-document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) openTo(decodeURIComponent(a.getAttribute("href").slice(1))); });
+// One section on screen at a time. A section with its own menu is split at that menu's targets and shows one part at a time.
+// Everything stays in the page: the button in the footer shows it all at once (printing, searching, layout checks).
+const SECTIONS = [...document.querySelectorAll("main section")];
+let SHOW_ALL = false;
+SECTIONS.forEach(sec => {
+  const nav = sec.querySelector("nav.subnav"); if (!nav) return;
+  const ids = [...nav.querySelectorAll("a")].map(a => a.getAttribute("href").slice(1));
+  let part = null;
+  [...sec.children].forEach(el => {
+    if (ids.includes(el.id)) { part = document.createElement("div"); part.className = "part"; part.dataset.part = el.id; sec.insertBefore(part, el); }
+    if (part) part.appendChild(el);
+  });
+});
+// a part opens with its first table; its other tables are closed panels with their titles showing
+document.querySelectorAll("main .part").forEach(part => {
+  [...part.querySelectorAll(":scope > [data-table]")].filter(el => tSpecs[el.dataset.table]).slice(1).forEach(el => {
+    const d = document.createElement("details"), s = document.createElement("summary");
+    d.className = "full tbl"; s.textContent = tSpecs[el.dataset.table].title;
+    el.before(d); d.append(s, el);
+  });
+});
+// the method is long: each topic is a closed panel
+(() => {
+  const m = document.getElementById("method"); let box = null;
+  [...m.children].forEach(el => {
+    if (el.tagName === "H3") {
+      box = document.createElement("details"); box.className = "full";
+      m.insertBefore(box, el); const s = document.createElement("summary"); s.appendChild(el); box.appendChild(s);
+    } else if (box && !(el.classList.contains("notes"))) box.appendChild(el);
+  });
+})();
+function showPart(sec, id) {
+  const parts = [...sec.querySelectorAll(":scope > .part")]; if (!parts.length) return;
+  const want = parts.some(p => p.dataset.part === id) ? id : sec.dataset.part || parts[0].dataset.part;
+  sec.dataset.part = want;
+  parts.forEach(p => { p.hidden = !SHOW_ALL && p.dataset.part !== want; });
+  // draw this part's tables now, so nothing jumps while reading (in the all-sections view they are drawn as they come near)
+  if (!SHOW_ALL && !sec.hidden) parts.filter(p => !p.hidden).forEach(p => p.querySelectorAll("[data-table]").forEach(el => { if (el._fn && !el.closest("details:not([open])")) drawHost(el); }));
+  sec.querySelectorAll("nav.subnav a").forEach(a => { if (!SHOW_ALL && a.getAttribute("href").slice(1) === want) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+}
+function showSection(id) {
+  const el = document.getElementById(id), sec = (el && el.closest("main section")) || SECTIONS[0];
+  const part = el && el.closest(".part");
+  SECTIONS.forEach(s => { s.hidden = !SHOW_ALL && s !== sec; });
+  showPart(sec, part ? part.dataset.part : null);
+  document.querySelectorAll("nav.sections a, .mnav nav a").forEach(a => { if (a.getAttribute("href") === "#" + sec.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  window.dispatchEvent(new Event("resize"));                   // charts measure their box, which had no width while hidden
+  return sec;
+}
+function go(id, scroll = true) {
+  const el = document.getElementById(id); if (!el || !el.closest("main section")) return;
+  const sec = showSection(id); openTo(id);
+  const part = el.closest(".part");                             // a part's own heading: keep the section's menu in view above it
+  if (scroll) (part === null || part.dataset.part === id ? sec : el).scrollIntoView({block: "start"});
+}
+function showAll(on) {
+  SHOW_ALL = on; document.body.classList.toggle("all", on);
+  SECTIONS.forEach(s => { s.hidden = false; showPart(s, null); });
+  const b = document.getElementById("show-all"); b.setAttribute("aria-pressed", on); b.textContent = on ? "Show one section at a time" : "Show every section on one page";
+  if (!on) showSection(location.hash.slice(1) || "summary"); else window.dispatchEvent(new Event("resize"));
+}
+document.getElementById("show-all").addEventListener("click", () => { showAll(!SHOW_ALL); document.getElementById("top").scrollIntoView(); });
+window.addEventListener("hashchange", () => go(decodeURIComponent(location.hash.slice(1))));
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = decodeURIComponent(a.getAttribute("href").slice(1));
+  if (a.dataset.game) pickGame(a.dataset.game, false);
+  if ("#" + id === location.hash) go(id); else setTimeout(() => { if (document.getElementById(id) && document.getElementById(id).closest("[hidden]")) go(id); }, 0);
+});
+showSection(decodeURIComponent(location.hash.slice(1)) || "summary");
 // tables are drawn as they come within about a screen of the viewport, tables in closed panels when opened (a page of 80
 // tables otherwise builds some 35,000 text nodes before the first paint); window.__drawAll() draws everything (layout checks)
 const TQ = [];
 const IO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) drawHost(e.target); }), {rootMargin: "800px 0px"}) : null;
 function drawHost(el) { if (el._done || !el._fn) return; el._done = true; if (IO) IO.unobserve(el); el._fn(); }
-window.__drawAll = () => { TQ.splice(0).forEach(drawHost); document.querySelectorAll("details").forEach(d => { d.open = true; (LAZY.get(d) || []).forEach(f => f()); LAZY.set(d, []); }); };
+window.__drawAll = () => { showAll(true); TQ.splice(0).forEach(drawHost); document.querySelectorAll("details").forEach(d => { d.open = true; (LAZY.get(d) || []).forEach(f => f()); LAZY.set(d, []); }); };
 document.querySelectorAll("[data-table]").forEach(el => {
   const s = tSpecs[el.dataset.table]; if (!s) return;
   el._fn = () => renderTable(s, el, s.rows === "refs" ? REFROWS : (s.rows && s.rows !== "teams" ? DATA.usage[s.rows] : undefined));
@@ -695,7 +816,7 @@ document.querySelectorAll("[data-table]").forEach(el => {
 
 // header line
 const M = DATA.meta;
-document.getElementById("meta-line").innerHTML = `Season <b>${M.season}</b>, weeks 1-${M.through_week} · <b>${M.games}</b> games · <b>${M.plays.toLocaleString()}</b> scrimmage plays · <b>${M.drives.toLocaleString()}</b> drives · data retrieved ${esc(M.generated_utc.slice(0, 16).replace("T", " "))} UTC`;
+document.getElementById("meta-line").innerHTML = `Season <b>${M.season}</b>, weeks 1-${M.through_week} · <b>${M.games}</b> games · <b>${M.plays.toLocaleString()}</b> scrimmage plays · <b>${M.drives.toLocaleString()}</b> drives · data retrieved ${esc(new Date(M.generated_utc).toLocaleString("en-GB", {day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC"}))} UTC`;
 
 // notes
 const NOTES = DATA.notes || {};
@@ -729,7 +850,7 @@ document.getElementById("f-grid").innerHTML = fItems.map(([h, list, f]) =>
   const byRef = Object.fromEntries(DATA.refs.map(r => [r.referee, r]));
   const rows = DATA.games.map(g => { const r = RM.assign[g.id]; const x = r && byRef[r];
     const s = r && RM.season_rates && RM.season_rates.refs[r];
-    return `<tr><td>${esc(g.label)}</td><td>${r ? esc(r) : `<span class="muted">assignment not loaded</span>`}</td><td>${s ? fmt(s.flags_pg, "n1") + ` <span class="rk">${s.rank} of ${RM.season_rates.n}</span>` : ""}</td><td>${s ? fmt(s.yds_pg, "n1") : ""}</td><td>${s ? s.games : ""}</td><td>${x ? fmt(x.total, "n1") : ""}</td><td>${x ? fmt(x.home_minus_away, "s2") : ""}</td><td>${x ? x.games : ""}</td></tr>`; }).join("");
+    return `<tr><td>${esc(g.label)}</td><td>${r ? esc(r) : `<span class="muted">assignment not loaded</span>`}</td><td>${s ? fmt(s.flags_pg, "n1") + ` <span class="rk">${s.rank} of ${RM.season_rates.n}</span>` : ""}</td><td>${s ? fmt(s.yds_pg, "n1") : ""}</td><td>${s ? s.games : ""}</td><td>${x ? fmt(x.total, "n1") : ""}</td><td>${x ? fmt(x.home_minus_away, "s2") : ""}</td><td>${x ? x.games + (x.games < 30 ? ' <span class="tag smallg">small sample</span>' : "") : ""}</td></tr>`; }).join("");
   const SR = RM.season_rates;
   host.innerHTML = `<p class="lead">Each referee's crew: accepted penalties per game in the games he worked in ${esc(RM.pool)}, with this season's games where nflverse names the referee. ${RM.assign_loaded ? "" : `Week ${M.through_week + 1} assignments are not in nflverse and have not been added to the hand-kept file yet (they are usually published by Thursday), so each game shows "assignment not loaded".`}</p>
     <div class="table-wrap"><table class="mt"><thead><tr><th>Week ${M.through_week + 1} game</th><th>Referee</th><th>${SR ? SR.season + " flags/game (rank)" : "Flags/game"}</th><th>${SR ? SR.season + " yds/game" : ""}</th><th>${SR ? "Games " + SR.season : ""}</th><th>Crew penalties/game ${esc(RM.pool)}</th><th>Home minus away</th><th>Games ${esc(RM.pool)}</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -747,10 +868,10 @@ const SPLIT_COLS = {
         ["epa", "EPA/play allowed", "epa"], ["sr", "Success allowed", "pct"], ["h2_minus_h1", "2nd minus 1st half EPA allowed", "epa"]],
 };
 document.getElementById("caller-splits").innerHTML = CLR.splits.length ? `<h3>Mid-season play-caller changes</h3>
-  <p class="lead">When the play-caller changes, a season average mixes two people's choices. Each change is split by the weeks each caller called plays. The tables above use only the current caller's weeks for that unit. Each part is three or four games, so treat every difference as a small-sample signal.</p>` +
+  <p class="lead">When the play-caller changes, a season average mixes two people's choices. Each change is split by the weeks each caller called plays. The tables above use only the current caller's weeks for that unit. A caller with under four games is shown but never ranked or labelled.</p>` +
   CLR.splits.map(sp => { const cols = SPLIT_COLS[sp.side];
     return `<h3>${tm(sp.team)} ${sp.side === "off" ? "offence" : "defence"}</h3><div class="table-wrap"><table class="mt"><thead><tr><th>Caller</th><th>Weeks</th><th>Games</th>${cols.map(c => `<th>${esc(c[1])}</th>`).join("")}</tr></thead><tbody>${
-      sp.rows.map(r => `<tr><td>${esc(r.caller)}</td><td>${esc(r.weeks)}</td><td>${r.games}</td>${cols.map(c => `<td>${esc(fmt(r[c[0]], c[2]))}</td>`).join("")}</tr>`).join("")}
+      sp.rows.map(r => `<tr><td>${esc(r.caller)}</td><td>${esc(r.weeks)}</td><td>${r.games}${r.games < 4 ? ' <span class="tag smallg">too few to judge</span>' : ""}</td>${cols.map(c => `<td>${esc(fmt(r[c[0]], c[2]))}</td>`).join("")}</tr>`).join("")}
       <tr class="lg"><td>League average</td><td>1-${esc(String(M.through_week))}</td><td></td>${cols.map(c => `<td>${esc(fmt(CLR.league[sp.side][c[0]], c[2]))}</td>`).join("")}</tr></tbody></table></div>
       <p class="tnote">${esc(sp.note)}. Raw values, not opponent-adjusted: the opponents differ between the two parts.</p>`; }).join("") : "";
 
@@ -786,6 +907,8 @@ async function saveFile(filename, data, btn) {
 }
 
 // ---------------------------------------------------------------- takeaways
+document.getElementById("finds").innerHTML = (DATA.findings || []).map(f =>
+  `<li><b>${esc(f.h)}</b><p>${esc(f.p)}</p><a href="${esc(f.link)}"${f.game ? ` data-game="${esc((DATA.games.find(g => g.label === f.game) || {}).id || "")}"` : ""}>${esc(f.lt)} &#8594;</a></li>`).join("");
 document.getElementById("tk").innerHTML = DATA.takeaways.map(c =>
   `<div class="card"><b class="h">${esc(c.h)}</b>${c.ev.map(e => `<p>${esc(e)}</p>`).join("")}<a href="${esc(c.link)}">${esc(c.lt)} &#8594;</a></div>`).join("");
 
@@ -1324,65 +1447,68 @@ whenOpen(lazyFor("identity-table"), () => document.getElementById("identity-tabl
 
 // matchups: overview cards
 const GAMES = DATA.games, GBY = Object.fromEntries(GAMES.map(g => [g.id, g]));
-document.getElementById("mm").innerHTML = GAMES.map(g => `<div class="card"><h4><button type="button" class="linkbtn" data-game="${esc(g.id)}">${esc(g.label)}</button> · ${esc(g.when)}</h4>${g.final ? `<p class="meta"><b>${rec(g.final)}</b></p>` : ""}<ul>${g.edges.map(e =>
-  `<li><span class="sc">${e.score >= 0 ? "+" : "−"}${Math.abs(e.score).toFixed(1)}</span>${esc(e.what)} <span class="det">${esc(e.detail)} · edge to ${esc(e.favours)}${Math.abs(e.score) < 1.5 ? " (modest)" : ""}; ${e.conf ? `${esc(e.conf)} stability, n ${e.n_off} / ${e.n_def}` : `shrinkage keeps ${Math.round(100 * e.w_off)}% / ${Math.round(100 * e.w_def)}%`}${e.pred ? `; predicts ${esc(e.pred)}` : ""}</span></li>`).join("")}</ul></div>`).join("");
+document.getElementById("mm").innerHTML = GAMES.map(g => `<li><button type="button" data-game="${esc(g.id)}" aria-pressed="false"><span class="t"><b>${esc(g.label)}</b><span class="p">${esc(g.sum.points ? g.sum.points.short : "")}</span></span>
+  <span class="k">${g.final ? rec(g.final) : esc(g.when)}</span>${g.watch.length ? `<span class="m">Quarterback not settled: ${g.watch.map(w => esc(w.team)).join(", ")}</span>` : ""}${g.shortlist.map(m => `<span class="m">${esc(m.t)}, ${m.score.toFixed(1)}</span>`).join("")}</button></li>`).join("");
 
 // matchups: one game in detail
 const gameSel = document.getElementById("game-sel");
 gameSel.innerHTML = GAMES.map(g => `<option value="${esc(g.id)}">${esc(g.label)} · ${esc(g.when)}</option>`).join("");
 const leanPill = l => l ? `<span class="pill lean-${l}">${l === "even" ? "even" : "favours " + l}</span>` : "";
 const rk = n => n ? `<span class="rk">${ord(n)}</span>` : "";
-const confPill = c => `<span class="pill conf-p-${c}">${esc(c)} evidence</span>`;
-function specLabel(f) {
-  if (!f.specific) return `<span class="tag">general statistical advantage</span>`;
-  if (/^Not supported/.test(f.specific)) return `<span class="tag">general advantage; the specific split does not back it</span>`;
-  return `<span class="tag spec">matchup-specific support</span>`;
+// one mismatch: what it is, its score, what it is worth, and why
+const misBlock = m => `<div class="find"><div class="fh"><b>${esc(m.title)}</b> <span class="v">gap score ${m.score.toFixed(2)} · ${esc(m.pts)}</span></div>
+      <p><span class="lbl">The numbers</span>${esc(m.evidence)}. <span class="muted">${esc(m.conf)} stability; sample ${esc(m.n)}.</span></p>
+      ${m.right ? `<p><span class="lbl">Track record</span>Gaps this size on this measure went the right way for that unit ${esc(m.right)} of the time in 2021-25.</p>` : ""}
+      ${m.mechanism ? `<p><span class="lbl">How it could show</span>${esc(m.mechanism)}</p>` : ""}${m.qb ? `<p><span class="lbl">By quarterback</span>${esc(m.qb)}</p>` : ""}
+      ${(m.neutralisers || []).length ? `<p><span class="lbl">What could cancel it</span>${m.neutralisers.map(esc).join(" ")}</p>` : ""}</div>`;
+function misPanel(g) {
+  const M = g.mis;
+  return (M.main.length ? M.main.map(misBlock).join("") : `<p class="meta">No main mismatch: none of the four tested measures has a gap of ${DATA.notable.toFixed(1)} or more.</p>`)
+    + (M.small.length ? `<h4 class="rh">Smaller gaps</h4><p class="tnote">The same four tested measures, but under ${DATA.notable.toFixed(1)}. Gaps of 0.5 to 1.0 were right little more than half the time in 2021-25.</p>${M.small.map(misBlock).join("")}` : "");
 }
-function renderReport(g) {
-  const R = DATA.reports[g.id]; if (!R) return "";
-  const A = g.away, H = g.home;
-  let h = `<div class="report"><h3 class="part">Matchup report</h3><p class="tnote">Interpretation of the supporting data below: hypotheses about how the game could unfold, not predictions of a result.</p>`;
-  h += `<h4 class="rh">1. Primary tactical mismatches</h4>`;
-  h += R.mismatches.length ? R.mismatches.map(f => `<div class="find"><div class="fh"><b>${esc(f.kind)}</b> <span class="v">${esc(f.offence)} offence vs ${esc(f.defence)} defence · potential edge to ${esc(f.favours)}</span> ${confPill(f.conf)} ${specLabel(f)}</div>
-      <p><span class="lbl">Evidence</span>${esc(f.evidence)}</p>
-      <p><span class="lbl">Mechanism</span>${esc(f.mechanism)}</p>
-      ${f.specific ? `<p><span class="lbl">Specific split</span>${esc(f.specific)}</p>` : ""}
-      ${f.neutralisers.length ? `<p><span class="lbl">Could be neutralised by</span>${f.neutralisers.map(esc).join(" ")}</p>` : ""}</div>`).join("")
-    : `<p class="meta">No unit pairing meets the thresholds (one side in the top 8-10 and the other in the bottom 8-10 for the same matchup type). The game rates as broadly even by units.</p>`;
-  h += `<h4 class="rh">2. Workload concerns</h4><ul>${[A, H].map(t => { const w = R.workload[t]; return `<li><b>${t}</b> <span class="pill wl-${w.level}">${w.level === "none" ? "no concern" : w.level + " concern"}</span> ${w.lines.map(esc).join(" ")}</li>`; }).join("")}</ul>`;
-  h += `<h4 class="rh">3. Rest and travel</h4><ul>${[A, H].map(t => `<li><b>${t}</b> ${(R.travel[t] || ["n/a"]).map(esc).join(" ")}</li>`).join("")}</ul>`;
-  h += `<h4 class="rh">4. Penalty vulnerabilities</h4>` + (R.penalties.length ? `<ul>${R.penalties.map(p => `<li><b>${esc(p.team)}: ${esc(p.risk)}.</b> ${esc(p.evidence)} <span class="muted">Caveat: ${esc(p.caveat)}</span></li>`).join("")}</ul>` : `<p class="meta">No penalty tendency meets the thresholds for this pairing.</p>`);
-  h += `<h4 class="rh">5. Quarterback situation</h4>`;
+function qbPanel(g) {
+  const R = DATA.reports[g.id], A = g.away, H = g.home;
+  let h = "";
   for (const t of [A, H]) {
     for (const x of (g.qb_ints || {})[t] || []) h += `<p><b>${t}</b> ${esc(x.text)}</p>`;
     const q = R.qb[t];
     const rows = q.rows || [];
-    h += `<p><b>${t}</b> ${q.flags.length ? q.flags.map(esc).join(" ") : "One starting quarterback all season; team figures describe him."}</p>`;
+    if (q.flags.length) h += `<p><b>${t}</b> ${q.flags.map(esc).join(" ")}</p>`;
     if (rows.length > 1) h += `<div class="table-wrap"><table class="mt"><thead><tr><th>Quarterback</th><th>Starts (weeks)</th><th>Dropbacks</th><th>Adj. EPA/db</th><th>Team EPA/play in his starts</th><th>Sack rate</th><th>INT-worthy</th><th>Status</th><th>Expected EPA/db in this matchup</th></tr></thead><tbody>${rows.map(r =>
       `<tr><td>${esc(r.name)}${r.latest_starter ? " <small>latest starter</small>" : ""}${r.news ? " <small>" + esc(r.news_status) + "</small>" : ""}</td><td>${r.starts} (${r.start_weeks.join(", ")})${r.sample_team && r.news ? " with " + esc(r.sample_team) : ""}</td><td>${r.dropbacks}</td><td>${fmt(r.adj_epa_db, "epa")}</td><td>${fmt(r.team_epa_play_in_starts, "epa")} <span class="rk">${r.team_plays_in_starts} plays</span></td><td>${fmt(r.sack_rate, "pct")}</td><td>${fmt(r.int_worthy, "pct")}</td><td style="text-align:left">${esc(r.news_status ? r.news_status : r.roster_status === "RES" ? "reserve list" : (r.report_status ? r.report_status + " (wk " + r.report_week + ")" : (r.practice_status ? r.practice_status : "active")))}</td><td><b>${fmt(r.exp_db, "epa")}</b> <span class="rk">${(r.w * 100).toFixed(0)}% kept</span></td></tr>`).join("")}</tbody></table></div>
       <p class="tnote">Expected EPA per dropback uses each quarterback's own opponent-adjusted record, shrunk by his number of dropbacks, plus this defence's effect. A backup with few dropbacks stays close to the league average. The team rows elsewhere on this page are unchanged and still mix quarterbacks.</p>`;
   }
-  h += `<h4 class="rh">6. Supporting evidence</h4><p>The unit tables under Supporting data list every number used above, with ranks and sample sizes. Season-long team pages (efficiency, passing, rushing, penalties, workload, travel) give the league context.</p>`;
-  h += `<h4 class="rh">7. Counterarguments</h4><ul>${R.counter.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
-  h += `<h4 class="rh">8. Confidence and uncertainty</h4><p>${esc(R.confidence)}</p></div>`;
   return h;
 }
+// rest, workload and penalties: only what is worth reading; the rest is under "Checked, nothing to flag"
+function restPanel(g) {
+  const R = DATA.reports[g.id], li = xs => `<ul>${xs.join("")}</ul>`;
+  let h = "";
+  if (g.rest_flags.length) h += `<h4 class="rh">Rest and travel</h4>` + li(g.rest_flags.map(x => `<li><b>${esc(x.team)}</b> ${x.lines.map(esc).join(" ")}</li>`));
+  if (g.work_flags.length) h += `<h4 class="rh">Defensive workload</h4>` + li(g.work_flags.map(x => `<li><b>${esc(x.team)}</b> <span class="pill wl-${x.level}">${esc(x.level)} concern</span> ${x.lines.map(esc).join(" ")}</li>`)) + `<p class="tnote">${esc(R.counter[R.counter.length - 1])}</p>`;
+  if (R.penalties.length) h += `<h4 class="rh">Penalties to watch</h4>` + li(R.penalties.map(p => `<li><b>${esc(p.team)}: ${esc(p.risk)}.</b> ${esc(p.evidence)} <span class="muted">${esc(p.caveat)}</span></li>`));
+  return h;
+}
+const quietPanel = g => `<p class="tnote">These were checked and nothing stood out. They are listed so nothing is missing.</p><ul>${g.quiet.map(x => `<li><b>${esc(x.team)}</b> ${x.lines.map(esc).join(" ")}</li>`).join("")}${DATA.reports[g.id].penalties.length ? "" : "<li>No penalty pattern stands out for either team.</li>"}${[g.away, g.home].filter(t => !DATA.reports[g.id].qb[t].flags.length).map(t => `<li><b>${t}</b> One starting quarterback all season, so the team figures describe him.</li>`).join("")}</ul>`;
+// a closed panel; the ones a reader opens stay open when another game is picked
+const OPEN = new Set();
+const panel = (key, title, count, body) => body ? `<details class="full gd" data-key="${key}"${OPEN.has(key) ? " open" : ""}><summary>${esc(title)}${count ? `<span class="cnt">${esc(String(count))}</span>` : ""}</summary>${body}</details>` : "";
 // how each offence can move the ball: yards by position group against what the defence allows, and who gets the ball
 const PLAN_NOTE = `{{PLAN_NOTE}}`;
 function planBlock(g) {
   const P = g.plan; if (!P) return "";
   const li = xs => `<ul>${xs.map(x => { const i = x.indexOf(": "), j = x.indexOf(". "); const k = i > 0 && (j < 0 || i < j) ? i + 1 : j > 0 && j < 60 ? j + 1 : 0; return `<li>${k ? `<b>${esc(x.slice(0, k))}</b>${esc(x.slice(k))}` : esc(x)}</li>`; }).join("")}</ul>`;
-  let h = `<h3 class="part">How each offence can move the ball</h3><p class="tnote">${PLAN_NOTE}</p>`;
+  let h = `<p class="tnote">${PLAN_NOTE}</p><div class="two">`;
   for (const s of P.sides) {
-    h += `<h3>${esc(s.off)} with the ball against ${esc(s.def)}</h3><div class="callout gsum">${li(s.lines)}</div>
+    h += `<div><h3>${esc(s.off)} with the ball against ${esc(s.def)}</h3><div class="callout gsum">${li(s.lines)}</div>
       <div class="table-wrap"><table class="mt mu"><thead><tr><th>Yards</th><th>${esc(s.off)} gains</th><th>${esc(s.def)} allows</th><th>Expected here</th><th>League</th><th>Leans</th></tr></thead><tbody>`;
     for (const [k, lab] of [["route", "Where the yards go"], ["how", "How they come"]]) {
       h += `<tr class="grp"><td colspan="6">${lab}</td></tr>` + s.rows.filter(r => r.g === k).map(r => `<tr><td>${esc(r.lab)}</td><td>${esc(fmt(r.o, r.f))}${rk(r.o_rank)}</td><td>${esc(fmt(r.d, r.f))}${rk(r.d_rank)}</td>
         <td>${r.exp !== undefined ? `<b>${esc(fmt(r.exp, r.f))}</b>` : `<span class="muted">season figures only</span>`}</td><td>${esc(fmt(r.lg, r.f))}</td><td>${leanPill(r.lean)}</td></tr>`).join("");
     }
-    h += `</tbody></table></div>`;
+    h += `</tbody></table></div></div>`;
   }
-  return h + `<p class="tnote">Small grey numbers are ranks: 1 = gains the most for the offence, allows the least for the defence.</p>` + (P.lines.length ? `<div class="callout gsum">${li(P.lines)}</div>` : "");
+  return h + `</div><p class="tnote">Small grey numbers are ranks: 1 = gains the most for the offence, allows the least for the defence.</p>` + (P.lines.length ? `<div class="callout gsum">${li(P.lines)}</div>` : "");
 }
 // a flagged game: the team's figures with and without it, and its leading passer's line
 function unusualBlock(u) {
@@ -1396,55 +1522,62 @@ function unusualBlock(u) {
 function renderGame(id) {
   const g = GBY[id]; if (!g) return;
   const S = g.summary, A = g.away, H = g.home;
+  const P = g.sum.points, sg1 = v => fmt(v, "s1");
   let h = `<div class="game-head"><h3>${esc(NAME[A])} (${rec(S[A].record)}) at ${esc(NAME[H])} (${rec(S[H].record)})</h3>
+    <p class="meta"><b>${esc(g.when)}</b> · ${esc(g.venue.replace(" (roof not listed)", ""))}${g.neutral ? " · neutral site" : ""}${g.div ? " · divisional game" : ""}</p>
+    ${g.final ? `<p class="final">${rec(g.final)}</p>` : ""}</div>`;
+  for (const w of g.watch) h += `<div class="callout warn"><b>${esc(w.team)} quarterback not settled.</b> ${esc(w.text)} ${esc(w.means)} <span class="muted">Sources: ${w.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.who)}</a>, ${esc(s.when)}`).join("; ")}.</span></div>`;
+  h += `<div class="short"><div>${P ? `<p class="big">${esc(P.head)}</p><p class="why">${esc(P.why)}</p><p class="lim">${esc(P.limit)}</p>` : ""}
+    <div class="table-wrap"><table class="mt"><thead><tr><th>Team</th><th title="Opponent-adjusted points per game better or worse than an average team">Overall</th><th>Offence</th><th>Defence</th><th>Special teams</th></tr></thead><tbody>${[A, H].map(t =>
+      `<tr><td class="tm">${t}${t === H ? "<small>home</small>" : ""}</td><td>${sg1(S[t].rating)}${rk(S[t].rating_rank)}</td><td>${ord(S[t].off_rank)}</td><td>${ord(S[t].def_rank)}</td><td>${ord(S[t].st_rank)}</td></tr>`).join("")}</tbody></table></div></div>
+    <dl>${g.sum.lines.map(([l, xs]) => `<div><dt>${esc(l)}</dt>${xs.map(x => `<dd>${esc(x)}</dd>`).join("")}</div>`).join("")}</dl></div>`;
+  if (g.note) h += `<div class="callout">${g.note}</div>`;
+  if (g.post) h += `<div class="callout"><b>After the game.</b> ${g.post}</div>`;
+  const facts = `<div class="game-head">
     <p class="meta">${esc(g.when)} · ${esc(g.venue)}${g.neutral ? " · neutral site" : ""}${g.div ? " · divisional game" : ""} · rest days: ${A} ${g.rest[A] ?? "n/a"}, ${H} ${g.rest[H] ?? "n/a"} · referee: ${g.referee ? esc(g.referee) + ((DATA.ref_meta.season_rates || {refs: {}}).refs[g.referee] ? ` (${DATA.ref_meta.season_rates.season}: ${fmt(DATA.ref_meta.season_rates.refs[g.referee].flags_pg, "n1")} flags/game, ${DATA.ref_meta.season_rates.refs[g.referee].rank} of ${DATA.ref_meta.season_rates.n}; league ${fmt(DATA.ref_meta.season_rates.league.flags_pg, "n1")}; more under Situational)` : " (crew rates under Situational)") : "assignment not loaded"}</p>
     ${g.weather ? `<p class="meta"><b>Weather.</b> ${esc(g.weather)}</p>` : ""}
     ${g.box ? `<p class="meta"><b>Box scores</b> on rbsdm.com (nflfastR play-by-play): <a href="${esc(g.box.game)}" target="_blank" rel="noopener">this game</a> (live on game day)${[A, H].filter(t => g.box.last[t]).map(t => ` · <a href="${esc(g.box.last[t])}" target="_blank" rel="noopener">${esc(t)}'s last game</a>`).join("")}</p>` : ""}
-    ${g.final ? `<p class="final">${rec(g.final)}</p>` : ""}</div>`;
-  if (g.gsum && g.gsum.length) h += `<div class="callout gsum"><b>Matchup sheet</b>${g.gsum.map(s => typeof s === "string" ? `<p>${esc(s)}</p>`
+    </div>`;
+  let sheet = "", form = "", units = "", moves = "", st = "", coach = "";
+  if (g.gsum && g.gsum.length) sheet += `<div class="callout gsum">${g.gsum.map(s => typeof s === "string" ? `<p>${esc(s)}</p>`
     : `<h4 class="rh">${esc(s.h)}</h4>${s.note ? `<p class="tnote">${esc(s.note)}</p>` : ""}<ul>${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}</div>`;
-  h += `<div class="table-wrap"><table><thead><tr><th>Team</th><th>Record</th><th>Overall rating</th><th>With 2025 prior</th><th>Offence (adj.)</th><th>Defence (adj.)</th><th>Special teams</th><th title="Opponent-adjusted net EPA/play over the team's last four games, and the change from its season figure">Net EPA last 4 (change)</th><th style="text-align:left">QB starts</th></tr></thead><tbody>${[A, H].map(t =>
+  form += facts + `<div class="table-wrap"><table><thead><tr><th>Team</th><th>Record</th><th>Overall rating</th><th>With 2025 prior</th><th>Offence (adj.)</th><th>Defence (adj.)</th><th>Special teams</th><th title="Opponent-adjusted net EPA/play over the team's last four games, and the change from its season figure">Net EPA last 4 (change)</th><th style="text-align:left">QB starts</th></tr></thead><tbody>${[A, H].map(t =>
     `<tr><td class="tm">${t}${t === H ? "<small>home</small>" : ""}</td><td>${rec(S[t].record)}</td><td>${fmt(S[t].rating, "s1")}${rk(S[t].rating_rank)}</td><td>${ord(S[t].stab_rank)}</td><td>${ord(S[t].off_rank)}</td><td>${ord(S[t].def_rank)}</td><td>${ord(S[t].st_rank)}</td><td title="weeks ${esc(g.form[t].weeks)}">${fmt(g.form[t].net_l4, "epa")} <span class="rk">${fmt(g.form[t].net_change, "epa")}</span></td><td class="note">${esc(S[t].qb)}</td></tr>`).join("")}</tbody></table></div>`;
-  h += planBlock(g);
-  for (const t of [A, H]) for (const u of (g.unusual || {})[t] || []) h += unusualBlock(u);
-  if (g.note) h += `<div class="callout">${g.note}</div>`;
-  if (g.post) h += `<div class="callout"><b>After the game.</b> ${g.post}</div>`;
-  h += renderReport(g);
-  h += `<h3 class="part">Supporting data</h3><p class="tnote">What has happened so far. The report above interprets these numbers; the tables below do not.</p>`;
+  for (const t of [A, H]) for (const u of (g.unusual || {})[t] || []) form += unusualBlock(u);
   const AR = g.arrivals || {};
   const DP = g.departures || {};
   if ([A, H].some(t => (AR[t] || []).length || (DP[t] || []).length)) {
-    h += `<h3>Arrivals and departures</h3><p class="tnote">Arrivals: active players on a new team this season (trade, waiver claim or signing) who were regulars elsewhere or play 40%+ of snaps for the new team; the season figures include few or none of their snaps. Pressures are PFR (games with PFR data only); sacks and QB hits are play-by-play. Departures: former regulars now on another team; the season figures were built with them. ${esc(g.roster_note || "")}</p>`;
+    moves += `<p class="tnote">Arrivals: active players on a new team this season (trade, waiver claim or signing) who were regulars elsewhere or play 40%+ of snaps for the new team; the season figures include few or none of their snaps. Pressures are PFR (games with PFR data only); sacks and QB hits are play-by-play. Departures: former regulars now on another team; the season figures were built with them. ${esc(g.roster_note || "")}</p>`;
     for (const t of [A, H]) {
-      if ((AR[t] || []).length) h += `<h4 class="rh">${esc(t)}: new arrivals</h4><ul>${AR[t].map(a => `<li>${a.recent ? '<span class="pill ok">new</span> ' : ""}${esc(a.text)}</li>`).join("")}</ul>`;
-      if ((DP[t] || []).length) h += `<h4 class="rh">${esc(t)}: departures</h4><ul>${DP[t].map(a => `<li>${a.new ? '<span class="pill over">new</span> ' : ""}${esc(a.text)}</li>`).join("")}</ul>`;
+      if ((AR[t] || []).length) moves += `<h4 class="rh">${esc(t)}: new arrivals</h4><ul>${AR[t].map(a => `<li>${a.recent ? '<span class="pill ok">new</span> ' : ""}${esc(a.text)}</li>`).join("")}</ul>`;
+      if ((DP[t] || []).length) moves += `<h4 class="rh">${esc(t)}: departures</h4><ul>${DP[t].map(a => `<li>${a.new ? '<span class="pill over">new</span> ' : ""}${esc(a.text)}</li>`).join("")}</ul>`;
     }
   }
-  h += `<div class="split"><div class="card"><h4>Expected values, from the numbers</h4><ul>${g.expect.map(e => `<li>${esc(e)}</li>`).join("")}</ul></div>
-    <div class="card warnc"><h4>Be careful with</h4><ul>${g.cautions.map(e => `<li>${esc(e)}</li>`).join("")}</ul></div></div>`;
+  units += `<h4 class="rh">Expected values, from the numbers</h4><ul>${g.expect.map(e => `<li>${esc(e)}</li>`).join("")}</ul><div class="two">`;
   for (const sd of g.sides) {
     const q = sd.groups.some(gr => gr.name === "Passing") ? sd.starter : null;   // quarterback line, above the table (inside it, the long text stretched every column)
     const qb = !q ? "" : q.news ? `<b>With ${esc(q.name)}</b> (${esc(q.news_status)}; source: ${esc(q.sources)})${q.no_sample ? `: ${q.dropbacks ? "only " + q.dropbacks + " 2026 dropbacks, too few for an" : "no 2026 regular-season dropbacks, so there is no"} own sample. The team rows below were built with the quarterbacks who played before him.` : `; ${q.starts} start${q.starts === 1 ? "" : "s"}, ${q.dropbacks} dropbacks${q.sample_team ? " with " + esc(q.sample_team) : ""}${q.low ? "; low confidence: under 4 starts" : ""}: adj. EPA/dropback ${fmt(q.adj_epa_db, "epa")}, success ${fmt(q.sr, "pct")}, sack rate ${fmt(q.sack_rate, "pct")}, interception-worthy rate ${fmt(q.int_worthy, "pct")}. ${esc(q.note || "")} The team rows below were built with the quarterbacks who played before him.`}` : `<b>With ${esc(q.name)}</b> (expected starter by this report's rule${q.latest ? ": the latest starter" : ": not the latest game's starter, so check the news"}; ${q.starts} start${q.starts === 1 ? "" : "s"}, ${q.dropbacks} dropbacks${q.low ? "; low confidence: under 4 starts" : ""}): adj. EPA/dropback ${fmt(q.adj_epa_db, "epa")}, success ${fmt(q.sr, "pct")}, sack rate ${fmt(q.sack_rate, "pct")}, interception-worthy rate ${fmt(q.int_worthy, "pct")}. ${esc(q.note || "")} The team rows below mix every quarterback who played.`;
-    h += `<h3>${esc(sd.off)} offence vs ${esc(sd.def)} defence${sd.home ? " (offence at home)" : ""}</h3>${qb ? `<p class="qbline">${qb}</p>` : ""}<div class="table-wrap"><table class="mt mu"><thead><tr><th>Measure</th><th>${esc(sd.off)} offence (season, raw)</th><th>${esc(sd.def)} defence allows (season, raw)</th><th>Expected in this matchup (opp.-adjusted, shrunk)</th><th>League average</th><th>Leans</th><th>Confidence</th></tr></thead><tbody>`;
+    units += `<div><h3>${esc(sd.off)} offence vs ${esc(sd.def)} defence${sd.home ? " (offence at home)" : ""}</h3>${qb ? `<p class="qbline">${qb}</p>` : ""}<div class="table-wrap"><table class="mt mu"><thead><tr><th>Measure</th><th>${esc(sd.off)} offence (season, raw)</th><th>${esc(sd.def)} defence allows (season, raw)</th><th>Expected in this matchup (opp.-adjusted, shrunk)</th><th>League average</th><th>Leans</th><th>Confidence</th></tr></thead><tbody>`;
     for (const grp of sd.groups) {
-      h += `<tr class="grp"><td colspan="7">${esc(grp.name)}</td></tr>`;
+      units += `<tr class="grp"><td colspan="7">${esc(grp.name)}</td></tr>`;
       for (const r of grp.rows) {
         const hasExp = r.exp !== undefined;
-        h += `<tr><td>${esc(r.lab)}</td><td>${esc(fmt(r.o, r.f))}${rk(r.o_rank)}</td><td>${esc(fmt(r.d, r.f))}${rk(r.d_rank)}</td>
+        units += `<tr><td>${esc(r.lab)}</td><td>${esc(fmt(r.o, r.f))}${rk(r.o_rank)}</td><td>${esc(fmt(r.d, r.f))}${rk(r.d_rank)}</td>
           <td>${hasExp ? `<b>${esc(fmt(r.exp, r.f))}</b>` : `<span class="muted">Season figures only (no estimate)</span>`}</td><td>${hasExp ? esc(fmt(r.lg, r.f)) : ""}</td>
           <td>${hasExp ? leanPill(r.lean) : ""}</td><td class="${hasExp ? "conf-" + r.conf.replace(/ /g, "-") : ""}" title="${hasExp ? `Weight kept: offence ${r.wo.toFixed(2)} (n=${r.no}), defence ${r.wd.toFixed(2)} (n=${r.nd})` : ""}">${hasExp ? `${esc(r.conf)}<br><small class="muted">n ${r.no} / ${r.nd}</small>` : ""}</td></tr>`;
       }
     }
-    h += `</tbody></table></div>`;
-    if (sd.scheme) h += `<p class="tnote"><b>How they play (Next Gen Stats, description only).</b> ${esc(sd.off)} offence: ${esc(sd.scheme.off)}. ${esc(sd.def)} defence: ${esc(sd.scheme.def)}. Usage tendencies hold up within a season, but in the 2018-25 test they did not improve the matchup expectations, so they are context.</p>`;
-    h += `<p class="tnote">Ranks are among 32 teams, 1 = best unit for that measure (for a defence, 1 = allows the least). Rows marked “Season figures only (no estimate)” show each team's season number and rank without a matchup model: per-game totals depend on pace and game script, and some measures (ESPN win rates, PFR counts) are not play-by-play, so they are context to weigh, not adjusted estimates. Hover a confidence cell to see the share of each team's own effect that was kept and its sample size.</p>`;
+    units += `</tbody></table></div>`;
+    if (sd.scheme) units += `<p class="tnote"><b>How they play (Next Gen Stats, description only).</b> ${esc(sd.off)} offence: ${esc(sd.scheme.off)}. ${esc(sd.def)} defence: ${esc(sd.scheme.def)}. Usage tendencies hold up within a season, but in the 2018-25 test they did not improve the matchup expectations, so they are context.</p>`;
+    units += `</div>`;
   }
-  h += `<h3>Special teams</h3><div class="table-wrap"><table class="mt mu"><thead><tr><th>Measure</th><th>${A}</th><th>${H}</th></tr></thead><tbody>${g.st.map(r =>
+  units += `</div><p class="tnote">Ranks are among 32 teams, 1 = best unit for that measure (for a defence, 1 = allows the least). Rows marked “Season figures only (no estimate)” show each team's season number and rank without a matchup model: per-game totals depend on pace and game script, and some measures (ESPN win rates, PFR counts) are not play-by-play, so they are context to weigh, not adjusted estimates. Hover a confidence cell to see the share of each team's own effect that was kept and its sample size.</p>`;
+  st += `<h3>Special teams</h3><div class="table-wrap"><table class="mt mu"><thead><tr><th>Measure</th><th>${A}</th><th>${H}</th></tr></thead><tbody>${g.st.map(r =>
     `<tr><td>${esc(r.lab)}</td><td>${esc(fmt(r.a, r.f))}${rk(r.a_rank)}</td><td>${esc(fmt(r.h, r.f))}${rk(r.h_rank)}</td></tr>`).join("")}</tbody></table></div>
     <p class="tnote">Kicking and return figures rest on a few dozen plays per team and change quickly. Field-goal points over expected compares makes with a distance-based make probability (2023-25).</p>`;
   const C = g.coach;
   const crow = (lab, f) => `<tr><td>${esc(lab)}</td><td>${f(C[A])}</td><td>${f(C[H])}</td></tr>`;
-  h += `<h3>Coaching and game management</h3><div class="table-wrap"><table class="mt mu"><thead><tr><th>Measure</th><th>${A}</th><th>${H}</th></tr></thead><tbody>
+  coach += `<h3>Coaching and game management</h3><div class="table-wrap"><table class="mt mu"><thead><tr><th>Measure</th><th>${A}</th><th>${H}</th></tr></thead><tbody>
     ${crow("Head coach (game management)", c => esc(c.name))}
     ${crow("Calls the offence", c => esc(c.off_caller))}
     ${crow("Calls the defence", c => esc(c.def_caller))}
@@ -1453,21 +1586,37 @@ function renderGame(id) {
     ${crow("Went for it, neutral 4th downs", c => `${fmt(c.go, "pct")} of ${c.n4}`)}
     ${crow("Went for it in clear go spots", c => c.clear_n ? `${fmt(c.clear, "pct")} of ${fmt(c.clear_n, "int")}` : "none yet")}
     ${crow("Agrees with EP reference", c => fmt(c.agree, "pct"))}
-    ${crow("Early-down play calling", c => `${esc(c.lean)} (${fmt(c.proe, "s1")} pass rate over expected${c.off_weeks !== "all" ? `, weeks ${esc(c.off_weeks)}` : ""})`)}
+    ${crow("Early-down play calling", c => `${esc(c.lean)} (${fmt(c.proe, "s1")} pass rate over expected${c.off_games !== null ? `, ${c.off_games} game${c.off_games === 1 ? "" : "s"}` : ""})`)}
     ${crow("Seconds between snaps (median)", c => fmt(c.pace, "n1"))}
-    ${crow("Defensive blitz rate", c => `${fmt(c.blitz_rate, "pct")} (${esc(c.blitz)}${c.def_weeks !== "all" ? `, weeks ${esc(c.def_weeks)}` : ""})`)}
+    ${crow("Defensive blitz rate", c => `${fmt(c.blitz_rate, "pct")} (${esc(c.blitz)}${c.def_games !== null ? `, ${c.def_games} game${c.def_games === 1 ? "" : "s"}` : ""})`)}
     ${crow("Penalties per game, all units", c => fmt(c.pen_pg, "n1"))}
     ${crow("2nd-half minus 1st-half net EPA/play", c => fmt(c.h2, "epa"))}
     ${crow("One-score record", c => rec(c.one_score))}
     </tbody></table></div><p class="tnote">Fourth-down approach compares each team's go rate in neutral situations (win probability 20-80%, more than 2:00 left in the half) with the league: aggressive or conservative = at least 0.75 standard deviations from the mean. An aggressive staff creates more fourth-down attempts and more variable drives; a conservative one kicks more in borderline spots. Small samples: one or two decisions move these rates noticeably.</p>`;
-  document.getElementById("game").innerHTML = h;
+  const nm = g.mis.main.length, nq = g.cautions.length, ne = g.rest_flags.length + g.work_flags.length + DATA.reports[g.id].penalties.length;
+  h += panel("mis", "Mismatches in detail", nm ? `${nm} main` : "no main one", misPanel(g))
+    + panel("plan", "How each offence can move the ball", "", planBlock(g))
+    + panel("care", "Quarterbacks, injuries and cautions", `${nq}`, qbPanel(g) + `<h4 class="rh">Be careful with</h4><ul>${g.cautions.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` + (moves ? `<h4 class="rh">Arrivals and departures</h4>${moves}` : ""))
+    + panel("rest", "Rest, workload and penalties", ne ? `${ne} to note` : "", restPanel(g))
+    + panel("form", "Form, weather, referee and box scores", "", form)
+    + panel("units", "Every unit, side by side", "", units)
+    + panel("stc", "Special teams and coaching", "", `<div class="two"><div>${st}</div><div>${coach}</div></div>`)
+    + panel("sheet", "What each number was worth in past seasons", "", sheet)
+    + panel("untested", "Season splits that failed the test or were never tested", g.mis.untested.length || "", g.mis.untested.length ? `<p class="tnote">Tight ends, yards after the catch, blitzes, red zone, turnovers and similar. These either failed the 2021-25 test or were never tested, so none of them counts as a mismatch. They are one-season figures, not adjusted for opponents.</p><ul>${g.mis.untested.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "")
+    + panel("quiet", "Checked, nothing to flag", "", quietPanel(g));
+  const box = document.getElementById("game");
+  box.innerHTML = h;
+  box.querySelectorAll("details[data-key]").forEach(d => d.addEventListener("toggle", () => { if (d.open) OPEN.add(d.dataset.key); else OPEN.delete(d.dataset.key); }));
+  document.querySelectorAll("#mm [data-game]").forEach(b => b.setAttribute("aria-pressed", b.dataset.game === id));
   try { localStorage.setItem("ta-game", id); } catch (e) {}
 }
+function pickGame(id, scroll = true) {
+  if (!GBY[id]) return;
+  gameSel.value = id; renderGame(id);
+  if (scroll && !SHOW_ALL) document.getElementById("game").scrollIntoView({block: "start"});
+}
 gameSel.addEventListener("change", () => renderGame(gameSel.value));
-document.querySelectorAll("[data-game]").forEach(b => b.addEventListener("click", () => {
-  gameSel.value = b.dataset.game; renderGame(b.dataset.game);
-  document.getElementById("matchups").scrollIntoView({behavior: "smooth", block: "start"});
-}));
+document.querySelectorAll("#mm [data-game]").forEach(b => b.addEventListener("click", () => pickGame(b.dataset.game)));
 let savedGame = null; try { savedGame = localStorage.getItem("ta-game"); } catch (e) {}
 gameSel.value = savedGame && GBY[savedGame] ? savedGame : GAMES[0].id;
 renderGame(gameSel.value);
@@ -1488,23 +1637,24 @@ document.getElementById("fatigue-study").innerHTML = `<div class="callout"><b>Do
 
 // this week's travel table and historical study
 const TRV = DATA.trv.map(r => Object.assign({}, r, {record: r.neutral === true || r.neutral === "True" ? "neutral vs " + r.opp : r.side === "home" ? "home" : "at " + r.opp,
-  hist_txt: (() => { let h = r.hist; if (typeof h === "string") { try { h = JSON.parse(h.replace(/'/g, '"')); } catch (e) { h = null; } } return h ? `${h.vs_same >= 0 ? "+" : "−"}${Math.abs(h.vs_same).toFixed(1)} (${h.n} games)` : ""; })(),
+  hist_txt: (() => { let h = r.hist; if (typeof h === "string") { try { h = JSON.parse(h.replace(/'/g, '"')); } catch (e) { h = null; } } return h ? `${h.vs_same >= 0 ? "+" : "−"}${Math.abs(h.vs_same).toFixed(1)} (${h.n} games${h.n < (DATA.ctx.travel.small_group || 30) ? ", small sample" : ""})` : ""; })(),
   prev_txt: `${r.prev_weekday || "n/a"}${r.prev_intl === true || r.prev_intl === "True" ? " · international (" + r.prev_stadium + ")" : ""}`}));
 renderTable({id: "trv", title: `Week ${M.through_week + 1} rest and travel`, sort: "rest", desc: false, cols: [
-  {k: "opp", l: "Opponent", f: "str", d: 0}, {k: "rest", l: "Rest days", f: "int", d: 0}, {k: "prev_txt", l: "Previous game", f: "str", d: 0},
+  {k: "opp", l: "Opponent", f: "str", d: 0}, {k: "uk", l: "Kickoff (UK)", f: "str", d: 0}, {k: "rest", l: "Rest days", f: "int", d: 0}, {k: "prev_txt", l: "Previous game", f: "str", d: 0},
   {k: "road_streak", l: "Road games in a row", f: "int", d: 0}, {k: "km", l: "Travel (km)", f: "int", d: 0}, {k: "tz_diff", l: "Time-zone change (h)", f: "s1", d: 0},
   {k: "dir", l: "Direction", f: "str", d: 0}, {k: "local_time", l: "Local kickoff", f: "str", d: 0}, {k: "body_clock", l: "Home body clock", f: "str", d: 0},
   {k: "slot", l: "Slot (ET)", f: "str", d: 0}, {k: "hist_txt", l: "Historical effect, pts", f: "str", d: 0, t: "Away teams only: average margin vs expectation in this direction and slot, relative to same-time-zone trips. One of several groups tested, so treat it as background, not an edge."}],
   note: "Body clock = kickoff time in the team's home time zone (zone rules on the game date, including the end of daylight saving time; Arizona does not observe it)."}, document.getElementById("trv-table"), TRV);
 const TS = DATA.ctx.travel;
-const stRow = r => `<tr><td style="text-align:left">${esc(r.group)}</td><td>${r.n}</td><td>${fmt(r.mean, "s2")}</td><td>${fmt(r.lo, "s1")} to ${fmt(r.hi, "s1")}</td>${r.vs_same !== undefined ? `<td><b>${fmt(r.vs_same, "s2")}</b></td><td>${fmt(r.vs_lo, "s1")} to ${fmt(r.vs_hi, "s1")}</td>` : "<td></td><td></td>"}</tr>`;
-const stTab = (title, rows) => `<h3>${esc(title)}</h3><div class="table-wrap"><table class="mt"><thead><tr><th>Group</th><th>Games</th><th>Avg vs expected (pts)</th><th>95% CI</th><th>Difference vs same zone</th><th>95% CI</th></tr></thead><tbody>${rows.map(stRow).join("")}</tbody></table></div>`;
+const stRow = wide => r => `<tr${r.small ? ' class="smallg"' : ""}><td style="text-align:left">${esc(r.group)}${r.small ? ' <span class="tag smallg">small sample</span>' : ""}</td><td>${r.n}</td><td>${fmt(r.mean, "s2")}</td><td>${fmt(r.lo, "s1")} to ${fmt(r.hi, "s1")}</td>${r.vs_same !== undefined ? `<td>${r.small ? fmt(r.vs_same, "s2") : `<b>${fmt(r.vs_same, "s2")}</b>`}</td><td>${fmt(r.vs_lo, "s1")} to ${fmt(r.vs_hi, "s1")}</td>` : wide ? "<td></td><td></td>" : ""}</tr>`;
+const hasSame = rows => rows.some(r => r.vs_same !== undefined);
+const stTab = (title, rows) => `<h3>${esc(title)}</h3><div class="table-wrap"><table class="mt"><thead><tr><th>Group</th><th>Games</th><th>Avg vs expected (pts)</th><th>95% CI</th>${hasSame(rows) ? "<th>Difference vs same zone</th><th>95% CI</th>" : ""}</tr></thead><tbody>${rows.map(stRow(hasSame(rows))).join("")}</tbody></table></div>${rows.some(r => r.small) ? `<p class="tnote">Small sample: under ${TS.small_group} games. The average says nothing reliable, whatever its size.</p>` : ""}`;
 document.getElementById("travel-study").innerHTML = `<div class="callout"><b>What history says about travel and kickoff time (${TS.seasons[0]}-${TS.seasons[1]}, ${TS.games.toLocaleString()} games).</b>
   Away teams travelling <b>two or more time zones east for an early (1pm ET) kickoff</b>, a 10am body-clock start for West Coast teams, did about 1.5 points worse than their strength predicts, relative to same-zone trips.
   Going <b>west for a night game</b>, away teams did about 2 points worse, but the body-clock table below does not support a tiredness explanation: kickoffs at 6-9pm on the away team's own clock show no penalty. Every other direction-and-slot group is close to zero.
   ${(TS.by_dir_slot || []).length} direction-and-slot groups were tested, so one or two 95% intervals excluding zero are expected by chance alone; once that is allowed for, ${TS.travel_clear && TS.travel_clear.length ? "only " + TS.travel_clear.map(esc).join(", ") + " still stands out" : "none of them is clearly different from a same-zone trip"}. Treat travel as background, not as an edge or an adjustment.
   Teams after a bye did about 1.2 points better. Short weeks, consecutive road games and the first game after an international trip showed no measurable effect.</div>
-  ${stTab("Away teams by travel direction and kickoff slot (ET)", TS.by_dir_slot)}${stTab("Away teams by kickoff time on their home body clock", TS.by_body_clock)}
+  ${stTab("Away teams by travel direction and kickoff slot (ET)", TS.by_dir_slot)}${stTab("Away teams by kickoff time on their home body clock, earliest first", TS.by_body_clock)}
   ${stTab("Rest and road trips (both teams)", TS.rest)}`;
 
 // penalty types by phase
@@ -1560,6 +1710,9 @@ const MECH = {
 };
 whenOpen(lazyFor("expl-list"), () => document.getElementById("expl-list").innerHTML = DATA.E.map(e => `<div class="cat-item"><div class="hd"><b>${esc(e.team)} · ${esc(NAME[e.team])}</b><span class="v">${rec(BY[e.team].record)} · rating ${fmt(e.rating, "s1")}</span></div><ul>${e.weak.map(w =>
   `<li><b>${esc(w.unit)}</b> ${ord(w.rank)} (${esc(w.value)}). Exposed to ${esc(MECH[w.unit] || "")}.</li>`).join("")}</ul>${((NOTES.exploit || {})[e.team]) ? `<p>${NOTES.exploit[e.team]}</p>` : ""}</div>`).join(""));
+
+// everything is set up: open the section the address asks for
+if (location.hash.length > 1 && location.hash !== "#top") go(decodeURIComponent(location.hash.slice(1))); else showSection("summary");
 </script>
 </body>
 </html>
