@@ -1,20 +1,17 @@
 {
  "inputs": {
-  "template.html": "2b8bd0df1b2098b4b412977415c6ec5dc7c1b28dde54dd2dfb40f53c92d18d83",
-  "build_html.py": "be61147068af050a512e34f7a620326f1d11d40b6524749b174200c1c52d44eb",
+  "template.html": "fa52a5cb74ec86b3166567ff79cb493679e3aaa48039990b4f18d13dc4fb7942",
+  "build_html.py": "f86defaac4791fc1d143e9785a493f5e4edcaa793d108c30ee17acf6b729e6ae",
   "page_extras.py": "948d74d9f21e22bd84ba1b1e6e13f0946ca0b7800e42a64a3ea43a8d1cf112b2",
-  "position_plan.py": "7f6307baacadc97a24f7f4da644bc5df298ded91e7f61595e70d0a1ac3687fa9",
+  "position_plan.py": "2dac960a654090e9b7de7b84e81e96beb7be4bc0ef8da365019a7b7532b0fa2c",
+  "page_summary.py": "3cfd90506563fb1be842ed597d398128e1fa3b566ac60c2ebb81ee6ddefd939e",
   "publish_public.py": "cf948d0f5dccf2027e487528fb1a4989c5f65b36f4a1e2e2074a6078d9e1e7fc",
   "layout_audit.js": "8dbc0e72cb2c9f964ebd9b0e98ae971ac81ca613c45b14127ee107d32b74e962"
  },
  "passed": {
   "local": {
-   "at": "2026-12-16 19:16 UTC",
-   "note": "week 15 build, 5 widths, 0 issues"
-  },
-  "live": {
-   "at": "2026-12-16 19:27 UTC",
-   "note": "public page 0c3b146, 5 widths, 0 issues"
+   "at": "2026-12-17 00:21 UTC",
+   "note": "week 15 build, new short layout, 5 widths, 0 issues"
   }
  }
 }
