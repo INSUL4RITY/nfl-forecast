@@ -632,6 +632,55 @@
     "text": "Sam Kamara (DL, promoted from the practice squad, first week 5): 8 games and 229 snaps for CLE (44% of snaps). 2026: 1 sack, 1 QB hit, 1 PFR pressure in 1 game with PFR data."
    }
   ],
+  "HOU": [
+   {
+    "team": "HOU",
+    "name": "Christian Barmore",
+    "pos": "DL",
+    "kind": "trade or move",
+    "prev_team": "NE",
+    "first_week": 15,
+    "status": "ACT",
+    "games_new": 0,
+    "snaps_new": 0,
+    "share_new": null,
+    "last_share": null,
+    "games_prev": 11,
+    "share_prev": 0.43636363636363634,
+    "former_regular": true,
+    "role": "rush",
+    "recent": true,
+    "sacks": 4.5,
+    "qb_hits": 9,
+    "pressures": 9,
+    "pfr_games": 8,
+    "text": "Christian Barmore (DL, from NE, first week 15): no games yet for HOU; a regular for NE (44% of snaps in 11 games). 2026: 4.5 sacks, 9 QB hits, 9 PFR pressures in 8 games with PFR data."
+   },
+   {
+    "team": "HOU",
+    "name": "Marvin Harrison Jr.",
+    "pos": "WR",
+    "kind": "trade or move",
+    "prev_team": "ARI",
+    "first_week": 6,
+    "status": "ACT",
+    "games_new": 6,
+    "snaps_new": 205,
+    "share_new": 0.4716666666666667,
+    "last_share": 0.77,
+    "games_prev": 4,
+    "share_prev": 0.7374999999999999,
+    "former_regular": true,
+    "role": "skill",
+    "recent": false,
+    "targets": 42,
+    "epa_tgt": 0.31237060064372685,
+    "rec_yds": 294,
+    "carries": 0,
+    "epa_car": null,
+    "text": "Marvin Harrison Jr. (WR, from ARI, first week 6): 6 games and 205 snaps for HOU (47% of snaps); a regular for ARI (74% of snaps in 4 games). 2026: 42 targets (+0.312 EPA/target)."
+   }
+  ],
   "DET": [
    {
     "team": "DET",
@@ -706,79 +755,6 @@
     "epa_db_with": 0.07716351813631515,
     "epa_db_without": -0.004590013945210996,
     "text": "Chandler Zavala (OL, from CAR, first week 5): 4 games and 226 snaps for TEN (86% of snaps). TEN offence EPA/dropback in his 3 starts +0.077 (129 dropbacks) vs other games -0.005 (370)."
-   }
-  ],
-  "MIA": [
-   {
-    "team": "MIA",
-    "name": "Keith Cooper Jr.",
-    "pos": "DL",
-    "kind": "trade or move",
-    "prev_team": "CAR",
-    "first_week": 10,
-    "status": "ACT",
-    "games_new": 5,
-    "snaps_new": 216,
-    "share_new": 0.662,
-    "last_share": 0.75,
-    "games_prev": 0,
-    "share_prev": null,
-    "former_regular": false,
-    "role": "rush",
-    "recent": false,
-    "sacks": 1.0,
-    "qb_hits": 2,
-    "pressures": 3,
-    "pfr_games": 3,
-    "text": "Keith Cooper Jr. (DL, from CAR, first week 10): 5 games and 216 snaps for MIA (66% of snaps). 2026: 1 sack, 2 QB hits, 3 PFR pressures in 3 games with PFR data."
-   },
-   {
-    "team": "MIA",
-    "name": "Christian Haynes",
-    "pos": "OL",
-    "kind": "trade or move",
-    "prev_team": "SEA",
-    "first_week": 8,
-    "status": "ACT",
-    "games_new": 0,
-    "snaps_new": 0,
-    "share_new": null,
-    "last_share": null,
-    "games_prev": 7,
-    "share_prev": 0.42857142857142855,
-    "former_regular": true,
-    "role": "ol",
-    "recent": false,
-    "starts_new": 0,
-    "db_with": 0,
-    "db_without": 485,
-    "epa_db_with": null,
-    "epa_db_without": -0.07684215500909587,
-    "text": "Christian Haynes (OL, from SEA, first week 8): no games yet for MIA; a regular for SEA (43% of snaps in 7 games). 0 starts for MIA; too few dropbacks for a with/without split (0 with, 485 without)."
-   },
-   {
-    "team": "MIA",
-    "name": "Jared Wayne",
-    "pos": "WR",
-    "kind": "trade or move",
-    "prev_team": "HOU",
-    "first_week": 7,
-    "status": "ACT",
-    "games_new": 2,
-    "snaps_new": 16,
-    "share_new": 0.13,
-    "last_share": 0.11,
-    "games_prev": 5,
-    "share_prev": 0.40800000000000003,
-    "former_regular": true,
-    "role": "skill",
-    "recent": false,
-    "targets": 12,
-    "epa_tgt": -0.30091288410767447,
-    "rec_yds": 65,
-    "carries": 0,
-    "epa_car": null,
-    "text": "Jared Wayne (WR, from HOU, first week 7): 2 games and 16 snaps for MIA (13% of snaps); a regular for HOU (41% of snaps in 5 games). 2026: 12 targets (-0.301 EPA/target)."
    }
   ],
   "KC": [
@@ -882,30 +858,53 @@
     "text": "Joe Milton III (QB, from DAL, first week 6): 5 games and 271 snaps for PHI (95% of snaps). 2026: 168 dropbacks (-0.129 EPA/dropback)."
    }
   ],
-  "HOU": [
+  "MIA": [
    {
-    "team": "HOU",
-    "name": "Marvin Harrison Jr.",
-    "pos": "WR",
+    "team": "MIA",
+    "name": "Keith Cooper Jr.",
+    "pos": "DL",
     "kind": "trade or move",
-    "prev_team": "ARI",
-    "first_week": 6,
+    "prev_team": "CAR",
+    "first_week": 10,
     "status": "ACT",
-    "games_new": 6,
-    "snaps_new": 205,
-    "share_new": 0.4716666666666667,
-    "last_share": 0.77,
-    "games_prev": 4,
-    "share_prev": 0.7374999999999999,
-    "former_regular": true,
-    "role": "skill",
+    "games_new": 5,
+    "snaps_new": 216,
+    "share_new": 0.662,
+    "last_share": 0.75,
+    "games_prev": 0,
+    "share_prev": null,
+    "former_regular": false,
+    "role": "rush",
     "recent": false,
-    "targets": 42,
-    "epa_tgt": 0.31237060064372685,
-    "rec_yds": 294,
-    "carries": 0,
-    "epa_car": null,
-    "text": "Marvin Harrison Jr. (WR, from ARI, first week 6): 6 games and 205 snaps for HOU (47% of snaps); a regular for ARI (74% of snaps in 4 games). 2026: 42 targets (+0.312 EPA/target)."
+    "sacks": 1.0,
+    "qb_hits": 2,
+    "pressures": 3,
+    "pfr_games": 3,
+    "text": "Keith Cooper Jr. (DL, from CAR, first week 10): 5 games and 216 snaps for MIA (66% of snaps). 2026: 1 sack, 2 QB hits, 3 PFR pressures in 3 games with PFR data."
+   },
+   {
+    "team": "MIA",
+    "name": "Christian Haynes",
+    "pos": "OL",
+    "kind": "trade or move",
+    "prev_team": "SEA",
+    "first_week": 8,
+    "status": "ACT",
+    "games_new": 0,
+    "snaps_new": 0,
+    "share_new": null,
+    "last_share": null,
+    "games_prev": 7,
+    "share_prev": 0.42857142857142855,
+    "former_regular": true,
+    "role": "ol",
+    "recent": false,
+    "starts_new": 0,
+    "db_with": 0,
+    "db_without": 485,
+    "epa_db_with": null,
+    "epa_db_without": -0.07684215500909587,
+    "text": "Christian Haynes (OL, from SEA, first week 8): no games yet for MIA; a regular for SEA (43% of snaps in 7 games). 0 starts for MIA; too few dropbacks for a with/without split (0 with, 485 without)."
    }
   ],
   "LAC": [
@@ -1140,6 +1139,23 @@
     "text": "Jason Pinnock (DB, to GB): last game for NYG week 10, 55% of snaps, played 6 of its 13 games"
    }
   ],
+  "NE": [
+   {
+    "team": "NE",
+    "name": "Christian Barmore",
+    "pos": "DL",
+    "new_team": "HOU",
+    "first_week_new": 15,
+    "last_week": 14,
+    "share": 0.43636363636363634,
+    "games": 11,
+    "team_games": 13,
+    "games_since": 0,
+    "new": true,
+    "status_now": "ACT",
+    "text": "Christian Barmore (DL, to HOU): last game for NE week 14, 44% of snaps, played 11 of its 13 games"
+   }
+  ],
   "PHI": [
    {
     "team": "PHI",
@@ -1185,23 +1201,6 @@
     "new": false,
     "status_now": "ACT",
     "text": "Cam Jurgens (OL, to BAL): last game for PHI week 4, 100% of snaps, played 4 of its 13 games"
-   }
-  ],
-  "HOU": [
-   {
-    "team": "HOU",
-    "name": "Jared Wayne",
-    "pos": "WR",
-    "new_team": "MIA",
-    "first_week_new": 7,
-    "last_week": 5,
-    "share": 0.40800000000000003,
-    "games": 5,
-    "team_games": 13,
-    "games_since": 8,
-    "new": false,
-    "status_now": "ACT",
-    "text": "Jared Wayne (WR, to MIA): last game for HOU week 5, 41% of snaps, played 5 of its 13 games"
    }
   ],
   "CHI": [
@@ -1275,9 +1274,9 @@
  },
  "n": 38,
  "n_former_regular": 16,
- "n_recent": 1,
+ "n_recent": 2,
  "n_departures": 21,
- "n_new_departures": 1,
+ "n_new_departures": 2,
  "share_min": 0.4,
  "through_week": 14,
  "roster_week": 15

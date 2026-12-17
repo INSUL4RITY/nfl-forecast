@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "how_to_update": "Hand-kept. Each Tuesday, before the build, add the coming week's quarterback news that the nflverse rosters and injury reports cannot show yet: trades, signings, benchings and starters named by the team or reported by a named reporter. One entry per team under the week number: 'starter' (the name as nflverse spells it), 'conf' ('named' = the team or a reporter says he is the starter; 'expected' = the coach or a reporter says he is expected or could start), 'sources' (who, what, when in UTC), and 'unavailable' (quarterbacks in the team's season figures who will not play for it, with why). Never add a starter without a source. The injury report still decides game statuses; this file only covers what it cannot.",
  "weeks": {
   "10": {
@@ -357,51 +357,57 @@
    "JAX": {
     "player": "Trevor Lawrence",
     "next": "Quinn Ewers",
-    "text": "Trevor Lawrence is in the concussion protocol after Monday's win over Pittsburgh. Coach Liam Coen said on Wednesday that he is getting better each day, but he has not been cleared. Quinn Ewers starts if he can't play.",
+    "text": "Trevor Lawrence is still in the concussion protocol and missed practice on Wednesday and Thursday. Quinn Ewers starts if he can't play.",
     "sources": [
      {
       "who": "Jaguars Wire (Paul Bretl), on Yahoo Sports",
-      "what": "Coen on Wednesday: Lawrence is still in the protocol and 'getting better each day, it seems like'; he attended meetings; the team turns to Ewers if he is not cleared",
-      "when": "2026-12-16 19:14 UTC",
-      "url": "https://sports.yahoo.com/nfl/articles/coen-latest-week-15-injury-191421423.html"
+      "what": "Lawrence did not practise on Thursday, his second missed practice of the week; as of Thursday he had not reached the point in the protocol where he can return to practice; Ewers gets the start if he is unavailable",
+      "when": "2026-12-17 21:53 UTC",
+      "url": "https://sports.yahoo.com/nfl/articles/jaguars-qb-trevor-lawrence-misses-215300230.html"
      },
      {
-      "who": "Jacksonville Jaguars (John Shipley)",
-      "what": "Lawrence entered the concussion protocol after the week 14 game; backup Quinn Ewers starts against Houston if Lawrence can't",
-      "when": "2026-12-16 09:53 (time zone not shown)",
-      "url": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers"
+      "who": "Yahoo Sports (Sean Leahy)",
+      "what": "Lawrence misses another practice and remains in the protocol; Ewers would start against the Texans if he cannot play",
+      "when": "2026-12-17 18:12 UTC",
+      "url": "https://sports.yahoo.com/nfl/live/nfl-news-injury-updates-week-15-214130511.html"
      }
     ]
    },
    "MIA": {
     "player": "Kyle McCord",
     "next": "Malik Willis",
-    "text": "Miami has not named a starter. Malik Willis (groin) is back at practice from injured reserve and is splitting the practice snaps with Kyle McCord, who has started the last five games.",
+    "text": "Miami has not named a starter. Malik Willis (groin) was limited in practice again on Thursday and must still be activated from injured reserve; if he does not play, Kyle McCord makes a sixth start in a row.",
     "sources": [
      {
-      "who": "South Florida Sun Sentinel (David Furones), on Yahoo Sports",
-      "what": "Coach Jeff Hafley did not name a starter; McCord and Willis split practice about evenly, and it depends on how Willis's groin responds",
-      "when": "2026-12-16 18:43 UTC",
-      "url": "https://sports.yahoo.com/nfl/articles/dolphins-qb-situation-flux-another-184300444.html"
+      "who": "ESPN player page, citing the Miami Herald (C. Isaiah Smalls, Barry Jackson)",
+      "what": "Willis limited on Thursday; offensive coordinator Bobby Slowik said on Thursday that he is making progress and the starter is undecided; Willis must be activated from injured reserve before Sunday, and McCord would make a sixth consecutive start if he doesn't suit up",
+      "when": "2026-12-17 (time not shown)",
+      "url": "https://www.espn.com/nfl/player/_/id/4242512/malik-willis"
+     },
+     {
+      "who": "Packers On SI (Bill Huber)",
+      "what": "Willis limited for a second day in a row on the Dolphins' Thursday report; no starter named",
+      "when": "2026-12-17 (time not shown)",
+      "url": "https://www.si.com/nfl/packers/onsi/packers-dolphins-thursday-injury-report-running-in-opposite-directions"
      }
     ]
    },
    "NE": {
     "player": "Tommy DeVito",
     "next": "Behren Morton",
-    "text": "Tommy DeVito (ribs) missed Tuesday's practice and returned on Wednesday, so he is on course to start on Monday. Behren Morton is next.",
+    "text": "Tommy DeVito (ribs) was limited in practice on Thursday and did not throw while reporters were watching. He says he expects to play on Monday; Behren Morton is next.",
     "sources": [
      {
-      "who": "NBC Sports (Kyle Dvorchak)",
-      "what": "DeVito returned to practice on Wednesday after missing Tuesday's session",
-      "when": "2026-12-16",
-      "url": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-16/devito-ribs-returns-to-practice-on-wednesday"
+      "who": "Boston Globe (Christopher Price)",
+      "what": "DeVito was one of 10 players listed as limited on Thursday; he attempted no passes downfield in the part of practice open to the media; he said on Wednesday that he fully anticipates playing on Monday night",
+      "when": "2026-12-17 (time not shown)",
+      "url": "https://www.bostonglobe.com/2026/12/17/sports/patriots-practice-tommy-devito/"
      },
      {
-      "who": "CBS Sports (RotoWire)",
-      "what": "DeVito in line to practise on Wednesday; Morton takes any snaps he can't",
-      "when": "2026-12-16 18:49 UTC",
-      "url": "https://www.cbssports.com/fantasy/football/news/patriots-tommy-devito-on-track-to-practice-wednesday/"
+      "who": "The Sporting News (Matt Sullivan), on Yahoo Sports, citing Mike Reiss (ESPN)",
+      "what": "DeVito didn't throw on Thursday during the time reporters were present; Morton would start if he can't play",
+      "when": "2026-12-17 19:32 UTC",
+      "url": "https://sports.yahoo.com/nfl/articles/patriots-slightly-concerning-tommy-devito-193202168.html"
      }
     ]
    }
