@@ -75,7 +75,7 @@ export default function PerformancePage() {
 
       <div className="callout">
         <b>Plain-English verdict.</b> The market point spread and total are very hard to beat. The combined model (market + football) is
-        statistically indistinguishable from the market alone: marginally better in 2022–24, marginally worse on the untouched 2025 test.
+        statistically indistinguishable from the market alone: marginally better in 2022–24, marginally worse on the 2025 test, which was untouched when it was run (24 September 2026).
         The football-only model, which never sees the market, is clearly better than naive baselines but about 0.3 points of margin error
         worse than the market. In these backtests the market-adjusted model&apos;s
         probabilities were well calibrated and the 80%/95% ranges cover close to 80%/95% of outcomes. The win chance shown on the site
@@ -109,7 +109,7 @@ export default function PerformancePage() {
                 {rowsP.length ? (
                   <div className="table-wrap" tabIndex={0}><table>
                     <thead><tr><th>Horizon</th><th className="r">Games</th><th className="r">Market-adj. MAE</th><th className="r">Market MAE</th>
-                      <th className="r">Model (stats-only) MAE</th><th className="r">Total MAE</th><th className="r">Log loss</th><th className="r">80% coverage</th></tr></thead>
+                      <th className="r">Model (stats-only) MAE</th><th className="r">Total MAE</th><th className="r">Market-adj. log loss</th><th className="r">Market-adj. 80% margin coverage</th></tr></thead>
                     <tbody>{rowsP.map((r: any) => (
                       <tr key={r.horizon_type}><td>{r.horizon_type}</td><td className="r">{r.n}</td><td className="r">{f2(r.margin_mae)}</td><td className="r">{f2(r.market_margin_mae)}</td>
                         <td className="r">{f2(r.football_margin_mae)}</td><td className="r">{f2(r.total_mae)}</td>

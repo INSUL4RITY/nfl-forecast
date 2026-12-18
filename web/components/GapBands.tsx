@@ -24,7 +24,7 @@ export default function GapBands({ bands, hist }: { bands: Partial<Record<GapBan
         locked line of each publicly verifiable model pick. 2019–2025: retrospective walk-forward forecasts of the same model, with the
         same penalty setting as the frozen model (corrected 12 December 2026; see Method), against
         untimed (roughly closing) lines, with the actual starting quarterback; somewhat optimistic. Level results are left out. 95%
-        ranges are Wilson intervals; a range that includes 50% is no better than a coin flip. Games count every graded game in the
+        ranges are Wilson intervals; a range that includes 50% cannot be told apart from a coin flip. Games count every graded game in the
         band, level results included; bands with fewer than 30 games are marked small samples.</p>
       <div className="table-wrap" tabIndex={0}><table>
         <thead><tr><th>Gap</th><th>Line</th><th className="r">2026 record (right–wrong–level)</th><th className="r">2026 games</th>

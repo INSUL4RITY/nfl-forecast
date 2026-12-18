@@ -1,5 +1,5 @@
 import { LineChart, type Series } from "@/components/charts";
-import { weekName } from "@/lib/format";
+import { weekName, weekShort } from "@/lib/format";
 
 type WLP = { win: number; loss: number; push: number };
 type Keyed = { combined: number; stats_only: number; market: number };
@@ -56,6 +56,12 @@ export default function HeadToHead({ weeks }: { weeks: H2HWeek[] }) {
     key: k, label, color, values: cum.map((c) => (c.n ? c.abs_error[k] / c.n : null)),
   }));
   const best = MODELS.map(([k]) => k).reduce((b, k) => (total.abs_error[k] < total.abs_error[b] ? k : b));
+  // games where the model line had a side at the lock but the market-adjusted line sat on the locked line (no side)
+  const madjGraded = sum(total.vs_line.market_adjusted);
+  const noSide = sum(total.vs_line.stats_only) - madjGraded;
+  // LineChart shows each label's first word under the axis: keep "Wk 3" together with a no-break space
+  const xLabels = cum.map((c) => weekShort(c.week).replace(" ", "\u00a0"));
+  const xTickIdx = cum.map((_, i) => i).filter((i) => cum.length <= 14 || i % 2 === 0 || i === cum.length - 1);
   return (
     <div className="panel">
       <h2>Live head-to-head, {weeks[0].season}</h2>
@@ -123,13 +129,14 @@ export default function HeadToHead({ weeks }: { weeks: H2HWeek[] }) {
       {cum.length > 1 && (
         <div style={{ marginTop: 14 }}>
           <h3 style={{ margin: "0 0 4px" }}>Cumulative average margin error</h3>
-          <LineChart series={series} xLabels={cum.map((c) => weekName(c.week))} xTickIdx={cum.map((_, i) => i)} yDecimals={2}
+          <LineChart series={series} xLabels={xLabels} xTickIdx={xTickIdx} yDecimals={2}
             yTitle="Cumulative average margin error (points)" />
         </div>
       )}
       <p className="small muted" style={{ marginBottom: 0 }}>Record vs market line: wins–losses–level results for the model pick and for the side of
         the locked line where each line fell (the model pick follows the model line from week 7 and the market-adjusted line
-        before). The market line has no record against itself.</p>
+        before). The market line has no record against itself.{noSide > 0 && <> The market-adjusted line was within 0.005 points of
+        the locked line in {noSide} {noSide === 1 ? "game" : "games"}, so it took no side there; its record counts the other {madjGraded}.</>}</p>
     </div>
   );
 }
