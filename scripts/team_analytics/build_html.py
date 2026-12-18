@@ -653,7 +653,7 @@ def mismatches(T, nxt, MM, QBS=None):
                               page_summary.edge_points(key, float(zf), kept, vol, ETG), o, d))
         edges = sorted(edges, key=lambda e: -abs(e[0]))
         full = [{"score": round(float(e[0]), 2), "what": e[1], "detail": e[2], "favours": e[3], "w_off": e[4], "w_def": e[5], "m": e[6],
-                 "n_off": e[7], "n_def": e[8], "conf": conf_label((e[4] + e[5]) / 2), "pred": PRED_WORDS.get(edge_group(e[6]) or "", ""),
+                 "n_off": e[7], "n_def": e[8], "conf": conf_label((e[4] + e[5]) / 2), "pred": pred_words(e[6]),
                  "pts": None if e[9] is None else round(e[9], 1), "off": e[10], "def": e[11]} for e in edges]
         rows.append({"game": f"{a} at {h}", "day": str(g.gameday), "f": F, "edges": full[:3], "all": full})
     return rows
@@ -1237,6 +1237,13 @@ ETG = json.loads(_ETG.read_text(encoding="utf-8")) if _ETG.exists() else None
 UNIT_NOUN = {"epa_db": "dropbacks", "epa_rush": "designed runs", "pressure": "dropbacks", "expl_pass": "attempts", "epa_play": "plays"}
 PRED_WORDS = {"margin": "adds a little to the margin", "points": "points for that offence", "total": "total points",
               "unit": "that unit's result; already inside the overall gap"}
+WEAK = "weak: the look-back error did not fall with it"
+
+
+def pred_words(m: str) -> str:
+    """What a measure's edge predicted, with the warning when it passed the range rule without lowering the error."""
+    w = PRED_WORDS.get(edge_group(m) or "", "")
+    return f"{w} ({WEAK})" if page_summary.margin_weak(m, ETG) else w
 PLAYER_ROWS = ("EPA per target to wide receivers", "EPA per target to tight ends", "EPA per target to running backs",
                "EPA per dropback vs the blitz (FTN)", "YAC per completion (raw)", "YAC over expected per catch (NGS)",
                "Hit-or-sack rate, 4 or fewer rushers (FTN)", "20+ yd catches per target, WRs", "20+ yd catches per target, TEs")
@@ -1308,7 +1315,8 @@ def game_sheet(a: str, h: str, mmrow: dict | None, A: pd.DataFrame, QBS: dict, C
             weak = r["oos_mae_with"] >= r["oos_mae_without"]
             items.append(f"{EDGE_WORDS.get(m, m).capitalize()}: the two run-game matchups net {abs(n2):.2f} towards {h if n2 >= 0 else a}. Beyond the overall gap "
                          f"this added about {r['coef_per_unit']:.1f} points of margin per 1.0 (95% {r['ci'][0]:+.1f} to {r['ci'][1]:+.1f})"
-                         + ("; it did not lower the error on held-out seasons, so it is a weak signal." if weak else "."))
+                         + (f"; in that look-back it did not lower the error ({r['oos_mae_without']:.3f} without it, {r['oos_mae_with']:.3f} with it), so it is a weak signal."
+                            if weak else "."))
     items.append(absences_line(a, h, A, QBS))
     secs.append({"h": "Margin: who the numbers favour", "items": items})
     # 2. one side's points
@@ -1376,9 +1384,11 @@ def target_note() -> str:
         by.setdefault(edge_group(m), []).append(lab.get(m, m))
     say = {"margin": "added a little to the margin", "points": "added a little to that offence's score", "total": "went with the total",
            "unit": "predicted only that unit's own result"}
+    weak = any(page_summary.margin_weak(m, ETG) for m in ETG["measures"] if edge_group(m) == "margin")
+    say["margin"] += " without lowering the error, so it is weak" if weak else ""
     parts = [f"{' and '.join(v)} {say[k]}" for k, v in by.items()]
     tot = "" if "total" in by else " No edge predicted the total."
-    return (f" What an edge predicts comes from a {y[0]}-{y[1]} test ({ETG['games']} games): the overall efficiency gap goes with the final margin; beyond it, "
+    return (f" What an edge predicts comes from a look-back at {y[0]}-{y[1]} ({ETG['games']} games): the overall efficiency gap goes with the final margin; beyond it, "
             + "; ".join(parts) + "." + tot + " Each game's sheet groups them that way.")
 
 
@@ -1388,15 +1398,20 @@ def edge_target_method() -> str:
     y, b = ETG["fitted_on"], ETG["base"]
     lab = {"epa_db": "Passing", "epa_rush": "Run game", "pressure": "Pass rush vs protection", "expl_pass": "Big passing plays", "expl_run": "Big runs"}
     cell = lambda r: f"{r['coef_per_unit']:+.1f} ({r['ci'][0]:+.1f} to {r['ci'][1]:+.1f})"   # noqa: E731
-    rows = "".join(f"<tr><td>{lab[m]}</td><td>{cell(r['margin'])}</td><td>{cell(r['total'])}</td><td>{cell(r['points'])}</td><td>{PRED_WORDS[edge_group(m)]}</td></tr>"
-                   for m, r in ETG["measures"].items())
+    err = lambda r: f"{r['oos_mae_without']:.3f} / {r['oos_mae_with']:.3f}"   # noqa: E731
+    rows = "".join(f"<tr><td>{lab[m]}</td><td>{cell(r['margin'])}</td><td>{err(r['margin'])}</td><td>{cell(r['total'])}</td><td>{cell(r['points'])}</td>"
+                   f"<td>{pred_words(m)}</td></tr>" for m, r in ETG["measures"].items())
+    weak = [f"the {lab[m].lower()}" for m in ETG["measures"] if page_summary.margin_weak(m, ETG)]
+    warn = ("" if not weak else f" Warning: {' and '.join(weak)} passed the range rule for the margin, but the average miss did not fall when it was added "
+            "(the 'Margin miss' column), so it is a weak signal and is labelled that way wherever it appears.")
     f1 = ETG["one_dimensional_favourite"]
-    return (f"<h3>What each edge predicts</h3><p>Tested with <code>backtest_edge_targets.py</code> on {y[0]}-{y[1]} ({ETG['games']} games, cut weeks 4-16, "
-            f"pre-game matchup figures calibrated as on this page). The overall efficiency gap (EPA per play, both matchups) went with about "
+    return (f"<h3>What each edge predicts</h3><p>A look-back test with <code>backtest_edge_targets.py</code> on {y[0]}-{y[1]} ({ETG['games']} games, cut weeks 4-16, "
+            f"pre-game matchup figures calibrated as on this page). It is not an out-of-sample test: the calibration behind those figures was fitted on the same five "
+            f"seasons. Each season was left out in turn only when the points per 1.0 were fitted. The overall efficiency gap (EPA per play, both matchups) went with about "
             f"{b['margin_per_unit_gap']:.1f} points of margin per 1.0, plus {b['home_field']:.1f} for home field (correlation {b['r_margin']:.2f}). Each headline edge "
             f"was then added on top: to the margin, to the total (with season effects) and to that offence's points. Points per 1.0 of edge, with 95% bootstrap "
-            f"ranges; an edge counts only when the whole range is above zero.</p><div class=\"table-wrap\"><table><thead><tr><th>Edge</th><th>Margin</th><th>Total</th>"
-            f"<th>That offence's points</th><th>Grouped as</th></tr></thead><tbody>{rows}</tbody></table></div>"
+            f"ranges; an edge counts only when the whole range is above zero.{warn}</p><div class=\"table-wrap\"><table><thead><tr><th>Edge</th><th>Margin</th>"
+            f"<th>Margin miss without / with it</th><th>Total</th><th>That offence's points</th><th>Grouped as</th></tr></thead><tbody>{rows}</tbody></table></div>"
             f"<p>A 'one-dimensional favourite' flag (a 5+ point favourite on overall efficiency with a bottom-{f1['bottom']} run game) was tested the same way "
             f"and is not shown: those {f1['flagged_games']} favourites beat the expected margin by {f1['flagged_resid']:+.1f} points against {f1['other_resid']:+.1f} "
             f"for the other {f1['other_games']} (difference 95% {f1['ci'][0]:+.1f} to {f1['ci'][1]:+.1f}). A flag for market-line moves is not possible here: "
@@ -2007,7 +2022,7 @@ def short_view(games: list, reports: dict, mm: list, T, A, Q, qbs: dict, WX, CAL
                       for t in (a, h) if t in watch]
         new_callers = page_summary.caller_lines(T, a) + page_summary.caller_lines(T, h)
         gp = page_summary.game_points(row["f"], a, h, g["neutral"], ETG)
-        g["sum"] = page_summary.summary(a, h, gp, mis, g.get("plan"), out, qc, new_callers, ((WX or {}).get("games") or {}).get(g["id"]), NOTABLE["v"])
+        g["sum"] = page_summary.summary(a, h, gp, mis, g.get("plan"), out, qc, new_callers, ((WX or {}).get("games") or {}).get(g["id"]), NOTABLE["v"], CAL)
         g["mis"] = mis
         show, work, quiet = quiet_items(g, R, study)
         g["rest_flags"], g["work_flags"], g["quiet"] = show, work, quiet
@@ -2034,6 +2049,11 @@ def main():
                 if k in NGS_LABELS and t in T.index:
                     T.loc[t, f"ngs_{k}"] = v
     CAL = meta.get("calibration")
+    cal_file = Path(__file__).resolve().parent / "matchup_calibration.json"
+    if CAL and cal_file.exists():       # the checks of a fit can be revised after a bundle was computed (2026-12-18); the factor cannot
+        F = json.loads(cal_file.read_text(encoding="utf-8"))
+        if F.get("fitted_on") == CAL.get("fitted_on") and F.get("team_games") == CAL.get("team_games"):
+            CAL.update({k: F[k] for k in ("edges", "forward_edges", "improved", "forward_improved", "measures") if k in F})
     CAL_RUN["cal"] = CAL
     if CAL:
         NOTABLE["v"] = CAL["edges"]["notable"]
@@ -2870,7 +2890,8 @@ def main():
             "ctx": {"fatigue": CTX["fatigue"], "travel": {**CTX["travel"], "travel_clear": travel_groups_clear(CTX["travel"])[1]}, "qb": CTX["qb"], "penalty_groups": CTX["penalty_groups"]},
             "trv": TRV, "pen_types": pen_types_js, "cats": cats, "D": D, "E": E, "F": F, "dis": dis, "notes": notes, "order": order,
             "names": T.team_name.to_dict(), "depth_as_of": DP["depth"]["as_of"], "players": PL["teams"], "players_league": PL["league"],
-            "findings": page_summary.findings(T, mm, STREAKS, CAL, meta["through_week"] + 1), "notable": NOTABLE["v"],
+            "findings": page_summary.findings(T, mm, STREAKS, CAL, meta["through_week"] + 1, ETG), "notable": NOTABLE["v"],
+            "gaptext": page_summary.gap_text(CAL),
             "usage": {**trim_usage(US, tables), "hotcold": list(HCT.values())}, "callers": {"sources": CL["sources"], "splits": CL["splits"], "checked": CL["checked"], "league": CL["league"]}}
     short_view(data["games"], data["reports"], mm, T, A, Q, CTX["qb"], WX, CAL,
                page_summary.load_watch(meta["season"], meta["through_week"] + 1), CTX["travel"])
@@ -2883,12 +2904,15 @@ def main():
     data["fresh"] = page_extras.freshness(meta)
     data["traj"] = page_extras.trajectories(G, T, meta["league_epa_play"])
     data["predicts"] = page_extras.predicts(meta, MM, STREAKS, CTX, travel_groups_clear(CTX["travel"]),
-                                            {"games": ETG["games"], "groups": {m: edge_group(m) for m in ETG["measures"]}} if ETG else None)
+                                            {"games": ETG["games"], "groups": {m: edge_group(m) for m in ETG["measures"]},
+                                             "weak": [m for m in ETG["measures"] if page_summary.margin_weak(m, ETG)]} if ETG else None)
     page = TEMPLATE.replace("/*DATA*/", json.dumps(data, default=str).replace("</", "<\\/"))
     page = page.replace("{{WEEK}}", str(meta["through_week"] + 1)).replace("{{THRU}}", str(meta["through_week"]))
     page = page.replace("{{WEEKS_WORD}}", WK["word"]).replace("{{WEEKS_WORD_CAP}}", WK["word"].capitalize())
     page = page.replace("{{METHOD}}", method_html(meta, T, A, data["wr"], REF, ARR, UN, WX, MM))
     page = page.replace("{{PLAN_NOTE}}", esc(position_plan.note()))
+    gt = page_summary.gap_text(CAL)
+    page = page.replace("{{GAP_BANDS}}", esc(gt.get("bands", ""))).replace("{{GAP_LOOKBACK}}", esc(gt.get("lookback", "")))
     page = page.replace("{{EDGE_NOTE}}", edge_note(CAL)).replace("{{CAL_NOTE}}", cal_note(CAL)).replace("{{TARGET_NOTE}}", target_note())
     png = d / og_card.IMAGE
     og_problem = og_card.render(T, meta, png)
@@ -2936,8 +2960,9 @@ def edge_note(CAL):
     if not CAL:
         return "1.5 or more is notable"
     e = CAL["edges"]
-    txt = (f"{e['notable']:.1f} or more is notable: in {cal_years(CAL)} an edge that size pointed the right way in {e['notable_right']:.0%} of "
-           f"{e['notable_cases']:,} cases, against {e['small_right']:.0%} for edges under {e['small']:.1f}")
+    mid = (f"{e['mid_right']:.0%} for edges of {e['small']:.1f} to under {e['notable']:.1f} and " if e.get("mid_right") is not None else "")
+    txt = (f"{e['notable']:.1f} or more is notable: looking back at {cal_years(CAL)} an edge that size pointed the right way in {e['notable_right']:.0%} of "
+           f"{e['notable_cases']:,} cases, against {mid}{e['small_right']:.0%} for edges under {e['small']:.1f}")
     bm, bw = e.get("notable_by_measure"), e.get("notable_by_weeks")
     if bm:
         lab = {"pressure": "pass rush vs protection", "epa_rush": "run game", "epa_db": "passing", "expl_pass": "big passing plays",
@@ -2968,8 +2993,8 @@ def cal_method(CAL, meta):
             f"{first} and {ps[last]:.0%} at weeks {last} (all measures pooled). Each weight is therefore multiplied by a factor for the week and the measure, fitted on those "
             f"seasons and never above 1: after week {meta['through_week']} it is {f['epa_play']:.2f} for EPA per play, {f['epa_db']:.2f} for EPA per dropback, "
             f"{f['epa_rush']:.2f} for EPA per rush, {f['pressure']:.2f} for pressure rate, {f['to_pd']:.2f} for turnovers per drive and {f['rz_td']:.2f} for red-zone TD rate, "
-            f"whose team effects did not predict the next game. Checked out of sample (each season from the other four), this lowered the error on "
-            f"{CAL['improved']} of {CAL['measures']} measures. ")
+            f"whose team effects did not predict the next game. Checked out of sample (each season scored with a scale and a factor fitted on the other four), "
+            f"this lowered the error on {CAL['improved']} of {CAL['measures']} measures. ")
 
 
 def no_signal(MM):

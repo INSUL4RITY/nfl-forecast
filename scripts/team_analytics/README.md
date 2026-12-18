@@ -17,7 +17,13 @@ reads or changes the forecasting model, and it uses no market data (spread, tota
   W+1 (about 1,900 team-games per measure). The shrunk expectations beat a league-average guess on 14 of 17 measures but
   were too extreme early in a season (the real gap was 37% of the expected one at weeks 4-5), so each weight is multiplied
   by a week-and-measure factor (`matchup_calibration.json`). Each season predicted from the other four, that lowered the
-  error on all 17 measures, and predicting each season only from earlier ones (forward-only) on 16 of 17. Notable headline edges pointed the right way 67% of the time (pass rush vs protection 72%, big passing plays 60%); explosive runs (58%) are not a headline edge.
+  error on all 17 measures, and predicting each season only from earlier ones (forward-only) on 16 of 17. In both checks the scale that
+  puts the measures on one footing is fitted inside each training fold (since 2026-12-18; before that it was fitted on all seasons first,
+  which let the test season into the scale). Looking back at 2021-25, headline edges of 1.0 or more pointed the right way 67% of the time
+  (598 of 888; pass rush vs protection 72%, big passing plays 60%), edges of 0.5 to under 1.0 58% (1,182 of 2,021) and edges under 0.5 53%
+  (2,538 of 4,763); explosive runs (58% at 1.0 or more) are not a headline edge. That record is a look-back, because the factor that sizes
+  each edge was fitted on the same seasons. With the scale and factor of earlier seasons only (2022-25) it was 66% (488 of 745), 59%
+  (878 of 1,496) and 54% (2,101 of 3,895).
 - **Player availability.** Regular players are matched across weekly rosters, injury reports, depth charts and snap counts.
   Absences are split into new and long-term, with the next player up and his own 2026 sample. Arrivals and departures from
   trades and signings are shown too.
@@ -35,11 +41,25 @@ printing or searching. Nothing was removed: the rules only decide what comes fir
 
 - **Main mismatches** are limited to the four measures that passed the 2021-25 backtest (passing, the run game, pass rush against protection, big
   passing plays) with a gap score of 1.0 or more. Smaller gaps, and splits that failed or were never tested (tight ends, yards after the catch,
-  blitzes, red zone, turnovers), are in their own closed panels.
+  blitzes, red zone, turnovers), are in their own closed panels. Every gap shows the record for its own measure and size, and every sentence
+  that quotes a rate for a gap size comes from `page_summary.gap_text`, so a rate cannot be attached to the wrong size.
 - **Points.** Every gap is given in points as well as its score, using what gaps that size were worth in 2021-25 (Method).
 - **Play-callers.** No tendency is labelled or ranked from fewer than four games under the person calling the plays now; new play-callers show how many games they have called.
 - **Small samples.** Historical travel groups under 30 games are marked. Checks with nothing to report are listed under "Checked, nothing to flag".
 - **Kickoff times** are UK time first, with Eastern time in brackets.
+
+## Corrections
+
+A published figure is never changed silently. Each correction is dated here and in the page's Method section.
+
+- **2026-12-18** (outside review of the page, checked against the code). From the 17 December layout the page said gaps of 0.5 to 1.0 were
+  right 53% of the time (4,763 cases). That is the record of gaps under 0.5 (`backtest_matchups.py`, `SMALL = 0.5`). Gaps of 0.5 to under 1.0
+  were right 58% (1,182 of 2,021), computed from the same predictions. Wording only, no number changed: a unit's expected points are no
+  longer called points "worth" to a team; the 959-game test is called a look-back; the run-game warning appears wherever its effect on the
+  margin is mentioned. The calibration's two checks now fit their scale inside each fold; the factor, and so every gap score on the page, is
+  unchanged (`checks_revised` in `matchup_calibration.json` keeps the figures it replaced). `play_callers_2026.json`: Seattle's defensive
+  play-caller source was a dead link to a story about the 2025 season; it now cites 2026 preview coverage, with a working copy of that story
+  marked as describing 2025.
 
 ## Files
 
@@ -50,7 +70,7 @@ printing or searching. Nothing was removed: the rules only decide what comes fir
 | `export_games.py` | Writes one Markdown file per game |
 | `refresh_status.py` | Re-reads injury reports, rosters and depth charts later in the week |
 | `context.py`, `players.py`, `usage.py`, `depth.py`, `nextup.py`, `arrivals.py`, `garbage.py`, `unusual.py`, `referees.py`, `callers.py`, `game_weather.py` | One topic each |
-| `backtest_matchups.py`, `matchup_calibration.json` | The 2021-25 backtest of the matchup expectations and the calibration fitted from it (refitted once a year) |
+| `backtest_matchups.py`, `matchup_calibration.json` | The 2021-25 backtest of the matchup expectations and the calibration fitted from it (refitted once a year). `--write-checks` revises only the checks and refuses if the fitted factor would change; each revision is dated in the file with the figures it replaced |
 | `backtest_qb_sample.py`, `qb_shrinkage.json` | How much of a quarterback's early EPA per dropback lasts (2021-25), and the quarterback shrinkage fitted from it |
 | `backtest_player_sample.py`, `player_shrinkage.json` | The same test for running backs (EPA per carry) and receivers (EPA per target): efficiency settles slowly, usage quickly |
 | `ngs_trends.py`, `ngs_trends_2026.json`, `backtest_coverage.py`, `coverage_backtest.json` | Next Gen Stats coverage, personnel, pass-rush and scheme usage (read weekly from NFL.com's Next Gen Trends pages), and the 2018-25 test that decided they are shown as description only |
@@ -58,7 +78,7 @@ printing or searching. Nothing was removed: the rules only decide what comes fir
 | `backtest_special_teams.py`, `st_shrinkage.json` | How much special-teams EPA per game lasts; the combined rating keeps that share (about 27% after 9 games) |
 | `backtest_streaks.py`, `streak_backtest.json` | Hot and cold teams (2021-25): how much of a last-four-games form change lasted (none measurable), and whether luck and one-score records carry on (they do not); the hot/cold verdicts quote it |
 | `backtest_qb_change.py`, `qb_change.json` | What a team loses when someone other than its opening quarterback starts (2021-25, pre-game definition): EPA per dropback -0.104 with a rookie (95% -0.153 to -0.060, 154 games), -0.085 with a veteran backup (-0.117 to -0.057, 392); traded-in starters too few to call. Quoted in the matchup cautions and summaries |
-| `backtest_edge_targets.py`, `edge_targets.json` | What each headline edge predicts (2021-25, 959 games): the overall efficiency gap goes with the final margin (about 4.3 points per 1.0, correlation 0.38); beyond it, passing and pass-rush edges predicted only that unit's own result, big passing plays a little of that offence's score, the run game a little of the margin (not out of sample), and no edge the total. Groups each game's matchup sheet. The tested "one-dimensional favourite" flag failed and is not shown |
+| `backtest_edge_targets.py`, `edge_targets.json` | What each headline edge predicts (2021-25, 959 games). A look-back test, not an out-of-sample one: its gap scores use the calibration fitted on the same seasons, and only the points fit leaves each season out. The overall efficiency gap goes with the final margin (about 4.3 points per 1.0, correlation 0.38); beyond it, passing and pass-rush edges predicted only that unit's own result, big passing plays a little of that offence's score, the run game a little of the margin without lowering the error (10.346 without it, 10.362 with it: a weak signal, labelled as such on the page), and no edge the total. Groups each game's matchup sheet. The tested "one-dimensional favourite" flag failed and is not shown |
 | `position_plan.py`, `backtest_position_matchups.py`, `position_matchups.json` | "How each offence can move the ball" in each matchup, and the yards-by-position tables: yards to backs, receivers and tight ends gained and allowed, how they come (before and after contact, after the catch), who gets the ball, players out or new, the quarterback's own home and road sample, scoring chances, special teams and weather. The 2021-25 test (1,918 team-games) decides which measures get an expected value: a defence's rushing, receiver, tight-end and back yards held up; yards after contact, yards after the catch to tight ends and backs, and receiving touchdowns by position did not. It also covers run defence and passing share (real, small), backups on the road (not clear), last week's scorer (weak) and special teams (about 0.5 points of margin per 1.0 EPA per game). Refit once a year, never during a season |
 | `page_summary.py` | The short view: the three findings, each game's opening summary, UK kickoff times, gaps in points, which mismatches count, the four-game rule for play-calling labels, quarterback notes and small historical groups |
 | `qb_check.py` | Starting-QB check (added 2026-12-03): each playing team's expected starter against the latest weekly roster (released, reserve list, retired, exempt, practice squad, now on another team) and depth-chart QB1. Issues go to `starter_check.json`, the build log, a warning at the top of the report and the game files, and block `publish_public.py` until resolved (newer data, or a sourced `qb_news` entry naming him, which settles a depth-chart difference only) |

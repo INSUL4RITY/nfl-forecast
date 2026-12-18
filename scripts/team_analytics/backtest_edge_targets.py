@@ -14,6 +14,11 @@ An edge predicts the margin (or the total, or that team's points) when the 95% b
 its coefficient lies above zero, i.e. it adds to what the overall efficiency gap already says. Leave-one-season-out
 error with and without the edge is reported alongside.
 
+This is a look-back test, not an out-of-sample one (noted 2026-12-18 after an outside review): the inputs are calibrated
+with matchup_calibration.json, which was fitted on all of 2021-25, so no season here is unseen. Only the regression of
+points on the gaps leaves each season out in turn (the oos_mae_* keys). An edge that passes the range rule while
+oos_mae_with >= oos_mae_without (the run game and the margin: 10.362 against 10.346) is a weak signal and the page says so.
+
 Flag "one-dimensional favourite": the favourite by the overall efficiency gap (expected margin of 5+ points from
 the margin model without the measure, fitted out of sample by season) whose own season-to-date EPA per designed rush
 ranks in the bottom five. It is shown on the page only if favourites like that fell short of the expected margin by

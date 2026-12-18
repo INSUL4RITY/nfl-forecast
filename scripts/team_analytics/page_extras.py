@@ -90,7 +90,10 @@ def predicts(meta: dict, MM: dict, streaks: dict | None, ctx: dict, travel_test:
         "rows": rows,
         "edges": {"cases": ed.get("notable_cases"), "right": ed.get("notable_right"),
                   "small_cases": ed.get("small_cases"), "small_right": ed.get("small_right"),
+                  "mid_cases": ed.get("mid_cases"), "mid_right": ed.get("mid_right"), "small": ed.get("small"), "notable": ed.get("notable"),
                   "by_weeks": ed.get("notable_by_weeks")},
+        "forward_edges": ({k: fe.get(k) for k in ("notable_cases", "notable_right", "mid_cases", "mid_right", "small_cases", "small_right", "seasons")}
+                          if (fe := cal.get("forward_edges")) else None),
         "carry": {"off_slope": po.get("slope"), "def_slope": pd_.get("slope"), "pairs": po.get("pairs"),
                   "off_r2": co.get("r2"), "def_r2": cd.get("r2"), "n": co.get("n")},
         "streaks": None if not streaks else {k: streaks.get(k) for k in (

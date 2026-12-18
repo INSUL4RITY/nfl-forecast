@@ -6,8 +6,10 @@ collapsed and what is only listed under "Checked, nothing to flag".
 
 Rules:
 * A main mismatch is one of the four headline measures that passed the backtest (passing, the run game, pass rush against
-  protection, big passing plays) with a gap of NOTABLE or more. Smaller gaps pointed the right way barely more often than a
-  coin, so they are listed separately; everything untested is labelled as such.
+  protection, big passing plays) with a gap of NOTABLE or more. Gaps from SHOW_MIN up to NOTABLE were right less often, so
+  they are listed separately; gaps under SHOW_MIN (barely better than a coin) are not listed; everything untested is
+  labelled as such. Every sentence that quotes a rate for a gap size comes from gap_text(), so a rate cannot be attached
+  to the wrong size (2026-12-18: the page had given the under-0.5 rate to gaps of 0.5 to 1.0).
 * A play-calling tendency is labelled only from TENDENCY_MIN games under the person who calls the plays now.
 * A historical group with fewer than SMALL_GROUP games is marked as a small sample.
 """
@@ -56,9 +58,11 @@ def volumes(T: pd.DataFrame) -> dict:
 
 
 def edge_points(key: str, score: float, kept: float, vol: dict, ETG: dict | None) -> float | None:
-    """What one unit gap is worth in a game, in points. Passing and the run game: expected points per play against a league
-    matchup, times a normal number of plays. Big passing plays: the points each 1.0 added in 2021-25. Pass rush has no
-    points figure of its own: it works through the passing gap."""
+    """What one unit gap comes to in a game. Passing and the run game: expected points per play against a league matchup,
+    times a normal number of plays. That is expected points for the unit, not a share of the final margin: in the 2021-25
+    look-back the passing gap added nothing to the margin beyond the overall gap and the run-game gap did not lower the
+    error (edge_targets.json). Big passing plays: the points each 1.0 added to that offence's score in 2021-25. Pass rush
+    has no points figure of its own: it works through the passing gap."""
     if key in vol:
         return abs(kept) * vol[key]
     r = ((ETG or {}).get("measures", {}).get(key) or {}).get("points") or {}
@@ -76,10 +80,132 @@ def pts(v: float) -> str:
     return "under a point" if n < 1 else f"about {n} point{'' if n == 1 else 's'}"
 
 
+def xpts(v: float) -> str:
+    """'about 10 expected points', 'about 1 expected point', 'under 1 expected point'."""
+    n = round(abs(v))
+    return "under 1 expected point" if n < 1 else f"about {n} expected point{'' if n == 1 else 's'}"
+
+
 def edge_points_text(e: dict) -> str:
+    """The figure beside a unit gap, worded so that it cannot be read as a margin."""
     if e.get("pts") is None:
         return "no separate points figure: it works through the passing gap"
-    return f"{pts(e['pts'])} a game"
+    if e.get("m") in ("epa_db", "epa_rush"):
+        return f"{xpts(e['pts'])} for that unit, not a margin"
+    return f"{pts(e['pts'])} on that offence's score"
+
+
+# ------------------------------------------------------------------------------------------------ the record by gap size
+MEASURE_WORD = {"epa_db": "passing", "epa_rush": "run-game", "pressure": "pass-rush", "expl_pass": "big-play passing"}
+
+
+def gap_record(CAL: dict | None) -> dict | None:
+    """How often a headline gap pointed the right way, by size, as counts. `back` is the look-back over every season the
+    calibration was fitted on, so those seasons also sized the gaps. `fwd` sizes each season's gaps with the scale and
+    calibration of earlier seasons only. None when the calibration file has no record for the middle size."""
+    E = (CAL or {}).get("edges") or {}
+    if E.get("mid_cases") is None:
+        return None
+    three = lambda e: {k: {"hits": e[f"{k}_hits"], "cases": e[f"{k}_cases"], "right": e[f"{k}_right"]} for k in ("notable", "mid", "small")}   # noqa: E731
+    F = CAL.get("forward_edges")
+    return {"lo": E["small"], "hi": E["notable"], "years": years(CAL["fitted_on"]), "back": three(E),
+            "by": {"notable": E["notable_by_measure"], "mid": E["mid_by_measure"]},
+            "fwd": three(F) if F else None, "fwd_by": F["notable_by_measure"] if F else None,
+            "fwd_years": years([F["seasons"][0], F["seasons"][-1]]) if F else None}
+
+
+def band(g: dict, score: float) -> str:
+    """The size a gap score belongs to: 'notable' from `hi` up, 'mid' from `lo` up to but not including `hi`, else 'small'.
+    Exactly `lo` is mid and exactly `hi` is notable, as in backtest_matchups.edge_record."""
+    s = abs(score)
+    return "notable" if s >= g["hi"] else "mid" if s >= g["lo"] else "small"
+
+
+def size_words(g: dict, b: str) -> str:
+    lo, hi = f"{g['lo']:.1f}", f"{g['hi']:.1f}"
+    return {"notable": f"{hi} or more", "mid": f"{lo} to under {hi}", "small": f"under {lo}"}[b]
+
+
+def of_cases(r: dict) -> str:
+    """'236 of 355 cases (66%)'."""
+    return f"{r['hits']:,} of {r['cases']:,} cases ({r['right']:.0%})"
+
+
+def row_record(g: dict | None, m: str, score: float) -> str | None:
+    """The track record printed under one gap: the record of its own measure at its own size (the pooled record for the
+    smallest size, which has none by measure)."""
+    if not g:
+        return None
+    b = band(g, score)
+    r = g["back"]["small"] if b == "small" else (g["by"][b].get(m) or {})
+    if not r.get("cases"):
+        return None
+    what = "Headline gaps" if b == "small" else f"{MEASURE_WORD.get(m, m).capitalize()} gaps of"
+    return f"{what} {size_words(g, b)} went the right way for that unit in {of_cases(r)}, looking back at {g['years']}."
+
+
+def gap_text(CAL: dict | None) -> dict:
+    """The sentences that quote a rate for a gap size, for the page, the game files and the Method section."""
+    g = gap_record(CAL)
+    if not g:
+        return {}
+    b, y, hi = g["back"], g["years"], f"{g['hi']:.1f}"
+    out = {"bands": (f"Looking back at {y}, gaps of {size_words(g, 'notable')} went the right way for that unit in {of_cases(b['notable'])}, gaps of "
+                     f"{size_words(g, 'mid')} in {of_cases(b['mid'])}, and gaps {size_words(g, 'small')} in {of_cases(b['small'])}, barely better than a coin."),
+           "mid_note": (f"The same four tested measures, with a gap under {hi}. Looking back at {y}, gaps of {size_words(g, 'mid')} went the right way for the "
+                        f"unit {b['mid']['right']:.0%} of the time ({b['mid']['hits']:,} of {b['mid']['cases']:,}), against {b['notable']['right']:.0%} at {hi} or more "
+                        f"and {b['small']['right']:.0%} {size_words(g, 'small')}. Each gap shows the record for its own measure and size."),
+           "mid_head": (f"same measures, under {hi}; gaps of {size_words(g, 'mid')} were right {b['mid']['right']:.0%} of the time looking back at {y}, "
+                        f"gaps {size_words(g, 'small')} {b['small']['right']:.0%}"),
+           "largest": (f"gaps of {size_words(g, 'mid')} went the right way {b['mid']['right']:.0%} of the time looking back at {y}, "
+                       f"against {b['notable']['right']:.0%} at {hi} or more"),
+           "lookback": "These counts are a look-back: the same seasons set the calibration that sizes each gap."}
+    if g["fwd"]:
+        f = g["fwd"]
+        out["forward"] = (f"Sizing each season's gaps with the scale and calibration of earlier seasons only ({g['fwd_years']}), the record was "
+                          f"{of_cases(f['notable'])} at {size_words(g, 'notable')}, {of_cases(f['mid'])} at {size_words(g, 'mid')} and "
+                          f"{of_cases(f['small'])} {size_words(g, 'small')}.")
+    return out
+
+
+def margin_weak(m: str, ETG: dict | None) -> bool:
+    """A measure that passed the range rule for the margin without lowering the error of the look-back: a weak signal."""
+    r = ((ETG or {}).get("measures") or {}).get(m, {}).get("margin")
+    return bool(r and r["passes"] and r["oos_mae_with"] >= r["oos_mae_without"])
+
+
+def margin_clause(m: str, ETG: dict | None, when: bool = True) -> str:
+    """What the 2021-25 look-back says a unit gap adds to the final margin beyond the two teams' overall gap."""
+    r = ((ETG or {}).get("measures") or {}).get(m, {}).get("margin")
+    if not r:
+        return ""
+    y, w = (f"in {years(ETG['fitted_on'])}, " if when else ""), MEASURE_WORD.get(m, m)
+    if not r["passes"]:
+        return f"{y}{w} gaps added nothing reliable to the final margin beyond the two teams' overall gap"
+    if margin_weak(m, ETG):
+        return (f"{y}{w} gaps added about {r['coef_per_unit']:.1f} points of margin per 1.0 beyond the overall gap, but the error did not fall "
+                f"with it ({r['oos_mae_without']:.3f} without, {r['oos_mae_with']:.3f} with), so that is weak")
+    return f"{y}{w} gaps added about {r['coef_per_unit']:.1f} points of margin per 1.0 beyond the overall gap"
+
+
+CORRECTIONS = ["2026-12-18"]      # dates of the correction notes in corrections() below
+
+
+def corrections(CAL: dict | None) -> str:
+    """Dated correction notes for the Method section. A published figure is never changed silently."""
+    g = gap_record(CAL)
+    if not g:
+        return ""
+    b = g["back"]
+    return ("<p><b>Correction, 18 December 2026.</b> An outside review found a mislabelled figure. From 17 December this page said that gaps of "
+            f"{g['lo']:.1f} to {g['hi']:.1f} were right {b['small']['right']:.0%} of the time ({b['small']['cases']:,} cases). That figure is the record of gaps "
+            f"under {g['lo']:.1f}. Gaps of {size_words(g, 'mid')} were right {b['mid']['right']:.0%} of the time ({b['mid']['hits']:,} of {b['mid']['cases']:,}), "
+            "from the same data. The same review led to three changes of wording, with no number changed: a unit's expected points are no longer described as "
+            "points 'worth' to a team, because they are not a margin; the test against final scores is called a look-back, because the calibration behind its gap "
+            "scores was fitted on the same seasons; and the run game's small effect on the margin carries its warning wherever it is mentioned. The two checks of the "
+            "calibration now fit their scale inside each training fold (it had been fitted on all seasons first); the result is the same, an improvement on "
+            f"{CAL['improved']} of {CAL['measures']} measures leaving each season out and {CAL['forward_improved']} of {CAL['measures']} going forward. No gap score, "
+            "rating or ranking on the page changed.</p>")
 
 
 def game_points(F: dict, a: str, h: str, neutral: bool, ETG: dict | None) -> dict | None:
@@ -90,7 +216,9 @@ def game_points(F: dict, a: str, h: str, neutral: bool, ETG: dict | None) -> dic
     gap = F[h]["epa_play"] - F[a]["epa_play"]
     gp, home = gap * b["margin_per_unit_gap"], 0.0 if neutral else b["home_field"]
     tot = gp + home
-    miss = round(ETG["measures"]["epa_db"]["margin"]["oos_mae_without"])        # error of the gap alone on held-out seasons
+    # error of the gap alone in the look-back: each season is left out of the points fit in turn, but the gap scores use a
+    # calibration fitted on all of those seasons, so no season is unseen
+    miss = round(ETG["measures"]["epa_db"]["margin"]["oos_mae_without"])
     y = ETG["fitted_on"]
     lead = h if gap >= 0 else a
     fav = h if tot >= 0 else a
@@ -121,6 +249,7 @@ def title(e: dict, nm: dict | None = None) -> str:
 def split_mismatches(edges: list[dict], findings: list[dict], player_rows: list[str], CAL: dict | None, notable: float) -> dict:
     """Sort a game's gaps into main (tested and big enough), small (tested, under the line) and untested."""
     right = {m: r["right"] for m, r in (((CAL or {}).get("edges") or {}).get("notable_by_measure") or {}).items()}
+    grec = gap_record(CAL)
     main, small, untested = [], [], []
     used = set()
     for e in sorted(edges, key=lambda x: -abs(x["score"])):
@@ -130,6 +259,9 @@ def split_mismatches(edges: list[dict], findings: list[dict], player_rows: list[
             continue
         row = {"title": title(e), "favours": e["favours"], "score": round(size, 2), "pts": edge_points_text(e), "evidence": e["detail"],
                "conf": e["conf"], "n": f"{e['n_off']:,} / {e['n_def']:,} {UNIT[e['m']]}", "m": e["m"]}
+        rec = row_record(grec, e["m"], size)
+        if rec:
+            row["record"] = rec
         if f:
             used.add(id(f))
             row.update(mechanism=f["mechanism"], neutralisers=[n for n in f["neutralisers"] if "deep" not in n.lower()])
@@ -255,15 +387,16 @@ def weather_text(w: dict | None) -> str | None:
 
 
 def summary(a: str, h: str, gp: dict | None, mis: dict, plan: dict | None, out: dict, qb_changes: list[str], callers: list[str],
-            wx: dict | None, notable: float) -> dict:
+            wx: dict | None, notable: float, CAL: dict | None = None) -> dict:
     """The lines that open a game: at most one per topic, and no line for a topic with nothing to say."""
     L = []
     if mis["main"]:
-        L.append(["Biggest mismatches", [f"{m['title']} ({'worth ' + m['pts'] if m['pts'].endswith('game') else m['pts']}; score {m['score']:.2f})" for m in mis["main"][:3]]])
+        L.append(["Biggest mismatches", [f"{m['title']} ({m['pts']}; score {m['score']:.2f})" for m in mis["main"][:3]]])
     elif mis["small"]:
         s = mis["small"][0]
-        L.append(["Biggest mismatches", [f"None clear enough to trust. The largest is {s['title']}, at {s['score']:.2f}; gaps under {notable:.1f} were "
-                                         "right little more than half the time."]])
+        g = gap_record(CAL)
+        tail = f"; {gap_text(CAL)['largest']}" if g and band(g, s["score"]) == "mid" else ""
+        L.append(["Biggest mismatches", [f"No gap reaches {notable:.1f}, the line for a main mismatch. The largest is {s['title']}, at {s['score']:.2f}{tail}."]])
     for s in (plan or {}).get("sides", []):
         r = route_text(s)
         if r:
@@ -282,7 +415,7 @@ def summary(a: str, h: str, gp: dict | None, mis: dict, plan: dict | None, out: 
 
 
 # ------------------------------------------------------------------------------------------------ the three findings
-def findings(T: pd.DataFrame, mm: list[dict], STREAKS: dict | None, CAL: dict | None, week: int) -> list[dict]:
+def findings(T: pd.DataFrame, mm: list[dict], STREAKS: dict | None, CAL: dict | None, week: int, ETG: dict | None = None) -> list[dict]:
     """Three plain-English findings for the top of the page, each with the section that shows it."""
     nm = T.team_name.to_dict()
     nick = {t: "the " + str(n).split()[-1] for t, n in nm.items()}                    # 'the Broncos'
@@ -308,12 +441,19 @@ def findings(T: pd.DataFrame, mm: list[dict], STREAKS: dict | None, CAL: dict | 
                 best = (e, g["game"])
     if best:
         e, game = best
-        r = (((CAL or {}).get("edges") or {}).get("notable_by_measure") or {}).get(e["m"], {}).get("right")
         ttl = title(e, {t: n + "'" for t, n in nick.items()})
+        fav, m = nick[e["favours"]] + "'", e["m"]
+        if e.get("pts") is not None and m in ("epa_db", "epa_rush"):
+            size = f"Over a normal game's {UNIT[m]} it comes to {xpts(e['pts'])} in {fav} favour, against an average matchup. "
+        elif e.get("pts") is not None:
+            size = f"In {years(ETG['fitted_on'])} a gap this size went with {pts(e['pts'])} on that offence's score. " if ETG else ""
+        else:
+            size = ""
+        mc = margin_clause(m, ETG)
+        rec = row_record(gap_record(CAL), m, e["score"])
         out.append({"h": f"The biggest mismatch of week {week} is {ttl}.",
-                    "p": (f"Compared with an average matchup it is worth {pts(e['pts'])} to {nick[e['favours']]}. " if e.get("pts") is not None else "")
-                         + (f"In {years(CAL['fitted_on'])}, clear gaps like this went the right way for that unit {r:.0%} of the time, "
-                            "so it is a lean, not a certainty." if r else ""),
+                    "p": size + ("That is a figure for one unit, not an estimate of the final margin" + (f": {mc}. " if mc else ". "))
+                         + (rec or ""),
                     "link": "#matchups", "lt": f"All week {week} matchups", "game": game})
     return out
 
@@ -343,12 +483,25 @@ def method(CAL: dict | None, ETG: dict | None) -> str:
     rec = ", ".join(f"{lab[m]} {E['notable_by_measure'][m]['right']:.0%} of {E['notable_by_measure'][m]['cases']}" for m in lab if m in E["notable_by_measure"])
     miss = ETG["measures"]["epa_db"]["margin"]["oos_mae_without"]
     ep = ETG["measures"]["expl_pass"]["points"]["coef_per_unit"]
+    g, gt = gap_record(CAL), gap_text(CAL)
+    if not g:
+        return ""
+    bk = g["back"]
+    rec = ", ".join(f"{lab[m]} {g['by']['notable'][m]['hits']} of {g['by']['notable'][m]['cases']}" for m in lab if m in g["by"]["notable"])
+    fwd = ("" if not g["fwd"] else
+           f" {gt['forward']} By measure at {size_words(g, 'notable')}: "
+           + ", ".join(f"{lab[m]} {g['fwd_by'][m]['hits']} of {g['fwd_by'][m]['cases']}" for m in lab if m in g["fwd_by"]) + ".")
     return (f"<p><b>Main mismatches.</b> Only four measures can be one, because they are the ones that passed the {y} backtest: passing, the run game, pass rush against "
             f"protection, and big passing plays. The gap score adds the two units' effects after shrinkage, in standard deviations. A main mismatch needs a score of "
-            f"{E['notable']:.1f} or more. Gaps that size went the right way for the unit {E['notable_right']:.0%} of the time ({E['notable_cases']:,} cases: {rec}). "
-            f"Gaps of {E['small']:.1f} to {E['notable']:.1f} were right {E['small_right']:.0%} of the time ({E['small_cases']:,} cases), so they are listed separately as smaller gaps.</p>"
+            f"{E['notable']:.1f} or more. Looking back at {y}, gaps that size went the right way for the unit in {of_cases(bk['notable'])}: {rec}. "
+            f"Gaps of {size_words(g, 'mid')} went the right way in {of_cases(bk['mid'])}, so they are listed separately as smaller gaps. "
+            f"Gaps {size_words(g, 'small')} went the right way in {of_cases(bk['small'])} and are not listed.</p>"
+            f"<p><b>Look-back and forward record.</b> {gt['lookback']}{fwd}</p>"
             f"<p><b>Points.</b> For the two teams overall, each 1.0 of gap score went with {b['margin_per_unit_gap']:.2f} points of final margin in {ETG['games']} games, plus "
-            f"{b['home_field']:.2f} for the home side. Used alone on seasons it had not seen, that missed the final margin by {miss:.1f} points on average, so it is a way to read the "
-            f"gap and not a forecast. It does not use injuries, the quarterback named to start or the Insularity NFL Forecast. For passing and the run game, points are the expected EPA per "
-            f"play above or below a league-average matchup times the league's average dropbacks or designed runs per team and game. For big passing plays they are the {ep:.1f} points each 1.0 "
-            f"added to that offence's score. Pass rush against protection has no tested points figure of its own. The unit gaps are parts of the overall gap and are not added together.</p>")
+            f"{b['home_field']:.2f} for the home side. In a look-back test on those games, the gap alone missed the final margin by {miss:.1f} points on average, so it is a way "
+            f"to read the gap and not a forecast. Each season was left out of that points fit in turn, but the gap scores themselves use a calibration fitted on all of {y}, so "
+            f"no season in the test was unseen. It does not use injuries, the quarterback named to start or the Insularity NFL Forecast. For passing and the run game, the figure "
+            f"is expected points for that unit and not margin: the expected EPA per play above or below a league-average matchup times the league's average dropbacks or designed "
+            f"runs per team and game. In the same look-back, {margin_clause('epa_db', ETG, False)}; {margin_clause('epa_rush', ETG, False)}. For big passing plays the figure is the {ep:.1f} "
+            f"points each 1.0 added to that offence's score. Pass rush against protection has no tested points figure of its own. The unit gaps are parts of the overall gap "
+            f"and are not added together.</p>" + corrections(CAL))

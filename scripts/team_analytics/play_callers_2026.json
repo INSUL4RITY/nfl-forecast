@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "checked": "2026-12-14",
+ "checked": "2026-12-18",
  "how_to_update": "Hand-kept. Re-check at each weekly rollover: search for play-calling changes and coordinator firings since 'checked', add a 'changes' entry with the first week the new caller called plays (from the schedule, not the announcement date), add its source, and update 'checked'. Confidence: confirmed = a 2026 report says this person calls the plays; reported = named as the play-caller in 2026 preview coverage with no change found since; assumed = only the coordinator title is known (shown as not confirmed); unclear = sources conflict.",
  "sources": {
   "S1": {"title": "ESPN: Who calls plays for every NFL team in 2026? (republished by ABC7)", "date": "2026-09-03", "url": "https://abc7news.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/"},
@@ -14,7 +14,7 @@
   "S9": {"title": "theScore: Titans' Saleh to call defensive plays", "date": "2026", "url": "https://www.thescore.com/nfl/news/3467164/titans-saleh-to-call-defensive-plays-after-not-doing-so-with-jets"},
   "S10": {"title": "ESPN: Dolphins hiring Sean Duggan as defensive coordinator (Hafley to call plays)", "date": "2026-02", "url": "https://africa.espn.com/nfl/story/_/id/47800410/sources-dolphins-hiring-sean-duggan-defensive-coordinator"},
   "S11": {"title": "Ravens: Anthony Weaver hired as defensive coordinator (Minter to call plays)", "date": "2026-02", "url": "https://www.baltimoreravens.com/news/anthony-weaver-ravens-defensive-coordinator-hire-jesse-minter"},
-  "S12": {"title": "AP via WTOP: Macdonald's focus on defense (primary defensive play-caller)", "date": "2026-02", "url": "https://wtop.com/nfl/2026/02/macdonalds-focus-on-defense-a-perfect-fit-for-seahawks-heading-into-super-bowl/"},
+  "S12": {"title": "AP via FOX Sports: Macdonald's focus on defense (primary defensive play-caller; describes the 2025 season)", "date": "2026-02-03", "url": "https://www.foxsports.com/articles/nfl/macdonalds-focus-on-defense-a-perfect-fit-for-seahawks-heading-into-super-bowl"},
   "S13": {"title": "Yahoo Sports: NFL defensive playcaller rankings, the 10 best defensive minds in 2026", "date": "2026", "url": "https://sports.yahoo.com/articles/nfl-defensive-playcaller-rankings-10-165342602.html"},
   "S14": {"title": "Philadelphia Tribune (AP): Commanders set to hire Jones as defensive coordinator", "date": "2026-01", "url": "https://www.phillytrib.com/commanders-set-to-hire-jones-as-defensive-coordinator/article_beb98048-91a0-475d-a186-57bd7eade15f.html"},
   "S15": {"title": "Bleacher Report: Kyle Shanahan explains third-down play call vs Cardinals (week 3)", "date": "2026-10-02", "url": "https://bleacherreport.com/articles/25505717-kyle-shanahan-explains-screw-it-play-call-led-80-yard-49ers-td-vs-cardinals"},
@@ -94,7 +94,7 @@
           "off": {"caller": "Kyle Shanahan", "conf": "confirmed", "src": ["S1", "S15"], "note": "Kubiak ran the offence in camp while Shanahan recovered from a July car crash; Shanahan was calling plays by week 3"},
           "def": {"caller": "Raheem Morris", "conf": "assumed", "src": ["S4"]}},
   "SEA": {"hc": "Mike Macdonald", "oc": "Brian Fleury", "dc": "Aden Durde", "stc": "Jay Harbaugh",
-          "off": {"caller": "Brian Fleury", "conf": "confirmed", "src": ["S1"]}, "def": {"caller": "Mike Macdonald", "conf": "reported", "src": ["S12"], "note": "Primary defensive play-caller in 2025; no 2026 change found"}},
+          "off": {"caller": "Brian Fleury", "conf": "confirmed", "src": ["S1"]}, "def": {"caller": "Mike Macdonald", "conf": "reported", "src": ["S13", "S12"], "note": "Named as a defensive play-caller entering 2026 in June 2026 preview coverage (S13); primary defensive play-caller in 2025 (S12 describes that season; its WTOP copy returned 404 on 2026-12-18 and was replaced by the FOX Sports copy of the same AP story). No in-season 2026 report found either way (searched 2026-12-18)"}},
   "TB":  {"hc": "Todd Bowles", "oc": "Zac Robinson", "dc": "Todd Bowles", "stc": "Danny Smith",
           "off": {"caller": "Zac Robinson", "conf": "confirmed", "src": ["S1"]}, "def": {"caller": "Todd Bowles", "conf": "reported", "src": ["S4", "S13"]}},
   "TEN": {"hc": "Robert Saleh", "oc": "Brian Daboll", "dc": "Gus Bradley", "stc": "John Fassel",

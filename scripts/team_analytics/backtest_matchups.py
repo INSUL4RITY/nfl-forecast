@@ -12,6 +12,14 @@ by cut week, and how often a headline edge of a given size pointed the right way
 The calibration (see calibration() below) multiplies each shrinkage weight by a factor: one line in the cut week for
 all measures, times a scalar per measure (near 0 for a measure whose team effects have not predicted the next game).
 It is refitted once a year, after a season ends, never during one.
+
+Checks (revised 2026-12-18 after an outside review). The factor is fitted on every season. Its checks are not: in the
+leave-one-season-out and forward checks each test season is scored with a scale (standardise) and a calibration fitted on
+its training seasons only. Until that date the scale was fitted on all seasons before the split. The record of how often
+a gap pointed the right way is kept two ways: `edges` is a look-back (the factor that sizes each gap was fitted on the
+same seasons) and `forward_edges` sizes each season's gaps with the scale and calibration of earlier seasons only.
+
+    .venv\\Scripts\\python.exe scripts\\team_analytics\\backtest_matchups.py --load <predictions.parquet> --write-checks   # checks only; the factor must not change
 """
 from __future__ import annotations
 
@@ -35,15 +43,21 @@ EDGE_WEEKS = (("4-7", 4, 7), ("8-11", 8, 11), ("12-16", 12, 16))
 
 
 def edge_record(E: pd.DataFrame, z: pd.Series, notable: float, small: float) -> dict:
-    """Share of edges pointing the right way: pooled over the headline measures, by measure, and by cut week."""
+    """Share of edges pointing the right way: pooled over the headline measures, by measure, and by cut week.
+    Three sizes, with no gap between them: under `small`; from `small` up to but not including `notable` (mid); `notable`
+    or more. A gap of exactly `small` is mid and a gap of exactly `notable` is notable."""
     right = np.sign(E.z) == np.sign(E.actual)
     head = E.metric.isin(HEADLINE_METRICS)
     n, s = (z >= notable), (z < small)
-    rate = lambda m: {"cases": int(m.sum()), "right": round(float(right[m].mean()), 4) if m.any() else None}   # noqa: E731
+    mid = ~n & ~s
+    rate = lambda m: {"cases": int(m.sum()), "right": round(float(right[m].mean()), 4) if m.any() else None, "hits": int(right[m].sum())}   # noqa: E731
     return {"notable": notable, "notable_cases": int((n & head).sum()), "notable_right": float(right[n & head].mean()),
             "small": small, "small_cases": int((s & head).sum()), "small_right": float(right[s & head].mean()),
+            "mid_cases": int((mid & head).sum()), "mid_right": float(right[mid & head].mean()) if (mid & head).any() else None,
+            "notable_hits": int(right[n & head].sum()), "mid_hits": int(right[mid & head].sum()), "small_hits": int(right[s & head].sum()),
             "headline_measures": HEADLINE_METRICS,
             "notable_by_measure": {m: rate(n & (E.metric == m)) for m in EDGE_METRICS},
+            "mid_by_measure": {m: rate(mid & (E.metric == m)) for m in EDGE_METRICS},
             "notable_by_weeks": {lab: rate(n & head & E.W.between(lo, hi)) for lab, lo, hi in EDGE_WEEKS}}
 BUCKETS = ([3, 5, 7, 9, 11, 13, 16], ["4-5", "6-7", "8-9", "10-11", "12-13", "14-16"])
 CAL_FILE = Path(__file__).resolve().parent / "matchup_calibration.json"
@@ -110,11 +124,12 @@ def rmse(g: pd.DataFrame, pred) -> float:
     return float(np.sqrt(np.average((g.actual - pred) ** 2, weights=g.n)))
 
 
-def standardise(R: pd.DataFrame) -> pd.DataFrame:
-    """Put every measure on one scale (its own league-average error) so the measures can be pooled."""
-    sd = R.groupby("metric").apply(lambda g: rmse(g, 0), include_groups=False)
+def standardise(R: pd.DataFrame, ref: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Put every measure on one scale (its own league-average error) so the measures can be pooled. The scale is taken
+    from `ref` when given: in a check, the training seasons, so that the season being scored never sets its own scale."""
+    sd = (R if ref is None else ref).groupby("metric").apply(lambda g: rmse(g, 0), include_groups=False)
     k = R.metric.map(sd)
-    return R.assign(actual=R.actual / k, shr=R.shr / k, raw=R.raw / k)
+    return R.assign(**{c: R[c] / k for c in ("actual", "shr", "raw") if c in R})
 
 
 def fit_curve(Z: pd.DataFrame) -> tuple[float, float]:
@@ -141,38 +156,51 @@ def fit(Z: pd.DataFrame) -> tuple[float, float, pd.Series]:
     return a, b, k.clip(0.0, K_MAX)
 
 
-def forward_check(Z: pd.DataFrame) -> dict:
-    """Forward-only validation: each season from the second on is predicted from a calibration fitted on earlier seasons only
-    (2022 from 2021, 2023 from 2021-22, ...), as the report uses it: never with a later season in the fit."""
-    seasons = sorted(Z.season.unique())
-    out = {}
-    for m, g in Z.groupby("metric"):
-        e0 = e1 = n = 0.0
-        for s in seasons[1:]:
-            aa, bb, kk = fit(Z[Z.season < s])
-            te = g[g.season == s]
-            e0 += float(np.sum(te.n * (te.actual - te.shr) ** 2))
-            e1 += float(np.sum(te.n * (te.actual - te.shr * factor(aa, bb, te.W, kk[m])) ** 2))
-            n += float(te.n.sum())
-        out[m] = {"error_before": float(np.sqrt(e0 / n)), "error_after": float(np.sqrt(e1 / n)), "seasons": [int(x) for x in seasons[1:]]}
-    return out
+def fold_errors(R: pd.DataFrame, folds) -> dict:
+    """Error of the shrunk expectation before and after the calibration. For each (train, test) pair of row masks the
+    scale and the calibration are fitted on the training rows only, then the test rows are scored. The scale cancels in
+    the scored error, so it is summed in the measure's own units and reported as a share of the test games' league-average
+    error (a unit for reading it, not something fitted): below 1 = better than expecting the league average."""
+    acc = {m: np.zeros(3) for m in sorted(R.metric.unique())}
+    for train, test in folds:
+        aa, bb, kk = fit(standardise(R[train]))
+        for m, te in R[test].groupby("metric"):
+            acc[m] += [float(np.sum(te.n * (te.actual - te.shr) ** 2)),
+                       float(np.sum(te.n * (te.actual - te.shr * factor(aa, bb, te.W, kk[m])) ** 2)),
+                       float(np.sum(te.n * te.actual ** 2))]
+    return {m: {"error_before": float(np.sqrt(v[0] / v[2])), "error_after": float(np.sqrt(v[1] / v[2]))} for m, v in acc.items()}
+
+
+def forward_check(R: pd.DataFrame) -> dict:
+    """Forward-only validation: each season from the second on is predicted from a scale and a calibration fitted on earlier
+    seasons only (2022 from 2021, 2023 from 2021-22, ...), as the report uses it: never with a later season in the fit."""
+    seasons = sorted(R.season.unique())
+    out = fold_errors(R, [(R.season < s, R.season == s) for s in seasons[1:]])
+    return {m: {**v, "seasons": [int(x) for x in seasons[1:]]} for m, v in out.items()}
+
+
+def forward_edges(R: pd.DataFrame) -> dict:
+    """How often a gap pointed the right way when nothing from its own season sized it: each season from the second on
+    takes the scale and the calibration of earlier seasons only. Compare with `edges`, the look-back record."""
+    E = R[R.metric.isin(EDGE_METRICS)]
+    seasons = sorted(R.season.unique())
+    zs = []
+    for s in seasons[1:]:
+        aa, bb, kk = fit(standardise(R[R.season < s]))
+        te = E[E.season == s]
+        zs.append((te.z * factor(aa, bb, te.W, te.metric.map(kk))).abs())
+    z = pd.concat(zs)
+    return {**edge_record(E.loc[z.index], z, NOTABLE, SMALL), "seasons": [int(x) for x in seasons[1:]]}
 
 
 def calibration(R: pd.DataFrame) -> dict:
-    """The fitted factor by cut week with its out-of-sample check (each season predicted from the other four)."""
+    """The fitted factor by cut week with its checks: each season predicted from the other four, and each season from the
+    earlier ones. The factor uses every season; the checks never let the season being scored into the scale or the fit."""
     Z = standardise(R)
     a, b, k = fit(Z)
-    loso = {}
-    for m, g in Z.groupby("metric"):
-        e0 = e1 = n = 0.0
-        for s in sorted(g.season.unique()):
-            aa, bb, kk = fit(Z[Z.season != s])
-            te = g[g.season == s]
-            e0 += float(np.sum(te.n * (te.actual - te.shr) ** 2))
-            e1 += float(np.sum(te.n * (te.actual - te.shr * factor(aa, bb, te.W, kk[m])) ** 2))
-            n += float(te.n.sum())
-        loso[m] = {"error_before": float(np.sqrt(e0 / n)), "error_after": float(np.sqrt(e1 / n))}
-    fwd = forward_check(Z)
+    seasons = sorted(R.season.unique())
+    loso = fold_errors(R, [(R.season != s, R.season == s) for s in seasons])
+    fwd = forward_check(R)
     weeks = list(range(1, 19))
     f = pd.Series([float(factor(a, b, w, k[m])) for m, w in zip(R.metric, R.W)], index=R.index)
     E = R[R.metric.isin(EDGE_METRICS)]
@@ -184,11 +212,29 @@ def calibration(R: pd.DataFrame) -> dict:
             "intercept": a, "per_week": b, "measure_scalar": {m: round(float(v), 3) for m, v in k.items()},
             "factor": {m: {str(w): round(float(factor(a, b, min(max(w, min(WEEKS)), max(WEEKS)), k[m])), 3) for w in weeks} for m in k.index},
             "leave_one_season_out": loso, "forward_only": fwd,
-            "forward_improved": int(sum(v["error_after"] < v["error_before"] for v in fwd.values())), "edges": edges, "pooled_slope_by_weeks": {str(i): round(float(v), 2) for i, v in pooled.items()},
+            "forward_improved": int(sum(v["error_after"] < v["error_before"] for v in fwd.values())), "edges": edges, "forward_edges": forward_edges(R),
+            "pooled_slope_by_weeks": {str(i): round(float(v), 2) for i, v in pooled.items()},
             "improved": int(sum(v["error_after"] < v["error_before"] for v in loso.values())), "measures": len(loso),
             "note": "Each shrinkage weight is multiplied by factor[measure][through_week] = measure_scalar * (intercept + per_week * week), "
-                    "kept between 0 and 1. Error is in units of the league-average error for that measure (below 1 = better than "
-                    "expecting the league average). Weeks before 4 use the week 4 factor; weeks after 16 use the week 16 factor."}
+                    "kept between 0 and 1. Error is a share of the test games' league-average error for that measure (below 1 = better "
+                    "than expecting the league average). Weeks before 4 use the week 4 factor; weeks after 16 use the week 16 factor. "
+                    "edges = look-back record (the factor was fitted on the same seasons); forward_edges = each season sized with the "
+                    "scale and calibration of earlier seasons only."}
+
+
+FITTED_KEYS = ("fitted_on", "cut_weeks", "team_games", "intercept", "per_week", "measure_scalar", "factor")     # what the page's numbers rest on
+CHECK_KEYS = ("leave_one_season_out", "forward_only", "forward_improved", "improved", "measures", "edges", "forward_edges", "note")
+
+
+def write_checks(C: dict, old: dict, date: str, what: str) -> dict:
+    """The calibration file with its checks replaced and its fitted factor untouched. Refuses if the factor would change,
+    so a mid-season correction to a check can never move a number the page computes from."""
+    moved = [k for k in FITTED_KEYS if old[k] != C[k]]
+    if moved:
+        raise SystemExit(f"not written: the fitted calibration would change ({', '.join(moved)}). Checks can only be revised on the data the factor was fitted on.")
+    before = {k: old[k] for k in ("leave_one_season_out", "forward_only", "forward_improved", "improved", "edges") if k in old}
+    prior = old.get("checks_revised", [])
+    return {**old, **{k: C[k] for k in CHECK_KEYS}, "checks_revised": prior + [{"date": date, "what": what, "before": before}]}
 
 
 def report(R: pd.DataFrame, C: dict | None = None):
@@ -209,7 +255,8 @@ def report(R: pd.DataFrame, C: dict | None = None):
     E = R[R.metric.isin(EDGE_METRICS)]
     for lab, z in (("uncalibrated", E.z),) + ((("calibrated", E.z * f[E.index]),) if C else ()):
         print(f"\nHeadline edges ({lab}): share pointing the right way")
-        for name, q in (("1.5 or more", z.abs() >= 1.5), ("1.0 to 1.5", z.abs().between(1.0, 1.5, inclusive="left")), ("under 0.5", z.abs() < 0.5)):
+        for name, q in (("1.5 or more", z.abs() >= 1.5), ("1.0 to 1.5", z.abs().between(1.0, 1.5, inclusive="left")),
+                        ("0.5 to 1.0", z.abs().between(0.5, 1.0, inclusive="left")), ("under 0.5", z.abs() < 0.5)):
             g = E[q]
             print(f"  {name}: {len(g)} cases, {(np.sign(z[q]) == np.sign(g.actual)).mean():.1%}")
 
@@ -217,6 +264,8 @@ def report(R: pd.DataFrame, C: dict | None = None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-calibration", action="store_true")
+    ap.add_argument("--write-checks", action="store_true", help="rewrite only the checks in the calibration file; refuses if the fitted factor would change")
+    ap.add_argument("--what", default="", help="with --write-checks: one sentence on why the checks were revised")
     ap.add_argument("--save", help="write the predictions to this parquet file")
     ap.add_argument("--load", help="read predictions from this parquet file instead of recomputing")
     ap.add_argument("--game-var", action="store_true", help="shrinkage with game-level variance (compute.game_variance)")
@@ -231,9 +280,18 @@ def main():
     print(f"out of sample: lower error on {C['improved']} of {C['measures']} measures")
     print(f"forward only (each season from earlier seasons): lower error on {C['forward_improved']} of {C['measures']} measures")
     print(pd.DataFrame(C["forward_only"]).T[["error_before", "error_after"]].round(4).to_string())
+    fe = C["forward_edges"]
+    print(f"forward record, seasons {fe['seasons'][0]}-{fe['seasons'][-1]} (scale and calibration from earlier seasons): "
+          f"{fe['notable']} or more {fe['notable_hits']} of {fe['notable_cases']}, {fe['small']} to under {fe['notable']} {fe['mid_hits']} of {fe['mid_cases']}, "
+          f"under {fe['small']} {fe['small_hits']} of {fe['small_cases']}")
     if a.write_calibration:
         CAL_FILE.write_text(json.dumps(C, indent=1) + "\n", encoding="utf-8")
         print("wrote", CAL_FILE)
+    elif a.write_checks:
+        old = json.loads(CAL_FILE.read_text(encoding="utf-8"))
+        out = write_checks(C, old, dt.date.today().isoformat(), a.what)
+        CAL_FILE.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+        print("wrote the checks to", CAL_FILE, "(fitted factor unchanged)")
 
 
 if __name__ == "__main__":

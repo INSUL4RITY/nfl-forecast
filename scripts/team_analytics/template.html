@@ -359,8 +359,8 @@ td .rk .mk { margin-left: 1px; }
   <div class="sec-head"><h2>Week {{WEEK}} matchups</h2></div>
   <p class="lead">Pick a game for a short summary. Everything behind it is in the panels underneath. Kickoff times are UK time, with US Eastern time in brackets.</p>
   <details class="full"><summary>How to read the scores, points and expected values</summary>
-  <p><b>Gap score.</b> How far apart two units are, once each is compared with the rest of the league and noisy numbers are pulled back towards average. 0 is level. Under 0.5 is next to nothing. In 2021-25, gaps of 1.0 or more went the right way for that unit about two times in three; gaps of 0.5 to 1.0 were right little more than half the time.</p>
-  <p><b>Points.</b> What that gap is worth in one game. For the two teams overall, it is what gaps that size were worth on the scoreboard in 2021-25. For passing and the run game, it is the expected points per play above or below an average matchup, times a normal number of plays. For big passing plays, it is the points that gap added to the offence's score in 2021-25. Pass rush against protection has no points figure of its own, because it works through the passing gap. The unit gaps are parts of the overall gap, so don't add them up.</p>
+  <p><b>Gap score.</b> How far apart two units are, once each is compared with the rest of the league and noisy numbers are pulled back towards average. 0 is level. {{GAP_BANDS}} {{GAP_LOOKBACK}}</p>
+  <p><b>Points.</b> What that gap comes to in one game. For the two teams overall, it is what gaps that size were worth on the scoreboard in 2021-25. For passing and the run game, it is expected points for that unit: the expected points per play above or below an average matchup, times a normal number of plays. It is not a share of the final margin: in 2021-25 those two gaps added little or nothing reliable to the margin beyond the overall gap. For big passing plays, it is the points that gap added to the offence's score in 2021-25. Pass rush against protection has no points figure of its own, because it works through the passing gap. The unit gaps are parts of the overall gap, so don't add them up.</p>
   <p><b>Main mismatches.</b> Only the four measures that passed the 2021-25 backtest can be one: passing, the run game, pass rush against protection, and big passing plays. Splits that failed or were never tested, such as tight ends or yards after the catch, are in their own panel.</p>
   <p><b>Expected values.</b> "Expected in this matchup" adds the offence's and the defence's opponent-adjusted effects to the league average, plus home field.
   Each effect is first pulled towards the league average in proportion to how little data supports it (empirical-Bayes shrinkage), so a unit with few plays or noisy results moves the expectation very little.
@@ -553,7 +553,7 @@ td .rk .mk { margin-left: 1px; }
 
 <section id="predicts" hidden>
   <div class="sec-head"><h2>What predicts</h2></div>
-  <p class="lead">Which numbers on this page carry information about what comes next, not just about what has happened. Every figure here comes from an out-of-sample test or fit on earlier seasons that the report already runs; nothing is fitted to 2026 results.</p>
+  <p class="lead">Which numbers on this page carry information about what comes next, not just about what has happened. Every figure here comes from a test or fit on earlier seasons that the report already runs. They are not all out of sample: the record of matchup edges and the test against final scores are look-backs, because the calibration behind them was fitted on the same seasons (Method gives a forward version). Nothing is fitted to 2026 results.</p>
   <div id="pr"></div>
 </section>
 
@@ -1296,8 +1296,9 @@ function tjDraw() {
   const ET = P.edge_targets, EL = {epa_db: "passing", epa_rush: "the run game", pressure: "pass rush", expl_pass: "big passing plays", expl_run: "big runs"};
   const grp = g => ET ? Object.entries(ET.groups).filter(([, v]) => v === g).map(([k]) => EL[k] || k) : [];
   const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
-  if (E.cases) items.push(`<b>Headline matchup edges call the unit's own result about two times in three, not the final score.</b> A notable edge (for example, a strong pass rush against weak protection) matched how that unit did in the game ${pc(E.right)} of the time (${n(E.cases)} cases); small ones ${pc(E.small_right)} (${n(E.small_cases)}), barely better than a coin. By week: ${Object.entries(wk).map(([k, v]) => `weeks ${k} ${pc(v.right)} (${n(v.cases)})`).join(", ")}.`
-    + (ET ? ` Against final scores (${n(ET.games)} games), the overall efficiency gap went with the margin; beyond it, ${grp("margin").length ? andList(grp("margin")) + " added a little to the margin, " : ""}${grp("points").length ? andList(grp("points")) + " added a little to that offence's points, " : ""}and ${andList(grp("unit"))} predicted only their own unit.` : ""));
+  const FE = P.forward_edges, lo = (E.small ?? 0.5).toFixed(1), hi = (E.notable ?? 1).toFixed(1);
+  if (E.cases) items.push(`<b>Headline matchup edges call the unit's own result about two times in three, not the final score.</b> Looking back at ${yrs}, an edge of ${hi} or more (for example, a strong pass rush against weak protection) matched how that unit did in the game ${pc(E.right)} of the time (${n(E.cases)} cases)${E.mid_cases ? `; edges of ${lo} to under ${hi}, ${pc(E.mid_right)} (${n(E.mid_cases)})` : ""}; edges under ${lo}, ${pc(E.small_right)} (${n(E.small_cases)}), barely better than a coin. The same seasons set the calibration that sizes each edge, so this is a look-back.${FE ? ` Sized with the scale and calibration of earlier seasons only (${FE.seasons[0]}-${FE.seasons[FE.seasons.length - 1]}), the three rates were ${pc(FE.notable_right)} (${n(FE.notable_cases)}), ${pc(FE.mid_right)} (${n(FE.mid_cases)}) and ${pc(FE.small_right)} (${n(FE.small_cases)}).` : ""} By week: ${Object.entries(wk).map(([k, v]) => `weeks ${k} ${pc(v.right)} (${n(v.cases)})`).join(", ")}.`
+    + (ET ? ` Against final scores (a look-back at ${n(ET.games)} games from the same seasons, not an out-of-sample test), the overall efficiency gap went with the margin; beyond it, ${grp("margin").length ? andList(grp("margin")) + " added a little to the margin" + ((ET.weak || []).length ? " but the error did not fall with it, so that is a weak signal" : "") + ", " : ""}${grp("points").length ? andList(grp("points")) + " added a little to that offence's points, " : ""}and ${andList(grp("unit"))} predicted only their own unit.` : ""));
   if (P.travel.groups) items.push(`<b>Travel and fatigue are background, not edges.</b> None of the ${P.travel.groups} trip types tested stands out once the number of tests is allowed for${P.fatigue.coef != null ? `; ten extra defensive plays earlier in a game changed EPA allowed per play by ${f3(P.fatigue.coef)} (95% range ${f3(P.fatigue.coef - 1.96 * P.fatigue.se)} to ${f3(P.fatigue.coef + 1.96 * P.fatigue.se)})` : ""}.`);
   const bar = v => v == null ? "–" : `<span class="pr-bar" aria-hidden="true"><i style="width: ${Math.round(100 * v)}%"></i></span>${pc(v)}`;
   const rows = P.rows.map(r => `<tr><td>${esc(r.l)}</td><td>${bar(r.off_w)}</td><td>${bar(r.def_w)}</td><td>${r.factor == null ? "–" : r.factor.toFixed(2)}</td><td>${r.edge_cases ? `${pc(r.edge_right)} of ${n(r.edge_cases)}` : "–"}</td></tr>`).join("");
@@ -1459,13 +1460,13 @@ const rk = n => n ? `<span class="rk">${ord(n)}</span>` : "";
 // one mismatch: what it is, its score, what it is worth, and why
 const misBlock = m => `<div class="find"><div class="fh"><b>${esc(m.title)}</b> <span class="v">gap score ${m.score.toFixed(2)} · ${esc(m.pts)}</span></div>
       <p><span class="lbl">The numbers</span>${esc(m.evidence)}. <span class="muted">${esc(m.conf)} stability; sample ${esc(m.n)}.</span></p>
-      ${m.right ? `<p><span class="lbl">Track record</span>Gaps this size on this measure went the right way for that unit ${esc(m.right)} of the time in 2021-25.</p>` : ""}
+      ${m.record ? `<p><span class="lbl">Track record</span>${esc(m.record)}</p>` : ""}
       ${m.mechanism ? `<p><span class="lbl">How it could show</span>${esc(m.mechanism)}</p>` : ""}${m.qb ? `<p><span class="lbl">By quarterback</span>${esc(m.qb)}</p>` : ""}
       ${(m.neutralisers || []).length ? `<p><span class="lbl">What could cancel it</span>${m.neutralisers.map(esc).join(" ")}</p>` : ""}</div>`;
 function misPanel(g) {
   const M = g.mis;
   return (M.main.length ? M.main.map(misBlock).join("") : `<p class="meta">No main mismatch: none of the four tested measures has a gap of ${DATA.notable.toFixed(1)} or more.</p>`)
-    + (M.small.length ? `<h4 class="rh">Smaller gaps</h4><p class="tnote">The same four tested measures, but under ${DATA.notable.toFixed(1)}. Gaps of 0.5 to 1.0 were right little more than half the time in 2021-25.</p>${M.small.map(misBlock).join("")}` : "");
+    + (M.small.length ? `<h4 class="rh">Smaller gaps</h4><p class="tnote">${esc((DATA.gaptext || {}).mid_note || `The same four tested measures, with a gap under ${DATA.notable.toFixed(1)}.`)}</p>${M.small.map(misBlock).join("")}` : "");
 }
 function qbPanel(g) {
   const R = DATA.reports[g.id], A = g.away, H = g.home;

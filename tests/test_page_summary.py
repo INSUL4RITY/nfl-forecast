@@ -150,3 +150,76 @@ def test_template_shows_one_section_and_keeps_the_rest():
     assert "By <strong>Craig Fernandes</strong>" in t and 'id="finds"' in t and '<div id="alerts">' in t
     assert "Code written with Claude Code, an AI coding assistant; I set the questions, the validation design and the tests, and checked every result." in t
     assert "showAll(true)" in t.split("window.__drawAll = ")[1][:60]                      # layout checks see every section
+
+
+# ---- the record by gap size (outside review, 2026-12-18)
+REAL_CAL = json.loads((HERE / "matchup_calibration.json").read_text(encoding="utf-8"))      # the files the page is built from
+REAL_ETG = json.loads((HERE / "edge_targets.json").read_text(encoding="utf-8"))
+
+
+def test_a_gap_of_exactly_half_a_point_or_one_gets_the_right_label():
+    """The page had attached the under-0.5 rate to gaps of 0.5 to 1.0. Every rate must sit with its own size, at the edges too."""
+    g = ps.gap_record(REAL_CAL)
+    lo, hi = g["lo"], g["hi"]
+    assert (lo, hi, ps.SHOW_MIN) == (0.5, 1.0, 0.5)
+    assert [ps.band(g, s) for s in (0.49, lo, 0.99, hi, -hi, 1.01)] == ["small", "mid", "mid", "notable", "notable", "notable"]
+    by, back = REAL_CAL["edges"]["notable_by_measure"]["epa_db"], g["back"]
+    at_half, at_one, below = ps.row_record(g, "epa_db", lo), ps.row_record(g, "epa_db", hi), ps.row_record(g, "epa_db", 0.49)
+    assert "0.5 to under 1.0" in at_half and f"{REAL_CAL['edges']['mid_by_measure']['epa_db']['hits']} of {REAL_CAL['edges']['mid_by_measure']['epa_db']['cases']}" in at_half
+    assert "1.0 or more" in at_one and f"{by['hits']} of {by['cases']} cases" in at_one
+    assert "under 0.5" in below and f"{back['small']['hits']:,} of {back['small']['cases']:,}" in below
+    # the rate printed for the middle size is the middle size's own, never the under-0.5 one
+    t = ps.gap_text(REAL_CAL)
+    assert back["mid"]["cases"] != back["small"]["cases"] and f"{back['mid']['cases']:,}" in t["mid_note"]
+    assert f"0.5 to under 1.0 went the right way for the unit {back['mid']['right']:.0%}" in t["mid_note"]
+    assert f"{back['small']['cases']:,}" not in t["largest"] and f"{back['mid']['right']:.0%}" in t["largest"]
+
+
+def test_rendered_rows_at_the_two_lines():
+    def edge(score):
+        return {"score": score, "what": "x", "detail": "d", "favours": "AAA", "w_off": 0.5, "w_def": 0.5, "m": "epa_db", "n_off": 400, "n_def": 400,
+                "conf": "medium", "pred": "", "pts": 2.0, "off": "AAA", "def": "BBB"}
+    m = ps.split_mismatches([edge(1.0), {**edge(0.5), "m": "epa_rush"}, {**edge(0.49), "m": "pressure", "pts": None}], [], [], REAL_CAL, 1.0)
+    assert [r["m"] for r in m["main"]] == ["epa_db"] and [r["m"] for r in m["small"]] == ["epa_rush"]        # 0.49 with no finding is not listed
+    assert "1.0 or more" in m["main"][0]["record"] and "0.5 to under 1.0" in m["small"][0]["record"]
+    assert "not a margin" in m["main"][0]["pts"] and "expected point" in m["main"][0]["pts"]
+    s = ps.summary("AAA", "BBB", None, {"main": [], "small": m["small"], "untested": []}, None, {}, [], [], None, 1.0, REAL_CAL)
+    line = s["lines"][0][1][0]
+    assert "No gap reaches 1.0" in line and "0.5 to under 1.0" in line and "little more than half" not in line
+
+
+def test_the_counts_in_the_calibration_file_add_up():
+    for rec in (REAL_CAL["edges"], REAL_CAL["forward_edges"]):
+        for k in ("notable", "mid", "small"):
+            assert abs(rec[f"{k}_hits"] / rec[f"{k}_cases"] - rec[f"{k}_right"]) < 1e-9
+        head = rec["headline_measures"]
+        assert sum(rec["notable_by_measure"][m]["cases"] for m in head) == rec["notable_cases"]
+        assert sum(rec["mid_by_measure"][m]["cases"] for m in head) == rec["mid_cases"]
+    assert REAL_CAL["forward_edges"]["seasons"] == [2022, 2023, 2024, 2025]
+
+
+def test_no_page_text_quotes_a_rate_for_a_gap_size_by_hand():
+    """Rates for gap sizes come from gap_text(); the template and the game export must not carry their own."""
+    T = HERE / "template.html"
+    for f in (T, HERE / "export_games.py"):
+        s = f.read_text(encoding="utf-8")
+        assert "little more than half" not in s and "0.5 to 1.0 were right" not in s, f.name
+    assert "{{GAP_BANDS}}" in T.read_text(encoding="utf-8")
+
+
+def test_the_top_finding_is_not_worded_as_a_margin():
+    import pandas as pd
+    T = pd.DataFrame({"team_name": ["Alpha Ayes", "Beta Bees", "Gamma Gees"], "rating_pg": [5.0, 1.0, -2.0], "luck_index": [1.0, 0.0, -1.0],
+                      "record": ["3-0", "1-2", "0-3"], "one_score": ["2-0", "1-1", "0-2"]}, index=["AAA", "BBB", "CCC"])
+    e = {"score": 2.74, "favours": "BBB", "off": "AAA", "def": "BBB", "m": "epa_db", "pts": 10.2}
+    f = ps.findings(T, [{"game": "AAA at BBB", "all": [e]}], None, REAL_CAL, 15, REAL_ETG)[-1]
+    by = REAL_CAL["edges"]["notable_by_measure"]["epa_db"]
+    assert "worth" not in f["p"] and "not an estimate of the final margin" in f["p"]
+    assert "dropbacks" in f["p"] and f"{by['hits']} of {by['cases']} cases" in f["p"] and "2021-25" in f["p"]
+
+
+def test_the_run_game_warning_travels_with_its_claim():
+    assert ps.margin_weak("epa_rush", REAL_ETG) and not ps.margin_weak("epa_db", REAL_ETG)
+    assert "weak" in ps.margin_clause("epa_rush", REAL_ETG) and "10.346" in ps.margin_clause("epa_rush", REAL_ETG)
+    m = ps.method(REAL_CAL, REAL_ETG)
+    assert "look-back test" in m and "had not seen" not in m and "held-out" not in m and "Correction, 18 December 2026" in m

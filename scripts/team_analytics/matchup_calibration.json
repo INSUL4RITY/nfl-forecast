@@ -375,77 +375,77 @@
  "leave_one_season_out": {
   "d3_conv": {
    "error_before": 0.9923220822116016,
-   "error_after": 0.9860928447631074
+   "error_after": 0.9860926198349995
   },
   "epa_db": {
-   "error_before": 0.9740266525181265,
-   "error_after": 0.9637971216568896
+   "error_before": 0.9740266525181266,
+   "error_after": 0.9637980847634693
   },
   "epa_play": {
    "error_before": 0.9519279112520235,
-   "error_after": 0.9434554535319769
+   "error_after": 0.9434561093135105
   },
   "epa_rush": {
-   "error_before": 0.999350394756017,
-   "error_after": 0.9899157062478691
+   "error_before": 0.9993503947560168,
+   "error_after": 0.9899194524216056
   },
   "expl_pass": {
-   "error_before": 0.9908247940036004,
-   "error_after": 0.9875440082064388
+   "error_before": 0.9908247940036002,
+   "error_after": 0.9875443543025828
   },
   "expl_run": {
-   "error_before": 0.9999246529360714,
-   "error_after": 0.9911231187787036
+   "error_before": 0.9999246529360712,
+   "error_after": 0.99112428244086
   },
   "ppd": {
-   "error_before": 0.9571404126356762,
-   "error_after": 0.9496818802778995
+   "error_before": 0.9571404126356763,
+   "error_after": 0.9496813855492257
   },
   "pressure": {
    "error_before": 1.004048515657545,
-   "error_after": 0.97689357070463
+   "error_after": 0.9768945169869803
   },
   "rz_td": {
    "error_before": 1.0226448841587252,
-   "error_after": 1.0003346931238462
+   "error_after": 1.0003347922038686
   },
   "sack_rate": {
    "error_before": 0.974542765518195,
-   "error_after": 0.971366589282814
+   "error_after": 0.9713665437954173
   },
   "sr": {
-   "error_before": 0.9431759664426768,
-   "error_after": 0.9395701731628391
+   "error_before": 0.9431759664426766,
+   "error_after": 0.9395691581903549
   },
   "sr_db": {
    "error_before": 0.960209263910944,
-   "error_after": 0.9540637729934494
+   "error_after": 0.9540641689866051
   },
   "sr_rush": {
-   "error_before": 0.9849369284579871,
-   "error_after": 0.9812518908933214
+   "error_before": 0.984936928457987,
+   "error_after": 0.981252082321532
   },
   "stuff": {
    "error_before": 0.9833202347683886,
-   "error_after": 0.9749275747887985
+   "error_after": 0.9749332691301
   },
   "to_pd": {
-   "error_before": 1.0125478484156964,
-   "error_after": 1.0004599655408886
+   "error_before": 1.0125478484156967,
+   "error_after": 1.0004591249218802
   },
   "ypa": {
-   "error_before": 0.9789890997894352,
-   "error_after": 0.9718515622943981
+   "error_before": 0.978989099789435,
+   "error_after": 0.9718519934293353
   },
   "ypc": {
-   "error_before": 0.9926801775401612,
-   "error_after": 0.9864635364563686
+   "error_before": 0.9926801775401611,
+   "error_after": 0.9864645908862812
   }
  },
  "forward_only": {
   "d3_conv": {
-   "error_before": 0.9927180197985868,
-   "error_after": 0.9869790857452688,
+   "error_before": 0.9901382322464672,
+   "error_after": 0.9843975114816013,
    "seasons": [
     2022,
     2023,
@@ -454,8 +454,8 @@
    ]
   },
   "epa_db": {
-   "error_before": 0.9482432370481646,
-   "error_after": 0.938758247566291,
+   "error_before": 0.9673278714875575,
+   "error_after": 0.9576352177648797,
    "seasons": [
     2022,
     2023,
@@ -464,8 +464,8 @@
    ]
   },
   "epa_play": {
-   "error_before": 0.9359255979805473,
-   "error_after": 0.9282855250177828,
+   "error_before": 0.9439724126533758,
+   "error_after": 0.9362344489126978,
    "seasons": [
     2022,
     2023,
@@ -474,8 +474,8 @@
    ]
   },
   "epa_rush": {
-   "error_before": 1.0170179736925495,
-   "error_after": 1.0050960023557745,
+   "error_before": 0.9999062414236339,
+   "error_after": 0.9882340948351941,
    "seasons": [
     2022,
     2023,
@@ -484,8 +484,8 @@
    ]
   },
   "expl_pass": {
-   "error_before": 0.9913349664216976,
-   "error_after": 0.9899854431523941,
+   "error_before": 0.9889887245301835,
+   "error_after": 0.9876363258615201,
    "seasons": [
     2022,
     2023,
@@ -494,8 +494,8 @@
    ]
   },
   "expl_run": {
-   "error_before": 0.9975370779352724,
-   "error_after": 0.986476717489043,
+   "error_before": 1.0015976911859212,
+   "error_after": 0.9904876807218641,
    "seasons": [
     2022,
     2023,
@@ -504,8 +504,8 @@
    ]
   },
   "ppd": {
-   "error_before": 0.938342565555703,
-   "error_after": 0.9319502807337834,
+   "error_before": 0.9519134603831694,
+   "error_after": 0.9453904217460639,
    "seasons": [
     2022,
     2023,
@@ -514,8 +514,8 @@
    ]
   },
   "pressure": {
-   "error_before": 1.029238726375146,
-   "error_after": 0.9984926415243206,
+   "error_before": 1.013295485175691,
+   "error_after": 0.9830328103107449,
    "seasons": [
     2022,
     2023,
@@ -524,8 +524,8 @@
    ]
   },
   "rz_td": {
-   "error_before": 1.0396539364099178,
-   "error_after": 1.0173097709861965,
+   "error_before": 1.0220342446541397,
+   "error_after": 1.0000686380632136,
    "seasons": [
     2022,
     2023,
@@ -534,8 +534,8 @@
    ]
   },
   "sack_rate": {
-   "error_before": 0.9984972372239598,
-   "error_after": 0.9960217509019832,
+   "error_before": 0.9738343194047109,
+   "error_after": 0.9713536459895684,
    "seasons": [
     2022,
     2023,
@@ -544,8 +544,8 @@
    ]
   },
   "sr": {
-   "error_before": 0.9412975913408903,
-   "error_after": 0.9422734528654445,
+   "error_before": 0.9358186179202139,
+   "error_after": 0.9367292079247439,
    "seasons": [
     2022,
     2023,
@@ -554,8 +554,8 @@
    ]
   },
   "sr_db": {
-   "error_before": 0.9483643540598782,
-   "error_after": 0.9448766470930968,
+   "error_before": 0.9514010404079313,
+   "error_after": 0.9478688450107512,
    "seasons": [
     2022,
     2023,
@@ -564,8 +564,8 @@
    ]
   },
   "sr_rush": {
-   "error_before": 0.9926539921090252,
-   "error_after": 0.988878620474091,
+   "error_before": 0.9860676885199002,
+   "error_after": 0.9822985592389352,
    "seasons": [
     2022,
     2023,
@@ -574,8 +574,8 @@
    ]
   },
   "stuff": {
-   "error_before": 0.9886413313256395,
-   "error_after": 0.9780508662380764,
+   "error_before": 0.9838712225390963,
+   "error_after": 0.9733735910286286,
    "seasons": [
     2022,
     2023,
@@ -584,8 +584,8 @@
    ]
   },
   "to_pd": {
-   "error_before": 1.000838531119017,
-   "error_after": 0.9888291429235727,
+   "error_before": 1.0129469625635865,
+   "error_after": 1.0007935129236714,
    "seasons": [
     2022,
     2023,
@@ -594,8 +594,8 @@
    ]
   },
   "ypa": {
-   "error_before": 0.9690671421208632,
-   "error_after": 0.9638288222445399,
+   "error_before": 0.9739585891120655,
+   "error_after": 0.9687000556642291,
    "seasons": [
     2022,
     2023,
@@ -604,8 +604,8 @@
    ]
   },
   "ypc": {
-   "error_before": 1.0118243243401897,
-   "error_after": 1.0039769166786725,
+   "error_before": 0.9939723811874378,
+   "error_after": 0.9862390962337223,
    "seasons": [
     2022,
     2023,
@@ -622,6 +622,11 @@
   "small": 0.5,
   "small_cases": 4763,
   "small_right": 0.5328574427881587,
+  "mid_cases": 2021,
+  "mid_right": 0.5848589807026224,
+  "notable_hits": 598,
+  "mid_hits": 1182,
+  "small_hits": 2538,
   "headline_measures": [
    "epa_db",
    "epa_rush",
@@ -631,37 +636,72 @@
   "notable_by_measure": {
    "epa_db": {
     "cases": 355,
-    "right": 0.6648
+    "right": 0.6648,
+    "hits": 236
    },
    "epa_rush": {
     "cases": 169,
-    "right": 0.6982
+    "right": 0.6982,
+    "hits": 118
    },
    "pressure": {
     "cases": 211,
-    "right": 0.7204
+    "right": 0.7204,
+    "hits": 152
    },
    "expl_pass": {
     "cases": 153,
-    "right": 0.6013
+    "right": 0.6013,
+    "hits": 92
    },
    "expl_run": {
     "cases": 106,
-    "right": 0.5755
+    "right": 0.5755,
+    "hits": 61
+   }
+  },
+  "mid_by_measure": {
+   "epa_db": {
+    "cases": 595,
+    "right": 0.5933,
+    "hits": 353
+   },
+   "epa_rush": {
+    "cases": 435,
+    "right": 0.577,
+    "hits": 251
+   },
+   "pressure": {
+    "cases": 524,
+    "right": 0.5897,
+    "hits": 309
+   },
+   "expl_pass": {
+    "cases": 467,
+    "right": 0.576,
+    "hits": 269
+   },
+   "expl_run": {
+    "cases": 413,
+    "right": 0.5884,
+    "hits": 243
    }
   },
   "notable_by_weeks": {
    "4-7": {
     "cases": 34,
-    "right": 0.5882
+    "right": 0.5882,
+    "hits": 20
    },
    "8-11": {
     "cases": 201,
-    "right": 0.6567
+    "right": 0.6567,
+    "hits": 132
    },
    "12-16": {
     "cases": 653,
-    "right": 0.683
+    "right": 0.683,
+    "hits": 446
    }
   }
  },
@@ -675,5 +715,403 @@
  },
  "improved": 17,
  "measures": 17,
- "note": "Each shrinkage weight is multiplied by factor[measure][through_week] = measure_scalar * (intercept + per_week * week), kept between 0 and 1. Error is in units of the league-average error for that measure (below 1 = better than expecting the league average). Weeks before 4 use the week 4 factor; weeks after 16 use the week 16 factor."
+ "note": "Each shrinkage weight is multiplied by factor[measure][through_week] = measure_scalar * (intercept + per_week * week), kept between 0 and 1. Error is a share of the test games' league-average error for that measure (below 1 = better than expecting the league average). Weeks before 4 use the week 4 factor; weeks after 16 use the week 16 factor. edges = look-back record (the factor was fitted on the same seasons); forward_edges = each season sized with the scale and calibration of earlier seasons only.",
+ "forward_edges": {
+  "notable": 1.0,
+  "notable_cases": 745,
+  "notable_right": 0.6550335570469799,
+  "small": 0.5,
+  "small_cases": 3895,
+  "small_right": 0.5394094993581515,
+  "mid_cases": 1496,
+  "mid_right": 0.5868983957219251,
+  "notable_hits": 488,
+  "mid_hits": 878,
+  "small_hits": 2101,
+  "headline_measures": [
+   "epa_db",
+   "epa_rush",
+   "pressure",
+   "expl_pass"
+  ],
+  "notable_by_measure": {
+   "epa_db": {
+    "cases": 259,
+    "right": 0.6834,
+    "hits": 177
+   },
+   "epa_rush": {
+    "cases": 129,
+    "right": 0.6977,
+    "hits": 90
+   },
+   "pressure": {
+    "cases": 218,
+    "right": 0.6514,
+    "hits": 142
+   },
+   "expl_pass": {
+    "cases": 139,
+    "right": 0.5683,
+    "hits": 79
+   },
+   "expl_run": {
+    "cases": 106,
+    "right": 0.6604,
+    "hits": 70
+   }
+  },
+  "mid_by_measure": {
+   "epa_db": {
+    "cases": 420,
+    "right": 0.5929,
+    "hits": 249
+   },
+   "epa_rush": {
+    "cases": 330,
+    "right": 0.5879,
+    "hits": 194
+   },
+   "pressure": {
+    "cases": 403,
+    "right": 0.6055,
+    "hits": 244
+   },
+   "expl_pass": {
+    "cases": 343,
+    "right": 0.5569,
+    "hits": 191
+   },
+   "expl_run": {
+    "cases": 323,
+    "right": 0.5573,
+    "hits": 180
+   }
+  },
+  "notable_by_weeks": {
+   "4-7": {
+    "cases": 15,
+    "right": 0.4667,
+    "hits": 7
+   },
+   "8-11": {
+    "cases": 154,
+    "right": 0.6364,
+    "hits": 98
+   },
+   "12-16": {
+    "cases": 576,
+    "right": 0.6649,
+    "hits": 383
+   }
+  },
+  "seasons": [
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ "checks_revised": [
+  {
+   "date": "2026-12-18",
+   "what": "Outside review: the scale is now fitted inside each training fold of the two checks (it had been fitted on all seasons before the split); the record for gaps of 0.5 to under 1.0 was added; a forward record (scale and calibration from earlier seasons only) was added. The fitted factor is unchanged.",
+   "before": {
+    "leave_one_season_out": {
+     "d3_conv": {
+      "error_before": 0.9923220822116016,
+      "error_after": 0.9860928447631074
+     },
+     "epa_db": {
+      "error_before": 0.9740266525181265,
+      "error_after": 0.9637971216568896
+     },
+     "epa_play": {
+      "error_before": 0.9519279112520235,
+      "error_after": 0.9434554535319769
+     },
+     "epa_rush": {
+      "error_before": 0.999350394756017,
+      "error_after": 0.9899157062478691
+     },
+     "expl_pass": {
+      "error_before": 0.9908247940036004,
+      "error_after": 0.9875440082064388
+     },
+     "expl_run": {
+      "error_before": 0.9999246529360714,
+      "error_after": 0.9911231187787036
+     },
+     "ppd": {
+      "error_before": 0.9571404126356762,
+      "error_after": 0.9496818802778995
+     },
+     "pressure": {
+      "error_before": 1.004048515657545,
+      "error_after": 0.97689357070463
+     },
+     "rz_td": {
+      "error_before": 1.0226448841587252,
+      "error_after": 1.0003346931238462
+     },
+     "sack_rate": {
+      "error_before": 0.974542765518195,
+      "error_after": 0.971366589282814
+     },
+     "sr": {
+      "error_before": 0.9431759664426768,
+      "error_after": 0.9395701731628391
+     },
+     "sr_db": {
+      "error_before": 0.960209263910944,
+      "error_after": 0.9540637729934494
+     },
+     "sr_rush": {
+      "error_before": 0.9849369284579871,
+      "error_after": 0.9812518908933214
+     },
+     "stuff": {
+      "error_before": 0.9833202347683886,
+      "error_after": 0.9749275747887985
+     },
+     "to_pd": {
+      "error_before": 1.0125478484156964,
+      "error_after": 1.0004599655408886
+     },
+     "ypa": {
+      "error_before": 0.9789890997894352,
+      "error_after": 0.9718515622943981
+     },
+     "ypc": {
+      "error_before": 0.9926801775401612,
+      "error_after": 0.9864635364563686
+     }
+    },
+    "forward_only": {
+     "d3_conv": {
+      "error_before": 0.9927180197985868,
+      "error_after": 0.9869790857452688,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "epa_db": {
+      "error_before": 0.9482432370481646,
+      "error_after": 0.938758247566291,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "epa_play": {
+      "error_before": 0.9359255979805473,
+      "error_after": 0.9282855250177828,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "epa_rush": {
+      "error_before": 1.0170179736925495,
+      "error_after": 1.0050960023557745,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "expl_pass": {
+      "error_before": 0.9913349664216976,
+      "error_after": 0.9899854431523941,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "expl_run": {
+      "error_before": 0.9975370779352724,
+      "error_after": 0.986476717489043,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "ppd": {
+      "error_before": 0.938342565555703,
+      "error_after": 0.9319502807337834,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "pressure": {
+      "error_before": 1.029238726375146,
+      "error_after": 0.9984926415243206,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "rz_td": {
+      "error_before": 1.0396539364099178,
+      "error_after": 1.0173097709861965,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "sack_rate": {
+      "error_before": 0.9984972372239598,
+      "error_after": 0.9960217509019832,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "sr": {
+      "error_before": 0.9412975913408903,
+      "error_after": 0.9422734528654445,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "sr_db": {
+      "error_before": 0.9483643540598782,
+      "error_after": 0.9448766470930968,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "sr_rush": {
+      "error_before": 0.9926539921090252,
+      "error_after": 0.988878620474091,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "stuff": {
+      "error_before": 0.9886413313256395,
+      "error_after": 0.9780508662380764,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "to_pd": {
+      "error_before": 1.000838531119017,
+      "error_after": 0.9888291429235727,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "ypa": {
+      "error_before": 0.9690671421208632,
+      "error_after": 0.9638288222445399,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     },
+     "ypc": {
+      "error_before": 1.0118243243401897,
+      "error_after": 1.0039769166786725,
+      "seasons": [
+       2022,
+       2023,
+       2024,
+       2025
+      ]
+     }
+    },
+    "forward_improved": 16,
+    "improved": 17,
+    "edges": {
+     "notable": 1.0,
+     "notable_cases": 888,
+     "notable_right": 0.6734234234234234,
+     "small": 0.5,
+     "small_cases": 4763,
+     "small_right": 0.5328574427881587,
+     "headline_measures": [
+      "epa_db",
+      "epa_rush",
+      "pressure",
+      "expl_pass"
+     ],
+     "notable_by_measure": {
+      "epa_db": {
+       "cases": 355,
+       "right": 0.6648
+      },
+      "epa_rush": {
+       "cases": 169,
+       "right": 0.6982
+      },
+      "pressure": {
+       "cases": 211,
+       "right": 0.7204
+      },
+      "expl_pass": {
+       "cases": 153,
+       "right": 0.6013
+      },
+      "expl_run": {
+       "cases": 106,
+       "right": 0.5755
+      }
+     },
+     "notable_by_weeks": {
+      "4-7": {
+       "cases": 34,
+       "right": 0.5882
+      },
+      "8-11": {
+       "cases": 201,
+       "right": 0.6567
+      },
+      "12-16": {
+       "cases": 653,
+       "right": 0.683
+      }
+     }
+    }
+   }
+  }
+ ]
 }

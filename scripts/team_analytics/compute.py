@@ -1190,7 +1190,7 @@ def main():
             "d3_conv": p[p.d3_flag].third_down_converted.mean(), "blitz_rate": dbf.blitz.mean(),
             "pressure_rate": tg.pressured.sum() / tg.db.sum(), "p_int_worthy": p_w, "p_int_not": p_nw}.items()},
         "fum_lost_rate": flr, "qc": qc, "sources": MANIFEST, "ep_scale_warning": ep_warn,
-        "calibration": None if not CAL else {"factors": cals, **{k: CAL[k] for k in ("fitted_on", "team_games", "improved", "measures", "edges", "pooled_slope_by_weeks", "cut_weeks")}},
+        "calibration": None if not CAL else {"factors": cals, **{k: CAL[k] for k in ("fitted_on", "team_games", "improved", "measures", "edges", "pooled_slope_by_weeks", "cut_weeks", "forward_edges", "forward_improved") if k in CAL}},
         "tiers": {t: str(tiers[t]) for t in teams}, "net_eff": net_eff.to_dict(),
     }
     (out_dir / "bundle_meta.json").write_text(json.dumps(meta, indent=1, default=str))

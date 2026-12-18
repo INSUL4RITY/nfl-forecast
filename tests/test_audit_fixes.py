@@ -55,7 +55,7 @@ def test_edge_record_by_measure_and_week():
     r = bm.edge_record(E, z, 1.0, 0.5)
     assert r["notable_cases"] == 3 and abs(r["notable_right"] - 2 / 3) < 1e-9          # headline measures only
     assert r["notable_by_measure"]["expl_run"]["cases"] == 3                           # still measured
-    assert r["notable_by_weeks"]["4-7"] == {"cases": 1, "right": 1.0}
+    assert r["notable_by_weeks"]["4-7"] == {"cases": 1, "right": 1.0, "hits": 1}          # the count was added on 2026-12-18
     assert "expl_run" not in r["headline_measures"]
 
 

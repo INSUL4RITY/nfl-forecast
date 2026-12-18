@@ -217,10 +217,11 @@ def main():
                 L += [f"How they play (Next Gen Stats, description only): {sd['off']} offence: {sd['scheme']['off']}. "
                       f"{sd['def']} defence: {sd['scheme']['def']}.", ""]
         mis = g.get("mis") or {}
+        small_head = (D.get("gaptext") or {}).get("mid_head") or "same measures, under 1.0"
         for key, head in (("main", "Main mismatches (measures that passed the 2021-25 backtest, gap score 1.0 or more)"),
-                          ("small", "Smaller gaps (same measures, under 1.0: right little more than half the time)")):
+                          ("small", f"Smaller gaps ({small_head})")):
             L.append("## " + head)
-            L += [f"- **{x['title']}** (gap score {x['score']:.2f}; {x['pts']}): {x['evidence']}."
+            L += [f"- **{x['title']}** (gap score {x['score']:.2f}; {x['pts']}): {x['evidence']}." + (f" Track record: {x['record']}" if x.get("record") else "")
                   + (f" How it could show: {x['mechanism']}" if x.get("mechanism") else "") + (f" By quarterback: {x['qb']}" if x.get("qb") else "")
                   + (" What could cancel it: " + " ".join(x["neutralisers"]) if x.get("neutralisers") else "") for x in mis.get(key, [])] or ["None."]
             L.append("")
