@@ -166,6 +166,7 @@ table.mu { width: auto; }
 table.mu th { white-space: normal; }
 table.mu td:first-child { white-space: normal; min-width: 9em; }
 table.mu td .muted { white-space: normal; }
+table.mu.cw td { white-space: normal; } table.mu.cw td:not(:first-child) { min-width: 9em; }      /* cells of words, not numbers: they wrap */
 td.note { white-space: normal; width: 24em; min-width: 14em; text-align: left; }
 @media (max-width: 700px) { th:first-child:not([colspan]), td:first-child:not([colspan]) { white-space: normal; width: 1px; min-width: 7.5em; } td:first-child:not([colspan]) .rec { white-space: normal; } td:first-child:not([colspan]) > small { display: block; margin-left: 0; } td:first-child:not([colspan]) > small > * { margin-left: 0; } }
 .legend { color: var(--muted); font-size: 0.8rem; }
@@ -1579,7 +1580,7 @@ function renderGame(id) {
     <p class="tnote">Kicking and return figures rest on a few dozen plays per team and change quickly. Field-goal points over expected compares makes with a distance-based make probability (2023-25).</p>`;
   const C = g.coach;
   const crow = (lab, f) => `<tr><td>${esc(lab)}</td><td>${f(C[A])}</td><td>${f(C[H])}</td></tr>`;
-  coach += `<h3>Coaching and game management</h3><div class="table-wrap"><table class="mt mu"><thead><tr><th>Measure</th><th>${A}</th><th>${H}</th></tr></thead><tbody>
+  coach += `<h3>Coaching and game management</h3><div class="table-wrap"><table class="mt mu cw"><thead><tr><th>Measure</th><th>${A}</th><th>${H}</th></tr></thead><tbody>
     ${crow("Head coach (game management)", c => esc(c.name))}
     ${crow("Calls the offence", c => esc(c.off_caller))}
     ${crow("Calls the defence", c => esc(c.def_caller))}
@@ -1622,6 +1623,9 @@ document.querySelectorAll("#mm [data-game]").forEach(b => b.addEventListener("cl
 let savedGame = null; try { savedGame = localStorage.getItem("ta-game"); } catch (e) {}
 gameSel.value = savedGame && GBY[savedGame] ? savedGame : GAMES[0].id;
 renderGame(gameSel.value);
+// layout checks show every game in turn, with its panels open (scripts/layout_audit.js), so no game goes unchecked
+window.__games = GAMES.map(g => g.id);
+window.__showGame = id => { pickGame(id, false); document.querySelectorAll("#game details").forEach(d => { d.open = true; (LAZY.get(d) || []).forEach(f => f()); LAZY.set(d, []); }); };
 
 // fatigue study
 const FS = DATA.ctx.fatigue;

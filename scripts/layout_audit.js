@@ -9,6 +9,9 @@
 //                        scrolling sideways, and it widens every column of its table
 //   axe-serious, axe-critical  an axe-core 4 accessibility violation of that impact (axe: true, the default; loaded from
 //                        cdnjs into the iframe). Minor and moderate findings are listed in state.axeMinor, not counted.
+// A page that shows one item at a time (the team analytics page shows one game) can expose window.__games (ids) and
+// window.__showGame(id): every one is then shown in turn and its part of the page ("#game") gets the same overflow and
+// table checks, so a problem in a game that is not the selected one is not missed (added 2026-12-18; state.games = count).
 // Usage: await nflcastLayoutAudit({ base: "/nfl-forecast", widths: [1280, 375] })  -> { checked, issues, byKind }
 // (base = "" for a local build served at the root.) Results are also kept in window.__layoutAudit while it runs.
 const AXE_URL = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js";
@@ -50,7 +53,8 @@ async function nflcastLayoutAudit({ base = "", widths = [1280, 375], limit = Inf
         const rects = new Map();
         const rectOf = (a) => { if (!rects.has(a)) rects.set(a, a.getBoundingClientRect()); return rects.get(a); };
         const seen = new Set();
-        for (const el of doc.querySelectorAll("main *")) {
+        const checkOverflow = (els, tag) => {
+        for (const el of els) {
           const a = el.parentElement && el.parentElement.closest(CONTAINER);
           if (!a) continue;
           const r = el.getBoundingClientRect();
@@ -68,8 +72,10 @@ async function nflcastLayoutAudit({ base = "", widths = [1280, 375], limit = Inf
           const key = `${el.tagName}|${a.className}|${head}`;
           if (seen.has(key)) continue;
           seen.add(key);
-          state.issues.push({ page: p, width, kind: "overflows-container", detail: `<${el.tagName.toLowerCase()}> "${el.textContent.trim().slice(0, 40)}" sticks out ${by}px of ${a.className || a.tagName} "${head}"` });
+          state.issues.push({ page: p, width, kind: "overflows-container", detail: `<${el.tagName.toLowerCase()}> "${el.textContent.trim().slice(0, 40)}" sticks out ${by}px of ${a.className || a.tagName} "${head}"${tag}` });
         }
+        };
+        checkOverflow(doc.querySelectorAll("main *"), "");
         const rng = doc.createRange();
         const headOf = (w) => {                                             // nearest heading before the table, for the report
           for (let n = w, i = 0; n && i < 40; i++) {
@@ -83,7 +89,8 @@ async function nflcastLayoutAudit({ base = "", widths = [1280, 375], limit = Inf
           return "";
         };
         const tseen = new Set();
-        for (const t of doc.querySelectorAll("main table")) {
+        const checkTables = (tables, tag) => {
+        for (const t of tables) {
           let sc = t.parentElement;
           while (sc && sc !== doc.body && !/auto|scroll/.test(win.getComputedStyle(sc).overflowX)) sc = sc.parentElement;
           if (!sc || sc === doc.body || !sc.clientWidth || !t.rows.length) continue;
@@ -93,7 +100,7 @@ async function nflcastLayoutAudit({ base = "", widths = [1280, 375], limit = Inf
             const fw = fc ? Math.round(fc.getBoundingClientRect().width) : 0;
             if (fc && win.getComputedStyle(fc).position === "sticky" && fw > vis / 2 && !tseen.has("s|" + head)) {
               tseen.add("s|" + head);
-              state.issues.push({ page: p, width, kind: "sticky-column-too-wide", detail: `first column ${fw}px of ${vis}px visible in "${head}"` });
+              state.issues.push({ page: p, width, kind: "sticky-column-too-wide", detail: `first column ${fw}px of ${vis}px visible in "${head}"${tag}` });
             }
           }
           for (const c of t.querySelectorAll("td, th")) {
@@ -109,11 +116,28 @@ async function nflcastLayoutAudit({ base = "", widths = [1280, 375], limit = Inf
             if (lw > Math.max(vis, 480) + 1) {
               if (!tseen.has("l|" + head)) {
                 tseen.add("l|" + head);
-                state.issues.push({ page: p, width, kind: "long-line-in-table", detail: `${lw}px line "${c.textContent.trim().slice(0, 40)}" in "${head}" (${vis}px visible)` });
+                state.issues.push({ page: p, width, kind: "long-line-in-table", detail: `${lw}px line "${c.textContent.trim().slice(0, 40)}" in "${head}" (${vis}px visible)${tag}` });
               }
               break;
             }
           }
+        }
+        };
+        checkTables(doc.querySelectorAll("main table"), "");
+        if (win.__games && win.__showGame) {                                // one game on screen at a time: show and check each
+          let wide = false;
+          for (const id of win.__games) {
+            win.__showGame(id);
+            await new Promise((r) => setTimeout(r, 30));
+            rects.clear();
+            checkOverflow(doc.querySelectorAll("#game *"), ` (game ${id})`);
+            checkTables(doc.querySelectorAll("#game table"), ` (game ${id})`);
+            if (!wide && doc.documentElement.scrollWidth > vw + 1) {
+              wide = true;
+              state.issues.push({ page: p, width, kind: "page-hscroll", detail: `${doc.documentElement.scrollWidth}px > ${vw}px (game ${id})` });
+            }
+          }
+          state.games = win.__games.length;
         }
         if (axe) {
           try {

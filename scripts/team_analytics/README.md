@@ -102,7 +102,7 @@ Outputs for each week are in [`reports/team_analytics/`](../../reports/team_anal
 
 The page is a standard HTML document (`lang="en-GB"`). `scripts/layout_audit.js` checks it at 1280, 768, 414, 375 and 320 px for sideways
 scrolling, overflowing panels, a sticky first column wider than half a scrolling table's visible width (the other columns would
-slide under it) and table text on one line wider than the screen, and runs axe-core 4 in the same pass: any serious or critical accessibility violation fails the audit.
+slide under it) and table text on one line wider than the screen, and runs axe-core 4 in the same pass: any serious or critical accessibility violation fails the audit. Since 2026-12-18 it also shows each of the week's games in turn and checks that game's matchup panels: before, only the selected game was checked, and a long line in one game's coaching table went unseen.
 
 ## Weekly build checklist
 
