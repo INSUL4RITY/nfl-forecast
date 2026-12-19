@@ -223,7 +223,8 @@ export default function Methodology() {
           scenarios when a lineup is uncertain. Line charts are drawn at the width of the screen so their labels stay
           readable on a phone, and a tap or the arrow keys read one point at a time. Each page has its own title. On
           Performance (18 December): week labels on the cumulative chart, a note that the market-adjusted line took no side
-          in 3 games, and clearer column names.</p>
+          in 3 games, and clearer column names. The summary for reviewers on the About page links to the forecast replay
+          of the most recent finished game, taken automatically whatever the result.</p>
         <p className="small"><b>Expected-points data revised again by nflverse, noted 14 December 2026</b> (data check only; no
           model, pick, grading or release change). nflverse revised this season&apos;s expected-points values a second time on
           23 November 2026, six days after the conversion line of 17 November was fitted, as part of rebuilding its

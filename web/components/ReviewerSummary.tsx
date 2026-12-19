@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { getManifest, getPerformance } from "@/lib/data";
+import { allGames, getManifest, getPerformance } from "@/lib/data";
+import { weekName } from "@/lib/format";
+import { pickText } from "./Pick";
 
 const REPO = "https://github.com/INSUL4RITY/nfl-forecast";
 
@@ -15,6 +17,13 @@ export default function ReviewerSummary() {
   // abs_error holds each week's TOTAL miss, so the season average is the sum of totals over the number of games
   const mean = (k: "stats_only" | "market") => (n ? weeks.reduce((a, w) => a + w.abs_error[k], 0) / n : null);
   const model = mean("stats_only"), market = mean("market");
+  // One worked example (user 2026-12-19): the most recent finished game with a publicly verifiable forecast, taken by
+  // kickoff time whatever the result. Never hand-picked.
+  const latest = allGames().filter((g) => g.score && g.result_grade && g.forecast?.forecast && g.locked_pick
+      && g.forecast_verification === "publicly_verifiable_pregame")
+    .sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc) || a.game_id.localeCompare(b.game_id)).pop();
+  const graded: Record<string, string> = { win: "correct", loss: "wrong", push: "level with the line" };
+  const latestMiss = latest ? Math.abs((latest.forecast!.football_only ?? latest.forecast!.forecast).margin - latest.result_grade!.actual_margin) : null;
   return (
     <div className="panel reviewer" id="summary" style={{ maxWidth: 820 }}>
       <h2 style={{ marginTop: 0 }}>Summary for reviewers</h2>
@@ -44,6 +53,15 @@ export default function ReviewerSummary() {
         <li><b>Skills shown.</b> Python (Polars, scikit-learn), TypeScript, automated testing, GitHub Actions, validating forecasts
           on data the model has not seen, probability calibration, and explaining uncertainty in plain English.</li>
       </ul>
+      {latest && latestMiss != null && (
+        <p className="small" style={{ marginBottom: 6 }}>One forecast from start to finish: the most recent finished game, taken
+          automatically whatever the result, is {latest.away} at {latest.home} ({weekName(latest.week)}), which ended{" "}
+          {latest.away} {latest.score!.away}–{latest.score!.home} {latest.home}.{" "}
+          {graded[latest.result_grade!.lean]
+            ? <>The model pick was {pickText(latest.locked_pick!)}: {graded[latest.result_grade!.lean]}.</>
+            : <>There was no model pick for it.</>}{" "}
+          The model line missed the final margin by {latestMiss.toFixed(1)} points.{" "}
+          <Link href={`/game/${latest.game_id}/#replay`}>See its forecast replay</Link>.</p>)}
       <p className="small" style={{ marginBottom: 0 }}>Where to look: <Link href="/performance/">Performance</Link> (every result),{" "}
         <Link href="/methodology/">Method</Link> (how it works and every dated change), and the{" "}
         <a href={REPO}>source code and research notes on GitHub</a>.</p>

@@ -129,7 +129,9 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
   no raw horizon codes; public wording says forecasts began in week 3 of 2026 (never "every game of the 2026 season").
   `LineChart` draws at the width of its box (labels about 12 px on a phone; a tap or the arrow keys read one point).
   Team ratings: a "Games" column in place of "Confidence"; a fifth team is never swapped in silently. Each page has its
-  own title. The user expects no further site changes before the end of the season.
+  own title. The About page's reviewer summary links to the forecast replay of the most recent finished game, taken
+  automatically whatever the result (never hand-pick an example). The user expects no further site changes before the
+  end of the season.
 - **Private trial P1 (user, 2026-12-02):** research only, never on the site, never sets a pick. Frozen artifacts and
   timestamped recordings live in git-ignored `private_trial/`; `scripts/operate.ps1` starts
   `reports/research/private_trial/record_p1.py` detached after each cycle (user-approved; records every 3 h or near a
