@@ -208,7 +208,8 @@ export default function Methodology() {
           pages showed the market-adjusted forecast without naming it, under a headline that is the model line; its columns
           are now named and the model line of each version is shown beside them. The trial line panel said &quot;at the model
           pick&apos;s lock&quot; before the pick had locked; it now says so only after the lock, and says so when no trial value was
-          recorded with the locked forecast. &quot;Who is missing&quot; is now &quot;Player availability&quot;, grouped from players
+          recorded with the locked forecast. A provisional pick no longer reads &quot;locks&quot; with a time that has already
+          passed: between that time and the next update it says the lock time has passed. &quot;Who is missing&quot; is now &quot;Player availability&quot;, grouped from players
           ruled out to players with only a practice report, because a limited practice is not an absence. A note that most
           of a team&apos;s numbers came from one quarterback appeared when no quarterback had started more than half of the
           games (three teams in week 15); it now states the starts as they are. A locked pick shows the time it locked and,

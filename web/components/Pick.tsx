@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { GroupResults, LockedPick, Pick, ResultGrade, WeekGame, WeekResults } from "@/lib/types";
 import { f1, pct, spreadText } from "@/lib/format";
 import LineLabel from "./LineLabel";
+import LockLabel from "./LockLabel";
 
 /** Signed spread for one team, e.g. "BUF −3.0", "NE +3.0", "CLE even". */
 export function teamSpread(team: string, spread: number): string {
@@ -47,7 +48,7 @@ export function TrialPanel({ g }: { g: WeekGame }) {
   return (
     <div className="panel">
       <h2>Trial line (not official)</h2>
-      <p style={{ margin: "0 0 6px" }}><b>Model v2 line{locked ? " at the model pick's lock" : hasLine ? " in the latest forecast (the model pick has not locked yet)" : ""}:</b>{" "}
+      <p style={{ margin: "0 0 6px" }}><b>Model v2 line{locked ? " at the model pick's lock" : hasLine ? " in the latest forecast" : ""}:</b>{" "}
         {m != null ? <>{modelLineText(m, H, A)}{p ? ` · ${p}` : ""}</> : "not recorded with the forecast the pick locked on"}</p>
       <p className="small ink2" style={{ margin: 0 }}>A candidate for the 2027 model, tracked alongside the official model line
         and judged at the end of the season on weeks 8–18. It never sets the model pick and is not part of any record shown on
@@ -92,7 +93,7 @@ export function pickSentence(lp: LockedPick | null | undefined, home: string, aw
   const src = lp.basis === "stats_only" ? "model line" : "market-adjusted line";
   return `The ${src} ${now ? "has" : "had"} ${by(lp.projected_margin)}; the market line ${now ? "has" : "had"} ${by(-lp.line_home_spread)}. `
     + `The ${src} ${now ? "is" : "was"} ${l.difference.toFixed(2)} points on the ${l.side} side of the market line, so the model pick `
-    + `${now ? "is" : "was"} ${pickText(lp)}${now ? " (provisional until it locks)" : ""}.`;
+    + `${now ? "is" : "was"} ${pickText(lp)}.`;
 }
 
 const RES: Record<string, string> = { win: "correct", loss: "wrong", push: "level with the line" };
@@ -176,7 +177,7 @@ export function PredictionSummary({ g, lockedAt, locksAt }: { g: WeekGame; locke
             before kickoff: {lockPair()}</span>
         ) : (<>
           <span className="pick-sub">{lp!.lean?.status === "no_lean" ? "Projection equals the line · " : ""}{prov
-            ? <>Provisional · locks {locksAt}</>
+            ? (lp!.locks_at ? <LockLabel locksAtIso={lp!.locks_at} locksAt={locksAt} /> : <>Provisional · locks {locksAt}</>)
             : lockTime ? <>Locked {locksAt} · forecast made {lockedAt}</> : <>Locked {lockedAt}</>}{lp!.basis !== "stats_only" ? " · from the market-adjusted line" : ""}</span>
           <span className="pick-sub">{prov ? "Now: " : changed ? "Then: " : "At lock: "}{lockPair()}</span>
           {changed && <span className={`pick-sub${lineMoved ? " moved" : ""}`}>
