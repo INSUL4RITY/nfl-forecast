@@ -1,21 +1,17 @@
 {
  "inputs": {
-  "template.html": "718f1c11ccc955f1ff26ebd92586b02497016ac4ad2248aaedff6bd4d9c6ef07",
-  "build_html.py": "68f330eda618bb59a74586d4cc17bbae29966ca82585592272ff85a035f7e68a",
+  "template.html": "905f20145857529aa05cc4d68aed0b8845f97d86b01c56d3a5e6734c6a39a18f",
+  "build_html.py": "e4c3a0d7ebe5b12727bec9d1aeef0d0e21031cf906026a63cbff3e4303623368",
   "page_extras.py": "2b17135300c4e943048b6438909a394af555d03e20934a0c4708885e873a0dd6",
   "position_plan.py": "2dac960a654090e9b7de7b84e81e96beb7be4bc0ef8da365019a7b7532b0fa2c",
-  "page_summary.py": "751ae2ba8009ac9f43aae6fdb263060fefdc9cae1ae8ec2f0212666c609b0013",
+  "page_summary.py": "ec50c181a0114088c5e9312ae91fb6d6993107fbb0e229f32886ef65c5d5658a",
   "publish_public.py": "cf948d0f5dccf2027e487528fb1a4989c5f65b36f4a1e2e2074a6078d9e1e7fc",
   "layout_audit.js": "5ad26313353443a2c04d7128dc92daa85b82564a02c7d96f1896186df066bc1d"
  },
  "passed": {
   "local": {
-   "at": "2026-12-18 22:52 UTC",
-   "note": "week 15 build, outside-review fixes, 5 widths, all 16 games, 0 issues"
-  },
-  "live": {
-   "at": "2026-12-18 23:03 UTC",
-   "note": "public page 525c744, 5 widths, all 16 games, 0 issues"
+   "at": "2026-12-19 12:27 UTC",
+   "note": "week 15 build, second outside-review fixes, 5 widths, all 16 games, 0 issues"
   }
  }
 }
