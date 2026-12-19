@@ -219,7 +219,7 @@ def main():
                                 f"{'; low confidence' if q['low'] else ''} | adj. EPA/db {fmt(q['adj_epa_db'], 'epa')} | success {fmt(q.get('sr'), 'pct')} | "
                                 f"sack rate {fmt(q['sack_rate'], 'pct')} | INT-worthy {fmt(q['int_worthy'], 'pct')} | |"))
                 elif grp["name"] == "Passing" and q:
-                    L.append(f"| *With {q['name']} (expected starter{'' if q['latest'] else ', not the latest starter'}; {plural(q['starts'], 'start')}, {q['dropbacks']} dropbacks"
+                    L.append(f"| *With {q['name']} (expected starter{'' if q['latest'] else ', not the latest starter'}{'; ' + q['open'] if q.get('open') else ''}; {plural(q['starts'], 'start')}, {q['dropbacks']} dropbacks"
                              f"{'; low confidence' if q['low'] else ''})* | adj. EPA/db {fmt(q['adj_epa_db'], 'epa')} | success {fmt(q.get('sr'), 'pct')} | "
                              f"sack rate {fmt(q['sack_rate'], 'pct')} | INT-worthy {fmt(q['int_worthy'], 'pct')} | | |")
                 if grp["name"] == "Passing" and q and q.get("note") and not q.get("no_sample"):
@@ -238,7 +238,7 @@ def main():
             L.append("## " + head)
             L += [f"- **{x['title']}** ({'favours ' + x['favours'] + '; ' if x.get('solo') else ''}gap score {x['score']:.2f}; {x['pts']}): {x['evidence']}." + (f" Track record: {x['record']}" if x.get("record") else "")
                   + (f" How it could show: {x['mechanism']}" if x.get("mechanism") else "") + (f" By quarterback: {x['qb']}" if x.get("qb") else "")
-                  + (" What could cancel it: " + " ".join(x["neutralisers"]) if x.get("neutralisers") else "")
+                  + "".join(f" {f['head']}: " + " ".join(f["items"]) for f in x.get("factors", []))
                   + (f" A possible response (untested): {x['response']['text']}" if x.get("response") else "") for x in mis.get(key, [])] or ["None."]
             if key == "main":
                 L += [f"- Linked gaps. {x}" for x in mis.get("linked", [])]
@@ -279,9 +279,11 @@ def main():
                          f"sack rate {fmt(q['sack_rate'], 'pct')}, EPA vs blitz {rate_n(q.get('epa_vs_blitz'), q.get('db_blitz'), 20, 'blitzed dropbacks')}, "
                          f"hit/sacked EPA {rate_n(q.get('epa_hit_sack'), q.get('db_hit'), 20, 'dropbacks hit or sacked')}"
                          + (f", expected EPA/db in this matchup {fmt(q['exp_db'], 'epa')}" if q.get("exp_db") is not None else "")
-                         + (f"; {report_label(q.get('report_week'), M['through_week'])}: {q.get('report_status') or q.get('practice_status')}" if (q.get('report_status') or q.get('practice_status')) else "")
+                         + (f"; {q['avail']}" if q.get("avail") and q.get("avail_code") not in ("available", "starter") else
+                            f"; {report_label(q.get('report_week'), M['through_week'])}: {q.get('report_status') or q.get('practice_status')}"
+                            if not q.get("avail") and (q.get('report_status') or q.get('practice_status')) else "")
                          + ("; latest starter" if q.get("latest_starter") else "")
-                         + (f"; {q['news_status']}" if q.get("news_status") else ""))
+                         + (f"; {q['news_status']}" if q.get("news_status") and q.get("avail_code") != "out" else ""))
         L += ["", "## Quarterbacks under pressure (hit-or-sack proxy)", "| QB | Team | Dropbacks | Clean: n, EPA/db | Hit or sacked: n, EPA/db | Sack rate | Scramble rate |", "|---|---|---|---|---|---|---|"]
         for t in (a, hm):
             for q in sorted(QB.get(t, []), key=lambda q: -q["dropbacks"]):
@@ -328,8 +330,8 @@ def main():
                          f"{p['carries']} ({fmt(p['car_share'], 'pct')}, {fmt(p['car_share_l3'], 'pct')}) | {p['rush_yds']}-{p['rush_td']} | {fmt(p['epa_car'], 'epa') if (p['carries'] or 0) >= 10 else 'n/a (under 10)'} | {p['rz_tgt']}/{p['rz_car']} | {p['status']} |")
             pr = PL.get(t, {})
             L += ["", f"## {t} defence: pass rushers and coverage (PFR)",
-                  f"Top three rushers made {fmt(pr.get('top3_press_share'), 'pct')} of {pr.get('pressures')} player pressures; players now out made {fmt(pr.get('press_out_share'), 'pct')}. "
-                  f"Defenders now out drew {fmt(pr.get('tgt_out_share'), 'pct')} of {pr.get('targets')} targets."]
+                  f"Top three rushers made {fmt(pr.get('top3_press_share'), 'pct')} of {pr.get('pressures')} player pressures; players counted as out made {fmt(pr.get('press_out_share'), 'pct')}. "
+                  f"Defenders counted as out drew {fmt(pr.get('tgt_out_share'), 'pct')} of {pr.get('targets')} targets."]
             L += ["| Pass rusher | Pos. | Pressures (share) | Sacks | Hits | Status |", "|---|---|---|---|---|---|"]
             L += [f"| {x['name']} | {x['pos']} | {x['pressures']} ({fmt(x['share'], 'pct')}) | {fmt(x['sacks'], 'n1')} | {x['hits']} | {x['status']} |" for x in pr.get("rush", [])[:4]]
             L += ["", "| Cover man | Pos. | Targets (share) | Comp. % | Yds/target | TD/INT | Rating allowed | Status |", "|---|---|---|---|---|---|---|---|"]

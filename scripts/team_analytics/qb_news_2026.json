@@ -379,17 +379,26 @@
    "MIA": {
     "player": "Kyle McCord",
     "next": "Malik Willis",
-    "text": "Malik Willis (groin) is listed as questionable and had not been activated from injured reserve by Friday evening. Coach Jeff Hafley said on Friday that Willis starts if he is activated; if not, Kyle McCord makes a sixth start in a row.",
+    "activated": [
+     "Malik Willis"
+    ],
+    "text": "Miami activated Malik Willis (groin) from injured reserve on Saturday, and he is expected to play on Sunday. Coach Jeff Hafley said on Friday that Willis starts if he is activated. The reports read here do not say the team has named its starter, and the roster file this page uses still lists Willis on the reserve list, so the tables below keep Kyle McCord, who started the last five games.",
     "sources": [
      {
-      "who": "ProFootballTalk (Josh Alper), on Yahoo Sports",
-      "what": "Willis is listed as questionable to come off injured reserve and return to the starting lineup; it remains unclear if he will play in Green Bay; he was limited in practice and has missed the last five games, with McCord starting",
-      "when": "2026-12-18 21:25 UTC",
-      "url": "https://sports.yahoo.com/nfl/articles/malik-willis-questionable-play-green-212526903.html"
+      "who": "ESPN (Marcel Louis-Jacques)",
+      "what": "The Dolphins activated Willis from injured reserve on Saturday, paving the way for him to play Sunday against the Packers; he is expected to play; McCord would start his sixth game in a row if Willis cannot go",
+      "when": "2026-12-19 19:20 UTC",
+      "url": "https://www.espn.com/nfl/story/_/id/50829137/dolphins-activate-qb-malik-willis-injured-reserve"
+     },
+     {
+      "who": "NFL.com (Bobby Kownack)",
+      "what": "Miami activated Willis from injured reserve on Saturday and removed his questionable designation; he is expected to suit up against the Packers on Sunday",
+      "when": "2026-12-19 (time not shown)",
+      "url": "https://www.nfl.com/news/dolphins-activate-qb-malik-willis-injured-reserve-packers"
      },
      {
       "who": "RotoWire, citing Cameron Wolfe (NFL Network)",
-      "what": "Hafley said on Friday that Willis would start over McCord on Sunday if he is activated from injured reserve; McCord remains the starter if Willis is not activated by 4:00 p.m. ET on Saturday",
+      "what": "Hafley said on Friday that Willis would start over McCord on Sunday if he is activated from injured reserve",
       "when": "2026-12-18 15:36 (time zone not shown)",
       "url": "https://www.rotowire.com/football/headlines/kyle-mccord-news-would-not-start-if-willis-activated-from-ir-653936"
      }
@@ -398,19 +407,13 @@
    "NE": {
     "player": "Tommy DeVito",
     "next": "Behren Morton",
-    "text": "Tommy DeVito (ribs) was limited in practice on Thursday and again on Friday, and has no game status yet. He says he expects to play on Monday; Behren Morton is next.",
+    "text": "Tommy DeVito (chest) is listed as questionable on the final injury report for Monday. Coach Mike Vrabel said on Saturday that he hopes there are no setbacks before then, and DeVito says he feels good. Drake Maye has been ruled out. Behren Morton is the only other quarterback on the active roster.",
     "sources": [
      {
-      "who": "Patriots.com, week 15 injury report (Patriots at Chiefs)",
-      "what": "DeVito (listed with a chest injury) limited on Thursday and on Friday; no game status shown yet",
-      "when": "read 2026-12-19 (page shows no date or time)",
-      "url": "https://www.patriots.com/team/injury-report/"
-     },
-     {
-      "who": "Boston Globe (Christopher Price)",
-      "what": "DeVito was one of 10 players listed as limited on Thursday; he attempted no passes downfield in the part of practice open to the media; he said on Wednesday that he fully anticipates playing on Monday night",
-      "when": "2026-12-17 (time not shown)",
-      "url": "https://www.bostonglobe.com/2026/12/17/sports/patriots-practice-tommy-devito/"
+      "who": "Patriots.com (Evan Lazar)",
+      "what": "DeVito is officially questionable (chest) for Monday night in Kansas City after being limited in the final three practices; Vrabel: his status 'will ultimately end up being questionable, but hopefully there's no setbacks here between now and Monday'; Maye is ruled out (fibula); Morton is the only fully healthy quarterback on the active roster",
+      "when": "2026-12-19 15:10 (time zone not shown)",
+      "url": "https://www.patriots.com/news/injury-report-analysis-patriots-qb-tommy-devito-rb-treveyon-henderson-among-three-questionable-for-week-15-vs-chiefs"
      }
     ]
    }

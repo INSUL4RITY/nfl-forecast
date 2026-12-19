@@ -50,6 +50,15 @@ def kickoff(gameday, gametime) -> dict:
     return {"uk": uk, "et": et, "text": f"{uk} ({et})"}
 
 
+def kickoff_utc(gameday, gametime) -> str | None:
+    """Kickoff as a UTC timestamp, so the page can tell a game that has been played from one still to come."""
+    try:
+        k = dt.datetime.strptime(f"{gameday} {gametime}", "%Y-%m-%d %H:%M").replace(tzinfo=ET)
+    except (ValueError, TypeError):
+        return None
+    return k.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 # ------------------------------------------------------------------------------------------------ points
 def volumes(T: pd.DataFrame) -> dict:
     """League-average plays per team and game, to turn expected points per play into points per game."""
@@ -312,6 +321,20 @@ def title(e: dict, nm: dict | None = None, poss: bool = False) -> str:
             "expl_pass": (f"{o} big passing plays over {d} deep defence", f"{d} deep defence over {o} big passing plays")}[k][0 if off else 1]
 
 
+FACTOR_HEADS = (("supports", "What supports it"), ("weakens", "What could weaken it"), ("uncertain", "What is uncertain"))
+
+
+def factor_groups(factors: list[dict]) -> list[dict]:
+    """A gap's notes in three groups, in a fixed order, empty groups left out: what points the same way as the gap, what works
+    against the favoured unit, and what says how far to trust the figures (build_html.find_mismatches tags each note)."""
+    out = []
+    for k, head in FACTOR_HEADS:
+        items = [x["t"] for x in factors if x["k"] == k]
+        if items:
+            out.append({"k": k, "head": head, "items": items})
+    return out
+
+
 def split_mismatches(edges: list[dict], findings: list[dict], player_rows: list[str], CAL: dict | None, notable: float) -> dict:
     """Sort a game's gaps into main (tested and big enough), small (tested, under the line) and untested."""
     right = {m: r["right"] for m, r in (((CAL or {}).get("edges") or {}).get("notable_by_measure") or {}).items()}
@@ -332,7 +355,8 @@ def split_mismatches(edges: list[dict], findings: list[dict], player_rows: list[
             row["record"] = rec
         if f:
             used.add(id(f))
-            row.update(mechanism=f["mechanism"], neutralisers=[n for n in f["neutralisers"] if "deep" not in n.lower()])
+            row.update(mechanism=f["mechanism"], neutralisers=[n for n in f["neutralisers"] if "deep" not in n.lower()],
+                       factors=factor_groups([x for x in f.get("factors", []) if "deep" not in x["t"].lower()]))
             if e["m"] == "epa_db" and f.get("specific"):
                 row["qb"] = f["specific"]
             if e["m"] == "epa_rush" and f.get("specific"):          # inside/outside runs: a season split, never tested

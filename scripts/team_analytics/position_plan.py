@@ -259,8 +259,8 @@ def qb_line(o: str, q: dict | None, P: dict, hsign: int, backup: bool) -> str | 
 
 
 def ball_line(t: str, players: list[dict]) -> str | None:
-    """Who gets the ball now: last-three-game shares of players not listed out."""
-    live = [x for x in players if not x.get("out")]
+    """Who gets the ball now: last-three-game shares of players not listed out and still with the club."""
+    live = [x for x in players if not x.get("out") and not x.get("left")]
     car = sorted([x for x in live if (x.get("car_share_l3") or 0) >= 0.15 and x["pos"] != "QB"], key=lambda x: -x["car_share_l3"])[:3]
     tgt = sorted([x for x in live if (x.get("tgt_share_l3") or 0) >= 0.12], key=lambda x: -x["tgt_share_l3"])[:4]
     parts = []
@@ -278,7 +278,12 @@ def change_line(t: str, players: list[dict], newcomers: list[dict]) -> str | Non
     bits = []
     if out:
         share = lambda x: (f"{x['tgt_share']:.0%} of targets" if (x.get("tgt_share") or 0) >= (x.get("car_share") or 0) else f"{x['car_share']:.0%} of carries")   # noqa: E731
-        bits.append(_join([f"{x['name']} ({x['pos']}, {share(x)} this season)" for x in out[:4]]) + f" {'are' if len(out) > 1 else 'is'} out")
+        doubt = lambda x: str(x.get("status") or "").startswith("doubtful")   # noqa: E731  counted as out, never called out
+        shown = out[:4]
+        verb = ("are" if len(shown) > 1 else "is") + (" doubtful and counted as out" if all(doubt(x) for x in shown) else
+                                                      " out or doubtful" if any(doubt(x) for x in shown) else " out")
+        bits.append(_join([f"{x['name']} ({x['pos']}, {share(x)} this season{', doubtful' if doubt(x) and not all(doubt(y) for y in shown) else ''})"
+                           for x in shown]) + f" {verb}")
     if newcomers:
         use = lambda x: _join([s for s in (f"{x['carries']} carries for {x['rush_yds']} yards" if x["carries"] else "",   # noqa: E731
                                            f"{x['targets']} targets for {x['rec_yds']} yards" if x["targets"] else "") if s])
@@ -288,7 +293,8 @@ def change_line(t: str, players: list[dict], newcomers: list[dict]) -> str | Non
 
 def chance_line(players: list[dict]) -> str | None:
     """Touchdown chances come from role near the goal line, not from who scored last week."""
-    x = sorted([x for x in players if not x.get("out") and (x.get("xtd") or 0) >= 1.5], key=lambda x: -(x["xtd"] / max(x.get("games") or 1, 1)))[:3]
+    # never a player who has left the club (usage.py marks him): his chances were real, but they are no longer this team's
+    x = sorted([x for x in players if not x.get("out") and not x.get("left") and (x.get("xtd") or 0) >= 1.5], key=lambda x: -(x["xtd"] / max(x.get("games") or 1, 1)))[:3]
     if not x:
         return None
     return ("Most scoring chances by where they get the ball: "

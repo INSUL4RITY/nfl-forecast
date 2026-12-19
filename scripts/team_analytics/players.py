@@ -18,9 +18,14 @@ import json
 import numpy as np
 import pandas as pd
 
-from depth import OUT_CLASSES, STATUS_TEXT, _norm
+from depth import OUT_CLASSES, STATUS_TEXT, _norm, status_text
 
 OUT, STATUS = OUT_CLASSES, STATUS_TEXT
+
+
+def _doubt(status: str) -> str:
+    """', doubtful' after a name counted as out on a Doubtful, so a list of absent players never calls him out."""
+    return ", doubtful" if str(status or "").startswith("doubtful") else ""
 N_RUSH, N_COV = 6, 6
 PRESS_FLAG, TGT_FLAG = 0.15, 0.20     # a caution when players now out made this share of pressures / drew this share of targets
 
@@ -50,7 +55,7 @@ def build(season: int, through_week: int, absences: pd.DataFrame, fetch) -> dict
     for a in absences.itertuples():
         pid = name_id.get((a.team, _norm(a.player)))
         if pid:
-            status[(a.team, pid)] = a.status_class
+            status[(a.team, pid)] = (a.status_class, getattr(a, "reason", None))
 
     num = ["def_pressures", "def_times_hurried", "def_times_hitqb", "def_sacks", "def_times_blitzed", "def_targets",
            "def_completions_allowed", "def_yards_allowed", "def_receiving_td_allowed", "def_ints", "def_missed_tackles"]
@@ -61,8 +66,8 @@ def build(season: int, through_week: int, absences: pd.DataFrame, fetch) -> dict
     P = P.reset_index()
     P["pos"] = P.pfr_player_id.map(pos).fillna("")
     P["snaps"] = [int(snaps.get((t, pid), 0)) for t, pid in zip(P.team, P.pfr_player_id)]
-    P["status_class"] = [status.get((t, pid)) for t, pid in zip(P.team, P.pfr_player_id)]
-    P["status"] = P.status_class.map(STATUS).fillna("")
+    P["status_class"] = [status.get((t, pid), (None, None))[0] for t, pid in zip(P.team, P.pfr_player_id)]
+    P["status"] = [status_text(*status.get((t, pid), (None, None))) for t, pid in zip(P.team, P.pfr_player_id)]
     P["out"] = P.status_class.isin(OUT)
 
     teams, league = {}, {}
@@ -91,9 +96,9 @@ def build(season: int, through_week: int, absences: pd.DataFrame, fetch) -> dict
             "rush": rush_rows, "cov": cov_rows,
             "top3_press_share": float(rush.def_pressures.head(3).sum() / press) if press else None,
             "press_out_share": float(out_r.def_pressures.sum() / press) if press else 0.0,
-            "press_out_names": [f"{r.name} ({int(r.def_pressures)})" for r in out_r.itertuples()],
+            "press_out_names": [f"{r.name} ({int(r.def_pressures)}{_doubt(r.status)})" for r in out_r.itertuples()],
             "tgt_out_share": float(out_c.def_targets.sum() / tgts) if tgts else 0.0,
-            "tgt_out_names": [f"{r.name} ({int(r.def_targets)} targets)" for r in out_c.itertuples()],
+            "tgt_out_names": [f"{r.name} ({int(r.def_targets)} targets{_doubt(r.status)})" for r in out_c.itertuples()],
         }
     # league reference: defenders with 30+ targets
     q = P[P.def_targets >= 30]

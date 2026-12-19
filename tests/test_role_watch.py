@@ -55,7 +55,8 @@ def test_a_fall_with_a_game_of_none_is_shown_and_says_what_the_log_cannot():
     gone = {**BACKS, "Lead": ("RB", [20, 20, 20, 20, 20, 20, 20, 0], BACKS["Lead"][2]), "Next": ("RB", [5, 5, 5, 5, 5, 5, 5, 5], BACKS["Next"][2])}
     c = rw.card("AAA", log(gone), {})
     lead = next(m for m in c["moves"] if m["name"] == "Lead")
-    assert "one game accounts for the change" in lead["note"] and "No carries in week 8; the log does not say whether he played." in lead["note"]
+    assert "one game accounts for the change" in lead["note"]
+    assert "No carries in week 8. That does not show he was absent: the log records carries and targets, not who took the field." in lead["note"]
     missed = rw.card("AAA", log(gone), {"Lead": {"group": "practice", "label": "Practice report", "reason": "Week 9 report: Questionable", "missed": 1}})
     assert missed["moves"] == [] or all(m["name"] != "Lead" for m in missed["moves"])  # a labelled regular gets a room instead
 

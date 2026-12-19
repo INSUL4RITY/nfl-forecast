@@ -231,7 +231,8 @@ select { max-width: 100%; }
 .linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .game-head { display: grid; gap: 2px; margin: 10px 0 4px; }
 .game-head h3 { margin: 0; font-size: 1.15rem; }
-.final { font-weight: 700; color: var(--ink); margin: 4px 0 0; }
+.final { font-weight: 700; color: var(--ink); margin: 4px 0 0; } .final .fnote { font-weight: 400; color: var(--muted); }
+.pill.done { border-color: var(--accent); color: var(--accent); }
 .split { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 12px 0; }
 .split .card ul { padding-left: 18px; display: grid; gap: 4px; }
 .card.warnc { background: var(--warn-bg); border-color: var(--warn-border); }
@@ -260,7 +261,7 @@ h4.rh { margin: 16px 0 6px; font-size: 0.95rem; }
 .wr { margin: 10px 0 6px; font-size: 0.9rem; max-width: none; } .wr small { color: var(--muted); }
 table.wt td small { color: var(--muted); margin-left: 6px; }
 ul.wn { margin: 2px 0 12px; padding-left: 18px; font-size: 0.85rem; color: var(--ink-2); max-width: 100ch; } ul.wn li { margin-bottom: 3px; }
-.pill.st-confirmed { border-color: var(--bad); color: var(--bad); } .pill.st-practice { border-color: var(--warn-ink); color: var(--warn-ink); }
+.pill.st-confirmed, .pill.st-doubtful { border-color: var(--bad); color: var(--bad); } .pill.st-practice { border-color: var(--warn-ink); color: var(--warn-ink); }
 .find { border-top: 1px solid var(--rule); padding: 10px 0; display: grid; gap: 4px; }
 .find p { margin: 0; font-size: 0.9rem; max-width: none; }
 .find .fh { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
@@ -419,7 +420,7 @@ td .rk .mk { margin-left: 1px; }
   <p class="tnote">Team passing figures elsewhere include every quarterback who played. This table splits them, so a returning starter or a backup can be judged on his own games. Status comes from the latest roster and injury report.</p>
   <div id="qb-sit"></div></details>
   <h3 class="sub" id="usage">Offensive players: usage, game logs and rankings</h3>
-  <p class="lead">Who gets the ball for each offence: targets, carries and their share of the team's, the last three games beside the season, and each player's status. A player now out who took a large share of the targets or carries matters more than his snap share suggests. Shares of the work settle quickly; per-target and per-carry efficiency is mostly noise over a few games (see Method).</p>
+  <p class="lead">Who gets the ball for each offence: targets, carries and their share of the team's, the last three games beside the season, and each player's status. A player counted as out who took a large share of the targets or carries matters more than his snap share suggests. Shares of the work settle quickly; per-target and per-carry efficiency is mostly noise over a few games (see Method).</p>
   <div class="controls"><label for="use-team">Offence</label><select id="use-team"></select></div>
   <div id="use-tables"></div>
   <div data-table="rank_rb"></div>
@@ -526,7 +527,7 @@ td .rk .mk { margin-left: 1px; }
   <p class="lead">Opponent strength is the opponents' opponent-adjusted net EPA per play, not their records. Tiers are league thirds of that rating. Results against each tier rest on a handful of games, so read them as background.</p>
   <div data-table="sos"></div>
   <h3 class="sub" id="depth">Depth, injuries and personnel</h3>
-  <p class="lead">Each absence carries one of four labels. <b>Confirmed out</b>: on the reserve list, or Out or Doubtful on the report for the coming game. <b>Practice report</b>: Questionable, or a missed or limited practice, on that report. <b>Previous absence</b>: he missed recent games and no report names him. <b>Awaiting update</b>: his last status comes from the report for a game already played. The counts of regulars out take in the first label, three straight inactive games, and an Out or Doubtful that is awaiting an update. Absences are weighted by snap share, not by an invented point value. A report for a game the player then played is not counted. <span id="inj-note"></span></p>
+  <p class="lead">Each absence carries one of five labels. <b>Confirmed out</b>: on the reserve list, or Out on the report for the coming game. <b>Doubtful</b>: Doubtful on that report; he is counted as out, and named as doubtful wherever he is listed. <b>Practice report</b>: Questionable, or a missed or limited practice, on that report. <b>Previous absence</b>: he missed recent games and no report names him. <b>Awaiting update</b>: his last status comes from the report for a game already played. The counts of regulars out take in the first two labels, three straight inactive games, and an Out or Doubtful that is awaiting an update. Absences are weighted by snap share, not by an invented point value. A report for a game the player then played is not counted. <span id="inj-note"></span></p>
   <div data-table="depth"></div>
   <div data-table="depth_checks"></div>
   <div class="controls"><label for="abs-team">Absences for</label><select id="abs-team"></select></div>
@@ -804,7 +805,7 @@ window.addEventListener("hashchange", () => go(decodeURIComponent(location.hash.
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
   const id = decodeURIComponent(a.getAttribute("href").slice(1));
-  if (a.dataset.game) pickGame(a.dataset.game, false);
+  if (a.dataset.game) { pickGame(a.dataset.game, false); noteGame(a.dataset.game); }
   if ("#" + id === location.hash) go(id); else setTimeout(() => { if (document.getElementById(id) && document.getElementById(id).closest("[hidden]")) go(id); }, 0);
 });
 showSection(decodeURIComponent(location.hash.slice(1)) || "summary");
@@ -1405,7 +1406,7 @@ drawProfile(); drawAbs();
 // individual pass rushers and coverage defenders
 const plSel = document.getElementById("pl-team");
 plSel.innerHTML = DATA.order.map(t => `<option value="${t}">${t} · ${esc(NAME[t])}</option>`).join("");
-function plStatus(s) { return s ? `<span class="${/^out/.test(s) ? "neg" : "muted"}">${esc(s)}</span>` : ""; }
+function plStatus(s) { return s ? `<span class="${/^(out|doubtful)/.test(s) ? "neg" : "muted"}">${esc(s)}</span>` : ""; }
 function drawPlayers() {
   const t = plSel.value, r = DATA.players[t];
   if (!r) { document.getElementById("pl-tables").innerHTML = `<p class="meta">No PFR defensive data for ${t}.</p>`; return; }
@@ -1414,7 +1415,7 @@ function drawPlayers() {
   const lg = DATA.players_league;
   document.getElementById("pl-tables").innerHTML =
     `<p class="meta"><b>${esc(NAME[t])}</b> · ${r.pressures} player pressures and ${r.targets} targets in ${r.pfr_games} games with PFR data · top three rushers made ${fmt(r.top3_press_share, "pct")} of the pressures` +
-    (r.press_out_share ? ` · players now out made ${fmt(r.press_out_share, "pct")}` : "") + (r.tgt_out_share ? ` · defenders now out drew ${fmt(r.tgt_out_share, "pct")} of the targets` : "") + `</p>` +
+    (r.press_out_share ? ` · players counted as out made ${fmt(r.press_out_share, "pct")}` : "") + (r.tgt_out_share ? ` · defenders counted as out drew ${fmt(r.tgt_out_share, "pct")} of the targets` : "") + `</p>` +
     `<h4 class="rh">Pass rushers (most pressures)</h4><div class="table-wrap"><table><thead><tr><th>Player</th><th>Pos.</th><th>Games</th><th>Def. snaps</th><th>Pressures</th><th>Share of team</th><th>Per 100 snaps</th><th>Hurries</th><th>QB hits</th><th>Sacks</th><th>Times blitzed</th><th>Status</th></tr></thead><tbody>${rush}</tbody></table></div>` +
     `<h4 class="rh">Coverage (most targeted as the nearest defender)</h4><div class="table-wrap"><table><thead><tr><th>Player</th><th>Pos.</th><th>Games</th><th>Targets</th><th>Share of team</th><th>Comp.</th><th>Comp. %</th><th>Yards</th><th>Yds/target</th><th>TD</th><th>INT</th><th>Rating allowed</th><th>Status</th></tr></thead><tbody>${cov}</tbody></table></div>` +
     `<p class="tnote">Per 100 snaps uses all defensive snaps, run plays included. For reference, the ${lg.n_cov_30} defenders with 30+ targets allowed a combined passer rating of ${fmt(lg.cov_rating_30, "n1")}. Status: latest roster and injury report (section 16); blank = no listed absence or practice concern.</p>`;
@@ -1456,8 +1457,12 @@ whenOpen(lazyFor("identity-table"), () => document.getElementById("identity-tabl
 
 // matchups: overview cards
 const GAMES = DATA.games, GBY = Object.fromEntries(GAMES.map(g => [g.id, g]));
+// A game is over when the schedule file has its final score. One whose kickoff is well past but has no score yet says so and
+// never guesses a result. The analysis of a played game is the pregame analysis: nothing on this page uses the result.
+const PLAYED_AFTER_H = 5;
+const gameOver = g => !!g.final || (!!g.kick_utc && Date.now() > Date.parse(g.kick_utc) + PLAYED_AFTER_H * 3600e3);
 document.getElementById("mm").innerHTML = GAMES.map(g => `<li><button type="button" data-game="${esc(g.id)}" aria-pressed="false"><span class="t"><b>${esc(g.label)}</b><span class="p">${esc(g.sum.points ? g.sum.points.short : "")}</span></span>
-  <span class="k">${g.final ? rec(g.final) : esc(g.when)}</span>${g.watch.length ? `<span class="m">Quarterback not settled: ${g.watch.map(w => esc(w.team)).join(", ")}</span>` : ""}${g.shortlist.map(m => `<span class="m">${esc(m.t)}, ${m.score.toFixed(1)}</span>`).join("")}</button></li>`).join("");
+  <span class="k">${gameOver(g) ? `<span class="pill done">${g.final ? "Completed" : "Played"}</span> ` + (g.final ? rec(g.final) : "result not loaded yet") : esc(g.when)}</span>${g.watch.length ? `<span class="m">Quarterback not settled: ${g.watch.map(w => esc(w.team)).join(", ")}</span>` : ""}${g.shortlist.map(m => `<span class="m">${esc(m.t)}, ${m.score.toFixed(1)}</span>`).join("")}</button></li>`).join("");
 
 // matchups: one game in detail
 const gameSel = document.getElementById("game-sel");
@@ -1469,7 +1474,7 @@ const misBlock = m => `<div class="find"><div class="fh"><b>${esc(m.title)}</b> 
       <p><span class="lbl">The numbers</span>${esc(m.evidence)}. <span class="muted">${esc(m.conf)} stability; sample ${esc(m.n)}.</span></p>
       ${m.record ? `<p><span class="lbl">Track record</span>${esc(m.record)}</p>` : ""}
       ${m.mechanism ? `<p><span class="lbl">How it could show</span>${esc(m.mechanism)}</p>` : ""}${m.qb ? `<p><span class="lbl">By quarterback</span>${esc(m.qb)}</p>` : ""}
-      ${(m.neutralisers || []).length ? `<p><span class="lbl">What could cancel it</span>${m.neutralisers.map(esc).join(" ")}</p>` : ""}
+      ${(m.factors || []).map(f => `<p><span class="lbl">${esc(f.head)}</span>${f.items.map(esc).join(" ")}</p>`).join("")}
       ${m.response ? `<p><span class="lbl">A possible response</span><span class="pill">untested</span> ${esc(m.response.text)}</p>` : ""}</div>`;
 function misPanel(g) {
   const M = g.mis;
@@ -1486,7 +1491,7 @@ function qbPanel(g) {
     const rows = q.rows || [];
     if (q.flags.length) h += `<p><b>${t}</b> ${q.flags.map(esc).join(" ")}</p>`;
     if (rows.length > 1) h += `<div class="table-wrap"><table class="mt qb"><thead><tr><th>Quarterback</th><th>Starts (weeks)</th><th>Dropbacks</th><th>Adj. EPA/db</th><th>Team EPA/play in his starts</th><th>Sack rate</th><th>INT-worthy</th><th>Status</th><th>Expected EPA/db in this matchup</th></tr></thead><tbody>${rows.map(r =>
-      `<tr><td>${esc(r.name)}${r.latest_starter ? " <small>latest starter</small>" : ""}${r.news ? " <small>" + esc(r.news_status) + "</small>" : ""}</td><td>${r.starts} (${r.start_weeks.join(", ")})${r.sample_team && r.news ? " with " + esc(r.sample_team) : ""}</td><td>${r.dropbacks}</td><td>${fmt(r.adj_epa_db, "epa")}</td><td>${fmt(r.team_epa_play_in_starts, "epa")} <span class="rk">${r.team_plays_in_starts} plays</span></td><td>${fmt(r.sack_rate, "pct")}</td><td>${fmt(r.int_worthy, "pct")}</td><td style="text-align:left">${esc(r.news_status ? r.news_status : r.roster_status === "RES" ? "reserve list" : (r.report_status ? r.report_status + " (wk " + r.report_week + ")" : (r.practice_status ? r.practice_status : "active")))}</td><td><b>${fmt(r.exp_db, "epa")}</b> <span class="rk">${(r.w * 100).toFixed(0)}% kept</span></td></tr>`).join("")}</tbody></table></div>
+      `<tr><td>${esc(r.name)}${r.latest_starter ? " <small>latest starter</small>" : ""}${r.news ? " <small>" + esc(r.news_status) + "</small>" : ""}</td><td>${r.starts} (${r.start_weeks.join(", ")})${r.sample_team && r.news ? " with " + esc(r.sample_team) : ""}</td><td>${r.dropbacks}</td><td>${fmt(r.adj_epa_db, "epa")}</td><td>${fmt(r.team_epa_play_in_starts, "epa")} <span class="rk">${r.team_plays_in_starts} plays</span></td><td>${fmt(r.sack_rate, "pct")}</td><td>${fmt(r.int_worthy, "pct")}</td><td style="text-align:left">${esc(r.avail ? r.avail : r.news_status ? r.news_status : r.roster_status === "RES" ? "reserve list" : (r.report_status ? r.report_status + " (wk " + r.report_week + ")" : (r.practice_status ? r.practice_status : "active")))}</td><td><b>${fmt(r.exp_db, "epa")}</b> <span class="rk">${(r.w * 100).toFixed(0)}% kept</span></td></tr>`).join("")}</tbody></table></div>
       <p class="tnote">Expected EPA per dropback uses each quarterback's own opponent-adjusted record, shrunk by his number of dropbacks, plus this defence's effect. A backup with few dropbacks stays close to the league average. The team rows elsewhere on this page are unchanged and still mix quarterbacks.</p>`;
   }
   return h;
@@ -1553,7 +1558,7 @@ function renderGame(id) {
   const P = g.sum.points, sg1 = v => fmt(v, "s1");
   let h = `<div class="game-head"><h3>${esc(NAME[A])} (${rec(S[A].record)}) at ${esc(NAME[H])} (${rec(S[H].record)})</h3>
     <p class="meta"><b>${esc(g.when)}</b> · ${esc(g.venue.replace(" (roof not listed)", ""))}${g.neutral ? " · neutral site" : ""}${g.div ? " · divisional game" : ""}</p>
-    ${g.final ? `<p class="final">${rec(g.final)}</p>` : ""}${OWN_URL ? `<p class="meta"><button class="btn sm" type="button" data-copy-game="${esc(g.id)}">Copy link to this game</button> <span data-copy-msg role="status" style="overflow-wrap: anywhere"></span></p>` : ""}</div>`;
+    ${gameOver(g) ? `<p class="final"><span class="pill done">${g.final ? "Completed" : "Played"}</span> ${g.final ? rec(g.final) : "Result not loaded yet"}<span class="fnote"> · Everything below is the pregame analysis. It uses no result from this game.</span></p>` : ""}${OWN_URL ? `<p class="meta"><button class="btn sm" type="button" data-copy-game="${esc(g.id)}">Copy link to this game</button> <span data-copy-msg role="status" style="overflow-wrap: anywhere"></span></p>` : ""}</div>`;
   for (const w of g.watch) h += `<div class="callout warn"><b>${esc(w.team)} quarterback not settled.</b> ${esc(w.text)} ${esc(w.means)} <span class="muted">Sources: ${w.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.who)}</a>, ${esc(s.when)}`).join("; ")}.</span></div>`;
   h += `<div class="short"><div>${P ? `<p class="big">${esc(P.head)}</p><p class="why">${esc(P.why)}</p><p class="lim">${esc(P.limit)}</p>` : ""}
     <div class="table-wrap"><table class="mt"><thead><tr><th>Team</th><th title="Opponent-adjusted points per game better or worse than an average team">Overall</th><th>Offence</th><th>Defence</th><th>Special teams</th></tr></thead><tbody>${[A, H].map(t =>
@@ -1584,7 +1589,7 @@ function renderGame(id) {
   units += `<h4 class="rh">Expected values, from the numbers</h4><ul>${g.expect.map(e => `<li>${esc(e)}</li>`).join("")}</ul><div class="two">`;
   for (const sd of g.sides) {
     const q = sd.groups.some(gr => gr.name === "Passing") ? sd.starter : null;   // quarterback line, above the table (inside it, the long text stretched every column)
-    const qb = !q ? "" : q.news ? `<b>With ${esc(q.name)}</b> (${esc(q.news_status)}; source: ${esc(q.sources)})${q.no_sample ? `: ${q.dropbacks ? "only " + q.dropbacks + " 2026 dropbacks, too few for an" : "no 2026 regular-season dropbacks, so there is no"} own sample. The team rows below were built with the quarterbacks who played before him.` : `; ${q.starts} start${q.starts === 1 ? "" : "s"}, ${q.dropbacks} dropbacks${q.sample_team ? " with " + esc(q.sample_team) : ""}${q.low ? "; low confidence: under 4 starts" : ""}: adj. EPA/dropback ${fmt(q.adj_epa_db, "epa")}, success ${fmt(q.sr, "pct")}, sack rate ${fmt(q.sack_rate, "pct")}, interception-worthy rate ${fmt(q.int_worthy, "pct")}. ${esc(q.note || "")} The team rows below were built with the quarterbacks who played before him.`}` : `<b>With ${esc(q.name)}</b> (expected starter by this report's rule${q.latest ? ": the latest starter" : ": not the latest game's starter, so check the news"}; ${q.starts} start${q.starts === 1 ? "" : "s"}, ${q.dropbacks} dropbacks${q.low ? "; low confidence: under 4 starts" : ""}): adj. EPA/dropback ${fmt(q.adj_epa_db, "epa")}, success ${fmt(q.sr, "pct")}, sack rate ${fmt(q.sack_rate, "pct")}, interception-worthy rate ${fmt(q.int_worthy, "pct")}. ${esc(q.note || "")} The team rows below mix every quarterback who played.`;
+    const qb = !q ? "" : q.news ? `<b>With ${esc(q.name)}</b> (${esc(q.news_status)}; source: ${esc(q.sources)})${q.no_sample ? `: ${q.dropbacks ? "only " + q.dropbacks + " 2026 dropbacks, too few for an" : "no 2026 regular-season dropbacks, so there is no"} own sample. The team rows below were built with the quarterbacks who played before him.` : `; ${q.starts} start${q.starts === 1 ? "" : "s"}, ${q.dropbacks} dropbacks${q.sample_team ? " with " + esc(q.sample_team) : ""}${q.low ? "; low confidence: under 4 starts" : ""}: adj. EPA/dropback ${fmt(q.adj_epa_db, "epa")}, success ${fmt(q.sr, "pct")}, sack rate ${fmt(q.sack_rate, "pct")}, interception-worthy rate ${fmt(q.int_worthy, "pct")}. ${esc(q.note || "")} The team rows below were built with the quarterbacks who played before him.`}` : `<b>With ${esc(q.name)}</b> (expected starter by this report's rule${q.latest ? ": the latest starter" : ": not the latest game's starter, so check the news"}${q.open ? "; " + esc(q.open) : ""}; ${q.starts} start${q.starts === 1 ? "" : "s"}, ${q.dropbacks} dropbacks${q.low ? "; low confidence: under 4 starts" : ""}): adj. EPA/dropback ${fmt(q.adj_epa_db, "epa")}, success ${fmt(q.sr, "pct")}, sack rate ${fmt(q.sack_rate, "pct")}, interception-worthy rate ${fmt(q.int_worthy, "pct")}. ${esc(q.note || "")} The team rows below mix every quarterback who played.`;
     units += `<div><h3>${esc(sd.off)} offence vs ${esc(sd.def)} defence${sd.home ? " (offence at home)" : ""}</h3>${qb ? `<p class="qbline">${qb}</p>` : ""}<div class="table-wrap"><table class="mt mu"><thead><tr><th>Measure</th><th>${esc(sd.off)} offence (season, raw)</th><th>${esc(sd.def)} defence allows (season, raw)</th><th>Expected in this matchup (opp.-adjusted, shrunk)</th><th>League average</th><th>Leans</th><th>Confidence</th></tr></thead><tbody>`;
     for (const grp of sd.groups) {
       units += `<tr class="grp"><td colspan="7">${esc(grp.name)}</td></tr>`;
@@ -1644,7 +1649,9 @@ function pickGame(id, scroll = true) {
   if (scroll && !SHOW_ALL) document.getElementById("game").scrollIntoView({block: "start"});
 }
 // a game the reader picks goes into the address bar, so the address itself can be shared (never on first load)
-const noteGame = id => { if (OWN_URL) try { history.replaceState(null, "", gameUrl(id)); } catch (e) {} };
+// Only the game in the address changes: the section part (#...) is left as it is, so a link that picks a game and then moves to
+// a section still lands there, and a refresh shows the game on screen and not the one the page was first opened with.
+const noteGame = id => { if (OWN_URL && GBY[id]) try { history.replaceState(null, "", `${location.pathname}?game=${encodeURIComponent(id)}${location.hash}`); } catch (e) {} };
 gameSel.addEventListener("change", () => { renderGame(gameSel.value); noteGame(gameSel.value); });
 document.querySelectorAll("#mm [data-game]").forEach(b => b.addEventListener("click", () => { pickGame(b.dataset.game); noteGame(b.dataset.game); }));
 // a link can name a game (?game=<id>#matchups): it wins over the game this browser remembers, and the first game is the fallback.

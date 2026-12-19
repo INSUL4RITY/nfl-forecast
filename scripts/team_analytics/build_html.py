@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 import callers  # noqa: E402
+import depth  # noqa: E402
 import game_weather  # noqa: E402
 import glossary  # noqa: E402
 import og_card  # noqa: E402
@@ -25,6 +26,7 @@ import page_extras  # noqa: E402
 import page_summary  # noqa: E402
 import position_plan  # noqa: E402
 import qb_check  # noqa: E402
+import qb_status  # noqa: E402
 import reliability  # noqa: E402
 import responses  # noqa: E402
 import role_watch  # noqa: E402
@@ -378,10 +380,10 @@ def apply_players(T: pd.DataFrame, PL: dict) -> pd.DataFrame:
 def players_caution(t, r, PL):
     out = []
     if r.get("press_out_share", 0) >= PL["press_flag"]:
-        out.append(f"{t} pass rush: players now out made {r['press_out_share']:.0%} of its pressures ({', '.join(r['press_out_names'])}), "
+        out.append(f"{t} pass rush: players counted as out made {r['press_out_share']:.0%} of its pressures ({', '.join(r['press_out_names'])}), "
                    "so its season pressure figures overstate this week's rush.")
     if r.get("tgt_out_share", 0) >= PL["tgt_flag"]:
-        out.append(f"{t} coverage: players now out were the nearest defender on {r['tgt_out_share']:.0%} of targets "
+        out.append(f"{t} coverage: players counted as out were the nearest defender on {r['tgt_out_share']:.0%} of targets "
                    f"({', '.join(r['tgt_out_names'])}).")
     return out
 
@@ -389,10 +391,10 @@ def players_caution(t, r, PL):
 def usage_caution(t, r, US):
     out = []
     if r.get("tgt_out_share", 0) >= US["tgt_flag"]:
-        out.append(f"{t} receivers: players now out had {r['tgt_out_share']:.0%} of the team's targets ({', '.join(r['tgt_out_names'])}), "
-                   "so its season passing figures were built with players who will not play.")
+        out.append(f"{t} receivers: players counted as out had {r['tgt_out_share']:.0%} of the team's targets ({', '.join(r['tgt_out_names'])}), "
+                   "so its season passing figures were built with players who are not expected to play.")
     if r.get("car_out_share", 0) >= US["car_flag"]:
-        out.append(f"{t} run game: players now out had {r['car_out_share']:.0%} of the team's designed carries ({', '.join(r['car_out_names'])}).")
+        out.append(f"{t} run game: players counted as out had {r['car_out_share']:.0%} of the team's designed carries ({', '.join(r['car_out_names'])}).")
     return out
 
 
@@ -932,7 +934,7 @@ def starter_line(t, info):
            "latest": bool(q["latest_starter"]),
            "kept": round(qb_weight(n), 3) if n else None,
            "range": round(qb_range(n), 3) if n else None, "one_q": q.get("one_q"),
-           "note": sample_note(q), "backup": is_backup(q)}
+           "note": sample_note(q), "backup": is_backup(q), "open": qb_status.open_note(info.get("avail"))}
     if news and q.get("news"):
         other = q.get("sample_team") and q["sample_team"] != t
         out.update({"news": news["conf"], "news_status": q.get("news_status"), "sample_team": q.get("sample_team") if other else None,
@@ -967,22 +969,26 @@ def presence(x):
 # What the evidence behind a status is, and whether it is about the coming game (outside review, 2026-12-19: one heading,
 # "confirmed absences", had covered the reserve list, an Out from a report for a game already played and three straight inactive
 # games). The label changes what a row is called, never what is counted: depth.OUT_CLASSES still decides who counts as out.
-STATUS_GROUPS = {"confirmed": "Confirmed out", "practice": "Practice report", "previous": "Previous absence", "awaiting": "Awaiting update",
-                 "rest": "Rest day"}
-GROUP_ORDER = ["confirmed", "practice", "previous", "awaiting", "rest"]
+# Second outside review, 2026-12-19: a Doubtful had been called "Confirmed out". He is still counted as out; the label says Doubtful.
+STATUS_GROUPS = {"confirmed": "Confirmed out", "doubtful": "Doubtful", "practice": "Practice report", "previous": "Previous absence",
+                 "awaiting": "Awaiting update", "rest": "Rest day"}
+GROUP_ORDER = ["confirmed", "doubtful", "practice", "previous", "awaiting", "rest"]
 
 
-def status_group(status_class: str, last_report_week, thru: int) -> str:
-    """confirmed: on the reserve list, or Out or Doubtful on the report for the coming game. practice: Questionable, or a missed or
-    limited practice, on that report. previous: he missed games and no report names him (inactive for each of the last three, or
-    absent from the latest one). awaiting: his last status is from the report for a game already played."""
+def status_group(status_class: str, last_report_week, thru: int, reason=None) -> str:
+    """confirmed: on the reserve list, or Out on the report for the coming game. doubtful: Doubtful on that report (counted as
+    out, never called out). practice: Questionable, or a missed or limited practice, on that report. previous: he missed games and
+    no report names him (inactive for each of the last three, or absent from the latest one). awaiting: his last status is from the
+    report for a game already played."""
     if status_class == "confirmed: reserve list":
         return "confirmed"
     if status_class in ("inactive 3+ games", "unconfirmed"):
         return "previous"
     if last_report_week is None or pd.isna(last_report_week) or int(last_report_week) <= thru:
         return "awaiting"
-    return {"listed Out/Doubtful": "confirmed", "rest day": "rest"}.get(status_class, "practice")
+    if status_class == "listed Out/Doubtful":
+        return "doubtful" if depth.listed_doubtful(status_class, reason) else "confirmed"
+    return {"rest day": "rest"}.get(status_class, "practice")
 
 
 def group_tag(x) -> str:
@@ -1243,12 +1249,17 @@ def qb_change(t: str, info: dict) -> dict | None:
     y = QBC["fitted_on"]
     settled = c["ci"][1] < 0
     who = {"rookie": "a rookie", "veteran backup": "a veteran backup", "traded in": "a quarterback traded in that season"}[cls]
-    text = (f"{t} starts {xs['name']} ({cls}){', not its opening starter ' + opener if opener else ''}. In {y[0]}-{y[1]}, with {who} starting "
+    av = info.get("avail") or {}
+    is_open = bool(av) and not av.get("settled", True)       # qb_status: a starter named here must not read as settled when he is not
+    lead = (f"{t}'s quarterback is not settled. If {xs['name']} starts ({cls}{', not its opening starter ' + opener if opener else ''}): in "
+            if is_open else f"{t} starts {xs['name']} ({cls}){', not its opening starter ' + opener if opener else ''}. In ")
+    text = (f"{lead}{y[0]}-{y[1]}, with {who} starting "
             f"({n} games), team EPA per dropback was {c['cost']:+.3f} (95% {c['ci'][0]:+.3f} to {c['ci'][1]:+.3f}) against what the team in its "
             f"opening starter's games and the opponent predicted; per play {cp_['cost']:+.3f}."
             + ("" if settled else " Too few cases to call it a cost: the range includes zero.")
+            + (f" It does not apply if {av['alt']} starts." if is_open and av.get("alt") and av.get("alt") == opener else "")
             + " The matchup rows still use the team's season figures.")
-    return {"cls": cls, "cost": c["cost"], "settled": settled, "name": xs["name"], "text": text}
+    return {"cls": cls, "cost": c["cost"], "settled": settled, "name": xs["name"], "text": text, "open": is_open}
 
 
 def qb_change_method() -> str:
@@ -1301,7 +1312,8 @@ def absences_line(a: str, h: str, A: pd.DataFrame, QBS: dict) -> str:
         qc = qb_change(t, QBS.get(t, {}))
         if qc:
             who = {"rookie": "a rookie", "veteran backup": "a veteran backup", "traded in": "traded in this season"}[qc["cls"]]
-            parts.append(f"{t} starts {qc['name']}, {who} ({'about ' + format(qc['cost'], '+.3f') + ' EPA per dropback' if qc['settled'] else 'cost not established'})")
+            parts.append((f"{t}, if {qc['name']} starts: {who}" if qc.get("open") else f"{t} starts {qc['name']}, {who}")
+                         + f" ({'about ' + format(qc['cost'], '+.3f') + ' EPA per dropback' if qc['settled'] else 'cost not established'})")
     return "Absences with a tested cost: " + ("; ".join(parts) if parts else "none (line starters and quarterback changes are the tested ones)") + "."
 
 
@@ -1614,6 +1626,7 @@ def build_matchups(T, nxt, MM, A, mm, notes, PL, US, QBS, REF, ARR, UN, WX=None,
             "plan": position_plan.game_plan(PP, a, h, neutral, US["team_players"], US.get("newcomers", {}), starters, backups, st_pg, st_rk,
                                             ((WX or {}).get("games", {}).get(g.game_id) or {}).get("text")),
             "sides": sides, "st": st, "coach": coach, "expect": exp, "cautions": cautions, "final": final,
+            "kick_utc": page_summary.kickoff_utc(g.gameday, g.gametime),
             "gsum": game_sheet(a, h, next((r for r in mm if r["game"] == f"{a} at {h}"), None), A, QBS, CAL_RUN.get("cal"), sides,
                                ((WX or {}).get("games", {}).get(g.game_id) or {}).get("text"), T),
             "summary": {t: {"record": T.loc[t, "record"], "rating": float(T.loc[t, "rating_pg"]), "rating_rank": int(T.loc[t, "rating_rank"]),
@@ -1632,6 +1645,10 @@ def build_matchups(T, nxt, MM, A, mm, notes, PL, US, QBS, REF, ARR, UN, WX=None,
             "unusual": {t: UN["flagged"].get(t, []) for t in (a, h)}, "qb_ints": {t: UN["ints"].get(t, []) for t in (a, h)},
             "note": notes.get("games", {}).get(label), "post": notes.get("postgame", {}).get(label),
         })
+        for s in (games[-1]["plan"] or {}).get("sides", []):          # a starter named in the plan must not read as settled when he is not
+            note = qb_status.open_note((QBS.get(s["off"], {}) or {}).get("avail"))
+            if note:
+                s["lines"] = [x + f" His start is {note}." if x.startswith("Quarterback:") else x for x in s["lines"]]
     return games
 
 
@@ -1667,6 +1684,18 @@ def caller_blitz_split(d: str) -> str:
             f"{cs['before']['caller']}.")
 
 
+BLOCK_GAP = 8      # places between the two blocking ranks before the indicator is read as leaning one way
+
+
+def _blocking(o, d, fav, ro, rdd, v):
+    """Yards before contact, offence against defence, as a note on a run-game gap: it supports the gap, works against it, or
+    (the two ranks within BLOCK_GAP places) is context only. Both ranks run 1 = best for that unit."""
+    text = (f"Blocking indicator: {o} yards before contact {v(o, 'ybc_per_att', 'n2')} ({ordinal(ro)}); {d} allows "
+            f"{v(d, 'def_ybc_allowed', 'n2')} ({ordinal(rdd)}).")
+    lean = o if rdd - ro >= BLOCK_GAP else d if ro - rdd >= BLOCK_GAP else None
+    return ("uncertain" if lean is None else "supports" if lean == fav else "weakens", text)
+
+
 def find_mismatches(o, d, T, MM, QBX):
     """Rule-based scan of eleven mismatch types for offence o against defence d. Each finding keeps the
     evidence, the mechanism, what could neutralise it, whether a matchup-specific split supports it, and a
@@ -1677,9 +1706,20 @@ def find_mismatches(o, d, T, MM, QBX):
     v = lambda t, col, f: fmt(T.loc[t, col], f)
     lg = lambda col: T[col].mean()
 
+    # Second outside review, 2026-12-19: one list, "What could cancel it", had mixed notes that work against the favoured unit
+    # with notes that back it up and notes about how far the figures can be trusted. Each note now says which it is:
+    #   weakens    works against the unit the gap favours
+    #   supports   points the same way as the gap
+    #   uncertain  says how far to trust the figures, not which way they lean
+    Wk = lambda s: ("weakens", s) if s else None                                      # noqa: E731
+    Un = lambda s: ("uncertain", s) if s else None                                    # noqa: E731
+    way = lambda helps, s: (("supports" if helps else "weakens"), s) if s else None   # noqa: E731
+
     def add(kind, fav, evidence, mechanism, neutral, specific, conf):
+        fac = [n if isinstance(n, tuple) else ("uncertain", n) for n in neutral if n]
         F.append({"kind": kind, "favours": fav, "evidence": evidence, "mechanism": mechanism,
-                  "neutralisers": [n for n in neutral if n], "specific": specific, "conf": conf})
+                  "factors": [{"k": k, "t": t} for k, t in fac],
+                  "neutralisers": [t for k, t in fac if k != "supports"], "specific": specific, "conf": conf})
 
     # 1 rushing offence vs run defence
     ro, rdd = r("off_adj_epa_rush", True), rd("def_adj_epa_rush", False)
@@ -1699,13 +1739,13 @@ def find_mismatches(o, d, T, MM, QBX):
             f"{d} run defence {ordinal(rdd)} (allows {v(d, 'def_adj_epa_rush', 'epa')}, {v(d, 'def_ypc', 'n2')} yds/carry).",
             "Designed runs that keep the offence on schedule, shorter third downs and more play-action." if fav == o else
             "The defence can stop the run with its base front, leave the offence facing long third downs and make it one-dimensional.",
-            [f"Run-defence EPA has no reliable team-to-team signal yet (shrinkage keeps {MM['epa_rush']['def']['w'][d]:.0%} of {d}'s record)."
+            [Un(f"Run-defence EPA has no reliable team-to-team signal yet (shrinkage keeps {MM['epa_rush']['def']['w'][d]:.0%} of {d}'s record).")
              if MM["epa_rush"]["def"]["w"][d] < 0.35 else None,
-             f"{o} offensive-line regulars out: {int(T.loc[o, 'absent_OL'])}." if T.loc[o, "absent_OL"] > 0 else None,
-             f"{o} offence has faced {'easier' if T.loc[o, 'sos_off'] > 0 else 'tougher'} defences than average ({T.loc[o, 'sos_off']:+.3f})."
+             way(fav == d, f"{o} offensive-line regulars out: {int(T.loc[o, 'absent_OL'])}.") if T.loc[o, "absent_OL"] > 0 else None,
+             Un(f"{o} offence has faced {'easier' if T.loc[o, 'sos_off'] > 0 else 'tougher'} defences than average ({T.loc[o, 'sos_off']:+.3f}); "
+                "the adjusted figures already allow for it.")
              if abs(T.loc[o, "sos_off"]) > 0.02 else None,
-             f"Blocking indicator: {o} yards before contact {v(o, 'ybc_per_att', 'n2')} ({ordinal(r('ybc_per_att', True))}); {d} allows "
-             f"{v(d, 'def_ybc_allowed', 'n2')} ({ordinal(rd('def_ybc_allowed', False))})."],
+             _blocking(o, d, fav, r("ybc_per_att", True), rd("def_ybc_allowed", False), v)],
             spec, finding_conf(min(ro, rdd) <= 5 and max(ro, rdd) >= 28, [MM["epa_rush"]["off"]["w"][o], MM["epa_rush"]["def"]["w"][d]]))
     # 2 passing offence vs pass defence
     po, pdd = r("off_adj_epa_db", True), rd("def_adj_epa_db", False)
@@ -1718,9 +1758,9 @@ def find_mismatches(o, d, T, MM, QBX):
             f"{d} pass defence {ordinal(pdd)} (allows {v(d, 'def_adj_epa_db', 'epa')}, {v(d, 'def_ypa', 'n2')} Y/A).",
             "Efficient early-down passing and third-down conversions through the air." if fav == o else
             "Coverage that limits completions and forces the offence to sustain long drives without big gains.",
-            [q.get("caution"),
-             f"{d} pass rush {ordinal(rd('def_pressure_rate', True))} in pressure rate could disrupt the passing game." if fav == o and rd("def_pressure_rate", True) <= 10 else None,
-             f"{d} defensive-back regulars out: {int(T.loc[d, 'absent_DB'])}." if T.loc[d, "absent_DB"] > 0 else None],
+            [Un(q.get("caution")),
+             Wk(f"{d} pass rush {ordinal(rd('def_pressure_rate', True))} in pressure rate could disrupt the passing game.") if fav == o and rd("def_pressure_rate", True) <= 10 else None,
+             way(fav == o, f"{d} defensive-back regulars out: {int(T.loc[d, 'absent_DB'])}.") if T.loc[d, "absent_DB"] > 0 else None],
             spec, finding_conf(min(po, pdd) <= 5 and max(po, pdd) >= 28, [MM["epa_db"]["off"]["w"][o], MM["epa_db"]["def"]["w"][d]]))
     # 3/4 protection vs pass rush
     pa, pr = r("off_pressure_rate", False), rd("def_pressure_rate", True)
@@ -1728,15 +1768,15 @@ def find_mismatches(o, d, T, MM, QBX):
         add("Strong protection vs weak pass rush", o,
             f"{o} allows pressure on {v(o, 'off_pressure_rate', 'pct')} of dropbacks ({ordinal(pa)}); {d} generates {v(d, 'def_pressure_rate', 'pct')} ({ordinal(pr)}).",
             "Clean pockets: more time for intermediate and deep concepts, fewer sacks and fewer drive-killing negative plays.",
-            [f"{d} may blitz more to compensate (blitz rate {v(d, 'def_blitz_rate', 'pct')})."], None,
+            [Wk(f"{d} may blitz more to compensate (blitz rate {v(d, 'def_blitz_rate', 'pct')}).")], None,
             finding_conf(pa <= 4 and pr >= 29, [MM["pressure"]["off"]["w"][o], MM["pressure"]["def"]["w"][d]]))
     if pa >= 25 and pr <= 8:
         add("Weak protection vs elite pass rush", d,
             f"{o} allows pressure on {v(o, 'off_pressure_rate', 'pct')} ({ordinal(pa)} in protection); {d} generates {v(d, 'def_pressure_rate', 'pct')} ({ordinal(pr)}).",
             "Pressure that shortens dropbacks, creates sacks and forces hurried throws on obvious passing downs.",
-            [f"{o} quarterback time to throw {v(o, 'time_to_throw', 'n2')} s ({ordinal(rank(T.time_to_throw, False)[o])} quickest): a quick game can blunt the rush."
+            [Wk(f"{o} quarterback time to throw {v(o, 'time_to_throw', 'n2')} s ({ordinal(rank(T.time_to_throw, False)[o])} quickest): a quick game can blunt the rush.")
              if rank(T.time_to_throw, False)[o] <= 10 else None,
-             (f"PFR pressure data is missing {int((T.games - T.off_pfr_games).clip(lower=0).sum() // 2)} games."
+             (Un(f"PFR pressure data is missing {int((T.games - T.off_pfr_games).clip(lower=0).sum() // 2)} games.")
               if (T.games - T.off_pfr_games).clip(lower=0).sum() else None)],
             None, finding_conf(pa >= 29 and pr <= 4, [MM["pressure"]["off"]["w"][o], MM["pressure"]["def"]["w"][d]]))
     # 5 mobile QB vs QB-run containment
@@ -1844,6 +1884,8 @@ def qb_context(t, d_team, MM, qbs, T, hsign):
             return r["name"] + f" ({r['news_status']}{tail})"
         if r.get("news_status"):
             return r["name"] + f" ({r['news_status']}; reference only)"
+        if r.get("avail_code") in ("reserve_open", "activated"):        # he can still play: never "reference only"
+            return r["name"] + f" ({r['avail']})"
         if r.get("roster_status") == "RES":
             return r["name"] + " (on the reserve list; reference only)"
         return r["name"] + (f" ({tail[2:]})" if tail else "")
@@ -2014,7 +2056,7 @@ def structured_reports(T, nxt, MM, games, qbs, trv, study, fat):
             parts["travel"][t] = travel_view(t, tr_by.get(t), study)
         cn = []
         for f in parts["mismatches"]:
-            cn += [f"{f['kind']} ({f['favours']}): {n}" for n in f["neutralisers"]]
+            cn += [f"{f['kind']} ({f['favours']}): {n}" for n in f["neutralisers"]]     # weakening and uncertain notes; never a supporting one
         cn.append(f"League-wide fatigue check ({fat['seasons'][0]}-{fat['seasons'][-1]}): ten extra defensive plays earlier in a game changed EPA allowed per play by "
                   f"{fat['play_epa']['coef']:+.4f} (95% CI {fat['play_epa']['coef'] - 1.96 * fat['play_epa']['se']:+.3f} to {fat['play_epa']['coef'] + 1.96 * fat['play_epa']['se']:+.3f}), "
                   "so workload concerns are context, not an expected effect.")
@@ -2072,6 +2114,9 @@ def player_status(A, US: dict | None) -> dict:
                 why = str(x.reason)
                 out.setdefault(t, {})[names[x.gsis_id]] = {"group": x.status_group, "label": x.status_label, "reason": why[:1].upper() + why[1:],
                                                            "missed": int(x.games_missed) if pd.notna(x.games_missed) else 0}
+        for r in rows:                                   # left the club (usage.py): never a row in the workload watch
+            if r.get("left"):
+                out.setdefault(t, {})[r["name"]] = {"group": role_watch.GONE, "label": "Left the team", "reason": str(r.get("status") or ""), "missed": 0}
     return out
 
 
@@ -2107,10 +2152,10 @@ def short_view(games: list, reports: dict, mm: list, T, A, Q, qbs: dict, WX, CAL
             new = A[(A.team == t) & A.status_class.isin(ok) & (A.term == "new") & (A.share >= 0.5) & (A.position != "QB")]
             new = new.sort_values("share", ascending=False).drop_duplicates("player")
             if len(new):
-                out[t] = [", ".join(f"{x.player} ({x.position}{'' if x.status_group == 'confirmed' else group_tag(x)})" for x in new.head(4).itertuples())
+                out[t] = [", ".join(f"{x.player} ({x.position}{'' if x.status_group == 'confirmed' else group_tag(x)})" for x in new.head(4).itertuples())  # a Doubtful says so
                           + (f" and {len(new) - 4} more" if len(new) > 4 else "")]
             c = qb_change(t, qbs.get(t, {}))
-            if c and t not in watch:
+            if c and t not in watch and not c.get("open"):
                 qc.append(f"{t} start {c['name']}, {'a rookie' if c['cls'] == 'rookie' else 'a backup' if c['cls'] == 'veteran backup' else 'who joined during the season'}.")
         g["watch"] = [page_summary.watch_note(t, watch[t], qbs.get(t, {}).get("qbs", []), Q, int(T.loc[t, "off_dropbacks"]))
                       for t in (a, h) if t in watch]
@@ -2136,8 +2181,15 @@ def main():
     nxt = pd.read_csv(d / "next_week_schedule.csv")
     meta = json.loads((d / "bundle_meta.json").read_text())
     WK.update(thru=meta["through_week"], word=WORDS.get(meta["through_week"], str(meta["through_week"])))
-    A["status_group"] = [status_group(c, w, WK["thru"]) for c, w in zip(A.status_class, A.last_report_week)]
+    A["status_group"] = [status_group(c, w, WK["thru"], r) for c, w, r in zip(A.status_class, A.last_report_week, A.reason)]
     A["status_label"] = A.status_group.map(STATUS_GROUPS)
+    # a quarterback the hand-kept note records as activated from the reserve list since the roster file: his row says so
+    WATCH = page_summary.load_watch(meta["season"], meta["through_week"] + 1)
+    for t, w in WATCH.items():
+        for n in w.get("activated") or []:
+            m = (A.team == t) & (A.player == n) & (A.status_class == "confirmed: reserve list")
+            A.loc[m, "status_group"], A.loc[m, "status_label"] = "awaiting", "Reported activated"
+            A.loc[m, "reason"] = A.loc[m, "reason"].astype(str) + "; reported activated since (see the quarterback note)"
     NG = load_ngs(meta["season"])
     if NG:
         for t, rec in NG["teams"].items():
@@ -2201,6 +2253,8 @@ def main():
     profiles = {t: profile(t, T, U, G, meta) for t in T.index}
     MM = json.loads((d / "matchup_models.json").read_text())
     CTX = json.loads((d / "context.json").read_text())
+    # one reading of every quarterback's availability, before any panel is built (qb_status.py)
+    qb_status.unify(CTX["qb"], WATCH, meta["through_week"])
     mm = mismatches(T, nxt, MM, CTX["qb"])
     TRV = pd.read_csv(d / "travel_next_week.csv").replace({np.nan: None}).to_dict("records")
     for r in TRV:
@@ -2356,7 +2410,7 @@ def main():
         C("def_contested_rate", "Contested targets forced", "pct", 1, "FTN: share of targets into tight coverage"),
         C("def_contested_cmp", "Contested catches allowed", "pct", -1),
         C("pl_top_cov", "Most-targeted defender (targets, rating allowed)", "str", 0, "PFR nearest defender in coverage"),
-        C("pl_tgt_out_share", "Targets on defenders now out", "pct", 0, "Share of targets where the nearest defender is now out (reserve list or Out/Doubtful)"),
+        C("pl_tgt_out_share", "Targets on defenders counted as out", "pct", 0, "Share of targets where the nearest defender is counted as out (reserve list, Out or Doubtful)"),
         C("def_deep_att", "Deep att. faced", "int", 0), C("def_deep_epa", "EPA allowed, 20+ air yd", "epa", -1), C("def_deep_comp", "Deep comp. allowed", "pct", -1),
         C("def_air_per_cmp", "Air yds/completion allowed", "n1", 0), C("def_yac_per_cmp", "YAC/completion allowed", "n1", -1),
         C("def_air_share", "Share allowed in the air", "pct", 0, "Low = a defence that gives up its yards after the catch (tackling, zone underneath)"),
@@ -2542,7 +2596,7 @@ def main():
         C("def_qb_fault_sack_share", "Its sacks on the QB", "pct", 0, "FTN: share of this defence's sacks charted as the quarterback's fault (low = the rush earned them)"),
         C("pl_top_rusher", "Top pass rusher (pressures, share)", "str", 0, "PFR player pressures"),
         C("pl_top3_press_share", "Top-3 share of pressures", "pct", 0, "High = pressure depends on a few players"),
-        C("pl_press_out_share", "Pressures by players now out", "pct", 0, "Share of the team's player pressures made by players now out (reserve list or Out/Doubtful)"),
+        C("pl_press_out_share", "Pressures by players counted as out", "pct", 0, "Share of the team's player pressures made by players counted as out (reserve list, Out or Doubtful)"),
     ], "def_pressure_rate", "Pressure counts the whole play (coverage and the QB's hold time too); win rate isolates the rushers." + wr_note))
     tables.append(table("press_off", "Pass protection", [
         C("off_pressure_rate", "Pressure allowed", "pct", -1), C("off_sack_rate", "Sack rate", "pct", -1),
@@ -2990,8 +3044,7 @@ def main():
             "findings": page_summary.findings(T, mm, STREAKS, CAL, meta["through_week"] + 1, ETG), "notable": NOTABLE["v"],
             "gaptext": page_summary.gap_text(CAL),
             "usage": {**trim_usage(US, tables), "hotcold": list(HCT.values())}, "callers": {"sources": CL["sources"], "splits": CL["splits"], "checked": CL["checked"], "league": CL["league"]}}
-    short_view(data["games"], data["reports"], mm, T, A, Q, CTX["qb"], WX, CAL,
-               page_summary.load_watch(meta["season"], meta["through_week"] + 1), CTX["travel"], CL=CL, US=US)
+    short_view(data["games"], data["reports"], mm, T, A, Q, CTX["qb"], WX, CAL, WATCH, CTX["travel"], CL=CL, US=US)
     nxt_w = meta["through_week"] + 1
     n_rep = A.loc[A.last_report_week == nxt_w, "team"].nunique()
     data["meta"]["inj_note"] = (f"{n_rep} teams already have a week {nxt_w} injury report in the data; other statuses come from each team's latest report and roster."
@@ -3277,11 +3330,12 @@ its source and date ({'loaded' if REF['assign_loaded'] else 'not loaded yet'}).{
 <li><b>Absences</b>: snap-count players are linked to rosters through the nflverse players table (PFR id to gsis id), then the roster's own PFR id, then team and name.
 Each player's status is his latest weekly-roster row. A regular inactive (INA) for each of the team's last three games with no injury designation counts as out
 ("inactive 3+ games"); a player active on a roster dated after a missed game is not flagged; a report for a game the player then played is not counted.
-Each row carries one of four labels, which say what the evidence is and change no count. <i>Confirmed out</i>: on the reserve list, or Out or Doubtful on the
-report for the coming game. <i>Practice report</i>: Questionable, or a missed or limited practice, on that report. <i>Previous absence</i>: he missed games and no
+Each row carries one of five labels, which say what the evidence is and change no count. <i>Confirmed out</i>: on the reserve list, or Out on the
+report for the coming game. <i>Doubtful</i>: Doubtful on that report; he is counted as out, as before, and named as doubtful wherever he is listed.
+<i>Practice report</i>: Questionable, or a missed or limited practice, on that report. <i>Previous absence</i>: he missed games and no
 report names him (inactive for each of the last three games, or absent from the latest one). <i>Awaiting update</i>: his last status comes from the report for a
-game already played, so it is evidence about that game and not the coming one. The counts of regulars out include confirmed out, three straight inactive games,
-and an Out or Doubtful that is awaiting an update.</li>
+game already played, so it is evidence about that game and not the coming one. The counts of regulars out include confirmed out, doubtful, three straight
+inactive games, and an Out or Doubtful that is awaiting an update.</li>
 <li><b>Regulars</b>: 50%+ of offensive or defensive snaps in the games he played, at least two games, and at least half of the team's games up to his last
 appearance (a starter hurt early stays in; a fill-in with two late games stays out), one row per player at his most-played position. A quarterback counts only when he started the team's latest game or has its most starts (a backup is not an absence).
 Each absence shows when he last played and how many team games he has missed: <i>new</i> = 0-1 games, <i>long-term</i> = 2 or more. A long-term absence states how many

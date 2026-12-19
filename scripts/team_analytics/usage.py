@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 import reliability
-from depth import OUT_CLASSES, STATUS_TEXT, _norm
+from depth import OUT_CLASSES, STATUS_TEXT, _norm, status_text
 
 RB_MIN, REC_MIN = 40, 20
 OUT, STATUS = OUT_CLASSES, STATUS_TEXT
@@ -43,8 +43,23 @@ NEW_WEEKS, NEW_TOUCHES = 3, 40      # a newcomer: on the roster for at most this
 TGT_FLAG, CAR_FLAG = 0.20, 0.35   # a caution when players now out had this share of targets / carries
 
 
+def _doubt(status: str) -> str:
+    """', doubtful' after a name counted as out on a Doubtful, so a list of absent players never calls him out."""
+    return ", doubtful" if str(status or "").startswith("doubtful") else ""
+
+
 def _f(v):
     return None if v is None or (isinstance(v, float) and np.isnan(v)) else float(v)
+
+
+def games_with_a_touch(tg: pd.DataFrame, ca: pd.DataFrame) -> pd.Series:
+    """(team, player) -> the number of games in which he had a target or a carry: the two sets of games joined, never the larger
+    of the two counts (outside review, 2026-12-19: a player with targets in some games and carries in others was given too few
+    games, 43 players in the week 15 report). `tg` are targets and `ca` designed carries, one row per play."""
+    cols = ["team", "gsis", "game_id"]
+    both = pd.concat([tg[["posteam", "receiver_player_id", "game_id"]].set_axis(cols, axis=1),
+                      ca[["posteam", "rusher_player_id", "game_id"]].set_axis(cols, axis=1)])
+    return both.dropna(subset=["gsis"]).drop_duplicates().groupby(["team", "gsis"]).size()
 
 
 def build(p: pd.DataFrame, season: int, through_week: int, absences: pd.DataFrame, fetch) -> dict:
@@ -53,6 +68,19 @@ def build(p: pd.DataFrame, season: int, through_week: int, absences: pd.DataFram
     last = ros.sort_values("week").drop_duplicates("gsis_id", keep="last").set_index("gsis_id")
     pos = last.position.replace({"FB": "RB"})
     name = last.full_name
+    team_ros_week = ros.groupby("team").week.max()
+
+    def left(t, g) -> str | None:
+        """'left the team' when his newest roster row is with another club, shows him released or retired, or is older than this
+        club's newest roster week (the rule the absences use). His games stay in the team's figures; he is never listed as an option."""
+        if g not in last.index:
+            return None
+        r = last.loc[g]
+        if r.team != t:
+            return f"left the team (now with {r.team})"
+        if r.status in ("CUT", "RET", "TRD", "TRT") or r.week < team_ros_week.get(t, r.week):
+            return "left the team"
+        return None
 
     # snap counts: PFR ids -> gsis through the roster, else team + name
     sn = fetch(f"snap_counts/snap_counts_{season}.parquet")
@@ -77,7 +105,7 @@ def build(p: pd.DataFrame, season: int, through_week: int, absences: pd.DataFram
         pid = sn[(sn.team == a.team) & (sn.player == a.player)].pfr_player_id.head(1)
         g = gsis_of(a.team, a.player, pid.iloc[0] if len(pid) else None)
         if g:
-            st[(a.team, g)] = a.status_class
+            st[(a.team, g)] = (a.status_class, getattr(a, "reason", None))
 
     tg = p[p.att & p.receiver_player_id.notna()].copy()
     tg["rec_yds"] = np.where(tg.complete_pass == 1, tg.yards_gained, 0)
@@ -117,6 +145,7 @@ def build(p: pd.DataFrame, season: int, through_week: int, absences: pd.DataFram
     c["car_l3"] = ca[ca.l3].groupby(["posteam", "rusher_player_id"]).size()
     c.index.names = ["team", "gsis"]
     U = r.join(c, how="outer").reset_index()
+    touch_games = games_with_a_touch(tg, ca)
     U = U.join(snp, on=["team", "gsis"])
 
     # Next Gen weekly rows: rush yards over expected, separation
@@ -143,15 +172,16 @@ def build(p: pd.DataFrame, season: int, through_week: int, absences: pd.DataFram
         t, g = x.team, x.gsis
         tgt, car = (x.targets if x.targets == x.targets else 0), (x.carries if x.carries == x.carries else 0)
         pp = pos.get(g, "other")
-        sc = st.get((t, g))
+        sc, why = st.get((t, g), (None, None))
+        gone = left(t, g)
         rr = ng_r.loc[g] if g in ng_r.index else None
         vv = ng_v.loc[g] if g in ng_v.index else None
         rp = pr.loc[(t, g)] if (t, g) in pr.index else None
         vp = pv.loc[(t, g)] if (t, g) in pv.index else None
         rows.append({
             "id": g, "name": str(name.get(g, g)), "team": t, "pos": pp,
-            "games": int(max(x.tgt_games if x.tgt_games == x.tgt_games else 0, x.car_games if x.car_games == x.car_games else 0)),
-            "snap_pct": _f(x.snap_pct), "status": STATUS.get(sc, ""), "out": sc in OUT,
+            "games": int(touch_games.get((t, g), 0)),
+            "snap_pct": _f(x.snap_pct), "status": gone or status_text(sc, why), "out": sc in OUT, "left": bool(gone),
             "targets": int(tgt), "tgt_share": _f(tgt / team_tgt.get(t, np.nan)),
             "air_share": _f(x.air / team_air.get(t, np.nan)) if tgt else None,
             "rec": int(x.rec) if tgt else 0, "rec_yds": int(x.rec_yds) if tgt else 0, "rec_td": int(x.rec_td) if tgt else 0,
@@ -217,8 +247,8 @@ def build(p: pd.DataFrame, season: int, through_week: int, absences: pd.DataFram
     for t, x in P.groupby("team"):
         o = x[x.out]
         teams[t] = {"tgt_out_share": float(o.tgt_share.fillna(0).sum()), "car_out_share": float(o.car_share.fillna(0).sum()),
-                    "tgt_out_names": [f"{r.name} ({r.tgt_share:.0%} of targets)" for r in o[o.targets > 0].itertuples()],
-                    "car_out_names": [f"{r.name} ({r.car_share:.0%} of carries)" for r in o[o.carries > 0].itertuples()]}
+                    "tgt_out_names": [f"{r.name} ({r.tgt_share:.0%} of targets{_doubt(r.status)})" for r in o[o.targets > 0].itertuples()],
+                    "car_out_names": [f"{r.name} ({r.car_share:.0%} of carries{_doubt(r.status)})" for r in o[o.carries > 0].itertuples()]}
 
     def rank_rows(m):
         out = P[m].replace({np.nan: None}).to_dict("records")

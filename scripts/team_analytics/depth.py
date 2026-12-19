@@ -30,6 +30,21 @@ STATUS_TEXT = {"confirmed: reserve list": "out (reserve list)", "listed Out/Doub
                "inactive 3+ games": "out (inactive 3+ games)", "listed Questionable": "questionable",
                "did not practise": "did not practise", "limited in practice": "limited in practice",
                "unconfirmed": "missed last game", "rest day": "rest day (not injured)"}
+DOUBTFUL_TEXT = "doubtful (counted as out)"
+
+
+def listed_doubtful(status_class, reason) -> bool:
+    """Doubtful, not Out, on the injury report (outside review, 2026-12-19: the page called both 'confirmed out'). A Doubtful
+    still counts as out everywhere (OUT_CLASSES); only what he is called changes. The report's own word is the end of the
+    absence's `reason` ('week 15 report: Doubtful')."""
+    return status_class == "listed Out/Doubtful" and str(reason or "").strip().endswith("Doubtful")
+
+
+def status_text(status_class, reason=None) -> str:
+    """A player's status in words, for the player tables: Out and Doubtful are told apart."""
+    if status_class == "listed Out/Doubtful":
+        return DOUBTFUL_TEXT if listed_doubtful(status_class, reason) else "out"
+    return STATUS_TEXT.get(status_class, "") if isinstance(status_class, str) else ""
 
 
 SUFFIX = {"jr", "sr", "ii", "iii", "iv", "v"}

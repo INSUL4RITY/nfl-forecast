@@ -11,8 +11,8 @@ his share over all the games before it, and his share over the last three. The e
 happened. A separate count takes the cases where the last-three share was at least JUMP above the share of the games before
 those three, and asks where the next game landed.
 
-Limits, all stated on the page: one season; the three-game windows overlap; a zero in the next game includes games the player
-missed, so "falling back" mixes losing the role with not playing; ranks use final position labels. The range of each difference
+Limits, all stated on the page: one season; the three-game windows overlap; a zero in the next game cannot say whether
+the player was inactive, played without the ball or had left the club, so "falling back" mixes all three; ranks use final position labels. The range of each difference
 resamples whole weeks (20,000 draws, fixed seed), since the same players repeat within a week's games.
 
     .venv\\Scripts\\python.exe scripts\\team_analytics\\backtest_role_usage.py --write

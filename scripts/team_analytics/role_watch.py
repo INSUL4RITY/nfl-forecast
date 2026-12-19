@@ -8,12 +8,14 @@ Two things can appear for an offence:
           position, with their carries AND targets in each of the last three games, because the back who takes the runs is not
           always the one who takes the throws;
   moves   a back, receiver or tight end whose share over the last three games differs from his share of the games before them by
-          MOVE or more. A change that one game accounts for is left out as a blip, unless it is a fall with a game of none in it,
-          which may be a missed game: that one is shown and says so.
+          MOVE or more. A change that one game accounts for is left out as a blip, unless it is a fall with a game of none in it:
+          that one is shown, and the note says a game with no carry or target does not show he was absent.
 
 What a recent share is worth comes from backtest_role_usage.py (role_usage_check.json): this season the last three games were the
 closer guide for backs' carries and no better for receivers' and tight ends' targets, and after a rise the next game fell back
-about halfway, much of it through players who did not play. So the card is a list of things to check.
+about halfway, much of it in next games with no carry or target at all. A zero in the logs cannot say whether the player was
+inactive, played without the ball or had left the club (outside review, 2026-12-19), so nothing here reads one as an absence
+unless the snap counts say he missed the game. So the card is a list of things to check.
 """
 from __future__ import annotations
 
@@ -32,7 +34,8 @@ STAT = {"RB": ("n", "carries"), "WR": ("t", "targets"), "TE": ("t", "targets")}
 ROOM_WORD = {"RB": "Other backs", "WR": "Other wide receivers", "TE": "Other tight ends"}
 GROUP_ROWS = {"RB": (("rush_yds", "rushing by backs"), ("rec_yds_RB", "passes to backs")), "WR": (("rec_yds_WR", "passes to wide receivers"),),
               "TE": (("rec_yds_TE", "passes to tight ends"),)}
-LISTED = ("confirmed", "practice", "previous", "awaiting")      # status groups that count as a label here; a rest day does not
+LISTED = ("confirmed", "doubtful", "practice", "previous", "awaiting")      # status groups that count as a label here; a rest day does not
+GONE = "left"                                                              # on another club's roster, released or retired (usage.py)
 
 
 def shares(L: dict) -> list[dict]:
@@ -84,7 +87,7 @@ def move_note(r: dict, st: dict | None) -> str:
         if st and st.get("missed"):
             bits.append(f"No {r['stat']} in {wk}; he has missed {st['missed']} game{'' if st['missed'] == 1 else 's'}, so this is absence more than role.")
         else:
-            bits.append(f"No {r['stat']} in {wk}; the log does not say whether he played.")
+            bits.append(f"No {r['stat']} in {wk}. That does not show he was absent: the log records carries and targets, not who took the field.")
     return " ".join(bits)
 
 
@@ -102,6 +105,8 @@ def card(team: str, L: dict | None, status: dict, rows: list[dict] | None = None
     if not S:
         return None
     weeks = S[0]["weeks"]
+    # a player who has left the club is no longer anyone's option here: his games stay in the team's totals, he gets no row
+    S = [x for x in S if (status.get(x["name"]) or {}).get("group") != GONE]
     listed = lambda n: (status.get(n) or {}).get("group") in LISTED                     # noqa: E731
     rooms = []
     for r in sorted((x for x in S if listed(x["name"]) and x["season"] >= REGULAR[x["stat"]]), key=lambda x: -x["season"])[:MAX_ROOMS]:
@@ -138,7 +143,8 @@ def check_line() -> str:
             f"games were the closer guide to the next game ({100 * b['RB']['err_last3']:.1f} points of error against {100 * b['RB']['err_season']:.1f} for the "
             f"season share); for receivers' and tight ends' targets they were no better. After a rise of {100 * CHECK['rise']:.0f} points or more, the next game "
             f"averaged {j['next']:.1%}, between the season share ({j['season']:.1%}) and the last three ({j['last3']:.1%}), and {j['zeros']} of those "
-            f"{j['cases']} next games had no carry or target, which includes games missed. A jump is a reason to check who is available, not a projection.")
+            f"{j['cases']} next games had no carry or target (a zero does not show whether the player was inactive or played without the ball). "
+            "A jump is a reason to check who is available, not a projection.")
 
 
 def method() -> str:
@@ -150,7 +156,7 @@ def method() -> str:
     return (f"<h3>Workload watch</h3><p>Each offence's card lists a regular with a status label (at least {REGULAR['carries']:.0%} of the team's carries or "
             f"{REGULAR['targets']:.0%} of its targets this season) with the other players at his position, and any back, receiver or tight end whose share of the "
             f"team's carries or targets over the last three games differs from his share of the games before them by {100 * MOVE:.0f} points or more (a change that a single game accounts for is left out, unless it is a "
-            "fall with a game of none in it, which may be a missed game). Shares use "
+            "fall with a game of none in it). Shares use "
             "the carries and targets in the game logs; a team's carries include its quarterback's designed runs. The card describes and never projects a share. "
             f"A check on this season's logs (<code>backtest_role_usage.py</code>, weeks {CHECK['weeks'][0]}-{CHECK['weeks'][1]}, suggested by an outside review and "
             f"rebuilt here) took each team's second and third options at a position before every game from its seventh and compared two guesses at the "
@@ -159,7 +165,10 @@ def method() -> str:
             f"({b['TE']['cases']}). Only the backs' range excludes zero. In the {j['cases']} cases where the last-three share was {100 * CHECK['rise']:.0f} points or "
             f"more above the earlier share, the next game averaged {j['next']:.1%} against {j['last3']:.1%} over the last three and {j['season']:.1%} for the "
             f"season, and there the season share was the closer guess ({100 * j['err_season']:.1f} against {100 * j['err_last3']:.1f} points). {j['zeros']} of those "
-            f"next games had no carry or target, which includes games the player missed; in the other {j['with_work']['cases']} the next game averaged "
-            f"{j['with_work']['next']:.1%} against {j['with_work']['last3']:.1%}, so most of the fall is players not playing. That split selects on the outcome and is "
+            f"next games had no carry or target; in the other {j['with_work']['cases']} the next game averaged "
+            f"{j['with_work']['next']:.1%} against {j['with_work']['last3']:.1%}, so most of the fall sits in the games with no carry or target at all. "
+            "A zero cannot establish that a player did not take part: the logs record carries and targets, not who was active or on the field, so those games "
+            "mix players who were inactive, players who played without the ball and players who had left the club. The card calls a game missed only when "
+            "the snap counts behind the absence list say so. That split selects on the outcome and is "
             "context, not a test. Limits: one season, three-game windows that overlap, ranges that resample whole weeks, and no record of who was active "
             "before each game.</p>")

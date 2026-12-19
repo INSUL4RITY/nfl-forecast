@@ -1,6 +1,6 @@
 {
  "depth": {
-  "as_of": "2026-12-19T07:01:06Z",
+  "as_of": "2026-12-19T17:01:18Z",
   "absences": [
    {
     "team": "ARI",
@@ -870,13 +870,13 @@
     "team": "HOU",
     "player": "Ed Ingram",
     "slot": "RG",
-    "next_up": "Wyatt Teller",
-    "next_up_rank": 2,
-    "still_first": true,
+    "next_up": "Febechi Nwaiwu",
+    "next_up_rank": 1,
+    "still_first": false,
     "note": "",
-    "next_up_snaps": 190,
+    "next_up_snaps": 182,
     "next_up_games": 4,
-    "next_up_last_share": 0.64
+    "next_up_last_share": 0.32
    },
    {
     "team": "HOU",
@@ -1699,8 +1699,8 @@
     "player": "Francis Mauigoa",
     "slot": "RG",
     "next_up": "Josh Sills",
-    "next_up_rank": 2,
-    "still_first": true,
+    "next_up_rank": 1,
+    "still_first": false,
     "note": "",
     "next_up_snaps": 23,
     "next_up_games": 1,
@@ -2339,11 +2339,13 @@
     "last_week": 14,
     "ol_new": [
      "LT Aireontae Ersery",
+     "RG Febechi Nwaiwu",
      "RT Trent Brown"
     ],
     "ol_dropped": [
      "Braden Smith",
-     "Blake Fisher"
+     "Blake Fisher",
+     "Ed Ingram"
     ]
    },
    "IND": {
@@ -2444,9 +2446,11 @@
     "qb_match": true,
     "last_week": 14,
     "ol_new": [
-     "C John Michael Schmitz Jr."
+     "C John Michael Schmitz Jr.",
+     "RG Josh Sills"
     ],
     "ol_dropped": [
+     "Francis Mauigoa",
      "Bryan Hudson"
     ]
    },
@@ -3542,13 +3546,13 @@
    "group": "RB",
    "kind": "skill",
    "pos": "RB",
-   "games": 12,
+   "games": 13,
    "snap_pct": 0.2723076923076923,
    "targets": 16,
    "epa_tgt": 0.08876028214321344,
    "carries": 59,
    "epa_car": -0.09076306454967356,
-   "text": "Sione Vaki: 12 games, 27.2% of snaps, 16 targets (+0.089 EPA/target, \u00b10.69), 59 carries (-0.091 EPA/carry, \u00b10.23). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
+   "text": "Sione Vaki: 13 games, 27.2% of snaps, 16 targets (+0.089 EPA/target, \u00b10.69), 59 carries (-0.091 EPA/carry, \u00b10.23). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
   },
   "DET|Avonte Maddox": {
    "group": "DB",
@@ -3679,18 +3683,18 @@
   "HOU|Ed Ingram": {
    "group": "OL",
    "kind": "ol",
-   "snaps": 190,
-   "starts": 3,
-   "other_games": 10,
-   "epa_db_started": 0.00779710531282769,
-   "epa_db_not": 0.2276184447128854,
-   "db_started": 149,
-   "db_not": 419,
-   "sack_started": 0.10067114093959731,
-   "sack_not": 0.031026252983293555,
-   "hs_started": 0.18120805369127516,
-   "hs_not": 0.09785202863961814,
-   "text": "Wyatt Teller: 190 snaps, 3 starts. Team in his starts: +0.008 EPA/dropback, sack rate 10.1% (149 dropbacks); other games +0.228, 3.1% (419 dropbacks)"
+   "snaps": 182,
+   "starts": 2,
+   "other_games": 11,
+   "epa_db_started": 0.11704841828539406,
+   "epa_db_not": 0.1808496824896541,
+   "db_started": 97,
+   "db_not": 471,
+   "sack_started": 0.09278350515463918,
+   "sack_not": 0.040339702760084924,
+   "hs_started": 0.16494845360824742,
+   "hs_not": 0.11040339702760085,
+   "text": "Febechi Nwaiwu: 182 snaps, 2 starts; too few dropbacks for a with/without split (97 in his starts, 471 in other games)"
   },
   "HOU|Trent Brown": {
    "group": "OL",
@@ -4172,13 +4176,13 @@
    "group": "WR/TE",
    "kind": "skill",
    "pos": "WR",
-   "games": 11,
+   "games": 12,
    "snap_pct": 0.41615384615384615,
    "targets": 39,
    "epa_tgt": -0.3668593179424741,
    "carries": 4,
    "epa_car": 0.20480174200798895,
-   "text": "Kevin Coleman Jr.: 11 games, 41.6% of snaps, 39 targets (-0.367 EPA/target, \u00b10.51), 4 carries (too few for a rate). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
+   "text": "Kevin Coleman Jr.: 12 games, 41.6% of snaps, 39 targets (-0.367 EPA/target, \u00b10.51), 4 carries (too few for a rate). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
   },
   "MIA|Ollie Gordon": {
    "group": "RB",
@@ -4898,13 +4902,13 @@
    "group": "RB",
    "kind": "skill",
    "pos": "RB",
-   "games": 4,
+   "games": 5,
    "snap_pct": 0.08333333333333333,
    "targets": 1,
    "epa_tgt": -2.785202378130402,
    "carries": 19,
    "epa_car": -0.1562509677499108,
-   "text": "Sean Tucker: 4 games, 8.3% of snaps, 1 target (too few for a rate), 19 carries (-0.156 EPA/carry, \u00b10.40). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
+   "text": "Sean Tucker: 5 games, 8.3% of snaps, 1 target (too few for a rate), 19 carries (-0.156 EPA/carry, \u00b10.40). Per-target and per-carry rates are mostly noise at this volume; his share of the work is the steadier guide"
   },
   "TEN|Peter Skoronski": {
    "group": "OL",

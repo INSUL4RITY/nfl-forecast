@@ -33,7 +33,22 @@ import caller_check  # noqa: E402
 import game_weather  # noqa: E402
 
 STATUS_FILES = ("injuries/injuries_{S}.parquet", "weekly_rosters/roster_weekly_{S}.parquet", "depth_charts/depth_charts_{S}.parquet")
-QC_PREFIXES = ("Absences:", "Absence classes", "Injury reports", "Duplicate players", "Next man up", "Arrivals", "Status refresh", "Weather", "Play-caller check", "Quarterback news", "Starting-QB check")
+QC_PREFIXES = ("Absences:", "Absence classes", "Injury reports", "Duplicate players", "Next man up", "Arrivals", "Status refresh", "Weather", "Play-caller check", "Quarterback news", "Starting-QB check", "Results:")
+# These lines come only from a run that downloads; a run from the cached files (--no-download) keeps the ones already saved.
+DOWNLOAD_ONLY = ("Status refresh", "Weather", "Play-caller check", "Results:")
+
+
+def final_scores(nxt: pd.DataFrame, games: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Final scores for this report's own games, copied from the schedule once they are played (second outside review,
+    2026-12-19: completed games showed no result). Only the two score columns change, and a score already saved is never
+    blanked. Nothing in the pregame analysis reads them: the page shows the result beside the analysis as it stood."""
+    g = games.drop_duplicates("game_id").set_index("game_id")
+    out = nxt.copy()
+    for c in ("away_score", "home_score"):
+        new = out.game_id.map(g[c]) if c in g else pd.Series(float("nan"), index=out.index)
+        out[c] = new.where(new.notna(), out[c] if c in out else float("nan"))
+    done = out.away_score.notna() & out.home_score.notna()
+    return out, int(done.sum())
 
 
 def main():
@@ -80,6 +95,11 @@ def main():
     ref_path.write_text(json.dumps(REF, indent=1, default=str), encoding="utf-8")
     meta["qc"] = [re.sub(r"week \d+ assignments (loaded for \d+ games|not loaded)\.$", referees.qc_tail(REF, W), q) if q.startswith("Referees:") else q
                   for q in meta["qc"]]
+    sched_path = out_dir / "next_week_schedule.csv"
+    if sched_path.exists() and not a.no_download:
+        nxt, n_final = final_scores(pd.read_csv(sched_path), cp.fetch("schedules/games.parquet", refresh=True))
+        nxt.to_csv(sched_path, index=False)
+        qc.append(f"Results: {n_final} of {len(nxt)} week {W + 1} games have a final score in the nflverse schedule; the pregame analysis is unchanged.")
     wx_path = out_dir / "weather.json"
     if wx_path.exists() and not a.no_download:   # reports built before the weather line have no file and stay without one
         WX = game_weather.update(json.loads(wx_path.read_text(encoding="utf-8")), pd.read_csv(out_dir / "next_week_schedule.csv"))
@@ -100,7 +120,8 @@ def main():
     (out_dir / "arrivals.json").write_text(json.dumps(ARR, indent=1, default=str), encoding="utf-8")
     sc_issues = qb_check.run(out_dir, S, W + 1)                  # starting-QB check (qb_check.py) on the refreshed statuses
     qc.append(qb_check.qc_line(sc_issues))
-    meta["qc"] = [q for q in meta["qc"] if not q.startswith(QC_PREFIXES)] + qc
+    drop = QC_PREFIXES if not a.no_download else tuple(x for x in QC_PREFIXES if x not in DOWNLOAD_ONLY)
+    meta["qc"] = [q for q in meta["qc"] if not q.startswith(drop)] + qc
     fresh = {m["url"]: m for m in cp.MANIFEST}
     meta["sources"] = [fresh.get(m["url"], m) for m in meta["sources"]]
     if not a.no_download:
