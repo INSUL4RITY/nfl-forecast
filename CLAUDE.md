@@ -130,8 +130,12 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
   `LineChart` draws at the width of its box (labels about 12 px on a phone; a tap or the arrow keys read one point).
   Team ratings: a "Games" column in place of "Confidence"; a fifth team is never swapped in silently. Each page has its
   own title. The About page's reviewer summary links to the forecast replay of the most recent finished game, taken
-  automatically whatever the result (never hand-pick an example). The user expects no further site changes before the
-  end of the season.
+  automatically whatever the result (never hand-pick an example). The forecast history's note names the line each
+  game's pick was taken from (`lib/pickBasis.ts`, from `locked_pick.basis`: the market-adjusted line in weeks 3-6, the
+  model line from week 7; never call the model line the number behind an early pick). A label that depends on the clock
+  (lock time, kickoff) reads it through `components/useNow.ts` (`lib/deadline.ts`), so it changes at its deadline while
+  a page stays open and when a tab is shown again; never a one-off `Date.now()`. `scripts/check_labels.js` (run by
+  `tests/test_site_labels.py`) checks both. The user expects no further site changes before the end of the season.
 - **Private trial P1 (user, 2026-12-02):** research only, never on the site, never sets a pick. Frozen artifacts and
   timestamped recordings live in git-ignored `private_trial/`; `scripts/operate.ps1` starts
   `reports/research/private_trial/record_p1.py` detached after each cycle (user-approved; records every 3 h or near a

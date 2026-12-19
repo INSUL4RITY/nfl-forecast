@@ -13,6 +13,7 @@ import { DeservedLine, DeservedPanel } from "@/components/Deserved";
 import TeamBadge from "@/components/TeamBadge";
 import { dataProblems } from "@/components/GameCard";
 import StateLabel from "@/components/StateLabel";
+import { historyBasisNote } from "@/lib/pickBasis";
 import { gradeText, pickDetail, pickExplain, pickSentence, PredictionSummary, RETRO_NOTE, TrialPanel } from "@/components/Pick";
 import { AbsencePanel } from "@/components/Absences";
 import QbPanel from "@/components/QbPanel";
@@ -454,9 +455,10 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
         <div className="panel">
           <h2>Forecast history</h2>
           <p className="small ink2" style={{ marginTop: 0 }}>One row for each published version. <b>Model line</b> is that version&apos;s
-            stats-only margin, the number behind the headline and the model pick. The <b>market-adjusted</b> columns are the same
-            version&apos;s combined forecast (the market line nudged by the football data), so they differ from the headline. A dash
-            means the version did not record that number.</p>
+            stats-only margin, the line the headline numbers come from. The <b>market-adjusted</b> columns are the same
+            version&apos;s combined forecast (the market line nudged by the football data), so they differ from the headline.{" "}
+            {historyBasisNote(g.locked_pick?.basis)}{g.pick && g.locked_pick ? " The Prediction panel shows the forecast and line that counted." : ""}{" "}
+            A dash means the version did not record that number.</p>
           <div className="table-wrap" tabIndex={0}><table>
             <thead><tr><th>Generated (cutoff)</th><th>Public evidence</th><th className="r">Model line</th><th className="r">Market-adjusted line</th>
               <th className="r">Market-adj. score</th><th className="r">Market-adj. total</th><th className="r">Market-adj. P({H})</th>

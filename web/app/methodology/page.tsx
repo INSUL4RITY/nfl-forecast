@@ -224,7 +224,13 @@ export default function Methodology() {
           readable on a phone, and a tap or the arrow keys read one point at a time. Each page has its own title. On
           Performance (18 December): week labels on the cumulative chart, a note that the market-adjusted line took no side
           in 3 games, and clearer column names. The summary for reviewers on the About page links to the forecast replay
-          of the most recent finished game, taken automatically whatever the result.</p>
+          of the most recent finished game, taken automatically whatever the result. Two more corrections the same day,
+          after a third read: the note above the forecast history called the model line the number behind the model
+          pick, which is true only from week 7. In weeks 3 to 6 the pick was taken from the market-adjusted line (61
+          games; in 26 of the 60 publicly verifiable ones the two lines were on opposite sides of the market line), and
+          the note now names the line each game&apos;s pick was taken from. The lock, kickoff and line labels were read
+          from the clock once, when a page was opened; they now change at the lock time and at kickoff while a page
+          stays open, and when a tab is shown again.</p>
         <p className="small"><b>Expected-points data revised again by nflverse, noted 14 December 2026</b> (data check only; no
           model, pick, grading or release change). nflverse revised this season&apos;s expected-points values a second time on
           23 November 2026, six days after the conversion line of 17 November was fitted, as part of rebuilding its

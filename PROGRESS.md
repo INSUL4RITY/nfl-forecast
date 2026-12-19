@@ -657,7 +657,13 @@ market lines, QB availability, injury display, weather display). A changed artif
   forecasts described as starting in week 3), games first on week pages with a short record line above, game pages in
   sections with "Forecast replay" and "Quarterback scenarios", line charts drawn at screen width, page titles, and a
   "Games" column on Team ratings. 210 tests pass; layout audit 0 issues on 14 pages at five widths, local and live.
-  Dated note on the Method page; rules in CLAUDE.md ("Site review changes").
+  Dated note on the Method page; rules in CLAUDE.md ("Site review changes"). A third read later on 19 December
+  (two fixes, both checked first): the forecast history's note now names the line each game's pick was taken from
+  (`web/lib/pickBasis.ts`: all 61 picks of weeks 3-6 came from the market-adjusted line, and in 26 of the 60 publicly
+  verifiable ones the model line was on the other side of the market line); the lock, kickoff and line labels change
+  at their deadline while a page stays open and when a tab is shown again (`web/lib/deadline.ts`,
+  `web/components/useNow.ts`). Checks: `scripts/check_labels.js` through `tests/test_site_labels.py`. Research list
+  row D13 (the reviewer's order of work and its 2026 gap table, reproduced from the published data).
 ## 3. Tests and checks (2026-09-25)
 - Live head-to-head (2026-10-13, user request; display only): `picks.head_to_head` compares combined, stats-only and market
   on the same finished, publicly verifiable games by week (margin error, winner correct) plus the vs-line records of the
