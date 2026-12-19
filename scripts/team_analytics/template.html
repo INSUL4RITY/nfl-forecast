@@ -167,6 +167,7 @@ table.mu th { white-space: normal; }
 table.mu td:first-child { white-space: normal; min-width: 9em; }
 table.mu td .muted { white-space: normal; }
 table.mu.cw td { white-space: normal; } table.mu.cw td:not(:first-child) { min-width: 9em; }      /* cells of words, not numbers: they wrap */
+table.qb td:first-child { white-space: normal; min-width: 9em; } table.qb td:first-child > small { display: block; margin-left: 0; }      /* a name with two labels took over half a tablet's width */
 td.note { white-space: normal; width: 24em; min-width: 14em; text-align: left; }
 @media (max-width: 700px) { th:first-child:not([colspan]), td:first-child:not([colspan]) { white-space: normal; width: 1px; min-width: 7.5em; } td:first-child:not([colspan]) .rec { white-space: normal; } td:first-child:not([colspan]) > small { display: block; margin-left: 0; } td:first-child:not([colspan]) > small > * { margin-left: 0; } }
 .legend { color: var(--muted); font-size: 0.8rem; }
@@ -468,7 +469,7 @@ td .rk .mk { margin-left: 1px; }
   <div class="sec-head"><h2>Special teams and coaching</h2></div>
   <nav class="subnav" aria-label="In this section: Special teams and coaching"><a href="#coaching">Coaching</a><a href="#specialteams">Special teams</a></nav>
   <h3 class="sub" id="coaching">Coaching: who decides what</h3>
-  <p class="lead">Each tendency is credited to the person who owns that decision. The head coach owns game management (fourth downs, two-point tries, end of half) even when he calls no plays; the play-callers own the play choices; the special-teams coordinator owns the units, with the head coach making the risky calls. These are observed decisions, not judgements of coaching quality.</p>
+  <p class="lead">Each tendency is credited to the person who owns that decision. The head coach owns game management (fourth downs, two-point tries, end of half) even when he calls no plays; the play-callers own the play choices; the special-teams coordinator owns the units, with the head coach making the risky calls. These are observed decisions, not judgements of coaching quality. A play-caller with no label is confirmed by a 2026 report that he calls the plays; <i>reported</i> means he was named as the play-caller in 2026 preview coverage and no change has been found since; <i>not confirmed</i> means only his coordinator title is known.</p>
   <div data-table="staff"></div>
   <div id="caller-sources"></div>
   <div data-table="coach_gm"></div>
@@ -520,7 +521,7 @@ td .rk .mk { margin-left: 1px; }
   <p class="lead">Opponent strength is the opponents' opponent-adjusted net EPA per play, not their records. Tiers are league thirds of that rating. Results against each tier rest on a handful of games, so read them as background.</p>
   <div data-table="sos"></div>
   <h3 class="sub" id="depth">Depth, injuries and personnel</h3>
-  <p class="lead">Confirmed absences (reserve list, Out/Doubtful, or inactive for each of the last three games) are kept apart from Questionable and unexplained absences. Absences are weighted by snap share, not by an invented point value. A report for a game the player then played is not counted. <span id="inj-note"></span></p>
+  <p class="lead">Each absence carries one of four labels. <b>Confirmed out</b>: on the reserve list, or Out or Doubtful on the report for the coming game. <b>Practice report</b>: Questionable, or a missed or limited practice, on that report. <b>Previous absence</b>: he missed recent games and no report names him. <b>Awaiting update</b>: his last status comes from the report for a game already played. The counts of regulars out take in the first label, three straight inactive games, and an Out or Doubtful that is awaiting an update. Absences are weighted by snap share, not by an invented point value. A report for a game the player then played is not counted. <span id="inj-note"></span></p>
   <div data-table="depth"></div>
   <div data-table="depth_checks"></div>
   <div class="controls"><label for="abs-team">Absences for</label><select id="abs-team"></select></div>
@@ -1372,7 +1373,7 @@ function drawAbs() {
   const t = absSel.value;
   const all = DATA.absences.filter(a => a.team === t);
   const grp = [["New this week (0-1 games missed)", all.filter(a => a.term !== "long-term")], ["Long-term (2+ games missed)", all.filter(a => a.term === "long-term")]];
-  const row = a => `<tr><td>${esc(a.player)}</td><td>${esc(a.position)}</td><td>${esc(a.unit)}</td><td>${a.games}</td><td>${fmt(a.share, "pct")}</td><td style="text-align:left">${esc(a.when || "")}${a.presence ? `<br><span class="muted">${esc(a.presence)}</span>` : ""}</td><td>${esc(a.status_class)}</td><td class="note">${esc(a.reason)}</td><td style="text-align:left">${esc(a.last_report_injury || "")}</td><td style="text-align:left">${esc(a.usage || "")}</td><td class="note">${nextUp(a)}</td><td class="note">${esc(a.next_up_quality || "")}</td></tr>`;
+  const row = a => `<tr><td>${esc(a.player)}</td><td>${esc(a.position)}</td><td>${esc(a.unit)}</td><td>${a.games}</td><td>${fmt(a.share, "pct")}</td><td style="text-align:left">${esc(a.when || "")}${a.presence ? `<br><span class="muted">${esc(a.presence)}</span>` : ""}</td><td>${esc(a.status_label || a.status_class)}</td><td class="note">${esc(a.reason)}</td><td style="text-align:left">${esc(a.last_report_injury || "")}</td><td style="text-align:left">${esc(a.usage || "")}</td><td class="note">${nextUp(a)}</td><td class="note">${esc(a.next_up_quality || "")}</td></tr>`;
   document.getElementById("abs-table").innerHTML = all.length ? `<div class="table-wrap"><table class="mt"><thead><tr><th>Player</th><th>Pos.</th><th>Unit</th><th>Games</th><th>Avg snap share</th><th>Out since</th><th>Status</th><th>Detail</th><th>Injury</th><th>Usage</th><th>Next man up (depth chart)</th><th>Replacement's 2026 sample</th></tr></thead><tbody>${grp.filter(g => g[1].length).map(([lab, rs]) =>
     `<tr class="grp"><td colspan="12">${esc(lab)}</td></tr>` + rs.map(row).join("")).join("")}</tbody></table></div>
     <p class="tnote">Replacement's sample: for receivers and backs his targets and carries with EPA; for pass rushers and linebackers his snaps and PFR pressures; for linemen and defensive backs the unit's EPA per dropback in games he started (50%+ of snaps) against games he did not. Those splits also mix in every other difference between the games.</p>` : `<p class="meta">No regulars currently out or listed.</p>`;
@@ -1459,7 +1460,7 @@ gameSel.innerHTML = GAMES.map(g => `<option value="${esc(g.id)}">${esc(g.label)}
 const leanPill = l => l ? `<span class="pill lean-${l}">${l === "even" ? "even" : "favours " + l}</span>` : "";
 const rk = n => n ? `<span class="rk">${ord(n)}</span>` : "";
 // one mismatch: what it is, its score, what it is worth, and why
-const misBlock = m => `<div class="find"><div class="fh"><b>${esc(m.title)}</b> <span class="v">gap score ${m.score.toFixed(2)} · ${esc(m.pts)}</span></div>
+const misBlock = m => `<div class="find"><div class="fh"><b>${esc(m.title)}</b> <span class="v">${m.solo ? `favours ${esc(m.favours)} · ` : ""}gap score ${m.score.toFixed(2)} · ${esc(m.pts)}</span></div>
       <p><span class="lbl">The numbers</span>${esc(m.evidence)}. <span class="muted">${esc(m.conf)} stability; sample ${esc(m.n)}.</span></p>
       ${m.record ? `<p><span class="lbl">Track record</span>${esc(m.record)}</p>` : ""}
       ${m.mechanism ? `<p><span class="lbl">How it could show</span>${esc(m.mechanism)}</p>` : ""}${m.qb ? `<p><span class="lbl">By quarterback</span>${esc(m.qb)}</p>` : ""}
@@ -1477,7 +1478,7 @@ function qbPanel(g) {
     const q = R.qb[t];
     const rows = q.rows || [];
     if (q.flags.length) h += `<p><b>${t}</b> ${q.flags.map(esc).join(" ")}</p>`;
-    if (rows.length > 1) h += `<div class="table-wrap"><table class="mt"><thead><tr><th>Quarterback</th><th>Starts (weeks)</th><th>Dropbacks</th><th>Adj. EPA/db</th><th>Team EPA/play in his starts</th><th>Sack rate</th><th>INT-worthy</th><th>Status</th><th>Expected EPA/db in this matchup</th></tr></thead><tbody>${rows.map(r =>
+    if (rows.length > 1) h += `<div class="table-wrap"><table class="mt qb"><thead><tr><th>Quarterback</th><th>Starts (weeks)</th><th>Dropbacks</th><th>Adj. EPA/db</th><th>Team EPA/play in his starts</th><th>Sack rate</th><th>INT-worthy</th><th>Status</th><th>Expected EPA/db in this matchup</th></tr></thead><tbody>${rows.map(r =>
       `<tr><td>${esc(r.name)}${r.latest_starter ? " <small>latest starter</small>" : ""}${r.news ? " <small>" + esc(r.news_status) + "</small>" : ""}</td><td>${r.starts} (${r.start_weeks.join(", ")})${r.sample_team && r.news ? " with " + esc(r.sample_team) : ""}</td><td>${r.dropbacks}</td><td>${fmt(r.adj_epa_db, "epa")}</td><td>${fmt(r.team_epa_play_in_starts, "epa")} <span class="rk">${r.team_plays_in_starts} plays</span></td><td>${fmt(r.sack_rate, "pct")}</td><td>${fmt(r.int_worthy, "pct")}</td><td style="text-align:left">${esc(r.news_status ? r.news_status : r.roster_status === "RES" ? "reserve list" : (r.report_status ? r.report_status + " (wk " + r.report_week + ")" : (r.practice_status ? r.practice_status : "active")))}</td><td><b>${fmt(r.exp_db, "epa")}</b> <span class="rk">${(r.w * 100).toFixed(0)}% kept</span></td></tr>`).join("")}</tbody></table></div>
       <p class="tnote">Expected EPA per dropback uses each quarterback's own opponent-adjusted record, shrunk by his number of dropbacks, plus this defence's effect. A backup with few dropbacks stays close to the league average. The team rows elsewhere on this page are unchanged and still mix quarterbacks.</p>`;
   }
@@ -1493,6 +1494,8 @@ function restPanel(g) {
   return h;
 }
 const quietPanel = g => `<p class="tnote">These were checked and nothing stood out. They are listed so nothing is missing.</p><ul>${g.quiet.map(x => `<li><b>${esc(x.team)}</b> ${x.lines.map(esc).join(" ")}</li>`).join("")}${DATA.reports[g.id].penalties.length ? "" : "<li>No penalty pattern stands out for either team.</li>"}${[g.away, g.home].filter(t => !DATA.reports[g.id].qb[t].flags.length).map(t => `<li><b>${t}</b> One starting quarterback all season, so the team figures describe him.</li>`).join("")}</ul>`;
+// when the player statuses were last refreshed and which week's reports they use; beside every game's list of names
+const statusLine = () => { const F = DATA.fresh; return (F && F.status_utc ? `Player statuses refreshed ${esc(new Date(F.status_utc).toLocaleString("en-GB", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC"}))} UTC. ` : "") + esc(DATA.meta.inj_note || "") + " Each name is labelled confirmed out, practice report, previous absence or awaiting update; the last two are evidence about games already played."; };
 // a closed panel; the ones a reader opens stay open when another game is picked
 const OPEN = new Set();
 const panel = (key, title, count, body) => body ? `<details class="full gd" data-key="${key}"${OPEN.has(key) ? " open" : ""}><summary>${esc(title)}${count ? `<span class="cnt">${esc(String(count))}</span>` : ""}</summary>${body}</details>` : "";
@@ -1528,7 +1531,7 @@ function renderGame(id) {
   const P = g.sum.points, sg1 = v => fmt(v, "s1");
   let h = `<div class="game-head"><h3>${esc(NAME[A])} (${rec(S[A].record)}) at ${esc(NAME[H])} (${rec(S[H].record)})</h3>
     <p class="meta"><b>${esc(g.when)}</b> · ${esc(g.venue.replace(" (roof not listed)", ""))}${g.neutral ? " · neutral site" : ""}${g.div ? " · divisional game" : ""}</p>
-    ${g.final ? `<p class="final">${rec(g.final)}</p>` : ""}</div>`;
+    ${g.final ? `<p class="final">${rec(g.final)}</p>` : ""}${OWN_URL ? `<p class="meta"><button class="btn sm" type="button" data-copy-game="${esc(g.id)}">Copy link to this game</button> <span data-copy-msg role="status" style="overflow-wrap: anywhere"></span></p>` : ""}</div>`;
   for (const w of g.watch) h += `<div class="callout warn"><b>${esc(w.team)} quarterback not settled.</b> ${esc(w.text)} ${esc(w.means)} <span class="muted">Sources: ${w.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.who)}</a>, ${esc(s.when)}`).join("; ")}.</span></div>`;
   h += `<div class="short"><div>${P ? `<p class="big">${esc(P.head)}</p><p class="why">${esc(P.why)}</p><p class="lim">${esc(P.limit)}</p>` : ""}
     <div class="table-wrap"><table class="mt"><thead><tr><th>Team</th><th title="Opponent-adjusted points per game better or worse than an average team">Overall</th><th>Offence</th><th>Defence</th><th>Special teams</th></tr></thead><tbody>${[A, H].map(t =>
@@ -1599,7 +1602,7 @@ function renderGame(id) {
   const nm = g.mis.main.length, nq = g.cautions.length, ne = g.rest_flags.length + g.work_flags.length + DATA.reports[g.id].penalties.length;
   h += panel("mis", "Mismatches in detail", nm ? `${nm} main` : "no main one", misPanel(g))
     + panel("plan", "How each offence can move the ball", "", planBlock(g))
-    + panel("care", "Quarterbacks, injuries and cautions", `${nq}`, qbPanel(g) + `<h4 class="rh">Be careful with</h4><ul>${g.cautions.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` + (moves ? `<h4 class="rh">Arrivals and departures</h4>${moves}` : ""))
+    + panel("care", "Quarterbacks, injuries and cautions", `${nq}`, qbPanel(g) + `<h4 class="rh">Be careful with</h4><p class="tnote">${statusLine()}</p><ul>${g.cautions.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` + (moves ? `<h4 class="rh">Arrivals and departures</h4>${moves}` : ""))
     + panel("rest", "Rest, workload and penalties", ne ? `${ne} to note` : "", restPanel(g))
     + panel("form", "Form, weather, referee and box scores", "", form)
     + panel("units", "Every unit, side by side", "", units)
@@ -1618,10 +1621,23 @@ function pickGame(id, scroll = true) {
   gameSel.value = id; renderGame(id);
   if (scroll && !SHOW_ALL) document.getElementById("game").scrollIntoView({block: "start"});
 }
-gameSel.addEventListener("change", () => renderGame(gameSel.value));
-document.querySelectorAll("#mm [data-game]").forEach(b => b.addEventListener("click", () => pickGame(b.dataset.game)));
+// a game the reader picks goes into the address bar, so the address itself can be shared (never on first load)
+const noteGame = id => { if (OWN_URL) try { history.replaceState(null, "", gameUrl(id)); } catch (e) {} };
+gameSel.addEventListener("change", () => { renderGame(gameSel.value); noteGame(gameSel.value); });
+document.querySelectorAll("#mm [data-game]").forEach(b => b.addEventListener("click", () => { pickGame(b.dataset.game); noteGame(b.dataset.game); }));
+// a link can name a game (?game=<id>#matchups): it wins over the game this browser remembers, and the first game is the fallback.
+// The link is offered only where the page has an address of its own, not inside another page's frame.
+let OWN_URL = false; try { OWN_URL = /^https?:$/.test(location.protocol) && window.top === window.self; } catch (e) {}
+const gameUrl = id => `${location.origin}${location.pathname}?game=${encodeURIComponent(id)}#matchups`;
+let linkGame = null; try { linkGame = new URLSearchParams(location.search).get("game"); } catch (e) {}
+document.getElementById("game").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-copy-game]"); if (!b) return;
+  const u = gameUrl(b.dataset.copyGame), msg = b.parentElement.querySelector("[data-copy-msg]");
+  const shown = () => { msg.textContent = u; };                    // no clipboard access: show the link so it can be copied by hand
+  try { navigator.clipboard.writeText(u).then(() => { msg.textContent = "Link copied"; }, shown); } catch (e) { shown(); }
+});
 let savedGame = null; try { savedGame = localStorage.getItem("ta-game"); } catch (e) {}
-gameSel.value = savedGame && GBY[savedGame] ? savedGame : GAMES[0].id;
+gameSel.value = linkGame && GBY[linkGame] ? linkGame : savedGame && GBY[savedGame] ? savedGame : GAMES[0].id;
 renderGame(gameSel.value);
 // layout checks show every game in turn, with its panels open (scripts/layout_audit.js), so no game goes unchecked
 window.__games = GAMES.map(g => g.id);

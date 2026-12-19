@@ -129,12 +129,44 @@ def build(p: pd.DataFrame, pf: pd.DataFrame, season: int, through_week: int) -> 
             "gm": {t: _rec(game_management_extras(p), t) for t in teams}}
 
 
+def sync_meta(CL: dict, cfg: dict | None = None) -> dict:
+    """A saved callers.json brought up to date with the hand-kept file in everything that is not computed: the source list,
+    the date it was checked, the staff names, and each unit's sources, confidence and note. A corrected link then reaches the
+    page without recomputing a tendency (outside review, 2026-12-19: a replaced source stayed on the page because the saved
+    file still carried the old list). Who called the plays in which weeks decides which plays count, so a difference there is
+    an error: run callers.py again for that week."""
+    cfg = cfg or load_callers(CL["season"])
+    out = {**CL, "checked": cfg["checked"], "sources": cfg["sources"], "staff": {}}
+    for t, s in CL["staff"].items():
+        c = cfg["teams"][t]
+        for side in ("off", "def"):
+            ch = [x["from_week"] for x in c[side].get("changes", []) if x["from_week"] <= CL["through_week"]]
+            since = max(ch) if ch else None
+            if s[f"{side}_caller"] != c[side]["caller"] or CL["current"][t][side]["since_week"] != since:
+                raise ValueError(f"callers.json was built with a different {t} {side} play-caller or change week than "
+                                 f"play_callers_{CL['season']}.json now has: run callers.py --through-week {CL['through_week']}")
+        new = {**s, **{k: c[k] for k in ("hc", "oc", "dc", "stc")}}
+        new.update({f"{side}_{k}": c[side].get(k) for side in ("off", "def") for k in ("conf", "note")})
+        new["src"] = sorted({x for side in ("off", "def") for x in c[side]["src"]}, key=lambda x: int(x[1:]))
+        missing = [x for x in new["src"] if x not in cfg["sources"]]
+        assert not missing, f"play_callers_{CL['season']}.json: {t} cites {missing}, which the source list does not have"
+        out["staff"][t] = new
+    return out
+
+
 def main():
-    import compute as cp  # noqa: E402 (re-uses the cached, policy-checked downloads)
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", type=int, default=2026)
     ap.add_argument("--through-week", type=int, default=7)
+    ap.add_argument("--sync", action="store_true", help="only bring the saved callers.json up to date with the hand-kept file (sync_meta); "
+                                                         "no tendency is recomputed")
     a = ap.parse_args()
+    if a.sync:
+        f = HERE.parents[1] / "reports" / "team_analytics" / f"{a.season}_week{a.through_week + 1:02d}" / "callers.json"
+        f.write_text(json.dumps(sync_meta(json.loads(f.read_text(encoding="utf-8"))), indent=1), encoding="utf-8")
+        print("synced", f)
+        return
+    import compute as cp  # noqa: E402 (re-uses the cached, policy-checked downloads)
     S, W = a.season, a.through_week
     p = cp.add_unit_flags(cp.load_pbp(S, W))
     ftn = cp.fetch(f"ftn_charting/ftn_charting_{S}.parquet")

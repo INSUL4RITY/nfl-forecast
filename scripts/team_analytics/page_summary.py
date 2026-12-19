@@ -188,7 +188,7 @@ def margin_clause(m: str, ETG: dict | None, when: bool = True) -> str:
     return f"{y}{w} gaps added about {r['coef_per_unit']:.1f} points of margin per 1.0 beyond the overall gap"
 
 
-CORRECTIONS = ["2026-12-18"]      # dates of the correction notes in corrections() below
+CORRECTIONS = ["2026-12-18", "2026-12-19"]      # dates of the correction notes in corrections() below
 
 
 def corrections(CAL: dict | None) -> str:
@@ -205,7 +205,16 @@ def corrections(CAL: dict | None) -> str:
             "scores was fitted on the same seasons; and the run game's small effect on the margin carries its warning wherever it is mentioned. The two checks of the "
             "calibration now fit their scale inside each training fold (it had been fitted on all seasons first); the result is the same, an improvement on "
             f"{CAL['improved']} of {CAL['measures']} measures leaving each season out and {CAL['forward_improved']} of {CAL['measures']} going forward. No gap score, "
-            "rating or ranking on the page changed.</p>")
+            "rating or ranking on the page changed.</p>"
+            "<p><b>Correction, 19 December 2026.</b> A second outside review, checked against the code, led to four changes of wording. No gap score, "
+            "rating, ranking or count changed. A run-game gap had been headed with both units (for example \"run defence over run game\") although this "
+            "season's run defences carry no weight in the estimate, so the gap describes the offence alone; the headline now names only the unit behind the "
+            "gap, and any gap that rests almost wholly on one unit says so. 'Confirmed absences' had covered the reserve list, an Out or Doubtful from the report "
+            "for a game already played, and three straight inactive games; each absence now carries one of four labels (confirmed out, practice report, "
+            "previous absence, awaiting update), and the totals are called regulars counted as out. The source for Seattle's defensive play-caller, corrected in "
+            "the data on 18 December, had not reached this page's source list, which showed the dead link until this date; the list is now read from the "
+            "hand-kept file at every build, and a play-caller known from preview coverage is labelled 'reported'. A quarterback's name and labels no longer "
+            "share one line, which could take over half the width of a small tablet.</p>")
 
 
 def game_points(F: dict, a: str, h: str, neutral: bool, ETG: dict | None) -> dict | None:
@@ -236,10 +245,67 @@ def game_points(F: dict, a: str, h: str, neutral: bool, ETG: dict | None) -> dic
 
 
 # ------------------------------------------------------------------------------------------------ mismatches
-def title(e: dict, nm: dict | None = None) -> str:
-    """The gap in words, with the unit it favours first. `nm` gives names to use instead of team codes."""
+# A gap score adds an offence's kept effect to a defence's. When one of the two supplies under a tenth of it, the gap is about
+# the other unit, and the evidence says so. When the side that adds nothing has no weight at all (a measure with no reliable
+# team-to-team signal on that side), the headline names the other unit only, so the page does not credit or blame it (outside
+# review, 2026-12-19: in week 15 every run defence kept a weight of zero, yet four headlines read "X run defence over Y run game").
+ONE_SIDED = 0.10
+UNIT_NAME = {("epa_db", "off"): "passing", ("epa_db", "def"): "pass defence", ("epa_rush", "off"): "run game", ("epa_rush", "def"): "run defence",
+             ("pressure", "off"): "pass protection", ("pressure", "def"): "pass rush", ("expl_pass", "off"): "big-play passing",
+             ("expl_pass", "def"): "deep defence"}
+# (measure, the unit behind the gap) -> the headline when that unit has done well, and when it has done badly
+SOLO = {("epa_db", "off"): ("{t} has passed the ball well", "{t} has struggled to pass the ball"),
+        ("epa_db", "def"): ("{t} has defended the pass well", "{t} has struggled to defend the pass"),
+        ("epa_rush", "off"): ("{t} has run the ball well", "{t} has struggled to run the ball"),
+        ("epa_rush", "def"): ("{t} has defended the run well", "{t} has struggled to defend the run"),
+        ("pressure", "off"): ("{t} has protected its quarterback well", "{t} has struggled to protect its quarterback"),
+        ("pressure", "def"): ("{t} has pressured quarterbacks often", "{t} has rarely pressured quarterbacks"),
+        ("expl_pass", "off"): ("{t} has hit big passing plays often", "{t} has rarely hit big passing plays"),
+        ("expl_pass", "def"): ("{t} has prevented big passing plays", "{t} has allowed big passing plays")}
+
+
+def driver(e: dict) -> str | None:
+    """'off' or 'def' when that unit supplies nearly all of a gap score, else None. `z_off` and `z_def` are the two kept
+    effects the score adds up (build_html.mismatches); an edge without them is treated as two-sided."""
+    zo, zd = e.get("z_off"), e.get("z_def")
+    if zo is None or zd is None:
+        return None
+    a, b = abs(zo), abs(zd)
+    if a + b == 0:
+        return None
+    return "off" if b < ONE_SIDED * (a + b) else "def" if a < ONE_SIDED * (a + b) else None
+
+
+def solo(e: dict) -> str | None:
+    """The driver when the other unit keeps no weight at all, so nothing in its record enters the gap; else None."""
+    d = driver(e)
+    return d if d and not e.get("w_def" if d == "off" else "w_off") else None
+
+
+def driver_note(e: dict) -> str:
+    """Says so when a gap rests on one unit; build_html adds it to the gap's evidence, so it shows wherever the gap does."""
+    d = driver(e)
+    if not d:
+        return ""
+    o = "def" if d == "off" else "off"
+    own, other = f"{e[d]}'s {UNIT_NAME[(e['m'], d)]}", f"{e[o]}'s {UNIT_NAME[(e['m'], o)]}"
+    if solo(e):
+        return (f"; the gap comes from {own} alone: {other} carries no weight in the estimate (no reliable team-to-team signal this season), "
+                "so its figure is context only")
+    return f"; nearly all of this gap comes from {own}: {other} is close to the league average once its opponents are counted"
+
+
+def title(e: dict, nm: dict | None = None, poss: bool = False) -> str:
+    """The gap in words, with the unit it favours first. When the other unit has no weight in the estimate (solo), only
+    the unit behind the gap is named. `nm` gives names to use instead of team codes; `poss` says they are possessives."""
     nm = nm or {}
     o, d, k, off = nm.get(e["off"], e["off"]), nm.get(e["def"], e["def"]), e["m"], e["favours"] == e["off"]
+    dr = solo(e)
+    if dr:
+        t, good = (o, off) if dr == "off" else (d, not off)
+        if poss:
+            return f"{t} {UNIT_NAME[(k, dr)]}, which has {'been strong' if good else 'struggled'}"
+        return SOLO[(k, dr)][0 if good else 1].format(t=t)
     return {"epa_db": (f"{o} passing over {d} pass defence", f"{d} pass defence over {o} passing"),
             "epa_rush": (f"{o} run game over {d} run defence", f"{d} run defence over {o} run game"),
             "pressure": (f"{o} pass protection over {d} pass rush", f"{d} pass rush over {o} protection"),
@@ -259,6 +325,8 @@ def split_mismatches(edges: list[dict], findings: list[dict], player_rows: list[
             continue
         row = {"title": title(e), "favours": e["favours"], "score": round(size, 2), "pts": edge_points_text(e), "evidence": e["detail"],
                "conf": e["conf"], "n": f"{e['n_off']:,} / {e['n_def']:,} {UNIT[e['m']]}", "m": e["m"]}
+        if solo(e):
+            row["solo"] = True                                       # the title names one unit, so the page says whom the gap favours
         rec = row_record(grec, e["m"], size)
         if rec:
             row["record"] = rec
@@ -396,7 +464,8 @@ def summary(a: str, h: str, gp: dict | None, mis: dict, plan: dict | None, out: 
         s = mis["small"][0]
         g = gap_record(CAL)
         tail = f"; {gap_text(CAL)['largest']}" if g and band(g, s["score"]) == "mid" else ""
-        L.append(["Biggest mismatches", [f"No gap reaches {notable:.1f}, the line for a main mismatch. The largest is {s['title']}, at {s['score']:.2f}{tail}."]])
+        big = f"The largest, at {s['score']:.2f}, is that {s['title']}" if s.get("solo") else f"The largest is {s['title']}, at {s['score']:.2f}"
+        L.append(["Biggest mismatches", [f"No gap reaches {notable:.1f}, the line for a main mismatch. {big}{tail}."]])
     for s in (plan or {}).get("sides", []):
         r = route_text(s)
         if r:
@@ -441,7 +510,7 @@ def findings(T: pd.DataFrame, mm: list[dict], STREAKS: dict | None, CAL: dict | 
                 best = (e, g["game"])
     if best:
         e, game = best
-        ttl = title(e, {t: n + "'" for t, n in nick.items()})
+        ttl = title(e, {t: n + "'" for t, n in nick.items()}, poss=True)
         fav, m = nick[e["favours"]] + "'", e["m"]
         if e.get("pts") is not None and m in ("epa_db", "epa_rush"):
             size = f"Over a normal game's {UNIT[m]} it comes to {xpts(e['pts'])} in {fav} favour, against an average matchup. "

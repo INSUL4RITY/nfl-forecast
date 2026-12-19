@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "through_week": 14,
- "checked": "2026-12-14",
+ "checked": "2026-12-18",
  "sources": {
   "S1": {
    "title": "ESPN: Who calls plays for every NFL team in 2026? (republished by ABC7)",
@@ -59,9 +59,9 @@
    "url": "https://www.baltimoreravens.com/news/anthony-weaver-ravens-defensive-coordinator-hire-jesse-minter"
   },
   "S12": {
-   "title": "AP via WTOP: Macdonald's focus on defense (primary defensive play-caller)",
-   "date": "2026-02",
-   "url": "https://wtop.com/nfl/2026/02/macdonalds-focus-on-defense-a-perfect-fit-for-seahawks-heading-into-super-bowl/"
+   "title": "AP via FOX Sports: Macdonald's focus on defense (primary defensive play-caller; describes the 2025 season)",
+   "date": "2026-02-03",
+   "url": "https://www.foxsports.com/articles/nfl/macdonalds-focus-on-defense-a-perfect-fit-for-seahawks-heading-into-super-bowl"
   },
   "S13": {
    "title": "Yahoo Sports: NFL defensive playcaller rankings, the 10 best defensive minds in 2026",
@@ -612,12 +612,13 @@
    "off_note": null,
    "def_caller": "Mike Macdonald",
    "def_conf": "reported",
-   "def_note": "Primary defensive play-caller in 2025; no 2026 change found",
+   "def_note": "Named as a defensive play-caller entering 2026 in June 2026 preview coverage (S13); primary defensive play-caller in 2025 (S12 describes that season; its WTOP copy returned 404 on 2026-12-18 and was replaced by the FOX Sports copy of the same AP story). No in-season 2026 report found either way (searched 2026-12-18)",
    "off_upcoming": null,
    "def_upcoming": null,
    "src": [
     "S1",
-    "S12"
+    "S12",
+    "S13"
    ]
   },
   "SF": {

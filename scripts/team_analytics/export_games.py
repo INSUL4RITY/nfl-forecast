@@ -221,7 +221,7 @@ def main():
         for key, head in (("main", "Main mismatches (measures that passed the 2021-25 backtest, gap score 1.0 or more)"),
                           ("small", f"Smaller gaps ({small_head})")):
             L.append("## " + head)
-            L += [f"- **{x['title']}** (gap score {x['score']:.2f}; {x['pts']}): {x['evidence']}." + (f" Track record: {x['record']}" if x.get("record") else "")
+            L += [f"- **{x['title']}** ({'favours ' + x['favours'] + '; ' if x.get('solo') else ''}gap score {x['score']:.2f}; {x['pts']}): {x['evidence']}." + (f" Track record: {x['record']}" if x.get("record") else "")
                   + (f" How it could show: {x['mechanism']}" if x.get("mechanism") else "") + (f" By quarterback: {x['qb']}" if x.get("qb") else "")
                   + (" What could cancel it: " + " ".join(x["neutralisers"]) if x.get("neutralisers") else "") for x in mis.get(key, [])] or ["None."]
             L.append("")
@@ -292,7 +292,7 @@ def main():
                     L += [f"**{lab}**", "", "| Player | Pos. | Avg snap share | Out since | Status | Detail | Usage | Next man up | Replacement's 2026 sample |", "|---|---|---|---|---|---|---|---|---|"]
                     for x in rows:
                         nu = (f"{x['next_up']} ({int(x.get('next_up_snaps') or 0)} snaps)" if x.get("next_up") else (x.get("note") or ""))
-                        L.append(f"| {x['player']} | {x['position']} | {fmt(x['share'], 'pct')} | {x.get('when') or ''}{'; ' + x['presence'] if x.get('presence') else ''} | {x['status_class']} | {x['reason']} | {x.get('usage') or ''} | {nu} | {x.get('next_up_quality') or ''} |")
+                        L.append(f"| {x['player']} | {x['position']} | {fmt(x['share'], 'pct')} | {x.get('when') or ''}{'; ' + x['presence'] if x.get('presence') else ''} | {x.get('status_label') or x['status_class']} | {x['reason']} | {x.get('usage') or ''} | {nu} | {x.get('next_up_quality') or ''} |")
                     L.append("")
             else:
                 L += ["No regulars listed.", ""]

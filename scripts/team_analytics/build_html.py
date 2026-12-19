@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import callers  # noqa: E402
 import game_weather  # noqa: E402
 import glossary  # noqa: E402
 import og_card  # noqa: E402
@@ -303,7 +304,8 @@ def takeaways(T, mm, A, meta, ARR):
 
 
 # --------------------------------------------------------------------------------------- play-callers
-CONF_TXT = {"confirmed": "", "reported": "", "assumed": "not confirmed", "unclear": "unclear"}
+# "reported" had no label, so it read the same as "confirmed" (outside review, 2026-12-19)
+CONF_TXT = {"confirmed": "", "reported": "reported", "assumed": "not confirmed", "unclear": "unclear"}
 
 
 def caller_label(name, conf, since, upcoming=None, games=None):
@@ -650,11 +652,14 @@ def mismatches(T, nxt, MM, QBS=None):
                 edges.append((score, lab.format(o=o, d=d), det(T, o, d) + note, o if zf >= 0 else d,
                               round(float(m["off"]["w"][o]), 2), round(float(m["def"]["w"][d]), 2), key,
                               int(m["off"]["n"].get(o, 0)), int(m["def"]["n"].get(d, 0)),
-                              page_summary.edge_points(key, float(zf), kept, vol, ETG), o, d))
+                              page_summary.edge_points(key, float(zf), kept, vol, ETG), o, d, float(sgn * zo), float(sgn * zd)))
         edges = sorted(edges, key=lambda e: -abs(e[0]))
         full = [{"score": round(float(e[0]), 2), "what": e[1], "detail": e[2], "favours": e[3], "w_off": e[4], "w_def": e[5], "m": e[6],
                  "n_off": e[7], "n_def": e[8], "conf": conf_label((e[4] + e[5]) / 2), "pred": pred_words(e[6]),
-                 "pts": None if e[9] is None else round(e[9], 1), "off": e[10], "def": e[11]} for e in edges]
+                 "pts": None if e[9] is None else round(e[9], 1), "off": e[10], "def": e[11],
+                 "z_off": round(e[12], 3), "z_def": round(e[13], 3)} for e in edges]      # the two parts of the score, > 0 favours the offence
+        for x in full:                                               # a gap that rests on one unit says so wherever its evidence is shown
+            x["detail"] += page_summary.driver_note(x)
         rows.append({"game": f"{a} at {h}", "day": str(g.gameday), "f": F, "edges": full[:3], "all": full})
     return rows
 
@@ -957,8 +962,35 @@ def presence(x):
     return txt
 
 
+# What the evidence behind a status is, and whether it is about the coming game (outside review, 2026-12-19: one heading,
+# "confirmed absences", had covered the reserve list, an Out from a report for a game already played and three straight inactive
+# games). The label changes what a row is called, never what is counted: depth.OUT_CLASSES still decides who counts as out.
+STATUS_GROUPS = {"confirmed": "Confirmed out", "practice": "Practice report", "previous": "Previous absence", "awaiting": "Awaiting update",
+                 "rest": "Rest day"}
+GROUP_ORDER = ["confirmed", "practice", "previous", "awaiting", "rest"]
+
+
+def status_group(status_class: str, last_report_week, thru: int) -> str:
+    """confirmed: on the reserve list, or Out or Doubtful on the report for the coming game. practice: Questionable, or a missed or
+    limited practice, on that report. previous: he missed games and no report names him (inactive for each of the last three, or
+    absent from the latest one). awaiting: his last status is from the report for a game already played."""
+    if status_class == "confirmed: reserve list":
+        return "confirmed"
+    if status_class in ("inactive 3+ games", "unconfirmed"):
+        return "previous"
+    if last_report_week is None or pd.isna(last_report_week) or int(last_report_week) <= thru:
+        return "awaiting"
+    return {"listed Out/Doubtful": "confirmed", "rest day": "rest"}.get(status_class, "practice")
+
+
+def group_tag(x) -> str:
+    """The label in a list of names; a row without one (older data) gets none."""
+    lab = getattr(x, "status_label", None)
+    return f", {lab.lower()}" if isinstance(lab, str) and lab else ""
+
+
 def long_term_text(x):
-    return f"{x.player} ({x.position}, out since week {int(x.out_since_week)}): {presence(x)}"
+    return f"{x.player} ({x.position}, out since week {int(x.out_since_week)}{group_tag(x)}): {presence(x)}"
 
 
 def rel_columns() -> dict:
@@ -1167,7 +1199,7 @@ def line_method() -> str:
            f"{o['epa_per_missing_old_ci'][1]:+.3f}). The pre-game figure is about {100 * (1 - e['per_missing_starter'] / o['epa_per_missing_old']):.0f}% smaller: "
            "part of the old cost came from in-game injuries, which nobody knows before kickoff.") if o else ""
     return (f"<h3>Offensive line starters out</h3><p>A matchup caution lists an offence's starting linemen (at least half of the snaps in the games "
-            f"they played) who are confirmed out. The cost it quotes comes from <code>backtest_line_absences_pregame.py</code> "
+            f"they played) who are counted as out (confirmed out, three straight inactive games, or an Out or Doubtful awaiting an update). The cost it quotes comes from <code>backtest_line_absences_pregame.py</code> "
             f"({LINE_BT['fitted_on'][0]}-{LINE_BT['fitted_on'][1]}, {LINE_BT['team_games']:,} team-games from week 4): starters are each team's five "
             f"linemen with the most offensive snaps in earlier weeks, and one is missing only when that was known before kickoff (no offensive "
             f"snap in the game, or listed Out or Doubtful on that week's injury report). Each missing starter cost {e['per_missing_starter']:+.3f} "
@@ -1533,11 +1565,11 @@ def build_matchups(T, nxt, MM, A, mm, notes, PL, US, QBS, REF, ARR, UN, WX=None,
                 cautions.append(qc["text"])
             outs = A[(A.team == t) & A.status_class.isin(["confirmed: reserve list", "listed Out/Doubtful", "inactive 3+ games"]) & (A.term == "new")]
             if len(outs):
-                cautions.append(f"{t} regulars newly out (0-1 games missed): " + ", ".join(
-                    f"{x.player} ({x.position}, {x.share:.0%} of snaps, {absence_when(x)})" for x in outs.itertuples()) + ".")
+                cautions.append(f"{t} regulars counted as out, new (0-1 games missed): " + ", ".join(
+                    f"{x.player} ({x.position}, {x.share:.0%} of snaps, {absence_when(x)}{group_tag(x)})" for x in outs.itertuples()) + ".")
             lt = A[(A.team == t) & A.status_class.isin(["confirmed: reserve list", "listed Out/Doubtful", "inactive 3+ games"]) & (A.term == "long-term")]
             if len(lt):
-                cautions.append(f"{t} absences of 2+ games: " + "; ".join(long_term_text(x) for x in lt.itertuples()) + ".")
+                cautions.append(f"{t} counted as out for 2+ games: " + "; ".join(long_term_text(x) for x in lt.itertuples()) + ".")
             nd = [x for x in ARR.get("departures", {}).get(t, []) if x["new"]]
             if nd:
                 cautions.append(f"{t} new departures, so its season numbers were built with them: " + "; ".join(x["text"] for x in nd) + ".")
@@ -2013,7 +2045,7 @@ def short_view(games: list, reports: dict, mm: list, T, A, Q, qbs: dict, WX, CAL
             new = A[(A.team == t) & A.status_class.isin(ok) & (A.term == "new") & (A.share >= 0.5) & (A.position != "QB")]
             new = new.sort_values("share", ascending=False).drop_duplicates("player")
             if len(new):
-                out[t] = [", ".join(f"{x.player} ({x.position})" for x in new.head(4).itertuples())
+                out[t] = [", ".join(f"{x.player} ({x.position}{'' if x.status_group == 'confirmed' else group_tag(x)})" for x in new.head(4).itertuples())
                           + (f" and {len(new) - 4} more" if len(new) > 4 else "")]
             c = qb_change(t, qbs.get(t, {}))
             if c and t not in watch:
@@ -2042,6 +2074,8 @@ def main():
     nxt = pd.read_csv(d / "next_week_schedule.csv")
     meta = json.loads((d / "bundle_meta.json").read_text())
     WK.update(thru=meta["through_week"], word=WORDS.get(meta["through_week"], str(meta["through_week"])))
+    A["status_group"] = [status_group(c, w, WK["thru"]) for c, w in zip(A.status_class, A.last_report_week)]
+    A["status_label"] = A.status_group.map(STATUS_GROUPS)
     NG = load_ngs(meta["season"])
     if NG:
         for t, rec in NG["teams"].items():
@@ -2060,7 +2094,7 @@ def main():
     notes_path = d / "analyst_notes.json"
     notes = json.loads(notes_path.read_text(encoding="utf-8")) if notes_path.exists() else {}
     T = derive(T, G, meta)
-    CL = json.loads((d / "callers.json").read_text(encoding="utf-8"))
+    CL = callers.sync_meta(json.loads((d / "callers.json").read_text(encoding="utf-8")))    # sources and labels as the hand-kept file has them now
     T = apply_callers(T, CL)
     T, WR, wr_probs = apply_win_rates(T, meta)
     if wr_probs:
@@ -2698,7 +2732,7 @@ def main():
     tables.append(table("depth", "Availability and depth", [
         C("qb_starts", "QB starts", "str", 0), C("qb_changed_since_prior", "New primary QB vs 2025", "str", 0),
         C("regulars", "Regulars", "int", 0, "Players averaging 50%+ of offensive or defensive snaps in 2+ games"),
-        C("absent_n", "Regulars out (confirmed)", "int", -1, "Reserve list on the latest weekly roster, Out/Doubtful in the team's latest report, or inactive for each of the last three games"),
+        C("absent_n", "Regulars counted as out", "int", -1, "Reserve list on the latest weekly roster, Out/Doubtful in the team's latest report (which can be the report for a game already played, until a newer one replaces it), or inactive for each of the last three games. The absence list labels each one: confirmed out, previous absence or awaiting update"),
         C("absent_snap_weighted", "Snap-weighted absences", "n2", -1, "Sum of absent regulars' snap shares; 1.0 = one full-time starter"),
         C("absent_QB", "QB", "int", -1), C("absent_OL", "OL", "int", -1), C("absent_WR/TE", "WR/TE", "int", -1), C("absent_RB", "RB", "int", -1),
         C("absent_DL/EDGE", "DL/EDGE", "int", -1), C("absent_LB", "LB", "int", -1), C("absent_DB", "DB", "int", -1),
@@ -3172,7 +3206,12 @@ its source and date ({'loaded' if REF['assign_loaded'] else 'not loaded yet'}).{
 + esc(REF['season_rates']['check'])) if REF.get('season_rates') else ""}</li>
 <li><b>Absences</b>: snap-count players are linked to rosters through the nflverse players table (PFR id to gsis id), then the roster's own PFR id, then team and name.
 Each player's status is his latest weekly-roster row. A regular inactive (INA) for each of the team's last three games with no injury designation counts as out
-("inactive 3+ games"); a player active on a roster dated after a missed game is not flagged; a report for a game the player then played is not counted.</li>
+("inactive 3+ games"); a player active on a roster dated after a missed game is not flagged; a report for a game the player then played is not counted.
+Each row carries one of four labels, which say what the evidence is and change no count. <i>Confirmed out</i>: on the reserve list, or Out or Doubtful on the
+report for the coming game. <i>Practice report</i>: Questionable, or a missed or limited practice, on that report. <i>Previous absence</i>: he missed games and no
+report names him (inactive for each of the last three games, or absent from the latest one). <i>Awaiting update</i>: his last status comes from the report for a
+game already played, so it is evidence about that game and not the coming one. The counts of regulars out include confirmed out, three straight inactive games,
+and an Out or Doubtful that is awaiting an update.</li>
 <li><b>Regulars</b>: 50%+ of offensive or defensive snaps in the games he played, at least two games, and at least half of the team's games up to his last
 appearance (a starter hurt early stays in; a fill-in with two late games stays out), one row per player at his most-played position. A quarterback counts only when he started the team's latest game or has its most starts (a backup is not an absence).
 Each absence shows when he last played and how many team games he has missed: <i>new</i> = 0-1 games, <i>long-term</i> = 2 or more. A long-term absence states how many

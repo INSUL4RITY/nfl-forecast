@@ -60,6 +60,24 @@ A published figure is never changed silently. Each correction is dated here and 
   unchanged (`checks_revised` in `matchup_calibration.json` keeps the figures it replaced). `play_callers_2026.json`: Seattle's defensive
   play-caller source was a dead link to a story about the 2025 season; it now cites 2026 preview coverage, with a working copy of that story
   marked as describing 2025.
+- **2026-12-19** (second outside review, checked against the code). Wording only: no gap score, rating, ranking or count changed.
+  (1) A run-game gap was headed with both units ("DEN run defence over LV run game") although every run defence had a weight of zero in
+  that week's model, so the gap described the offence alone. The headline now names only the unit behind the gap ("LV has struggled to
+  run the ball"), and any gap that rests almost wholly on one unit says so in its evidence (`page_summary.driver`, `solo`, `driver_note`).
+  (2) "Confirmed absences" covered the reserve list, an Out or Doubtful from the report for a game already played, and three straight
+  inactive games. Each absence now carries one of four labels (confirmed out, practice report, previous absence, awaiting update;
+  `build_html.status_group`), and the totals are called regulars counted as out. Who is counted is unchanged (`depth.OUT_CLASSES`).
+  (3) The Seattle source corrected on 18 December had not reached the page: the page read the source list saved in `callers.json` at the
+  weekly build, so the dead link stayed in the published list until 19 December. `callers.sync_meta` now brings the saved file's sources,
+  staff names, confidence and notes up to date with the hand-kept file at every build, and stops the build if a play-caller or change
+  week differs. A play-caller known from preview coverage is labelled "reported"; it had no label, so it read as confirmed.
+  (4) A quarterback's name and labels shared one line and could take over half the width of a small tablet (340 of 694 px on the build
+  machine, 378 of 708 px on the reviewer's, against a limit of half); the labels now sit under the name.
+  Also added: a link can open the page on one game (`?game=<id>#matchups`), with a copy button in the game's header.
+  The reviewer's independent rebuild of the forward record gave 475 of 733 against the published 488 of 745. The published figure comes
+  from predictions saved on 2026-11-24 (1,271,398 bytes, sha256 `7d3f7d67103c3c91333c08b00a6bcb5bfff1bea895cd3ed968000ce8c17fe342`),
+  made from nflverse play-by-play downloaded before 28 November 2026, when nflverse republished every past season on new expected-points
+  models. A rebuild from later downloads will not match case for case; the published counts stay as they are.
 
 ## Files
 
