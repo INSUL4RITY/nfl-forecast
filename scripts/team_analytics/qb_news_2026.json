@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "checked": "2026-12-17",
+ "checked": "2026-12-19",
  "how_to_update": "Hand-kept. Each Tuesday, before the build, add the coming week's quarterback news that the nflverse rosters and injury reports cannot show yet: trades, signings, benchings and starters named by the team or reported by a named reporter. One entry per team under the week number: 'starter' (the name as nflverse spells it), 'conf' ('named' = the team or a reporter says he is the starter; 'expected' = the coach or a reporter says he is expected or could start), 'sources' (who, what, when in UTC), and 'unavailable' (quarterbacks in the team's season figures who will not play for it, with why). Never add a starter without a source. The injury report still decides game statuses; this file only covers what it cannot.",
  "weeks": {
   "10": {
@@ -348,66 +348,69 @@
       "why": "shoulder (AC joint) injury in week 12, ruled out of week 15 by his coach"
      }
     ]
+   },
+   "JAX": {
+    "starter": "Quinn Ewers",
+    "conf": "named",
+    "sources": [
+     {
+      "who": "Jaguars.com (John Oehser), with the team's post quoting head coach Liam Coen",
+      "what": "Lawrence was ruled out on Friday with a concussion; Coen confirms he will be inactive against Houston and Quinn Ewers will start at quarterback",
+      "when": "2026-12-18 11:37 (time zone not shown)"
+     },
+     {
+      "who": "ESPN (Michael DiRocco), citing head coach Liam Coen",
+      "what": "Lawrence has been ruled out against the Texans because of a concussion, Coen said on Friday; Ewers will make his first start with the Jaguars and has taken all the first-team reps in practice this week",
+      "when": "2026-12-18 15:46 UTC"
+     }
+    ],
+    "unavailable": [
+     {
+      "player": "Trevor Lawrence",
+      "why": "concussion in week 14, ruled out of week 15 by his coach"
+     }
+    ]
    }
   }
  },
  "watch_how_to": "Quarterbacks whose status is still open, shown on the page as a note. One entry per team under the week number: 'player' (the listed starter), 'next' (who plays if he does not), 'text' (what is known, in one or two sentences) and 'sources' (who, what, when, url). A note never changes the expected starter and never settles the starting-quarterback check. Once the starter is known, add a 'weeks' entry if one is needed (the note then disappears by itself) or delete the note.",
  "watch": {
   "15": {
-   "JAX": {
-    "player": "Trevor Lawrence",
-    "next": "Quinn Ewers",
-    "text": "Trevor Lawrence is still in the concussion protocol and missed practice on Wednesday and Thursday. Quinn Ewers starts if he can't play.",
-    "sources": [
-     {
-      "who": "Jaguars Wire (Paul Bretl), on Yahoo Sports",
-      "what": "Lawrence did not practise on Thursday, his second missed practice of the week; as of Thursday he had not reached the point in the protocol where he can return to practice; Ewers gets the start if he is unavailable",
-      "when": "2026-12-17 21:53 UTC",
-      "url": "https://sports.yahoo.com/nfl/articles/jaguars-qb-trevor-lawrence-misses-215300230.html"
-     },
-     {
-      "who": "Yahoo Sports (Sean Leahy)",
-      "what": "Lawrence misses another practice and remains in the protocol; Ewers would start against the Texans if he cannot play",
-      "when": "2026-12-17 18:12 UTC",
-      "url": "https://sports.yahoo.com/nfl/live/nfl-news-injury-updates-week-15-214130511.html"
-     }
-    ]
-   },
    "MIA": {
     "player": "Kyle McCord",
     "next": "Malik Willis",
-    "text": "Miami has not named a starter. Malik Willis (groin) was limited in practice again on Thursday and must still be activated from injured reserve; if he does not play, Kyle McCord makes a sixth start in a row.",
+    "text": "Malik Willis (groin) is listed as questionable and had not been activated from injured reserve by Friday evening. Coach Jeff Hafley said on Friday that Willis starts if he is activated; if not, Kyle McCord makes a sixth start in a row.",
     "sources": [
      {
-      "who": "ESPN player page, citing the Miami Herald (C. Isaiah Smalls, Barry Jackson)",
-      "what": "Willis limited on Thursday; offensive coordinator Bobby Slowik said on Thursday that he is making progress and the starter is undecided; Willis must be activated from injured reserve before Sunday, and McCord would make a sixth consecutive start if he doesn't suit up",
-      "when": "2026-12-17 (time not shown)",
-      "url": "https://www.espn.com/nfl/player/_/id/4242512/malik-willis"
+      "who": "ProFootballTalk (Josh Alper), on Yahoo Sports",
+      "what": "Willis is listed as questionable to come off injured reserve and return to the starting lineup; it remains unclear if he will play in Green Bay; he was limited in practice and has missed the last five games, with McCord starting",
+      "when": "2026-12-18 21:25 UTC",
+      "url": "https://sports.yahoo.com/nfl/articles/malik-willis-questionable-play-green-212526903.html"
      },
      {
-      "who": "Packers On SI (Bill Huber)",
-      "what": "Willis limited for a second day in a row on the Dolphins' Thursday report; no starter named",
-      "when": "2026-12-17 (time not shown)",
-      "url": "https://www.si.com/nfl/packers/onsi/packers-dolphins-thursday-injury-report-running-in-opposite-directions"
+      "who": "RotoWire, citing Cameron Wolfe (NFL Network)",
+      "what": "Hafley said on Friday that Willis would start over McCord on Sunday if he is activated from injured reserve; McCord remains the starter if Willis is not activated by 4:00 p.m. ET on Saturday",
+      "when": "2026-12-18 15:36 (time zone not shown)",
+      "url": "https://www.rotowire.com/football/headlines/kyle-mccord-news-would-not-start-if-willis-activated-from-ir-653936"
      }
     ]
    },
    "NE": {
     "player": "Tommy DeVito",
     "next": "Behren Morton",
-    "text": "Tommy DeVito (ribs) was limited in practice on Thursday and did not throw while reporters were watching. He says he expects to play on Monday; Behren Morton is next.",
+    "text": "Tommy DeVito (ribs) was limited in practice on Thursday and again on Friday, and has no game status yet. He says he expects to play on Monday; Behren Morton is next.",
     "sources": [
+     {
+      "who": "Patriots.com, week 15 injury report (Patriots at Chiefs)",
+      "what": "DeVito (listed with a chest injury) limited on Thursday and on Friday; no game status shown yet",
+      "when": "read 2026-12-19 (page shows no date or time)",
+      "url": "https://www.patriots.com/team/injury-report/"
+     },
      {
       "who": "Boston Globe (Christopher Price)",
       "what": "DeVito was one of 10 players listed as limited on Thursday; he attempted no passes downfield in the part of practice open to the media; he said on Wednesday that he fully anticipates playing on Monday night",
       "when": "2026-12-17 (time not shown)",
       "url": "https://www.bostonglobe.com/2026/12/17/sports/patriots-practice-tommy-devito/"
-     },
-     {
-      "who": "The Sporting News (Matt Sullivan), on Yahoo Sports, citing Mike Reiss (ESPN)",
-      "what": "DeVito didn't throw on Thursday during the time reporters were present; Morton would start if he can't play",
-      "when": "2026-12-17 19:32 UTC",
-      "url": "https://sports.yahoo.com/nfl/articles/patriots-slightly-concerning-tommy-devito-193202168.html"
      }
     ]
    }

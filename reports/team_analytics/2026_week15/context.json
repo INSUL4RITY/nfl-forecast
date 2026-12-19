@@ -1027,8 +1027,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": null,
-     "report_week": null,
+     "practice_status": "Limited Participation in Practice",
+     "report_week": 15,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 556,
@@ -1512,7 +1512,7 @@
      "team_plays_in_starts": 812,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": null,
+     "report_status": "Out",
      "practice_status": "Did Not Participate In Practice",
      "report_week": 15,
      "latest_starter": true,
@@ -1521,14 +1521,62 @@
      "season_teams": "JAX",
      "opened_season": true,
      "team_opener": true,
-     "rookie": false
+     "rookie": false,
+     "news_status": "concussion in week 14, ruled out of week 15 by his coach"
+    },
+    {
+     "id": "00-0040234",
+     "name": "Quinn Ewers",
+     "dropbacks": 3,
+     "starts": 0,
+     "start_weeks": [],
+     "start_teams": [],
+     "epa_db": -0.55007,
+     "adj_epa_db": -0.54995,
+     "sr": 0.33333,
+     "sack_rate": 0.0,
+     "int_worthy": 0.0,
+     "epa_vs_blitz": null,
+     "db_blitz": 0,
+     "db_hit": 0,
+     "epa_hit_sack": null,
+     "scr_rate": 0.0,
+     "team_epa_play_in_starts": null,
+     "team_plays_in_starts": 0,
+     "roster_status": null,
+     "report_status": null,
+     "practice_status": null,
+     "report_week": null,
+     "latest_starter": false,
+     "sample_team": "JAX",
+     "one_q": null,
+     "opened_season": false,
+     "news": true,
+     "news_status": "reported starter"
     }
    ],
    "latest": "00-0036971",
    "primary": "00-0036971",
    "flags": [
-    "Latest starter Trevor Lawrence: practice status in the week 15 report: did not participate in practice."
-   ]
+    "Week 15 news: Quinn Ewers is the reported starter; only 3 2026 dropbacks, too few for an own sample. Trevor Lawrence (13 starts) concussion in week 14, ruled out of week 15 by his coach: his games are in the season figures, but he will not play for this team. Source: Jaguars.com (John Oehser), with the team's post quoting head coach Liam Coen, 2026-12-18 11:37 (time zone not shown): Lawrence was ruled out on Friday with a concussion; Coen confirms he will be inactive against Houston and Quinn Ewers will start at quarterback; ESPN (Michael DiRocco), citing head coach Liam Coen, 2026-12-18 15:46 UTC: Lawrence has been ruled out against the Texans because of a concussion, Coen said on Friday; Ewers will make his first start with the Jaguars and has taken all the first-team reps in practice this week."
+   ],
+   "news": {
+    "starter": "Quinn Ewers",
+    "conf": "named",
+    "sources": [
+     {
+      "who": "Jaguars.com (John Oehser), with the team's post quoting head coach Liam Coen",
+      "what": "Lawrence was ruled out on Friday with a concussion; Coen confirms he will be inactive against Houston and Quinn Ewers will start at quarterback",
+      "when": "2026-12-18 11:37 (time zone not shown)"
+     },
+     {
+      "who": "ESPN (Michael DiRocco), citing head coach Liam Coen",
+      "what": "Lawrence has been ruled out against the Texans because of a concussion, Coen said on Friday; Ewers will make his first start with the Jaguars and has taken all the first-team reps in practice this week",
+      "when": "2026-12-18 15:46 UTC"
+     }
+    ],
+    "flag": "Week 15 news: Quinn Ewers is the reported starter; only 3 2026 dropbacks, too few for an own sample. Trevor Lawrence (13 starts) concussion in week 14, ruled out of week 15 by his coach: his games are in the season figures, but he will not play for this team. Source: Jaguars.com (John Oehser), with the team's post quoting head coach Liam Coen, 2026-12-18 11:37 (time zone not shown): Lawrence was ruled out on Friday with a concussion; Coen confirms he will be inactive against Houston and Quinn Ewers will start at quarterback; ESPN (Michael DiRocco), citing head coach Liam Coen, 2026-12-18 15:46 UTC: Lawrence has been ruled out against the Texans because of a concussion, Coen said on Friday; Ewers will make his first start with the Jaguars and has taken all the first-team reps in practice this week."
+   }
   },
   "KC": {
    "qbs": [
@@ -1568,7 +1616,7 @@
      "now_team": null,
      "report_status": null,
      "practice_status": "Full Participation in Practice",
-     "report_week": 14,
+     "report_week": 15,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 503,
@@ -1846,7 +1894,7 @@
      "team_plays_in_starts": 475,
      "roster_status": "RES",
      "now_team": null,
-     "report_status": null,
+     "report_status": "Questionable",
      "practice_status": "Limited Participation in Practice",
      "report_week": 15,
      "latest_starter": false,
@@ -2061,9 +2109,9 @@
      "team_plays_in_starts": 570,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": "Out",
+     "report_status": null,
      "practice_status": "Did Not Participate In Practice",
-     "report_week": 14,
+     "report_week": 15,
      "latest_starter": false,
      "one_q": null,
      "dropbacks_season": 341,
@@ -2097,8 +2145,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": "Full Participation in Practice",
-     "report_week": 14,
+     "practice_status": "Limited Participation in Practice",
+     "report_week": 15,
      "latest_starter": true,
      "one_q": null,
      "dropbacks_season": 147,
@@ -2112,7 +2160,7 @@
    "primary": "00-0039851",
    "flags": [
     "Season figures mix quarterbacks.",
-    "Drake Maye (10 starts, the most on the team) was listed Out in last week's report (week 14) (did not participate in practice). If he returns, the passing profile could differ from the recent games."
+    "Drake Maye (10 starts, the most on the team) practice status in the week 15 report: did not participate in practice. If he returns, the passing profile could differ from the recent games."
    ]
   },
   "NO": {
@@ -2149,7 +2197,7 @@
      "team_plays_in_starts": 752,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": null,
+     "report_status": "Out",
      "practice_status": "Did Not Participate In Practice",
      "report_week": 15,
      "latest_starter": false,

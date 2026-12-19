@@ -161,30 +161,6 @@
     "pressures": 20,
     "pfr_games": 12,
     "text": "DeForest Buckner (DL, from IND, first week 9): 6 games and 264 snaps for SF (68% of snaps); a regular for IND (83% of snaps in 7 games). 2026: 6 sacks, 16 QB hits, 20 PFR pressures in 12 games with PFR data."
-   },
-   {
-    "team": "SF",
-    "name": "Brandin Cooks",
-    "pos": "WR",
-    "kind": "signed in season",
-    "prev_team": null,
-    "first_week": 3,
-    "status": "ACT",
-    "games_new": 5,
-    "snaps_new": 141,
-    "share_new": 0.43200000000000005,
-    "last_share": 0.44,
-    "games_prev": 0,
-    "share_prev": null,
-    "former_regular": false,
-    "role": "skill",
-    "recent": false,
-    "targets": 10,
-    "epa_tgt": -0.011249608498254293,
-    "rec_yds": 58,
-    "carries": 0,
-    "epa_car": null,
-    "text": "Brandin Cooks (WR, signed in season, first week 3): 5 games and 141 snaps for SF (43% of snaps). 2026: 10 targets (-0.011 EPA/target)."
    }
   ],
   "GB": [
@@ -1220,6 +1196,23 @@
     "text": "Tyrique Stevenson (DB, to MIA): last game for CHI week 13, 63% of snaps, played 10 of its 13 games"
    }
   ],
+  "NYJ": [
+   {
+    "team": "NYJ",
+    "name": "Jarvis Brownlee Jr.",
+    "pos": "DB",
+    "new_team": "NYG",
+    "first_week_new": 15,
+    "last_week": 9,
+    "share": 0.53125,
+    "games": 8,
+    "team_games": 13,
+    "games_since": 4,
+    "new": false,
+    "status_now": "DEV",
+    "text": "Jarvis Brownlee Jr. (DB, to NYG): last game for NYJ week 9, 53% of snaps, played 8 of its 13 games"
+   }
+  ],
   "DAL": [
    {
     "team": "DAL",
@@ -1272,10 +1265,10 @@
    }
   ]
  },
- "n": 38,
+ "n": 37,
  "n_former_regular": 16,
  "n_recent": 2,
- "n_departures": 21,
+ "n_departures": 22,
  "n_new_departures": 2,
  "share_min": 0.4,
  "through_week": 14,
