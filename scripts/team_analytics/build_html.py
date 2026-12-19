@@ -26,6 +26,8 @@ import page_summary  # noqa: E402
 import position_plan  # noqa: E402
 import qb_check  # noqa: E402
 import reliability  # noqa: E402
+import responses  # noqa: E402
+import role_watch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten",
@@ -1652,6 +1654,19 @@ def finding_conf(ranks_extreme, weights):
     return "limited"
 
 
+CALLERS = {"splits": []}          # callers.json splits, set in main(): a play-caller change splits a unit's season in two
+
+
+def caller_blitz_split(d: str) -> str:
+    """Both play-callers' blitz rates when a defence changed its caller: the season rate mixes two people's choices."""
+    cs = responses.caller_split(d, "def", CALLERS["splits"])
+    if not cs or cs["now"].get("blitz_rate") is None or cs["before"].get("blitz_rate") is None:
+        return ""
+    return (f" It is {cs['now']['blitz_rate']:.1%} in {page_summary.games_word(cs['now']['games'])} under {cs['now']['caller']} "
+            f"({int(cs['now'].get('charted_db') or 0)} dropbacks) and was {cs['before']['blitz_rate']:.1%} in {page_summary.games_word(cs['before']['games'])} under "
+            f"{cs['before']['caller']}.")
+
+
 def find_mismatches(o, d, T, MM, QBX):
     """Rule-based scan of eleven mismatch types for offence o against defence d. Each finding keeps the
     evidence, the mechanism, what could neutralise it, whether a matchup-specific split supports it, and a
@@ -1767,7 +1782,8 @@ def find_mismatches(o, d, T, MM, QBX):
             "Extra rushers get home against a passing game that has struggled to adjust protections or throw hot.",
             [QBX.get(o, {}).get("caution"), f"Samples: about {int(T.loc[o, 'off_n_blitz'])} blitzed dropbacks for {o}.",
              None if page_summary.caller_games(T, d, "def") is None else
-             f"The current {d} play-caller has called {page_summary.games_word(page_summary.caller_games(T, d, 'def'))}; the blitz rate is the whole season's."],
+             f"The current {d} play-caller has called {page_summary.games_word(page_summary.caller_games(T, d, 'def'))}; the blitz rate is the whole season's."
+             + caller_blitz_split(d)],
             None, "limited")
     # 9 red zone
     zo, zd = r("off_rz_td_rate", True), rd("def_rz_td_rate", False)
@@ -2031,15 +2047,61 @@ def quiet_items(g: dict, R: dict, study: dict) -> tuple[list, list, list]:
     return show, work, quiet
 
 
-def short_view(games: list, reports: dict, mm: list, T, A, Q, qbs: dict, WX, CAL, watch: dict, study: dict) -> None:
+def starter_splits(t: str, qbs: dict, Q) -> dict | None:
+    """The expected starter's own splits by hit or sack and by blitz (quarterbacks.csv), for responses.py."""
+    xs = expected_starter(qbs.get(t, {}))
+    if not xs:
+        return None
+    r = Q[Q.passer_id == xs.get("id")].sort_values("dropbacks", ascending=False).head(1) if xs.get("id") is not None and "passer_id" in Q else Q.iloc[0:0]
+    out = {"name": xs["name"]}
+    if len(r):
+        out.update({k: (None if pd.isna(r.iloc[0][k]) else float(r.iloc[0][k])) for k in
+                    ("epa_clean", "db_clean", "epa_hit_sack", "db_hit", "epa_vs_blitz", "db_blitz", "epa_no_blitz", "db_noblitz") if k in r})
+    return out
+
+
+def player_status(A, US: dict | None) -> dict:
+    """team -> player name (as the game logs spell it) -> his absence label, for role_watch.py."""
+    out = {}
+    if not US or "status_group" not in A:
+        return out
+    for t, rows in US.get("team_players", {}).items():
+        names = {r["id"]: r["name"] for r in rows if r.get("id")}
+        for x in A[A.team == t].itertuples():
+            if x.gsis_id in names and x.status_group != "rest":
+                why = str(x.reason)
+                out.setdefault(t, {})[names[x.gsis_id]] = {"group": x.status_group, "label": x.status_label, "reason": why[:1].upper() + why[1:],
+                                                           "missed": int(x.games_missed) if pd.notna(x.games_missed) else 0}
+    return out
+
+
+def short_view(games: list, reports: dict, mm: list, T, A, Q, qbs: dict, WX, CAL, watch: dict, study: dict, CL: dict | None = None,
+               US: dict | None = None) -> None:
     """Adds each game's opening summary, its tested and untested mismatches, the quarterback notes and the items with nothing to
-    flag (page_summary.py). Everything else on the game stays as it was, for the collapsed panels."""
+    flag (page_summary.py). Everything else on the game stays as it was, for the collapsed panels. With `CL` (callers.json) each
+    main mismatch gets a possible response and linked gaps are named (responses.py); with `US` (usage.json) each offence gets its
+    workload watch (role_watch.py)."""
     by = {m["game"]: m for m in mm}
     ok = ["confirmed: reserve list", "listed Out/Doubtful", "inactive 3+ games"]
+    status = player_status(A, US)
     for g in games:
         a, h = g["away"], g["home"]
         row, R = by.get(g["label"], {"f": {}, "all": []}), reports[g["id"]]
         mis = page_summary.split_mismatches(row["all"], R["mismatches"], player_matchups(g["sides"]), CAL, NOTABLE["v"])
+        sides = (g.get("plan") or {}).get("sides", [])
+        if CL is not None:
+            rows_of = {s["off"]: {r["m"]: r for r in s["rows"]} for s in sides}
+            starters = {t: starter_splits(t, qbs, Q) for t in (a, h)}
+            for m in mis["main"]:
+                rs = responses.response(m, T, starters.get, rows_of.get(m.get("off"), {}),
+                                        lambda off, k: next((e for e in row["all"] if e["off"] == off and e["m"] == k), None), CL.get("splits", []))
+                if rs:
+                    m["response"] = rs
+            mis["linked"] = responses.linked(mis["main"])
+        if US is not None and g.get("plan"):
+            for s in sides:
+                s["watch"] = role_watch.card(s["off"], US.get("logs", {}).get(s["off"]), status.get(s["off"], {}), s["rows"], s["def"])
+            g["plan"]["watch_note"] = role_watch.check_line()
         out, qc = {}, []
         for t in (a, h):
             new = A[(A.team == t) & A.status_class.isin(ok) & (A.term == "new") & (A.share >= 0.5) & (A.position != "QB")]
@@ -2095,6 +2157,7 @@ def main():
     notes = json.loads(notes_path.read_text(encoding="utf-8")) if notes_path.exists() else {}
     T = derive(T, G, meta)
     CL = callers.sync_meta(json.loads((d / "callers.json").read_text(encoding="utf-8")))    # sources and labels as the hand-kept file has them now
+    CALLERS["splits"] = CL.get("splits", [])
     T = apply_callers(T, CL)
     T, WR, wr_probs = apply_win_rates(T, meta)
     if wr_probs:
@@ -2928,7 +2991,7 @@ def main():
             "gaptext": page_summary.gap_text(CAL),
             "usage": {**trim_usage(US, tables), "hotcold": list(HCT.values())}, "callers": {"sources": CL["sources"], "splits": CL["splits"], "checked": CL["checked"], "league": CL["league"]}}
     short_view(data["games"], data["reports"], mm, T, A, Q, CTX["qb"], WX, CAL,
-               page_summary.load_watch(meta["season"], meta["through_week"] + 1), CTX["travel"])
+               page_summary.load_watch(meta["season"], meta["through_week"] + 1), CTX["travel"], CL=CL, US=US)
     nxt_w = meta["through_week"] + 1
     n_rep = A.loc[A.last_report_week == nxt_w, "team"].nunique()
     data["meta"]["inj_note"] = (f"{n_rep} teams already have a week {nxt_w} injury report in the data; other statuses come from each team's latest report and roster."
@@ -3147,6 +3210,13 @@ in the last game plus a short week; <i>minor</i> = one of those, or a top-8 thre
 {qb_change_method()}
 {edge_target_method()}
 {position_plan.method()}
+{role_watch.method()}
+<h3>A possible response</h3><p>Under each main mismatch one line says how the side on the wrong end of it could respond, with a figure the report already
+holds (a quarterback's results with and without a hit or sack, a defence's blitz rate under whoever calls it now, runs against a loaded box, a position group's
+expected yards) and what would mean the gap is not showing. The line is chosen by rule from the measure and the side it favours
+(<code>responses.py</code>). It is a coaching option, not a finding: none of these responses has been tested against results, and each is labelled untested.
+When two or more main gaps describe the same passing game (the same offence, the same side favoured), the page says they overlap and should not be added
+up.</p>
 <h3>Workload and fatigue</h3>
 <p>Team snaps come from PFR snap counts (the most snaps any player on the unit played). Possession time, plays and three-and-outs come from nflfastR drives. Real rest is wall-clock time between the
 last play of one defensive drive and the first play of the next in the same half, so it includes kicks and stoppages. The fatigue study pools {meta['history_seasons'][0]}-{meta['season']} play-by-play. It regresses EPA (and success)

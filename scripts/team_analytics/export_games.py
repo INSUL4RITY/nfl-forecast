@@ -188,6 +188,21 @@ def main():
                 L += ["", f"| Yards | {s['off']} gains (rank) | {s['def']} allows (rank, 1 = least) | Expected here | League | Lean |", "|---|---|---|---|---|---|"]
                 L += [f"| {r['lab']} | {fmt(r['o'], r['f'])} ({ordn(r['o_rank'])}) | {fmt(r['d'], r['f'])} ({ordn(r['d_rank'])}) | "
                       + (fmt(r["exp"], r["f"]) if "exp" in r else "season figures only") + f" | {fmt(r['lg'], r['f'])} | {r.get('lean', '')} |" for r in s["rows"]]
+                W = s.get("watch")
+                if W:
+                    wk = "weeks " + ", ".join(str(w) for w in W["weeks"])
+                    L += ["", f"**Workload watch, {s['off']}**"]
+                    if not W["rooms"] and not W["moves"]:
+                        L.append(f"- {W['none']}")
+                    for r in W["rooms"]:
+                        L.append(f"- {r['player']} ({r['pos']}): {r['label']}. {r['text']}" + (f" {r['group_line']}" if r.get("group_line") else ""))
+                        L += [f"  - {o['name']}{' (' + o['label'] + ')' if o.get('label') else ''}: carries {' / '.join(map(str, o['car']))}, "
+                              f"targets {' / '.join(map(str, o['tgt']))} ({wk})" for o in r["others"]]
+                    L += [f"- {m['name']} ({m['pos']}{', ' + m['label'] if m.get('label') else ''}): {fmt(m['season'], 'pct')} of {m['stat']} this season, "
+                          f"{fmt(m['last3'], 'pct')} over the last three ({' / '.join(f'{c} of {t}' for c, t in zip(m['counts'], m['totals']))}, {wk})."
+                          + (f" {m['note']}" if m.get("note") else "") for m in W["moves"]]
+            if g["plan"].get("watch_note"):
+                L += ["", g["plan"]["watch_note"]]
             L += [""] + [f"- {x}" for x in g["plan"]["lines"]]
         L += ["", "## Biggest gaps (the four tested measures)"] + [f"- {e['what']}: {e['detail']} · favours {e['favours']} (score {e['score']:+.1f}"
                                                                      + (f", about {e['pts']:.0f} points a game" if e.get("pts") is not None else "") + ")" for e in g.get("edges", [])] + [""]
@@ -223,7 +238,10 @@ def main():
             L.append("## " + head)
             L += [f"- **{x['title']}** ({'favours ' + x['favours'] + '; ' if x.get('solo') else ''}gap score {x['score']:.2f}; {x['pts']}): {x['evidence']}." + (f" Track record: {x['record']}" if x.get("record") else "")
                   + (f" How it could show: {x['mechanism']}" if x.get("mechanism") else "") + (f" By quarterback: {x['qb']}" if x.get("qb") else "")
-                  + (" What could cancel it: " + " ".join(x["neutralisers"]) if x.get("neutralisers") else "") for x in mis.get(key, [])] or ["None."]
+                  + (" What could cancel it: " + " ".join(x["neutralisers"]) if x.get("neutralisers") else "")
+                  + (f" A possible response (untested): {x['response']['text']}" if x.get("response") else "") for x in mis.get(key, [])] or ["None."]
+            if key == "main":
+                L += [f"- Linked gaps. {x}" for x in mis.get("linked", [])]
             L.append("")
         if mis.get("untested"):
             L += ["## Season splits that failed the test or were never tested (never count as a mismatch)"] + [f"- {x}" for x in mis["untested"]] + [""]

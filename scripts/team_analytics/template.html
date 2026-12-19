@@ -256,6 +256,11 @@ tr.lg td { color: var(--muted); }
 .report { border: 1px solid var(--rule-strong); border-radius: 8px; padding: 4px 16px 12px; margin: 14px 0; background: var(--surface); }
 h3.part { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); margin-top: 18px; }
 h4.rh { margin: 16px 0 6px; font-size: 0.95rem; }
+/* workload watch (role_watch.py): a regular with a status label and the players behind him; shares that have moved */
+.wr { margin: 10px 0 6px; font-size: 0.9rem; max-width: none; } .wr small { color: var(--muted); }
+table.wt td small { color: var(--muted); margin-left: 6px; }
+ul.wn { margin: 2px 0 12px; padding-left: 18px; font-size: 0.85rem; color: var(--ink-2); max-width: 100ch; } ul.wn li { margin-bottom: 3px; }
+.pill.st-confirmed { border-color: var(--bad); color: var(--bad); } .pill.st-practice { border-color: var(--warn-ink); color: var(--warn-ink); }
 .find { border-top: 1px solid var(--rule); padding: 10px 0; display: grid; gap: 4px; }
 .find p { margin: 0; font-size: 0.9rem; max-width: none; }
 .find .fh { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
@@ -1464,10 +1469,12 @@ const misBlock = m => `<div class="find"><div class="fh"><b>${esc(m.title)}</b> 
       <p><span class="lbl">The numbers</span>${esc(m.evidence)}. <span class="muted">${esc(m.conf)} stability; sample ${esc(m.n)}.</span></p>
       ${m.record ? `<p><span class="lbl">Track record</span>${esc(m.record)}</p>` : ""}
       ${m.mechanism ? `<p><span class="lbl">How it could show</span>${esc(m.mechanism)}</p>` : ""}${m.qb ? `<p><span class="lbl">By quarterback</span>${esc(m.qb)}</p>` : ""}
-      ${(m.neutralisers || []).length ? `<p><span class="lbl">What could cancel it</span>${m.neutralisers.map(esc).join(" ")}</p>` : ""}</div>`;
+      ${(m.neutralisers || []).length ? `<p><span class="lbl">What could cancel it</span>${m.neutralisers.map(esc).join(" ")}</p>` : ""}
+      ${m.response ? `<p><span class="lbl">A possible response</span><span class="pill">untested</span> ${esc(m.response.text)}</p>` : ""}</div>`;
 function misPanel(g) {
   const M = g.mis;
-  return (M.main.length ? M.main.map(misBlock).join("") : `<p class="meta">No main mismatch: none of the four tested measures has a gap of ${DATA.notable.toFixed(1)} or more.</p>`)
+  return (M.linked || []).map(x => `<div class="callout"><b>Linked gaps.</b> ${esc(x)}</div>`).join("")
+    + (M.main.length ? M.main.map(misBlock).join("") : `<p class="meta">No main mismatch: none of the four tested measures has a gap of ${DATA.notable.toFixed(1)} or more.</p>`)
     + (M.small.length ? `<h4 class="rh">Smaller gaps</h4><p class="tnote">${esc((DATA.gaptext || {}).mid_note || `The same four tested measures, with a gap under ${DATA.notable.toFixed(1)}.`)}</p>${M.small.map(misBlock).join("")}` : "");
 }
 function qbPanel(g) {
@@ -1501,6 +1508,21 @@ const OPEN = new Set();
 const panel = (key, title, count, body) => body ? `<details class="full gd" data-key="${key}"${OPEN.has(key) ? " open" : ""}><summary>${esc(title)}${count ? `<span class="cnt">${esc(String(count))}</span>` : ""}</summary>${body}</details>` : "";
 // how each offence can move the ball: yards by position group against what the defence allows, and who gets the ball
 const PLAN_NOTE = `{{PLAN_NOTE}}`;
+// workload watch: a regular with a status label and the players behind him, then shares that have moved (role_watch.py)
+function watchBlock(s) {
+  const W = s.watch; if (!W) return "";
+  const wk = `weeks ${W.weeks.join(", ")}`, sum = xs => xs.reduce((a, b) => a + b, 0);
+  let h = `<h4 class="rh">Workload watch</h4>`;
+  if (!W.rooms.length && !W.moves.length) return h + `<p class="tnote">${esc(W.none)}</p>`;
+  for (const r of W.rooms) h += `<p class="wr"><b>${esc(r.player)}</b> <small>${esc(r.pos)}</small> <span class="pill st-${esc(r.group)}">${esc(r.label)}</span> ${esc(r.text)}</p>`
+    + (r.others.length ? `<div class="table-wrap"><table class="mt mu wt"><thead><tr><th>${esc(r.head)}</th><th>Carries, ${wk}</th><th>Targets, ${wk}</th></tr></thead><tbody>${r.others.map(o =>
+        `<tr><td>${esc(o.name)}${o.label ? ` <small>${esc(o.label)}</small>` : ""}</td><td>${o.car.join(" / ")} <span class="rk">${sum(o.car)}</span></td><td>${o.tgt.join(" / ")} <span class="rk">${sum(o.tgt)}</span></td></tr>`).join("")}</tbody></table></div>` : "")
+    + (r.group_line ? `<p class="tnote">${esc(r.group_line)}</p>` : "");
+  if (W.moves.length) h += `<div class="table-wrap"><table class="mt mu wt"><thead><tr><th>Share has moved</th><th>Season</th><th>Last 3</th><th>By game, ${wk}</th></tr></thead><tbody>${W.moves.map(m =>
+      `<tr><td>${esc(m.name)} <small>${esc(m.pos)}${m.label ? " · " + esc(m.label) : ""}</small></td><td>${fmt(m.season, "pct")}</td><td><b>${fmt(m.last3, "pct")}</b></td><td>${m.counts.map((c, i) => `${c} of ${m.totals[i]}`).join(" / ")} ${esc(m.stat)}</td></tr>`).join("")}</tbody></table></div>`
+    + (W.moves.some(m => m.note) ? `<ul class="wn">${W.moves.filter(m => m.note).map(m => `<li><b>${esc(m.name)}.</b> ${esc(m.note)}</li>`).join("")}</ul>` : "");
+  return h;
+}
 function planBlock(g) {
   const P = g.plan; if (!P) return "";
   const li = xs => `<ul>${xs.map(x => { const i = x.indexOf(": "), j = x.indexOf(". "); const k = i > 0 && (j < 0 || i < j) ? i + 1 : j > 0 && j < 60 ? j + 1 : 0; return `<li>${k ? `<b>${esc(x.slice(0, k))}</b>${esc(x.slice(k))}` : esc(x)}</li>`; }).join("")}</ul>`;
@@ -1512,9 +1534,9 @@ function planBlock(g) {
       h += `<tr class="grp"><td colspan="6">${lab}</td></tr>` + s.rows.filter(r => r.g === k).map(r => `<tr><td>${esc(r.lab)}</td><td>${esc(fmt(r.o, r.f))}${rk(r.o_rank)}</td><td>${esc(fmt(r.d, r.f))}${rk(r.d_rank)}</td>
         <td>${r.exp !== undefined ? `<b>${esc(fmt(r.exp, r.f))}</b>` : `<span class="muted">season figures only</span>`}</td><td>${esc(fmt(r.lg, r.f))}</td><td>${leanPill(r.lean)}</td></tr>`).join("");
     }
-    h += `</tbody></table></div></div>`;
+    h += `</tbody></table></div>${watchBlock(s)}</div>`;
   }
-  return h + `</div><p class="tnote">Small grey numbers are ranks: 1 = gains the most for the offence, allows the least for the defence.</p>` + (P.lines.length ? `<div class="callout gsum">${li(P.lines)}</div>` : "");
+  return h + `</div><p class="tnote">Small grey numbers are ranks: 1 = gains the most for the offence, allows the least for the defence.</p>${P.watch_note ? `<p class="tnote">${esc(P.watch_note)}</p>` : ""}` + (P.lines.length ? `<div class="callout gsum">${li(P.lines)}</div>` : "");
 }
 // a flagged game: the team's figures with and without it, and its leading passer's line
 function unusualBlock(u) {

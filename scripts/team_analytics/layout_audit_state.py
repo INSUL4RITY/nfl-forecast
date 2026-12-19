@@ -25,6 +25,8 @@ INPUTS = {"template.html": HERE / "template.html", "build_html.py": HERE / "buil
           "page_extras.py": HERE / "page_extras.py",       # heatmap, trajectory and 'What predicts' data (2026-12-08)
           "position_plan.py": HERE / "position_plan.py",   # 'How each offence can move the ball' (2026-12-15)
           "page_summary.py": HERE / "page_summary.py",     # findings, game summaries, mismatch split (2026-12-17)
+          "role_watch.py": HERE / "role_watch.py",         # workload watch cards (2026-12-19)
+          "responses.py": HERE / "responses.py",           # possible responses and linked gaps (2026-12-19)
           "publish_public.py": HERE / "publish_public.py", "layout_audit.js": ROOT / "scripts" / "layout_audit.js"}
 
 

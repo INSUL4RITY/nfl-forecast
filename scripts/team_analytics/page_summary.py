@@ -324,7 +324,7 @@ def split_mismatches(edges: list[dict], findings: list[dict], player_rows: list[
         if size < SHOW_MIN and f is None:
             continue
         row = {"title": title(e), "favours": e["favours"], "score": round(size, 2), "pts": edge_points_text(e), "evidence": e["detail"],
-               "conf": e["conf"], "n": f"{e['n_off']:,} / {e['n_def']:,} {UNIT[e['m']]}", "m": e["m"]}
+               "conf": e["conf"], "n": f"{e['n_off']:,} / {e['n_def']:,} {UNIT[e['m']]}", "m": e["m"], "off": e["off"], "def": e["def"]}
         if solo(e):
             row["solo"] = True                                       # the title names one unit, so the page says whom the gap favours
         rec = row_record(grec, e["m"], size)
