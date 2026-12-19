@@ -9,7 +9,8 @@ Sources, strongest first:
   hand-kept news (qb_news_<season>.json, with sources)   a named or expected starter, and quarterbacks who will not play
   the weekly roster                                      another club, released, the reserve list, no entry at all
   the injury report for the coming game                  Out, Doubtful, Questionable, practice participation
-  the hand-kept "watch" note (same file, with sources)   a position that is not settled, and who is next
+  the hand-kept "watch" note (same file, with sources)   a position that is not settled, who is next, and (optional) a
+                                                         quarterback ruled out or activated since the roster file was published
 
 It changes no number: the expected starter is still qb_check.expected_starter, and the matchup figures are untouched.
 """
@@ -24,7 +25,7 @@ OPEN_CODES = ("questionable", "doubtful")       # an expected starter in one of 
 ROSTER_WORDS = {"CUT": "released", "RET": "retired", "EXE": "on the exempt list", "DEV": "on the practice squad"}
 
 
-def state(r: dict, have_roster: bool, W: int, open_names: set[str], activated: set[str] = frozenset()) -> tuple[str, str]:
+def state(r: dict, have_roster: bool, W: int, open_names: set[str], activated: set[str] = frozenset(), ruled_out: dict | None = None) -> tuple[str, str]:
     """(code, words) for one quarterback row. `W` is the last week played, so a report week above it is for the coming game;
     `open_names` are the quarterbacks named in the team's hand-kept watch note, and `activated` those the note records (with a
     source) as activated from the reserve list after the roster file was published."""
@@ -35,6 +36,8 @@ def state(r: dict, have_roster: bool, W: int, open_names: set[str], activated: s
         return "starter", r.get("news_status") or "reported starter"
     if r.get("news_status"):                                        # the hand-kept news says he will not play for this team
         return "out", r["news_status"]
+    if r.get("name") in (ruled_out or {}):                          # the hand-kept watch note records him as ruled out, with a source
+        return "out", ruled_out[r["name"]]
     if r.get("now_team"):
         return "left", f"now with {r['now_team']}"
     if have_roster and not rs:
@@ -65,7 +68,8 @@ def resolve(info: dict, watch: dict | None, W: int) -> dict:
     have_roster = any(r.get("roster_status") for r in rows)
     open_names = {watch.get("player"), watch.get("next")} - {None} if watch else set()
     activated = set((watch or {}).get("activated") or [])
-    states = {r["name"]: state(r, have_roster, W, open_names, activated) for r in rows}
+    ruled_out = {u["player"]: u["why"] for u in (watch or {}).get("unavailable") or []}
+    states = {r["name"]: state(r, have_roster, W, open_names, activated, ruled_out) for r in rows}
     xs = expected_starter(info)
     name = xs["name"] if xs else None
     code = states.get(name, ("available", ""))[0]
@@ -99,6 +103,12 @@ def unify(qbs: dict, watch: dict, W: int) -> dict:
                        else f"{r['name']} ({r['starts']} starts) is {r['avail']}: his games are in the season figures, and he can play only if he is "
                             "activated before the game.")
                 info["flags"] = [new if f == old else f for f in info.get("flags", [])]
+        for u in ((watch or {}).get(t) or {}).get("unavailable") or []:        # ruled out in the note: no "if he returns" beside it
+            r = next((r for r in info.get("qbs", []) if r["name"] == u["player"]), None)
+            if r:
+                new = (f"{r['name']} ({r['starts']} start{'' if r['starts'] == 1 else 's'}) is {u['why']} (see the quarterback note): his games are in "
+                       "the season figures, but he will not play.")
+                info["flags"] = [new if f.startswith(f"{r['name']} (") and "If he returns" in f else f for f in info.get("flags", [])]
         info["avail"] = {k: pic[k] for k in ("starter", "settled", "alt", "why")}
         out[t] = pic
     return out

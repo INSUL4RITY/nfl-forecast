@@ -44,7 +44,13 @@ pre { position: relative; font-family: var(--font-mono); font-size: 0.82rem; bac
 .meta b { color: var(--ink); }
 nav.sections { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--rule); }
 nav.sections .wrap { display: flex; gap: 2px; overflow-x: auto; padding-block: 6px; scrollbar-width: thin; }
-@media (max-width: 640px) { nav.sections { position: static; } nav.sections .wrap { flex-wrap: wrap; gap: 0; } nav.sections a { padding: 4px 7px; font-size: 0.8rem; } }
+@media (max-width: 640px) {
+  nav.sections { position: static; } nav.sections .wrap { flex-wrap: nowrap; gap: 0; padding-block: 3px; } nav.sections a { padding: 6px 8px; font-size: 0.8rem; white-space: nowrap; }
+  header.top .wrap { padding-block: 12px 10px; gap: 3px; }
+  header.top h1 { font-size: 1.4rem; } header.top .brand { font-size: 0.7rem; }
+  header.top .byline { font-size: 0.85rem; margin: 0; } header.top .what { font-size: 0.92rem; margin: 0; line-height: 1.35; }
+  header.top .ai, header.top .meta { font-size: 0.76rem; line-height: 1.35; }
+}
 nav.sections a { white-space: nowrap; color: var(--ink-2); padding: 5px 9px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
 nav.sections a:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
 nav.sections a[aria-current="true"] { background: var(--ink); color: var(--on-ink); }
@@ -257,6 +263,15 @@ tr.lg td { color: var(--muted); }
 .report { border: 1px solid var(--rule-strong); border-radius: 8px; padding: 4px 16px 12px; margin: 14px 0; background: var(--surface); }
 h3.part { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); margin-top: 18px; }
 h4.rh { margin: 16px 0 6px; font-size: 0.95rem; }
+.adv { list-style: none; margin: 4px 0 6px; padding: 0; max-width: 760px; display: grid; gap: 9px; }
+.adv li { margin: 0; display: grid; gap: 3px; }
+.adv .al { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.85rem; color: var(--ink-2); }
+.adv .al b { color: var(--ink); font-weight: 600; } .adv .al .sc { white-space: nowrap; font-family: var(--font-mono); font-size: 0.8rem; }
+.adv .tr { position: relative; display: block; height: 10px; background: var(--surface-2); border-radius: 5px; }
+.adv .tr::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--rule-strong); }
+.adv .tr i { position: absolute; top: 0; bottom: 0; background: var(--accent); }
+.adv .tr i.aw { right: 50%; border-radius: 5px 0 0 5px; } .adv .tr i.hm { left: 50%; border-radius: 0 5px 5px 0; }
+.adv-head { display: flex; justify-content: space-between; gap: 10px; font-size: 0.78rem; color: var(--muted); max-width: 760px; margin: 2px 0 4px; }
 /* workload watch (role_watch.py): a regular with a status label and the players behind him; shares that have moved */
 .wr { margin: 10px 0 6px; font-size: 0.9rem; max-width: none; } .wr small { color: var(--muted); }
 table.wt td small { color: var(--muted); margin-left: 6px; }
@@ -289,12 +304,15 @@ td .rk .mk { margin-left: 1px; }
 .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .mnav { display: none; }
 @media (max-width: 640px) {
-  .mnav { display: flex; position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 20; gap: 6px; align-items: flex-end; }
-  .mnav a.totop, .mnav summary { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--rule-strong); color: var(--ink); font-weight: 700; font-size: 0.85rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); cursor: pointer; list-style: none; }
+  .mnav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; gap: 8px; align-items: center; justify-content: flex-end;
+          padding: 5px max(12px, env(safe-area-inset-right, 0px)) max(5px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+          background: var(--surface); border-top: 1px solid var(--rule-strong); }
+  .mnav a.totop, .mnav summary { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--rule-strong); color: var(--ink); font-weight: 700; font-size: 0.85rem; cursor: pointer; list-style: none; }
+  html { scroll-padding-bottom: 52px; }
   .mnav summary::-webkit-details-marker { display: none; }
   .mnav a.totop { text-decoration: none; }
   .mnav details { position: relative; }
-  .mnav details > nav { position: absolute; right: 0; bottom: 48px; display: grid; min-width: 220px; max-height: 70vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 10px; padding: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+  .mnav details > nav { position: absolute; right: 0; bottom: 44px; display: grid; min-width: 220px; max-height: 70vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 10px; padding: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
   .mnav details > nav a { padding: 9px 10px; border-radius: 6px; color: var(--ink); font-weight: 600; text-decoration: none; }
   .mnav details > nav a:hover, .mnav details > nav a:focus-visible { background: var(--surface-2); }
   footer { padding-bottom: 80px; }
@@ -1305,7 +1323,7 @@ function tjDraw() {
   const grp = g => ET ? Object.entries(ET.groups).filter(([, v]) => v === g).map(([k]) => EL[k] || k) : [];
   const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
   const FE = P.forward_edges, lo = (E.small ?? 0.5).toFixed(1), hi = (E.notable ?? 1).toFixed(1);
-  if (E.cases) items.push(`<b>Headline matchup edges call the unit's own result about two times in three, not the final score.</b> Looking back at ${yrs}, an edge of ${hi} or more (for example, a strong pass rush against weak protection) matched how that unit did in the game ${pc(E.right)} of the time (${n(E.cases)} cases)${E.mid_cases ? `; edges of ${lo} to under ${hi}, ${pc(E.mid_right)} (${n(E.mid_cases)})` : ""}; edges under ${lo}, ${pc(E.small_right)} (${n(E.small_cases)}), barely better than a coin. The same seasons set the calibration that sizes each edge, so this is a look-back.${FE ? ` Sized with the scale and calibration of earlier seasons only (${FE.seasons[0]}-${FE.seasons[FE.seasons.length - 1]}), the three rates were ${pc(FE.notable_right)} (${n(FE.notable_cases)}), ${pc(FE.mid_right)} (${n(FE.mid_cases)}) and ${pc(FE.small_right)} (${n(FE.small_cases)}).` : ""} By week: ${Object.entries(wk).map(([k, v]) => `weeks ${k} ${pc(v.right)} (${n(v.cases)})`).join(", ")}.`
+  if (E.cases) items.push(`<b>Headline matchup edges call the unit's own result about two times in three, not the final score.</b> ${FE ? `Sized with the scale and calibration of earlier seasons only (${FE.seasons[0]}-${FE.seasons[FE.seasons.length - 1]}), an edge of ${hi} or more (for example, a strong pass rush against weak protection) matched how that unit did in the game ${pc(FE.notable_right)} of the time (${n(FE.notable_cases)} cases); edges of ${lo} to under ${hi}, ${pc(FE.mid_right)} (${n(FE.mid_cases)}); edges under ${lo}, ${pc(FE.small_right)} (${n(FE.small_cases)}), barely better than a coin. Looking back at ${yrs}, where the same seasons also set the calibration that sizes each edge, the three rates were ${pc(E.right)} (${n(E.cases)}), ${pc(E.mid_right)} (${n(E.mid_cases)}) and ${pc(E.small_right)} (${n(E.small_cases)}).` : `Looking back at ${yrs}, an edge of ${hi} or more (for example, a strong pass rush against weak protection) matched how that unit did in the game ${pc(E.right)} of the time (${n(E.cases)} cases)${E.mid_cases ? `; edges of ${lo} to under ${hi}, ${pc(E.mid_right)} (${n(E.mid_cases)})` : ""}; edges under ${lo}, ${pc(E.small_right)} (${n(E.small_cases)}), barely better than a coin. The same seasons set the calibration that sizes each edge, so this is a look-back.`} By week: ${Object.entries(wk).map(([k, v]) => `weeks ${k} ${pc(v.right)} (${n(v.cases)})`).join(", ")}.`
     + (ET ? ` Against final scores (a look-back at ${n(ET.games)} games from the same seasons, not an out-of-sample test), the overall efficiency gap went with the margin; beyond it, ${grp("margin").length ? andList(grp("margin")) + " added a little to the margin" + ((ET.weak || []).length ? " but the error did not fall with it, so that is a weak signal" : "") + ", " : ""}${grp("points").length ? andList(grp("points")) + " added a little to that offence's points, " : ""}and ${andList(grp("unit"))} predicted only their own unit.` : ""));
   if (P.travel.groups) items.push(`<b>Travel and fatigue are background, not edges.</b> None of the ${P.travel.groups} trip types tested stands out once the number of tests is allowed for${P.fatigue.coef != null ? `; ten extra defensive plays earlier in a game changed EPA allowed per play by ${f3(P.fatigue.coef)} (95% range ${f3(P.fatigue.coef - 1.96 * P.fatigue.se)} to ${f3(P.fatigue.coef + 1.96 * P.fatigue.se)})` : ""}.`);
   const bar = v => v == null ? "–" : `<span class="pr-bar" aria-hidden="true"><i style="width: ${Math.round(100 * v)}%"></i></span>${pc(v)}`;
@@ -1476,9 +1494,19 @@ const misBlock = m => `<div class="find"><div class="fh"><b>${esc(m.title)}</b> 
       ${m.mechanism ? `<p><span class="lbl">How it could show</span>${esc(m.mechanism)}</p>` : ""}${m.qb ? `<p><span class="lbl">By quarterback</span>${esc(m.qb)}</p>` : ""}
       ${(m.factors || []).map(f => `<p><span class="lbl">${esc(f.head)}</span>${f.items.map(esc).join(" ")}</p>`).join("")}
       ${m.response ? `<p><span class="lbl">A possible response</span><span class="pill">untested</span> ${esc(m.response.text)}</p>` : ""}</div>`;
+// The tested gaps as one picture: a bar per gap, the away side to the left and the home side to the right, drawn from the same
+// gap scores as the list under it. Nothing is added up and there is no combined rating (gaps on one passing game overlap).
+const ADV_CAP = 3;
+function advChart(g) {
+  const rows = [...g.mis.main, ...g.mis.small]; if (!rows.length) return "";
+  const li = rows.map(m => { const w = (Math.min(m.score, ADV_CAP) / ADV_CAP * 50).toFixed(1), home = m.favours === g.home;
+    return `<li><span class="al"><b>${esc(m.title)}</b><span class="sc">${esc(m.favours)} ${m.score.toFixed(2)}</span></span><span class="tr" aria-hidden="true"><i class="${home ? "hm" : "aw"}" style="width:${w}%"></i></span></li>`; }).join("");
+  return `<h4 class="rh">Gap scores at a glance</h4><p class="adv-head" aria-hidden="true"><span>&#8592; favours ${esc(g.away)}</span><span>favours ${esc(g.home)} &#8594;</span></p><ul class="adv">${li}</ul>
+    <p class="tnote">One bar for each tested gap, from the gap scores listed below; a bar stops at ${ADV_CAP}.0. The bars are not added together and there is no combined rating: gaps on the same passing game overlap.</p>`;
+}
 function misPanel(g) {
   const M = g.mis;
-  return (M.linked || []).map(x => `<div class="callout"><b>Linked gaps.</b> ${esc(x)}</div>`).join("")
+  return advChart(g) + (M.linked || []).map(x => `<div class="callout"><b>Linked gaps.</b> ${esc(x)}</div>`).join("")
     + (M.main.length ? M.main.map(misBlock).join("") : `<p class="meta">No main mismatch: none of the four tested measures has a gap of ${DATA.notable.toFixed(1)} or more.</p>`)
     + (M.small.length ? `<h4 class="rh">Smaller gaps</h4><p class="tnote">${esc((DATA.gaptext || {}).mid_note || `The same four tested measures, with a gap under ${DATA.notable.toFixed(1)}.`)}</p>${M.small.map(misBlock).join("")}` : "");
 }

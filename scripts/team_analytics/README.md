@@ -78,6 +78,28 @@ A published figure is never changed silently. Each correction is dated here and 
   from predictions saved on 2026-11-24 (1,271,398 bytes, sha256 `7d3f7d67103c3c91333c08b00a6bcb5bfff1bea895cd3ed968000ce8c17fe342`),
   made from nflverse play-by-play downloaded before 28 November 2026, when nflverse republished every past season on new expected-points
   models. A rebuild from later downloads will not match case for case; the published counts stay as they are.
+- **2026-12-20** (final outside review of the week 15 page, checked against the code). No rating, ranking, gap score, calibration or
+  matchup expectation changed (`team_metrics.csv` and `absences.csv` are byte-identical before and after).
+  (1) Quarterback availability was worked out separately by each panel, so a game could say a quarterback on the reserve list "will not
+  play" under a note saying he would start if activated, and name a starter flatly where the position was not settled. `qb_status.py`
+  now reads the hand-kept news, the roster, the injury report and the hand-kept watch note once (`unify`), and every panel takes its
+  words from that. A watch note can record a sourced activation from the reserve list (`"activated"`) when the roster file lags it.
+  (2) `usage.py` counted a player's games as the larger of his games with a target and his games with a carry. It now counts games with
+  either (`games_with_a_touch`): 43 of 562 players had one to three games too few, which fed the Games column, the expected touchdowns
+  "a game" lines and three next-man-up lines. `tests/test_final_review_2026_12_19.py` reconciles every count with the weekly logs.
+  (3) A Doubtful was labelled "Confirmed out" (Darren Waller and Dante Trader in week 15). `depth.listed_doubtful` and a fifth label,
+  Doubtful, tell them apart; a Doubtful is still counted as out (`depth.OUT_CLASSES` is unchanged).
+  (4) "What could cancel it" mixed notes that work against the favoured unit with notes that support it and notes about how far to trust
+  the figures. `build_html.find_mismatches` now tags each note and the page shows three lists (`page_summary.factor_groups`).
+  (5) The workload method said most of the fall after a jump was "players not playing". A game with no carry or target cannot show that;
+  the text says so, and a game is called missed only where the snap counts behind the absence list say it was.
+  (6) A game opened through a link in another section did not update `?game=` in the address, so a refresh or a copied address showed a
+  different game. (7) `refresh_status.py` now copies final scores for the report's own games from the nflverse schedule (two columns of
+  `next_week_schedule.csv`, nothing else), and the page marks a finished game and shows its score beside the pregame analysis.
+  Found while checking (not in the review): 34 players who had left a club carried no status in its usage table, and five of them were
+  named among their old club's scoring chances or in its workload watch; `usage.py` now marks them and they are never listed as options.
+  Display: the forward record leads wherever a track record is quoted; a shorter header and a docked shortcuts bar on phones; one bar per
+  tested gap at the top of the mismatch panel (no combined rating, nothing added together).
 
 ## Files
 
@@ -99,6 +121,7 @@ A published figure is never changed silently. Each correction is dated here and 
 | `backtest_edge_targets.py`, `edge_targets.json` | What each headline edge predicts (2021-25, 959 games). A look-back test, not an out-of-sample one: its gap scores use the calibration fitted on the same seasons, and only the points fit leaves each season out. The overall efficiency gap goes with the final margin (about 4.3 points per 1.0, correlation 0.38); beyond it, passing and pass-rush edges predicted only that unit's own result, big passing plays a little of that offence's score, the run game a little of the margin without lowering the error (10.346 without it, 10.362 with it: a weak signal, labelled as such on the page), and no edge the total. Groups each game's matchup sheet. The tested "one-dimensional favourite" flag failed and is not shown |
 | `position_plan.py`, `backtest_position_matchups.py`, `position_matchups.json` | "How each offence can move the ball" in each matchup, and the yards-by-position tables: yards to backs, receivers and tight ends gained and allowed, how they come (before and after contact, after the catch), who gets the ball, players out or new, the quarterback's own home and road sample, scoring chances, special teams and weather. The 2021-25 test (1,918 team-games) decides which measures get an expected value: a defence's rushing, receiver, tight-end and back yards held up; yards after contact, yards after the catch to tight ends and backs, and receiving touchdowns by position did not. It also covers run defence and passing share (real, small), backups on the road (not clear), last week's scorer (weak) and special teams (about 0.5 points of margin per 1.0 EPA per game). Refit once a year, never during a season |
 | `role_watch.py`, `backtest_role_usage.py`, `role_usage_check.json` | The workload watch in each matchup: a regular with a status label and the players behind him (carries and targets apart), and shares of carries or targets that have moved 5 points or more over the last three games. It describes and never projects. The check (this season's game logs, re-run by hand with `--write`) says what a recent share has been worth: the closer guide for backs' carries, no better for receivers' and tight ends' targets, and after a rise the next game fell back about halfway, much of it players who did not play |
+| `qb_status.py` | One reading of each quarterback's availability for the coming game (hand-kept news, roster, injury report, watch note), written onto the quarterback rows before any panel is built, so no two panels can disagree. Changes no number. |
 | `responses.py` | Under each main mismatch, one untested line on how the side on the wrong end could respond, with a figure the report already holds and what would mean the gap is not showing; and the note that gaps describing one passing game overlap and are not added up |
 | `page_summary.py` | The short view: the three findings, each game's opening summary, UK kickoff times, gaps in points, which mismatches count, the four-game rule for play-calling labels, quarterback notes and small historical groups |
 | `qb_check.py` | Starting-QB check (added 2026-12-03): each playing team's expected starter against the latest weekly roster (released, reserve list, retired, exempt, practice squad, now on another team) and depth-chart QB1. Issues go to `starter_check.json`, the build log, a warning at the top of the report and the game files, and block `publish_public.py` until resolved (newer data, or a sourced `qb_news` entry naming him, which settles a depth-chart difference only) |

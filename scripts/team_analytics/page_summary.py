@@ -119,7 +119,7 @@ def gap_record(CAL: dict | None) -> dict | None:
     F = CAL.get("forward_edges")
     return {"lo": E["small"], "hi": E["notable"], "years": years(CAL["fitted_on"]), "back": three(E),
             "by": {"notable": E["notable_by_measure"], "mid": E["mid_by_measure"]},
-            "fwd": three(F) if F else None, "fwd_by": F["notable_by_measure"] if F else None,
+            "fwd": three(F) if F else None, "fwd_by": {"notable": F["notable_by_measure"], "mid": F.get("mid_by_measure") or {}} if F else None,
             "fwd_years": years([F["seasons"][0], F["seasons"][-1]]) if F else None}
 
 
@@ -150,6 +150,14 @@ def row_record(g: dict | None, m: str, score: float) -> str | None:
     if not r.get("cases"):
         return None
     what = "Headline gaps" if b == "small" else f"{MEASURE_WORD.get(m, m).capitalize()} gaps of"
+    # The forward record leads (final outside review, 2026-12-19): each season sized with earlier seasons only, so nothing in it
+    # had seen the games it is scored on. The look-back follows, with its years, because the same seasons sized those gaps.
+    f = None
+    if g.get("fwd"):
+        f = g["fwd"]["small"] if b == "small" else ((g.get("fwd_by") or {}).get(b) or {}).get(m)
+    if f and f.get("cases"):
+        return (f"{what} {size_words(g, b)} went the right way for that unit in {of_cases(f)} when each season was sized with earlier seasons only "
+                f"({g['fwd_years']}), and in {of_cases(r)} looking back at {g['years']}.")
     return f"{what} {size_words(g, b)} went the right way for that unit in {of_cases(r)}, looking back at {g['years']}."
 
 
@@ -170,10 +178,27 @@ def gap_text(CAL: dict | None) -> dict:
                        f"against {b['notable']['right']:.0%} at {hi} or more"),
            "lookback": "These counts are a look-back: the same seasons set the calibration that sizes each gap."}
     if g["fwd"]:
-        f = g["fwd"]
-        out["forward"] = (f"Sizing each season's gaps with the scale and calibration of earlier seasons only ({g['fwd_years']}), the record was "
+        f, fy = g["fwd"], g["fwd_years"]
+        out["forward"] = (f"Sizing each season's gaps with the scale and calibration of earlier seasons only ({fy}), the record was "
                           f"{of_cases(f['notable'])} at {size_words(g, 'notable')}, {of_cases(f['mid'])} at {size_words(g, 'mid')} and "
                           f"{of_cases(f['small'])} {size_words(g, 'small')}.")
+        # the forward record leads wherever a rate is quoted; the look-back follows with its years
+        out["mid_note"] = (f"The same four tested measures, with a gap under {hi}. Sized with earlier seasons only ({fy}), gaps of {size_words(g, 'mid')} went "
+                           f"the right way for the unit {f['mid']['right']:.0%} of the time ({f['mid']['hits']:,} of {f['mid']['cases']:,}), against "
+                           f"{f['notable']['right']:.0%} at {hi} or more and {f['small']['right']:.0%} {size_words(g, 'small')}. Looking back at {y} the three "
+                           f"rates were {b['mid']['right']:.0%}, {b['notable']['right']:.0%} and {b['small']['right']:.0%}. Each gap shows the record for its own "
+                           "measure and size.")
+        out["mid_head"] = (f"same measures, under {hi}; sized with earlier seasons only ({fy}), gaps of {size_words(g, 'mid')} were right "
+                           f"{f['mid']['right']:.0%} of the time and gaps {size_words(g, 'small')} {f['small']['right']:.0%}; looking back at {y}, "
+                           f"{b['mid']['right']:.0%} and {b['small']['right']:.0%}")
+        out["largest"] = (f"sized with earlier seasons only ({fy}), gaps of {size_words(g, 'mid')} went the right way {f['mid']['right']:.0%} of the time, "
+                          f"against {f['notable']['right']:.0%} at {hi} or more")
+        out["lookback"] = ("The look-back rates come from the same seasons that set the calibration that sizes each gap, so the forward record, which "
+                           "sizes each season with earlier seasons only, is the fairer test.")
+        out["bands"] = (f"Sized with earlier seasons only ({fy}), gaps of {size_words(g, 'notable')} went the right way for that unit in "
+                        f"{of_cases(f['notable'])}, gaps of {size_words(g, 'mid')} in {of_cases(f['mid'])}, and gaps {size_words(g, 'small')} in "
+                        f"{of_cases(f['small'])}, barely better than a coin. Looking back at {y} the three rates were {b['notable']['right']:.0%}, "
+                        f"{b['mid']['right']:.0%} and {b['small']['right']:.0%}.")
     return out
 
 
@@ -197,7 +222,8 @@ def margin_clause(m: str, ETG: dict | None, when: bool = True) -> str:
     return f"{y}{w} gaps added about {r['coef_per_unit']:.1f} points of margin per 1.0 beyond the overall gap"
 
 
-CORRECTIONS = ["2026-12-18", "2026-12-19"]      # dates of the correction notes in corrections() below
+CORRECTIONS = ["2026-12-18", "2026-12-19", "2026-12-20"]      # dates of the correction notes in corrections() below
+FINAL_REVIEW_NOTE = "20 December 2026"          # the day the final-review fixes were published
 
 
 def corrections(CAL: dict | None) -> str:
@@ -223,7 +249,26 @@ def corrections(CAL: dict | None) -> str:
             "previous absence, awaiting update), and the totals are called regulars counted as out. The source for Seattle's defensive play-caller, corrected in "
             "the data on 18 December, had not reached this page's source list, which showed the dead link until this date; the list is now read from the "
             "hand-kept file at every build, and a play-caller known from preview coverage is labelled 'reported'. A quarterback's name and labels no longer "
-            "share one line, which could take over half the width of a small tablet.</p>")
+            "share one line, which could take over half the width of a small tablet.</p>"
+            f"<p><b>Correction, {FINAL_REVIEW_NOTE}.</b> A final outside review of the week 15 page, checked against the code, found the errors below. No "
+            "rating, ranking, gap score, calibration or matchup expectation changed. "
+            "<i>Games played.</i> A player's games were the larger of his games with a target and his games with a carry, not the games with either, so 43 "
+            "of 562 players had one to three games too few. That count sits in the Games column of the usage tables and under the expected touchdowns "
+            "'a game' in each matchup, so those per-game figures were too high for those players; they are now divided by the right count. "
+            "<i>Players who had left.</i> 34 players who had left a club carried no status in its usage table, and five of them were named among their old "
+            "club's best scoring chances or in its workload watch. They are now marked as having left and are never listed as an option. "
+            "<i>Doubtful.</i> A player listed Doubtful was labelled 'Confirmed out' (two players in week 15). He is still counted as out, as before, and is "
+            "now labelled Doubtful wherever he is named. "
+            "<i>Quarterbacks.</i> Panels had read a quarterback's availability from different sources, so one game could say a quarterback on the reserve list "
+            "'will not play' under a note saying he would start if activated, and name a starter flatly where the position was not settled. Every panel now "
+            "takes it from one reading of the hand-kept news, the roster and the injury report. "
+            "<i>Notes on a gap.</i> 'What could cancel it' had mixed notes that work against the favoured unit with notes that support it and notes about "
+            "how far the figures can be trusted; they are now three separate lists. "
+            "<i>Workload wording.</i> The method had said most of the fall after a jump in workload was 'players not playing'. A game with no carry or target "
+            "cannot show that a player did not take part, and the text now says so. "
+            "<i>Display.</i> The forward record (each season sized with earlier seasons only) now leads wherever a track record is quoted, with the look-back "
+            "after it; the game in the page address follows a game opened from another section; and a finished game shows its final score beside the "
+            "pregame analysis, which uses no result from that game.</p>")
 
 
 def game_points(F: dict, a: str, h: str, neutral: bool, ETG: dict | None) -> dict | None:
@@ -583,7 +628,7 @@ def method(CAL: dict | None, ETG: dict | None) -> str:
     rec = ", ".join(f"{lab[m]} {g['by']['notable'][m]['hits']} of {g['by']['notable'][m]['cases']}" for m in lab if m in g["by"]["notable"])
     fwd = ("" if not g["fwd"] else
            f" {gt['forward']} By measure at {size_words(g, 'notable')}: "
-           + ", ".join(f"{lab[m]} {g['fwd_by'][m]['hits']} of {g['fwd_by'][m]['cases']}" for m in lab if m in g["fwd_by"]) + ".")
+           + ", ".join(f"{lab[m]} {g['fwd_by']['notable'][m]['hits']} of {g['fwd_by']['notable'][m]['cases']}" for m in lab if m in g["fwd_by"]["notable"]) + ".")
     return (f"<p><b>Main mismatches.</b> Only four measures can be one, because they are the ones that passed the {y} backtest: passing, the run game, pass rush against "
             f"protection, and big passing plays. The gap score adds the two units' effects after shrinkage, in standard deviations. A main mismatch needs a score of "
             f"{E['notable']:.1f} or more. Looking back at {y}, gaps that size went the right way for the unit in {of_cases(bk['notable'])}: {rec}. "

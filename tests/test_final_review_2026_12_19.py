@@ -236,3 +236,15 @@ def test_kickoff_time_is_given_in_utc_and_the_page_never_guesses_a_result():
     assert ps.kickoff_utc("2026-12-17", None) is None
     assert "result not loaded yet" in TEMPLATE and "It uses no result from this game." in TEMPLATE
     assert "const gameOver = g => !!g.final ||" in TEMPLATE
+
+
+def test_a_quarterback_ruled_out_in_the_note_is_out_in_every_panel():
+    # week 15, New England: the injury-report file had no game status yet for a Monday game; the sourced note said he was out
+    info = {"qbs": [qb("Opener", 10, practice_status="Did Not Participate In Practice", report_week=15, team_opener=True, opened_season=True),
+                    qb("Backup", 3, latest_starter=True, practice_status="Limited Participation in Practice", report_week=15)],
+            "flags": ["Opener (10 starts, the most on the team) practice status in the week 15 report: did not participate in practice. If he returns, "
+                      "the passing profile could differ from the recent games."]}
+    watch = {"NE": {"player": "Backup", "next": "Third", "unavailable": [{"player": "Opener", "why": "ruled out of week 15"}], "text": "", "sources": []}}
+    qb_status.unify({"NE": info}, watch, 14)
+    assert info["qbs"][0]["avail_code"] == "out" and info["qbs"][0]["avail"] == "ruled out of week 15"
+    assert not any("If he returns" in f for f in info["flags"]) and "but he will not play." in info["flags"][0]

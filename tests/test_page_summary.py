@@ -170,9 +170,15 @@ def test_a_gap_of_exactly_half_a_point_or_one_gets_the_right_label():
     assert "under 0.5" in below and f"{back['small']['hits']:,} of {back['small']['cases']:,}" in below
     # the rate printed for the middle size is the middle size's own, never the under-0.5 one
     t = ps.gap_text(REAL_CAL)
-    assert back["mid"]["cases"] != back["small"]["cases"] and f"{back['mid']['cases']:,}" in t["mid_note"]
-    assert f"0.5 to under 1.0 went the right way for the unit {back['mid']['right']:.0%}" in t["mid_note"]
-    assert f"{back['small']['cases']:,}" not in t["largest"] and f"{back['mid']['right']:.0%}" in t["largest"]
+    # the forward record leads (final outside review, 2026-12-19), and each rate still sits with its own size
+    fwd = g["fwd"]
+    assert fwd["mid"]["cases"] != fwd["small"]["cases"] and f"{fwd['mid']['hits']:,} of {fwd['mid']['cases']:,}" in t["mid_note"]
+    assert f"0.5 to under 1.0 went the right way for the unit {fwd['mid']['right']:.0%}" in t["mid_note"]
+    assert f"Looking back at 2021-25 the three rates were {back['mid']['right']:.0%}, {back['notable']['right']:.0%} and {back['small']['right']:.0%}" in t["mid_note"]
+    assert f"{fwd['small']['cases']:,}" not in t["largest"] and f"{fwd['mid']['right']:.0%}" in t["largest"] and "earlier seasons only" in t["largest"]
+    fby = REAL_CAL["forward_edges"]["notable_by_measure"]["epa_db"]
+    assert at_one.index(f"{fby['hits']} of {fby['cases']} cases") < at_one.index(f"{by['hits']} of {by['cases']} cases")      # forward first
+    assert "when each season was sized with earlier seasons only (2022-25)" in at_one and at_one.endswith("looking back at 2021-25.")
 
 
 def test_rendered_rows_at_the_two_lines():
