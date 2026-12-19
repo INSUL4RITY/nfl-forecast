@@ -116,6 +116,7 @@ export interface HistoryPoint {
   verification: string;
   label: string;
   version_state: string;
+  stats_margin?: number | null;   // model line (stats only) margin of that version (exports from 2026-12-19)
   status: string;
   validation_problems: Record<string, string[]>;
   home_pts: number | null;

@@ -127,6 +127,8 @@ def game_view(vs: list[tuple[dict, dict]], kickoff: datetime, is_final: bool, no
             "status": e["status"], "validation_problems": e.get("validation_problems") or {},
             "home_pts": fc.get("home_pts"), "away_pts": fc.get("away_pts"), "margin": fc.get("margin"),
             "total": fc.get("total"), "p_home": fc.get("p_home"), "primary_model": e.get("primary_model"),
+            # the model line (stats only) of that version, so the history can show it beside the market-adjusted forecast
+            "stats_margin": (e.get("football_only") or {}).get("margin"),
             "market_spread": (e.get("market") or {}).get("home_spread"), "market_total": (e.get("market") or {}).get("total"),
             "before_kickoff": gen < kickoff,
             "archive": ARCH.summary_for(r["run_id"], r.get("season", "")) if r.get("season") else None})

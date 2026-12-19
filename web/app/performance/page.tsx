@@ -8,8 +8,12 @@ import LiveCalibration from "@/components/LiveCalibration";
 import PerformanceDashboards from "@/components/PerformanceDashboards";
 import { f1, f2, MODEL_NAMES, pct } from "@/lib/format";
 
+export const metadata = { title: "Performance" };
+
 const KEY_MODELS = ["C_resid_noinj", "A_market_raw", "B_qb", "N_naive_home"];
 const COLORS: Record<string, string> = { C_resid_noinj: "var(--series-1)", A_market_raw: "var(--series-2)", B_qb: "var(--series-3)", N_naive_home: "var(--series-4)" };
+const HORIZON: Record<string, string> = { early: "Early (latest forecast at least 72 hours before kickoff)",
+  final_pregame: "Final pregame (last forecast before kickoff)" };
 const PERIOD: Record<string, string> = { tune: "2019–21 (tuning)", dev: "2022–24 (development)", locked: "2025 (locked test)" };
 
 function metricsRows(perf: any) {
@@ -98,7 +102,7 @@ export default function PerformancePage() {
 
       <div className="panel">
         <h2>Live (prospective) results</h2>
-        <p className="small ink2">Each game is scored once per horizon, against the latest <i>valid</i> version generated before the cutoff.
+        <p className="small ink2">Each game is scored at two points before kickoff, against the latest <i>valid</i> version generated before each.
           &quot;Publicly verifiable&quot; means GitHub&apos;s own record shows the forecast file was public before kickoff; forecasts generated before
           kickoff on this project&apos;s machine but published later are reported separately and corrected on their game pages.</p>
         {pros.n_scored > 0 ? (
@@ -111,7 +115,7 @@ export default function PerformancePage() {
                     <thead><tr><th>Horizon</th><th className="r">Games</th><th className="r">Market-adj. MAE</th><th className="r">Market MAE</th>
                       <th className="r">Model (stats-only) MAE</th><th className="r">Total MAE</th><th className="r">Market-adj. log loss</th><th className="r">Market-adj. 80% margin coverage</th></tr></thead>
                     <tbody>{rowsP.map((r: any) => (
-                      <tr key={r.horizon_type}><td>{r.horizon_type}</td><td className="r">{r.n}</td><td className="r">{f2(r.margin_mae)}</td><td className="r">{f2(r.market_margin_mae)}</td>
+                      <tr key={r.horizon_type}><td className="wrap">{HORIZON[r.horizon_type] ?? "Other"}</td><td className="r">{r.n}</td><td className="r">{f2(r.margin_mae)}</td><td className="r">{f2(r.market_margin_mae)}</td>
                         <td className="r">{f2(r.football_margin_mae)}</td><td className="r">{f2(r.total_mae)}</td>
                         <td className="r">{r.log_loss?.toFixed(4)}</td><td className="r">{pct(r.cover_m80)}</td></tr>))}</tbody></table></div>
                 ) : <p className="small muted">None yet.</p>}

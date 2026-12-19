@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import LocalTime from "@/components/LocalTime";
@@ -12,16 +13,24 @@ import { DeservedLine, DeservedPanel } from "@/components/Deserved";
 import TeamBadge from "@/components/TeamBadge";
 import { dataProblems } from "@/components/GameCard";
 import StateLabel from "@/components/StateLabel";
-import { gradeText, pickDetail, pickExplain, PredictionSummary, RETRO_NOTE, TrialPanel } from "@/components/Pick";
+import { gradeText, pickDetail, pickExplain, pickSentence, PredictionSummary, RETRO_NOTE, TrialPanel } from "@/components/Pick";
 import { AbsencePanel } from "@/components/Absences";
 import QbPanel from "@/components/QbPanel";
 import MatchupBars from "@/components/MatchupBars";
+import ForecastReplay, { statsMarginOf } from "@/components/ForecastReplay";
+import QbScenarios from "@/components/QbScenarios";
 import { allGames, findGame, getTeams } from "@/lib/data";
 import { f1, f2, f3, marginText, onDark, pct, teamPairColors, pctP, problemText, qbStatusText, rosterText, spreadText, stadiumName, VERIFY_LABEL, weekName } from "@/lib/format";
-import type { Forecast, LineupSide } from "@/lib/types";
+import type { Forecast, HistoryPoint, LineupSide } from "@/lib/types";
 
 export function generateStaticParams() {
   return allGames().map((g) => ({ id: g.game_id }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const g = findGame(id)?.game;
+  return g ? { title: `${g.away} at ${g.home}, ${weekName(g.week)} ${g.season}` } : {};
 }
 
 const EFF_ROWS: [string, string, "hi" | "lo", (x: number) => string][] = [
@@ -181,10 +190,11 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
     ["Market-adjusted (combined)", e.combined, "The market line nudged by football data; it mostly agrees with the market"],
     ["Market only", e.market_only, "Spread & total mapped to scores (benchmark)"],
   ] as Row[]) : []);   // the v2 trial line is in its own panel below (user 2026-11-24: one official line, trials separate)
+  const statsOf = (h: HistoryPoint): number | null => statsMarginOf(g, h);
 
   return (
     <>
-      <p className="small"><Link href={`/week/${g.season}/${g.week}/`}>← {weekName(g.week)}</Link></p>
+      <p className="small"><Link href={`/week/${g.season}/${g.week}/#${g.game_id}`}>← {weekName(g.week)}</Link></p>
       <div className="page-head game-hero" style={accent}>
         <div>
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
@@ -238,6 +248,12 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
         </div>
       ) : (
         <>
+          <nav className="gnav" aria-label="Sections of this page">
+            <a href="#overview">Overview</a>{g.score && <a href="#replay">Result</a>}<a href="#why">Why this forecast</a>
+            <a href="#matchup">Matchup</a><a href="#players">Players</a><a href="#history">History</a>
+          </nav>
+
+          <section id="overview" className="gsec" aria-label="Overview">
           <p className="small ink2">
             <b><StateLabel state={g.forecast_state} kickoff={g.kickoff_utc} /></b> · generated <LocalTime venueTz={g.venue_tz} iso={g.forecast_generated_at} /> ·{" "}
             {g.forecast_verification ? VERIFY_LABEL[g.forecast_verification] : ""}
@@ -249,6 +265,8 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
               <h2 style={{ marginTop: 0 }}>Prediction</h2>
               <PredictionSummary g={g} lockedAt={g.locked_pick ? <LocalTime venueTz={g.venue_tz} iso={g.locked_pick.generated_at} /> : null}
                 locksAt={g.locked_pick?.locks_at ? <LocalTime venueTz={g.venue_tz} iso={g.locked_pick.locks_at} /> : null} />
+              {pickSentence(g.locked_pick, H, A) &&
+                <p className="small ink2" style={{ margin: "10px 0 0" }}>{pickSentence(g.locked_pick, H, A)}</p>}
               <details style={{ marginTop: 10 }} id="pick-explainer">
                 <summary className="small">Details: how the model pick works</summary>
                 <p className="small" style={{ margin: "6px 0 0" }}>{pickExplain(g.locked_pick?.rule)}</p>
@@ -275,7 +293,9 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
             </div>
           )}
 
-          {g.absences && <AbsencePanel a={g.absences} away={A} home={H} />}
+
+          {g.score && <ForecastReplay g={g} />}
+          {g.score && <DeservedPanel g={g} teams={teams} />}
 
           <div className="three-col">
             <div className="panel stat">
@@ -294,22 +314,18 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
               <span className="small ink2">80%: {rangeFmt(m!.intervals.margin_80, H, A)} · total {f1(m!.intervals.total_80[0])}–{f1(m!.intervals.total_80[1])}</span>
             </div>
           </div>
+          </section>
 
+          <section id="why" className="gsec" aria-label="Why this forecast">
+          <h2 className="gsec-label caps">Why this forecast</h2>
+          {e.football_breakdown && <MarginBreakdown b={e.football_breakdown} home={H} away={A} homeColor={pair.home}
+            awayColor={pair.away} homeName={teams[H]?.nick} awayName={teams[A]?.nick} />}
 
-          {e.lineup_uncertain && (
-            <div className="callout warn"><b>Lineup uncertain.</b> This forecast is a probability-weighted mix of starting-QB scenarios.
-              Lineup uncertainty is shown here separately from the win probability.
-              {e.scenario_forecasts && e.scenario_forecasts.length > 1 && (
-                <div className="table-wrap" tabIndex={0} style={{ marginTop: 8 }}><table>
-                  <thead><tr><th>Scenario</th><th className="r">Weight</th><th className="r">Combined margin</th><th className="r">Football-only margin</th></tr></thead>
-                  <tbody>{e.scenario_forecasts.map((s, i) => (
-                    <tr key={i}><td>{s.away_qb ?? "?"} vs {s.home_qb ?? "?"}</td><td className="r">{pctP(s.p)}</td>
-                      <td className="r">{s.combined_margin != null ? marginText(s.combined_margin, H, A) : "—"}</td>
-                      <td className="r">{marginText(s.football_margin, H, A)}</td></tr>))}</tbody></table></div>
-              )}
-              <p className="small" style={{ margin: "8px 0 0" }}>The combined model keeps the same market line in every scenario (the line is a single observed
-                number), so it moves little between scenarios; if the market has not yet priced the QB news, the football-only column shows the size of the effect.</p>
-            </div>
+          {e.lineup_uncertain && e.scenario_forecasts && e.scenario_forecasts.length > 1 ? (
+            <QbScenarios sc={e.scenario_forecasts} mix={m!.margin} home={H} away={A} homeColor={pair.home} awayColor={pair.away} />
+          ) : e.lineup_uncertain && (
+            <div className="callout warn"><b>Lineup uncertain.</b> This forecast is a probability-weighted mix of starting-quarterback
+              cases. Lineup uncertainty is shown separately from the win probability.</div>
           )}
 
           <div className="panel">
@@ -344,42 +360,6 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
 
           <TrialPanel g={g} />
 
-          {e.football_breakdown && <MarginBreakdown b={e.football_breakdown} home={H} away={A} homeColor={pair.home}
-            awayColor={pair.away} homeName={teams[H]?.nick} awayName={teams[A]?.nick} />}
-
-          {g.qb_panel && <QbPanel p={g.qb_panel} />}
-
-          {g.matchup_detail && <MatchupBars d={g.matchup_detail} home={H} away={A} homeColor={pair.home} awayColor={pair.away} />}
-
-          {g.matchup_detail && <MatchupDetail d={g.matchup_detail} home={H} away={A} homeColor={pair.home} awayColor={pair.away}
-            homeName={teams[H]?.name} awayName={teams[A]?.name} />}
-
-          {g.staff && (g.staff.away || g.staff.home) && <CoachingStaff away={A} home={H} staff={g.staff} callers={g.play_callers ?? null} />}
-
-          <div className="panel">
-            <h2>Lineup assumptions</h2>
-            <div className="two-col">
-              <Lineup side={e.lineup.away} abbr={A} />
-              <Lineup side={e.lineup.home} abbr={H} />
-            </div>
-            {g.injury_report ? (
-              <InjuryReportTable r={g.injury_report} season={g.season} week={g.week} gameType={g.game_type} venueTz={g.venue_tz} />
-            ) : e.notable_injuries.length > 0 && (
-              <details style={{ marginTop: 10 }}>
-                <summary>Listed injuries ({e.notable_injuries.length})</summary>
-                <div className="table-wrap" tabIndex={0} style={{ marginTop: 8 }}><table><thead><tr><th>Team</th><th>Player</th><th>Pos</th><th>Status</th></tr></thead><tbody>
-                  {e.notable_injuries.map((i) => <tr key={i.team + i.full_name}><td>{i.team}</td><td>{i.full_name}</td><td>{i.position}</td><td>{i.report_status}</td></tr>)}
-                </tbody></table></div>
-                <p className="small muted" style={{ marginTop: 6 }}>
-                  Shown for context. Non-QB injury features were tested and not selected (no measurable gain once the market line is known).
-                </p>
-              </details>
-            )}
-            {g.reserve_list && <ReserveList r={g.reserve_list} away={A} home={H} />}
-          </div>
-
-          {g.roster_moves && <RosterMoves m={g.roster_moves} away={A} home={H} reserveShown={!!g.reserve_list} />}
-
           <div className="two-col">
             <div className="panel">
               <h2>What moved the combined model</h2>
@@ -407,30 +387,18 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
               ) : <p className="small muted">{e.weather?.note ?? "No weather snapshot for this release version."}</p>}
             </div>
           </div>
+          </section>
 
-          <div className="panel">
-              <h2>Data freshness at this forecast</h2>
-              {e.data_freshness ? (
-                <>
-                  <p className={dataProblems(e).length === 0 ? "small ink2" : "small tag warn"} style={{ whiteSpace: "normal" }}>
-                    {dataProblems(e).length === 0 ? "All sources were fresh and complete at the cutoff."
-                      : `Incomplete at the cutoff: ${dataProblems(e).map((p) => problemText(p, H, A)).join("; ")}. Documented fallbacks were used (see Lineup assumptions).`}</p>
-                  <div className="table-wrap" tabIndex={0}><table>
-                    <thead><tr><th>Source</th><th>State</th><th>Provider updated</th><th>Last checked by us</th></tr></thead>
-                    <tbody>{e.data_freshness.sources.map((s) => (
-                      <tr key={s.source} title={s.detail}><td>{SOURCE_NAME[s.source] ?? s.source}</td><td>{STATE_TEXT[s.state] ?? s.state}</td>
-                        <td>{iso16(s.provider_last_modified)}</td><td>{iso16(s.last_confirmed_at)}</td></tr>))}</tbody>
-                  </table></div>
-                  <p className="small muted" style={{ marginTop: 6 }}>
-                    Market line age at the cutoff: {e.data_freshness.market_line_age_hours ?? "—"} h. A source counts as stale if the
-                    provider has not updated it for 36 h (8 days for rosters) or we have not re-checked it for 36 h.</p>
-                </>
-              ) : <p className="small muted">Freshness was not recorded for this (older) release version.</p>}
-          </div>
+          <section id="matchup" className="gsec" aria-label="Matchup">
+          <h2 className="gsec-label caps">Matchup</h2>
+          {g.matchup_detail && <MatchupBars d={g.matchup_detail} home={H} away={A} homeColor={pair.home} awayColor={pair.away} />}
+
+          {g.matchup_detail && <MatchupDetail d={g.matchup_detail} home={H} away={A} homeColor={pair.home} awayColor={pair.away}
+            homeName={teams[H]?.name} awayName={teams[A]?.name} />}
 
           {e.team_efficiency && (
-            <div className="panel">
-              <h2>Team efficiency entering the game</h2>
+            <details className="panel fold">
+              <summary><h2>Team efficiency entering the game</h2></summary>
               <p className="small ink2">As-of values at the forecast cutoff: exponentially weighted, shrunk toward league average, prior-season games down-weighted.</p>
               <div className="table-wrap" tabIndex={0}><table>
                 <thead><tr><th>Measure</th><th className="r">{A}</th><th className="r">{H}</th></tr></thead>
@@ -441,23 +409,65 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                     <td className="r" style={{ fontWeight: aBetter && k !== "games_this_season" ? 800 : 400 }}>{fmt(a)}</td>
                     <td className="r" style={{ fontWeight: !aBetter && k !== "games_this_season" ? 800 : 400 }}>{fmt(h)}</td></tr>;
                 })}</tbody></table></div>
-            </div>
+            </details>
           )}
+          {g.staff && (g.staff.away || g.staff.home) && <CoachingStaff away={A} home={H} staff={g.staff} callers={g.play_callers ?? null} />}
+          </section>
+
+          <section id="players" className="gsec" aria-label="Players">
+          <h2 className="gsec-label caps">Players</h2>
+          {g.qb_panel && <QbPanel p={g.qb_panel} />}
+
+          {g.absences && <AbsencePanel a={g.absences} away={A} home={H} />}
+
+
+          <div className="panel">
+            <h2>Lineup assumptions</h2>
+            <div className="two-col">
+              <Lineup side={e.lineup.away} abbr={A} />
+              <Lineup side={e.lineup.home} abbr={H} />
+            </div>
+            {g.injury_report ? (
+              <InjuryReportTable r={g.injury_report} season={g.season} week={g.week} gameType={g.game_type} venueTz={g.venue_tz} />
+            ) : e.notable_injuries.length > 0 && (
+              <details style={{ marginTop: 10 }}>
+                <summary>Listed injuries ({e.notable_injuries.length})</summary>
+                <div className="table-wrap" tabIndex={0} style={{ marginTop: 8 }}><table><thead><tr><th>Team</th><th>Player</th><th>Pos</th><th>Status</th></tr></thead><tbody>
+                  {e.notable_injuries.map((i) => <tr key={i.team + i.full_name}><td>{i.team}</td><td>{i.full_name}</td><td>{i.position}</td><td>{i.report_status}</td></tr>)}
+                </tbody></table></div>
+                <p className="small muted" style={{ marginTop: 6 }}>
+                  Shown for context. Non-QB injury features were tested and not selected (no measurable gain once the market line is known).
+                </p>
+              </details>
+            )}
+            {g.reserve_list && <ReserveList r={g.reserve_list} away={A} home={H} />}
+          </div>
+
+          {g.roster_moves && <RosterMoves m={g.roster_moves} away={A} home={H} reserveShown={!!g.reserve_list} />}
+          </section>
         </>
       )}
 
+      <section id="history" className="gsec" aria-label="History">
+      {(g.history.length > 0 || (e && f)) && <h2 className="gsec-label caps">History</h2>}
       {g.history.length > 0 && (
         <div className="panel">
           <h2>Forecast history</h2>
+          <p className="small ink2" style={{ marginTop: 0 }}>One row for each published version. <b>Model line</b> is that version&apos;s
+            stats-only margin, the number behind the headline and the model pick. The <b>market-adjusted</b> columns are the same
+            version&apos;s combined forecast (the market line nudged by the football data), so they differ from the headline. A dash
+            means the version did not record that number.</p>
           <div className="table-wrap" tabIndex={0}><table>
-            <thead><tr><th>Generated (cutoff)</th><th>Public evidence</th><th className="r">{A}</th><th className="r">{H}</th><th className="r">Margin</th>
-              <th className="r">Total</th><th className="r">P({H})</th><th className="r">Market</th><th>State</th><th>Verification</th><th>Archive</th></tr></thead>
+            <thead><tr><th>Generated (cutoff)</th><th>Public evidence</th><th className="r">Model line</th><th className="r">Market-adjusted line</th>
+              <th className="r">Market-adj. score</th><th className="r">Market-adj. total</th><th className="r">Market-adj. P({H})</th>
+              <th className="r">Market line / total</th><th>State</th><th>Verification</th><th>Archive</th></tr></thead>
             <tbody>{g.history.map((h) => (
               <tr key={h.run_id} className={h.run_id === g.forecast_run_id ? "hl" : undefined}>
                 <td><LocalTime venueTz={g.venue_tz} iso={h.generated_at} /></td>
                 <td>{h.public_evidence_at ? <LocalTime venueTz={g.venue_tz} iso={h.public_evidence_at} /> : "not yet evidenced"}</td>
-                <td className="r">{f1(h.away_pts)}</td><td className="r">{f1(h.home_pts)}</td>
-                <td className="r">{h.margin != null ? marginText(h.margin, H, A) : "—"}</td><td className="r">{f1(h.total)}</td><td className="r">{pct(h.p_home)}</td>
+                <td className="r">{statsOf(h) != null ? marginText(statsOf(h)!, H, A) : "—"}</td>
+                <td className="r">{h.margin != null ? marginText(h.margin, H, A) : "—"}</td>
+                <td className="r">{A} {f1(h.away_pts)} – {f1(h.home_pts)} {H}</td><td className="r">{f1(h.total)}</td><td className="r">{pct(h.p_home)}</td>
                 <td className="r">{h.market_spread != null ? `${spreadText(h.market_spread, H, A)} / ${f1(h.market_total)}` : "—"}</td>
                 <td title={Object.values(h.validation_problems ?? {}).flat().length ? "Failed the automatic consistency checks; kept for the audit record only" : undefined}><StateLabel state={h.version_state} kickoff={g.kickoff_utc} /></td>
                 <td className="small">{VERIFY_LABEL[h.verification] ?? h.verification}</td>
@@ -476,16 +486,32 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
             Internet Archive copy of the public file (checked byte-for-byte against the hash).</p>
         </div>
       )}
-
-      {g.score && f && (
-        <div className="panel">
-          <h2>Result vs forecast</h2>
-          <p>Actual margin {marginText(g.score.home - g.score.away, H, A)} (model {marginText(m!.margin, H, A)}, error {f1(Math.abs(m!.margin - (g.score.home - g.score.away)))} pts;
-            market-adjusted {marginText(f.margin, H, A)}, error {f1(Math.abs(f.margin - (g.score.home - g.score.away)))} pts);
-            actual total {g.score.home + g.score.away} (model {f1(m!.total)}, error {f1(Math.abs(m!.total - (g.score.home + g.score.away)))}).</p>
-        </div>
+      {e && f && (
+        <>
+          <details className="panel fold">
+              <summary><h2>Data freshness at this forecast</h2></summary>
+              {e.data_freshness ? (
+                <>
+                  <p className={dataProblems(e).length === 0 ? "small ink2" : "small tag warn"} style={{ whiteSpace: "normal" }}>
+                    {dataProblems(e).length === 0 ? "All sources were fresh and complete at the cutoff."
+                      : `Incomplete at the cutoff: ${dataProblems(e).map((p) => problemText(p, H, A)).join("; ")}. Documented fallbacks were used (see Lineup assumptions).`}</p>
+                  <div className="table-wrap" tabIndex={0}><table>
+                    <thead><tr><th>Source</th><th>State</th><th>Provider updated</th><th>Last checked by us</th></tr></thead>
+                    <tbody>{e.data_freshness.sources.map((s) => (
+                      <tr key={s.source} title={s.detail}><td>{SOURCE_NAME[s.source] ?? s.source}</td><td>{STATE_TEXT[s.state] ?? s.state}</td>
+                        <td>{iso16(s.provider_last_modified)}</td><td>{iso16(s.last_confirmed_at)}</td></tr>))}</tbody>
+                  </table></div>
+                  <p className="small muted" style={{ marginTop: 6 }}>
+                    Market line age at the cutoff: {e.data_freshness.market_line_age_hours ?? "—"} h. A source counts as stale if the
+                    provider has not updated it for 36 h (8 days for rosters) or we have not re-checked it for 36 h.</p>
+                </>
+              ) : <p className="small muted">Freshness was not recorded for this (older) release version.</p>}
+          </details>
+        </>
       )}
-      <DeservedPanel g={g} teams={teams} />
+      </section>
+
+      {!g.score && <DeservedPanel g={g} teams={teams} />}
     </>
   );
 }

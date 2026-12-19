@@ -113,6 +113,23 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
   `operate.publish` retries a commit whose push failed. (4) Tests also run on GitHub (`.github/workflows/tests.yml`).
   (5) Tracked docs carry no local folder paths, no backup-repository name and no notes on why wording was changed;
   `.claude/launch.json` and `reports/claims_verification.md` are local, git-ignored files.
+- **Site review changes (user, 2026-12-19; display only, after a second outside review):** a week's page shows the games
+  first: a short record line above them (`WeekBoard.RecordStrip`, official record first) and the full records, week
+  results and explainer below; the day, team and "Upcoming" filters are kept for the visit and a game page's back link
+  lands on that game's card. Game pages are grouped into sections (Overview, Why this forecast, Matchup, Players,
+  History) under a sticky row of links, and add a plain reading of the pick (`Pick.pickSentence`), "Forecast replay" for
+  finished games (`components/ForecastReplay.tsx`: model line, market-adjusted line and market line at the first
+  forecast, at the lock and at the last forecast before kickoff, with the misses; it replaced "Result vs forecast") and
+  "Quarterback scenarios" when a lineup is uncertain (`components/QbScenarios.tsx`). Labels: the forecast history names
+  its market-adjusted columns and shows each version's model line (`history[].stats_margin`, export only); the trial
+  panel says "at the model pick's lock" only once the pick has locked and never shows a later value for a missing one;
+  "Who is missing" is "Player availability", grouped from Out/Doubtful to practice reports (a limited practice is not an
+  absence); quarterback-start notes state the starts and never credit most of a team's numbers to a quarterback with
+  under half the starts; a locked pick shows the lock time and, separately, when its forecast was made; Performance shows
+  no raw horizon codes; public wording says forecasts began in week 3 of 2026 (never "every game of the 2026 season").
+  `LineChart` draws at the width of its box (labels about 12 px on a phone; a tap or the arrow keys read one point).
+  Team ratings: a "Games" column in place of "Confidence"; a fifth team is never swapped in silently. Each page has its
+  own title. The user expects no further site changes before the end of the season.
 - **Private trial P1 (user, 2026-12-02):** research only, never on the site, never sets a pick. Frozen artifacts and
   timestamped recordings live in git-ignored `private_trial/`; `scripts/operate.ps1` starts
   `reports/research/private_trial/record_p1.py` detached after each cycle (user-approved; records every 3 h or near a
@@ -144,6 +161,8 @@ CLI stay `nflcast`; keep the URL and repo name (published evidence and links poi
   never regraded) stays as a labelled tile ("Official record as published"). 2026-12-12 (user, after an independent
   review; replaces the order above): the official record as published comes FIRST on the home page and in the reviewer
   summary; the model line record (today's rule applied to every week) comes second, with the weeks 3-6 split shown.
+- The layout audit does not measure text size or anything inside a scroller: after a chart change, also check the smallest
+  chart text at 390 px (12 px is the aim).
 - After any display change, run `scripts/layout_audit.js` in the browser on the local build (widths 1280, 768, 414, 375, 320)
   and on the live site after deploy: 0 issues required. Wrap every table in `.table-wrap` (cells do not wrap by default).
 - The user accepts that updates pause while the PC is off; never recreate or back-date missed forecasts.

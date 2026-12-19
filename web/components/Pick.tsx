@@ -38,14 +38,17 @@ export function TrialPanel({ g }: { g: WeekGame }) {
   const e = g.forecast, v2 = e?.football_only_v2;
   if (!e || !v2) return null;
   const lp = g.locked_pick, H = g.home, A = g.away;
-  const locked = !!lp && lp.line_home_spread != null;
-  const line = locked ? lp!.line_home_spread! : e.market?.home_spread ?? null;
-  const m = locked ? lp?.stats_v2?.margin ?? v2.margin : v2.margin;
-  const p = line != null ? trialPick(m, line, H, A, g.stats_only_grade?.v2_trial) : null;
+  const hasLine = !!lp && lp.line_home_spread != null;
+  const locked = hasLine && !lp!.provisional;          // "at the lock" only once the model pick has locked
+  const line = hasLine ? lp!.line_home_spread! : e.market?.home_spread ?? null;
+  // At the lock only the value recorded with the locked version is shown; a later value never stands in for a missing one.
+  const m = locked ? lp!.stats_v2?.margin ?? null : v2.margin;
+  const p = m != null && line != null ? trialPick(m, line, H, A, locked ? g.stats_only_grade?.v2_trial : null) : null;
   return (
     <div className="panel">
       <h2>Trial line (not official)</h2>
-      <p style={{ margin: "0 0 6px" }}><b>Model v2 line{locked ? " at the model pick's lock" : ""}:</b> {modelLineText(m, H, A)}{p ? ` · ${p}` : ""}</p>
+      <p style={{ margin: "0 0 6px" }}><b>Model v2 line{locked ? " at the model pick's lock" : hasLine ? " in the latest forecast (the model pick has not locked yet)" : ""}:</b>{" "}
+        {m != null ? <>{modelLineText(m, H, A)}{p ? ` · ${p}` : ""}</> : "not recorded with the forecast the pick locked on"}</p>
       <p className="small ink2" style={{ margin: 0 }}>A candidate for the 2027 model, tracked alongside the official model line
         and judged at the end of the season on weeks 8–18. It never sets the model pick and is not part of any record shown on
         this site. What it adds to the model line: penalties, special teams, non-QB injuries, turnover and close-game
@@ -77,6 +80,19 @@ export function statsGap(lp: LockedPick | null | undefined): number | null {
 export function pickText(p: Pick): string {
   const l = p.lean;
   return l && l.status === "lean" ? teamSpread(l.side!, l.side_spread!) : "No pick";
+}
+
+/** Plain reading of the pick for game pages (2026-12-19): what the line behind the pick expects, what the market line
+ *  says, and why that makes the pick. Null without a pick. */
+export function pickSentence(lp: LockedPick | null | undefined, home: string, away: string): string | null {
+  const l = lp?.lean;
+  if (!lp || !l || l.status !== "lean" || lp.line_home_spread == null || l.difference == null) return null;
+  const now = !!lp.provisional;
+  const by = (x: number) => (Math.abs(x) < 0.05 ? "the two teams level" : `${x > 0 ? home : away} winning by ${Math.abs(x).toFixed(1)}`);
+  const src = lp.basis === "stats_only" ? "model line" : "market-adjusted line";
+  return `The ${src} ${now ? "has" : "had"} ${by(lp.projected_margin)}; the market line ${now ? "has" : "had"} ${by(-lp.line_home_spread)}. `
+    + `The ${src} ${now ? "is" : "was"} ${l.difference.toFixed(2)} points on the ${l.side} side of the market line, so the model pick `
+    + `${now ? "is" : "was"} ${pickText(lp)}${now ? " (provisional until it locks)" : ""}.`;
 }
 
 const RES: Record<string, string> = { win: "correct", loss: "wrong", push: "level with the line" };
@@ -130,6 +146,8 @@ export function PredictionSummary({ g, lockedAt, locksAt }: { g: WeekGame; locke
   const mdl = fo ?? f;                                  // "Model" = stats-only; the combined forecast only if it is missing
   const old = lp?.rule === "final-pregame";
   const prov = !!lp?.provisional;
+  // lock-24h: the pick locks 24 h before kickoff on a forecast made earlier; show both times under their own names
+  const lockTime = !!lp?.locks_at && !!locksAt && Date.parse(lp.generated_at) <= Date.parse(lp.locks_at);
   const started = g.forecast_state !== "latest_pregame";
   const cur = e.market?.home_spread ?? null;
   const locked = !!lp && lp.line_home_spread != null;
@@ -158,7 +176,8 @@ export function PredictionSummary({ g, lockedAt, locksAt }: { g: WeekGame; locke
             before kickoff: {lockPair()}</span>
         ) : (<>
           <span className="pick-sub">{lp!.lean?.status === "no_lean" ? "Projection equals the line · " : ""}{prov
-            ? <>Provisional · locks {locksAt}</> : <>Locked {lockedAt}</>}{lp!.basis !== "stats_only" ? " · from the market-adjusted line" : ""}</span>
+            ? <>Provisional · locks {locksAt}</>
+            : lockTime ? <>Locked {locksAt} · forecast made {lockedAt}</> : <>Locked {lockedAt}</>}{lp!.basis !== "stats_only" ? " · from the market-adjusted line" : ""}</span>
           <span className="pick-sub">{prov ? "Now: " : changed ? "Then: " : "At lock: "}{lockPair()}</span>
           {changed && <span className={`pick-sub${lineMoved ? " moved" : ""}`}>
             <LineLabel state={g.forecast_state} kickoff={g.kickoff_utc} before="Now" after="Final pre-game" />: {pair(cur!, fo?.margin, statsBasis ? null : f.margin)}</span>}

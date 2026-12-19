@@ -1,5 +1,7 @@
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
 
+export const metadata = { title: "Method" };
+
 export default function Methodology() {
   return (
     <>
@@ -201,6 +203,26 @@ export default function Methodology() {
           Neither model line includes them (both rate teams from their games; quarterback changes are handled separately), so
           they show where the lines may be working from an out-of-date roster. A roster-change input is on the list for 2027,
           to be tested on unseen seasons first.</p>
+        <p className="small"><b>Display changes and corrections, 19 December 2026</b> (display only; no model, pick, grading
+          or release change). After a second outside review of the site. <b>Corrections:</b> the forecast history on game
+          pages showed the market-adjusted forecast without naming it, under a headline that is the model line; its columns
+          are now named and the model line of each version is shown beside them. The trial line panel said &quot;at the model
+          pick&apos;s lock&quot; before the pick had locked; it now says so only after the lock, and says so when no trial value was
+          recorded with the locked forecast. &quot;Who is missing&quot; is now &quot;Player availability&quot;, grouped from players
+          ruled out to players with only a practice report, because a limited practice is not an absence. A note that most
+          of a team&apos;s numbers came from one quarterback appeared when no quarterback had started more than half of the
+          games (three teams in week 15); it now states the starts as they are. A locked pick shows the time it locked and,
+          separately, when its forecast was made. The live results table on Performance printed an internal label where it
+          now says &quot;Final pregame&quot;. The site said it forecast every game of the 2026 season; public forecasts began in
+          week 3, and the wording now says so. <b>Changes:</b> a week&apos;s page shows its games first, with a short record
+          line above them (the official record first) and the full records below; the day and team filters are kept when
+          returning from a game page. Game pages are grouped into sections with links, and add a plain reading of the pick,
+          a forecast replay for finished games (the model line, the market-adjusted line and the market line at the first
+          forecast, at the lock and at the last forecast before kickoff, with the result) and a chart of the quarterback
+          scenarios when a lineup is uncertain. Line charts are drawn at the width of the screen so their labels stay
+          readable on a phone, and a tap or the arrow keys read one point at a time. Each page has its own title. On
+          Performance (18 December): week labels on the cumulative chart, a note that the market-adjusted line took no side
+          in 3 games, and clearer column names.</p>
         <p className="small"><b>Expected-points data revised again by nflverse, noted 14 December 2026</b> (data check only; no
           model, pick, grading or release change). nflverse revised this season&apos;s expected-points values a second time on
           23 November 2026, six days after the conversion line of 17 November was fitted, as part of rebuilding its

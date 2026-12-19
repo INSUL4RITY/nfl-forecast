@@ -7,7 +7,7 @@ export default function Home() {
   const doc = getWeek(m.latest.season, m.latest.week);
   return (
     <>
-      <p className="site-intro small ink2">Forecasts for every NFL game, published before kickoff and graded openly. A data-science
+      <p className="site-intro small ink2">Forecasts for every NFL game since week 3 of the 2026 season, made before kickoff and graded openly. A data-science
         project by <b>Craig Fernandes</b>. <Link href="/about/#summary">About this project</Link></p>
       <WeekBoard doc={doc} teams={getTeams()} manifest={m} />
     </>

@@ -4,12 +4,12 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 
 const SITE = "https://insul4rity.github.io/nfl-forecast/";
-const DESC = "Expected scores, win probabilities, margins and totals for every NFL game, compared with the market and validated openly.";
+const DESC = "Expected scores, win probabilities, margins and totals for NFL games since week 3 of the 2026 season, compared with the market line and graded openly.";
 
 // Open Graph / Twitter preview (display only, 2026-11-20): public/og.png is built by scripts/og_image.mjs.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "Insularity NFL Forecast",
+  title: { default: "Insularity NFL Forecast", template: "%s · Insularity NFL Forecast" },
   description: DESC,
   authors: [{ name: "Craig Fernandes" }],
   creator: "Craig Fernandes",

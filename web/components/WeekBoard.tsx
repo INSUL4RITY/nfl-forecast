@@ -58,6 +58,25 @@ function RecordSplit({ r }: { r: SeasonRecord }) {
 /** Records as one row of tiles ("Scoreboard rail", the site's own header design, user 2026-11-22): the official model
  *  pick (season and the week on screen; the official record comes first, user 2026-12-12), the model line's own record at each lock, and the gap bands 3–4 and 4+ points
  *  (not overlapping) with their 95% range and the retrospective 2019–25 rate for the same band. */
+/** One short line above the games (2026-12-19: games first on the page): the official record as published comes first
+ *  (user 2026-12-12), then the model line record and the week on screen. The full tiles, the split and the notes are
+ *  in the Records section below the games. */
+function RecordStrip({ r, week, weekLabel }: { r: SeasonRecord; week: WLP | null; weekLabel: string }) {
+  const s = r.stats_only && r.stats_only.weeks.length ? r.stats_only : null;
+  const item = (label: string, x: WLP | null) => (
+    <span className="rs-item"><span className="caps">{label}</span>
+      <b className="num" aria-label={x ? `${x.win} right, ${x.loss} wrong${x.push ? `, ${x.push} level` : ""}` : undefined}>{x ? wlp(x) : "—"}</b>
+      {x && x.win + x.loss > 0 && <span className="small ink2 num">{pctOf(x.win, x.loss)} right</span>}</span>);
+  return (
+    <div className="rec-strip" role="group" aria-label="Records against the market line, in brief">
+      {item("Official record as published", r.spread)}
+      {s && item("Model line · every week", s.spread)}
+      {item(`Model pick · ${weekLabel}`, week)}
+      <a href="#records" className="small">Full records and gap history ↓</a>
+    </div>
+  );
+}
+
 function Records({ r, week, weekLabel }: { r: SeasonRecord; week: WLP | null; weekLabel: string }) {
   const s = r.stats_only && r.stats_only.weeks.length ? r.stats_only : null;
   const band = (b: GapBand) => {
@@ -71,7 +90,8 @@ function Records({ r, week, weekLabel }: { r: SeasonRecord; week: WLP | null; we
       </Tile>);
   };
   return (
-    <section className="records" aria-label="Records against the market line">
+    <section className="records" id="records" aria-label="Records against the market line">
+      <h2 className="records-head">Season records against the market line</h2>
       <div className="tiles">
         <Tile label="Official record as published" x={r.spread}>
           <span className="small muted">Weeks 3–6 used the market-adjusted line</span>
@@ -99,15 +119,33 @@ export default function WeekBoard({ doc, teams, manifest }: { doc: WeekDoc; team
   const [tzMode, setTzMode] = useState<TzMode>("local");
   const [day, setDay] = useState<string>("all");
   const [team, setTeam] = useState<string>("all");
+  const [upcoming, setUpcoming] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const filterKey = `nflcast.filters.${doc.season}-${doc.week}`;
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem("nflcast.tz") as TzMode | null;
       if (saved) setTzMode(saved);
-    } catch { /* storage unavailable: keep default */ }
+      // the day, team and upcoming filters are kept for this visit, so coming back from a game page keeps the view
+      const f = JSON.parse(sessionStorage.getItem(filterKey) ?? "null");
+      if (f && typeof f === "object") {
+        if (typeof f.day === "string") setDay(f.day);
+        if (typeof f.team === "string") setTeam(f.team);
+        if (f.upcoming === true) setUpcoming(true);
+      }
+    } catch { /* storage unavailable: keep defaults */ }
     setMounted(true);
-  }, []);
+    // a link back from a game page names its card; scroll to it once the saved filters have been applied
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const timer = id && id !== "records" && id !== "games"
+      ? window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 80) : undefined;
+    return () => { if (timer) window.clearTimeout(timer); };
+  }, [filterKey]);
+  useEffect(() => {
+    if (!mounted) return;
+    try { sessionStorage.setItem(filterKey, JSON.stringify({ day, team, upcoming })); } catch { /* ignore */ }
+  }, [mounted, filterKey, day, team, upcoming]);
   // Before hydration everything renders in UTC so server and client markup match.
   const tzOf = (venueTz: string) => (mounted ? tzFor(tzMode, venueTz) : "UTC");
   const changeTz = (m: TzMode) => {
@@ -121,8 +159,12 @@ export default function WeekBoard({ doc, teams, manifest }: { doc: WeekDoc; team
   const byKickoff = useMemo(() => [...doc.games].sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc)), [doc]);
   const days = Array.from(new Set(byKickoff.map(dayOf)));
   const teamsInWeek = useMemo(() => Array.from(new Set(doc.games.flatMap((g) => [g.away, g.home]))).sort(), [doc]);
-  const shown = byKickoff.filter((g) => (day === "all" || dayOf(g) === day)
-    && (team === "all" || g.home === team || g.away === team));
+  const dayOn = days.includes(day) ? day : "all";            // a saved day that this time zone does not have is ignored
+  const teamOn = teamsInWeek.includes(team) ? team : "all";
+  const anyFinal = doc.games.some((g) => g.status === "final"), anyOpen = doc.games.some((g) => g.status !== "final");
+  const upcomingOn = upcoming && anyFinal && anyOpen;
+  const shown = byKickoff.filter((g) => (dayOn === "all" || dayOf(g) === dayOn)
+    && (teamOn === "all" || g.home === teamOn || g.away === teamOn) && (!upcomingOn || g.status !== "final"));
   const grouped = days.map((d) => ({ d, games: shown.filter((g) => dayOf(g) === d) })).filter((x) => x.games.length);
   const range = dateRange(byKickoff.map((g) => [g.kickoff_utc, tzOf(g.venue_tz)] as const));
   const changeMode = (m: TzMode) => { changeTz(m); setDay("all"); };
@@ -160,14 +202,16 @@ export default function WeekBoard({ doc, teams, manifest }: { doc: WeekDoc; team
         </div>
       </header>
       {manifest.season_record && manifest.season_record.weeks.length > 0 &&
-        <Records r={manifest.season_record} week={weekRec} weekLabel={isLatest ? "this week" : weekName(doc.week)} />}
+        <RecordStrip r={manifest.season_record} week={weekRec} weekLabel={isLatest ? "this week" : weekName(doc.week)} />}
 
-      <div className="controls" role="group" aria-label="Filters">
-        <button className="chip" aria-pressed={day === "all"} onClick={() => setDay("all")}>All games</button>
+      <div className="controls" id="games" role="group" aria-label="Filters">
+        <button className="chip" aria-pressed={dayOn === "all" && !upcomingOn} onClick={() => { setDay("all"); setUpcoming(false); }}>All games</button>
+        {anyFinal && anyOpen &&
+          <button className="chip" aria-pressed={upcomingOn} onClick={() => setUpcoming(!upcomingOn)}>Upcoming</button>}
         {days.map((d) => (
-          <button key={d} className="chip" aria-pressed={day === d} onClick={() => setDay(d)}>{d.split(" ")[0]}</button>
+          <button key={d} className="chip" aria-pressed={dayOn === d} onClick={() => setDay(d)}>{d.split(" ")[0]}</button>
         ))}
-        <select className="select" aria-label="Team" value={team} onChange={(e) => setTeam(e.target.value)}>
+        <select className="select" aria-label="Team" value={teamOn} onChange={(e) => setTeam(e.target.value)}>
           <option value="all">All teams</option>
           {teamsInWeek.map((t) => <option key={t} value={t}>{teams[t]?.name ?? t}</option>)}
         </select>
@@ -179,8 +223,6 @@ export default function WeekBoard({ doc, teams, manifest }: { doc: WeekDoc; team
         </select>
       </div>
 
-      {doc.results && <WeekResultsPanel r={doc.results} />}
-
       {grouped.map(({ d, games }) => (
         <section key={d}>
           <div className="day-head">{d}</div>
@@ -190,6 +232,10 @@ export default function WeekBoard({ doc, teams, manifest }: { doc: WeekDoc; team
         </section>
       ))}
       {grouped.length === 0 && <p className="muted">No games match these filters.</p>}
+
+      {doc.results && <WeekResultsPanel r={doc.results} />}
+      {manifest.season_record && manifest.season_record.weeks.length > 0 &&
+        <Records r={manifest.season_record} week={weekRec} weekLabel={isLatest ? "this week" : weekName(doc.week)} />}
       <div id="pick-explainer" className="panel explainer">
         <h2 style={{ marginTop: 0 }}>How the model pick works</h2>
         {Array.from(new Set(doc.games.map((g) => g.locked_pick?.rule ?? "lock-24h"))).map((r) => (

@@ -13,7 +13,6 @@ export interface HistTeam { off: number; def: number; net: number; games: number
 export interface HistPoint { week: number; label: string; cutoff: string; teams: Record<string, HistTeam> }
 
 const sg = (x: number, d = 3) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(d)}`;
-const conf = (g: number) => (g >= 8 ? "High" : g >= 4 ? "Medium" : "Low");
 
 function Move({ d }: { d: number | null }) {
   if (d == null) return <span className="muted">—</span>;
@@ -27,8 +26,14 @@ export default function PowerRankings({ history, last5, teams }: {
   const cur = history[history.length - 1], prev = history.length > 1 ? history[history.length - 2] : null;
   const order = useMemo(() => (cur ? Object.keys(cur.teams).sort((a, b) => cur.teams[a].rank - cur.teams[b].rank) : []), [cur]);
   const [sel, setSel] = useState<string[]>(() => order.slice(0, 4));
+  const [full, setFull] = useState(false);
   if (!cur) return null;
-  const toggle = (t: string) => setSel((s) => (s.includes(t) ? s.filter((x) => x !== t) : s.length >= 4 ? [...s.slice(1), t] : [...s, t]));
+  // A fifth team is not swapped in for the first without saying so: the reader removes one first (2026-12-19).
+  const toggle = (t: string) => {
+    if (sel.includes(t)) { setSel(sel.filter((x) => x !== t)); setFull(false); }
+    else if (sel.length >= 4) setFull(true);
+    else { setSel([...sel, t]); setFull(false); }
+  };
   const pts = history.filter((h) => h.week > 1 || h.label === "Now");
   const xLabels = pts.map((h) => (h.label === "Now" ? "Now" : `Wk ${h.week}`));
   const series = sel.map((t) => ({ key: t, label: teams[t]?.nick ?? t, color: onDark(teams[t]?.color),
@@ -39,11 +44,11 @@ export default function PowerRankings({ history, last5, teams }: {
         <h2 style={{ marginTop: 0 }}>Power rankings</h2>
         <p className="small ink2" style={{ marginTop: 0 }}>Ranked by the opponent-adjusted net rating (offence plus defence, EPA per play) in the
           table further down. Movement compares with the ratings {prev ? prev.label.toLowerCase() : "a week earlier"}. Last five games: net EPA
-          per play in each team&apos;s five most recent games, before any adjustment for opponents, a quick read on current form. Confidence
-          reflects how many games this season the rating rests on (early in the season it leans on last season).</p>
+          per play in each team&apos;s five most recent games, before any adjustment for opponents, a quick read on current form. Games:
+          how many games this season the rating rests on (early in the season it leans on last season).</p>
         <div className="table-wrap" tabIndex={0}><table>
           <thead><tr><th className="r">Rank</th><th className="r">Move</th><th>Team</th><th className="r">Net</th><th className="r">Offence (rank)</th>
-            <th className="r">Defence (rank)</th><th className="r">Last 5 games</th><th>Confidence</th></tr></thead>
+            <th className="r">Defence (rank)</th><th className="r">Last 5 games</th><th className="r">Games</th></tr></thead>
           <tbody>{order.map((t) => {
             const x = cur.teams[t], p = prev?.teams[t], l5 = last5[t];
             return (
@@ -55,7 +60,7 @@ export default function PowerRankings({ history, last5, teams }: {
                 <td className="r">{sg(x.off)} ({x.off_rank})</td>
                 <td className="r">{sg(x.def)} ({x.def_rank})</td>
                 <td className="r">{l5 ? sg(l5.net_epa) : "—"}</td>
-                <td>{conf(x.games)}</td>
+                <td className="r">{x.games}</td>
               </tr>);
           })}</tbody>
         </table></div>
@@ -67,6 +72,7 @@ export default function PowerRankings({ history, last5, teams }: {
         <div role="group" aria-label="Teams on the chart" style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
           {order.map((t) => <button key={t} className="chip" aria-pressed={sel.includes(t)} onClick={() => toggle(t)}>{t}</button>)}
         </div>
+        {full && <p className="small" role="status" style={{ margin: "0 0 8px" }}>Four teams are on the chart. Remove one to add another.</p>}
         {series.length > 0 ? <LineChart series={series} xLabels={xLabels} xTickIdx={xLabels.map((_, i) => i).filter((i) => i % 2 === 0 || i === xLabels.length - 1)}
           yDecimals={2} yTitle="Net rating (EPA per play)" /> : <p className="small muted">Choose a team to draw its line.</p>}
       </div>

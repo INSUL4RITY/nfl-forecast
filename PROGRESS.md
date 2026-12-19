@@ -1,7 +1,7 @@
 # Progress log — nflcast
 
 Spec: `NFL_Forecasting_Claude_Build_Brief.md` (in the user's Downloads folder, not in the repo). Rules: `CLAUDE.md`. Live site:
-https://insul4rity.github.io/nfl-forecast/ (public repo INSUL4RITY/nfl-forecast). Last updated 2026-12-14.
+https://insul4rity.github.io/nfl-forecast/ (public repo INSUL4RITY/nfl-forecast). Last updated 2026-12-19.
 Market feed: **v2 from 2026-09-25 13:23 UTC** — The Odds API (median of US bookmakers, spreads/totals only) when valid and
 fresh, nflverse schedule line as fallback. Forecasts before `rel_20260925T132351Z` used nflverse lines and are unchanged.
 
@@ -647,6 +647,17 @@ market lines, QB availability, injury display, weather display). A changed artif
   Method page: dated note above the 12 December notes and one sentence under Data sources. Research list: A12
   updated; B36 (nfl4th decision quality), B37 (situation-only pass rate over expected), C12 (playoff picture), D7
   (nflverse source changes to re-check) and D8 (nflverse update schedule) added.
+- Outside reviews of the site (user 2026-12-18 and 2026-12-19; display only: no model, pick, grading or release change).
+  Every finding was checked against the code and the week 15 data before any change. 18 December (Performance): week
+  labels on the cumulative chart, a note that the market-adjusted line took no side in 3 games, clearer column names,
+  two wording changes; research list rows A2, A21, A22, D10, D11, D12. 19 December: label corrections (forecast history
+  names its market-adjusted columns and adds each version's model line, `history[].stats_margin` in the export; trial
+  panel wording before the lock; "Player availability" in place of "Who is missing", grouped by certainty; literal
+  quarterback-start notes; lock time and forecast time shown separately; "Final pregame" for the raw horizon code;
+  forecasts described as starting in week 3), games first on week pages with a short record line above, game pages in
+  sections with "Forecast replay" and "Quarterback scenarios", line charts drawn at screen width, page titles, and a
+  "Games" column on Team ratings. 210 tests pass; layout audit 0 issues on 14 pages at five widths, local and live.
+  Dated note on the Method page; rules in CLAUDE.md ("Site review changes").
 ## 3. Tests and checks (2026-09-25)
 - Live head-to-head (2026-10-13, user request; display only): `picks.head_to_head` compares combined, stats-only and market
   on the same finished, publicly verifiable games by week (margin error, winner correct) plus the vs-line records of the

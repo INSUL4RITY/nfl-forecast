@@ -7,6 +7,8 @@ import { getRatings, getTeams } from "@/lib/data";
 import { onDark } from "@/lib/format";
 import type { Team } from "@/lib/types";
 
+export const metadata = { title: "Team ratings" };
+
 const sg = (x: number, d = 3) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(d)}`;
 
 /** W1 (user 2026-12-01): win share against this season's play quality, one dot per team. */

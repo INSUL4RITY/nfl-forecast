@@ -43,7 +43,7 @@ export default function GameCard({ g, teams, tz }: { g: WeekGame; teams: Record<
     { side: "home" as const, abbr: g.home, t: home, rec: e?.home_record, pts: m?.home_pts, fin: g.score?.home },
   ];
   return (
-    <article className="card teamed" style={accent}>
+    <article className="card teamed" id={g.game_id} style={accent}>
       <div className="card-top">
         <span className="num">{fmtKickoff(g.kickoff_utc, tz, g.kickoff_time_known)}
           {g.div_game && <span className="tag" style={{ marginLeft: 6 }} title="Both teams are in the same division">Divisional</span>}</span>
@@ -109,7 +109,7 @@ export default function GameCard({ g, teams, tz }: { g: WeekGame; teams: Record<
       )}
       <div className="card-foot">
         <span>{e ? <><StateLabel state={g.forecast_state} kickoff={g.kickoff_utc} />{` · forecast updated ${fmtDateTime(g.forecast_generated_at, tz)}`}</> : " "}</span>
-        <Link href={`/game/${g.game_id}/`}>Details →</Link>
+        <Link href={`/game/${g.game_id}/`} aria-label={`Details: ${g.away} at ${g.home}`}>Details →</Link>
       </div>
     </article>
   );

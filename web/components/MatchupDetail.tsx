@@ -47,8 +47,9 @@ function TeamCard({ t, side, color, name, n }: { t: MatchupTeam; side: "away" | 
         <span className="muted">QB starts: </span>{t.qb_starts.map((q, i) => <span key={q.qb}>{i ? ", " : ""}{q.qb} ({q.games})</span>)}
         {t.expected_qb && others > 0 && <><br /><span className="mu-warn">{others} of {t.games} games started by a QB other than
           this week&apos;s expected starter ({t.expected_qb}{expStarts ? `, ${expStarts} start${expStarts === 1 ? "" : "s"}` : ", no starts yet"}).
-          {others > t.games / 2 && t.qb_starts[0] && t.qb_starts[0].qb !== t.expected_qb
-            ? ` Most of these numbers come from ${t.qb_starts[0].qb}.` : ""}</span></>}
+          {t.qb_starts[0] && t.qb_starts[0].qb !== t.expected_qb && t.qb_starts[0].games > t.games / 2
+            ? ` ${t.qb_starts[0].qb} started ${t.qb_starts[0].games} of the ${t.games}, so the numbers above come mostly from games he started.`
+            : others > t.games / 2 ? " No quarterback has started more than half of them, so the numbers above mix several starters." : ""}</span></>}
       </p>
     </div>
   );

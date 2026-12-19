@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import TeamBadge from "@/components/TeamBadge";
@@ -12,6 +13,12 @@ export function generateStaticParams() {
   // the 32 current teams (teams.json also lists old franchise codes); all codes before the first profile export
   const prof = getTeamProfiles()?.teams;
   return Object.keys(prof && Object.keys(prof).length ? prof : getTeams()).map((abbr) => ({ abbr }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ abbr: string }> }): Promise<Metadata> {
+  const { abbr } = await params;
+  const t = getTeams()[abbr];
+  return t ? { title: t.name } : {};
 }
 
 const ord = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;

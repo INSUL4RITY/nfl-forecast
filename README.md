@@ -13,7 +13,8 @@ Moneylines, prices and betting returns are excluded by design and enforced in co
 
 ## For reviewers (in brief)
 
-- **What it is:** an end-to-end forecasting system for every NFL game in the 2026 season, built and run by me with
+- **What it is:** an end-to-end forecasting system for NFL games, with public forecasts for every game since week 3 of
+  the 2026 season, built and run by me with
   Claude Code as a coding assistant. It covers:
   - data ingestion (nflverse);
   - point-in-time features;

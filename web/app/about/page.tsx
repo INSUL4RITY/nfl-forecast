@@ -1,5 +1,7 @@
 import ReviewerSummary from "@/components/ReviewerSummary";
 
+export const metadata = { title: "About" };
+
 export default function About() {
   return (
     <>
@@ -11,7 +13,7 @@ export default function About() {
       {/* temporary summary for reviewers (user 2026-12-12); remove when the user says so */}
       <ReviewerSummary />
       <div className="panel" style={{ maxWidth: 820 }}>
-        <p>Insularity NFL Forecast is a sports-analytics portfolio project: a reproducible pipeline that forecasts every NFL game and publishes its
+        <p>Insularity NFL Forecast is a sports-analytics portfolio project: a reproducible pipeline that forecasts every NFL game (public forecasts since week 3 of the 2026 season) and publishes its
           forecasts before kickoff, then scores them honestly. The aim is prediction quality and transparency. The site shows projected outcomes,
           uncertainty and how each forecast compares with the market line, all graded openly; it is for analysis and education and gives no
           advice.</p>

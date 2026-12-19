@@ -18,9 +18,10 @@ export default function ReviewerSummary() {
   return (
     <div className="panel reviewer" id="summary" style={{ maxWidth: 820 }}>
       <h2 style={{ marginTop: 0 }}>Summary for reviewers</h2>
-      <p style={{ marginTop: 0 }}>A forecasting system for every game of the 2026 NFL season, built and run by <b>Craig Fernandes</b> with
-        Claude Code as a coding assistant. It collects the data, builds the model inputs, publishes a forecast for each game before
-        kickoff and grades every one afterwards.</p>
+      <p style={{ marginTop: 0 }}>A forecasting system for NFL games, built and run by <b>Craig Fernandes</b> with Claude Code as a
+        coding assistant. It has published a forecast for every game since week 3 of the 2026 season. It collects the data,
+        builds the model inputs, makes a forecast for each game before kickoff and grades every one afterwards. One forecast,
+        in week 3, reached the site 16 minutes after kickoff; it is marked and scored separately.</p>
       <ul>
         <li><b>What I built.</b> A Python pipeline (data collection, point-in-time inputs, ridge regression models, win probabilities with
           ranges), automated publishing every 30 minutes, more than 200 automated tests, and this website (TypeScript, Next.js).</li>
