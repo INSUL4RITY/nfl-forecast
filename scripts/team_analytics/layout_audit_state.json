@@ -1,23 +1,19 @@
 {
  "inputs": {
-  "template.html": "1c845db83d6d1fa608799806620149667576f166cb29f2fbb8b82aa47e63f484",
-  "build_html.py": "19b6e348198422bff6ba924076fca3a3ec3d611cb899f09b7a4e11c2f597177d",
+  "template.html": "9eb71ab1cc800578868124a00ab2e26415e18e8e0684879d1f5edde53be0e26c",
+  "build_html.py": "de3764f957b474b19db6681af1a9ba12e594e307177d471477aad1c9ac94453e",
   "page_extras.py": "2b17135300c4e943048b6438909a394af555d03e20934a0c4708885e873a0dd6",
-  "position_plan.py": "2dac960a654090e9b7de7b84e81e96beb7be4bc0ef8da365019a7b7532b0fa2c",
-  "page_summary.py": "38b09c44081f6bc3a401d3bc1efd3da188c2939e69a2b71635109a3201d068dd",
-  "role_watch.py": "ef00f4da567adc7230d35b7c4246f627c6d25f6765ebdf36d3bfa2d6b86ce13f",
+  "position_plan.py": "c3ee529b437451a241e4e254ba39d3af378ca8c642266e9268f03e088f5acea1",
+  "page_summary.py": "8ef61da685980b42dbfd92bd9b276abbdd550fd8afd956acb3a80e51b817bfd6",
+  "role_watch.py": "cf8d73fb7d6df6e286308bd72e43a743035cd4691702038d9dc846e652cf3ae2",
   "responses.py": "44f6f956b8f068b05f4a72cbe7183848690594b563b98e6fc5b1b6efb4e750d0",
   "publish_public.py": "cf948d0f5dccf2027e487528fb1a4989c5f65b36f4a1e2e2074a6078d9e1e7fc",
   "layout_audit.js": "5ad26313353443a2c04d7128dc92daa85b82564a02c7d96f1896186df066bc1d"
  },
  "passed": {
   "local": {
-   "at": "2026-12-19 13:05 UTC",
-   "note": "week 15 build, workload watch and possible responses, 5 widths, all 16 games, 0 issues"
-  },
-  "live": {
-   "at": "2026-12-19 13:20 UTC",
-   "note": "public page eee310d, workload watch and possible responses, 5 widths, all 16 games, 0 issues"
+   "at": "2026-12-20 00:02 UTC",
+   "note": "week 15 build, final outside-review fixes, 5 widths, all 16 games, 0 issues (not published)"
   }
  }
 }
