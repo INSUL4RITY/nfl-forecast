@@ -1,0 +1,52 @@
+{
+ "game_ids": [
+  "2026_15_DET_MIN",
+  "2026_15_NE_KC"
+ ],
+ "generated_at_utc": "2026-12-20T23:46:46.283174+00:00",
+ "information_cutoff_utc": "2026-12-20T23:46:46.283174+00:00",
+ "input_snapshots": {
+  "depth_charts": {
+   "content_sha256": "05a51a919e35f47a3274f24a7c863744825358ea4a306caded8d0a7376f64f41",
+   "http_last_modified": "Sun, 20 Dec 2026 17:01:29 GMT",
+   "last_confirmed_at_utc": "2026-12-20T23:45:35.213006+00:00",
+   "observed_at_utc": "2026-12-20T17:15:33.799301+00:00"
+  },
+  "injuries": {
+   "content_sha256": "be79dae5135141caf860a860ecde6a521b8866240ceb70112c86625eebb7d5b0",
+   "http_last_modified": "Sun, 20 Dec 2026 17:01:21 GMT",
+   "last_confirmed_at_utc": "2026-12-20T23:45:34.888568+00:00",
+   "observed_at_utc": "2026-12-20T13:11:23.508258+00:00"
+  },
+  "pbp_ep_scale": {
+   "applied": true,
+   "check_team_error_mean": 0.0056,
+   "check_team_error_sd": 0.008,
+   "ok": true,
+   "plays_converted": 12073,
+   "plays_old_values": 26060,
+   "reference_snapshot": "pbp_2026__observed_20261116T194534Z.parquet",
+   "season": 2026
+  },
+  "schedules": {
+   "content_sha256": "3aa0e2a71806bb97e951c894856148b80a8a880fb27faf3631aa2093d352e6a0",
+   "http_last_modified": "Sun, 20 Dec 2026 23:36:01 GMT",
+   "last_confirmed_at_utc": "2026-12-20T23:45:32.360288+00:00",
+   "observed_at_utc": "2026-12-20T23:45:32.360288+00:00"
+  }
+ },
+ "manifest_created_at_utc": "2026-12-20T23:47:02.509268+00:00",
+ "model_version": {
+  "code_hash": "a6b0a4795850f73f11674bc30b9c4fffa39a16f10126a27c8185babd18bda699",
+  "oof_source_run": "locked_20260924T234835Z",
+  "production_config_sha256_at_archiving": "93370fd999d74861e7ac08a4d9522756fc384a2be04d04c60dad10fefd9f23f8",
+  "qb_start_rates": "v3_start_practice_listed_through_2025",
+  "stage": "production_v1.1"
+ },
+ "note": "Manifest creation time is when this archive entry was made; it is not a publication time.",
+ "release_path": "releases/2026/week_15/rel_20261220T234646Z.json",
+ "run_id": "rel_20261220T234646Z",
+ "schema_version": 3,
+ "sha256": "54e8c8820bef8b7793169e913f8ad28a4eb25f2f752aa47067e905c28af24825",
+ "size_bytes": 46727
+}
