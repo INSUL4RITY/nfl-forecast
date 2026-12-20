@@ -58,7 +58,7 @@
    "kickoff_utc": "2026-12-20T01:20+00:00",
    "kind": "forecast",
    "source": "National Weather Service and Open-Meteo",
-   "read_utc": "2026-12-19T23:40+00:00",
+   "read_utc": "2026-12-20T00:04+00:00",
    "lead_days": 0.1,
    "sources": [
     {
@@ -75,7 +75,7 @@
      "temp": 30.9,
      "wind": 9.225,
      "gust": 24.6,
-     "pop": 8,
+     "pop": 6,
      "inches": 0,
      "snow": false
     }
@@ -86,14 +86,14 @@
    "pop": 17,
    "inches": 0,
    "snow": true,
-   "text": "Dry: 30\u00b0F at kickoff, wind 9 mph (gusts 25), 17% chance of precipitation (National Weather Service and Open-Meteo, read 19 Dec 23:40 UTC). Sources: NWS 17% chance, wind 6 mph; Open-Meteo 8% chance, wind 9 mph (gusts 25)."
+   "text": "Dry: 30\u00b0F at kickoff, wind 9 mph (gusts 25), 17% chance of precipitation (National Weather Service and Open-Meteo, read 20 Dec 00:04 UTC). Sources: NWS 17% chance, wind 6 mph; Open-Meteo 6% chance, wind 9 mph (gusts 25)."
   },
   "2026_15_CIN_CAR": {
    "kickoff_utc": "2026-12-20T18:00+00:00",
    "kind": "forecast",
    "source": "National Weather Service and Open-Meteo",
-   "read_utc": "2026-12-19T23:40+00:00",
-   "lead_days": 0.8,
+   "read_utc": "2026-12-20T00:04+00:00",
+   "lead_days": 0.7,
    "sources": [
     {
      "source": "National Weather Service",
@@ -120,14 +120,14 @@
    "pop": 0,
    "inches": 0,
    "snow": false,
-   "text": "Dry: 50\u00b0F at kickoff, wind 9 mph (gusts 17), 0% chance of precipitation (National Weather Service and Open-Meteo, read 19 Dec 23:40 UTC). Sources: NWS 0% chance, wind 7 mph; Open-Meteo 0% chance, wind 9 mph (gusts 17)."
+   "text": "Dry: 50\u00b0F at kickoff, wind 9 mph (gusts 17), 0% chance of precipitation (National Weather Service and Open-Meteo, read 20 Dec 00:04 UTC). Sources: NWS 0% chance, wind 7 mph; Open-Meteo 0% chance, wind 9 mph (gusts 17)."
   },
   "2026_15_MIA_GB": {
    "kickoff_utc": "2026-12-20T18:00+00:00",
    "kind": "forecast",
    "source": "National Weather Service and Open-Meteo",
-   "read_utc": "2026-12-19T23:40+00:00",
-   "lead_days": 0.8,
+   "read_utc": "2026-12-20T00:04+00:00",
+   "lead_days": 0.7,
    "sources": [
     {
      "source": "National Weather Service",
@@ -143,7 +143,7 @@
      "temp": 40.5,
      "wind": 10.575,
      "gust": 25.7,
-     "pop": 28,
+     "pop": 39,
      "inches": 0,
      "snow": false
     }
@@ -154,14 +154,14 @@
    "pop": 57,
    "inches": 0,
    "snow": true,
-   "text": "Snow likely: 32\u00b0F at kickoff, wind 11 mph (gusts 26), 57% chance of precipitation, 0.00 in forecast (National Weather Service and Open-Meteo, read 19 Dec 23:40 UTC). Sources: NWS 57% chance, wind 8 mph; Open-Meteo 28% chance, wind 11 mph (gusts 26). In 2021-25 games with snow (11 games, a small sample), teams passed on 58.5% of plays in close games (61.1% with dry conditions and wind under 15 mph), EPA/dropback +0.007 (+0.066), EPA/rush -0.009 (-0.062). Raw averages, not adjusted for teams."
+   "text": "Snow likely: 32\u00b0F at kickoff, wind 11 mph (gusts 26), 57% chance of precipitation, 0.00 in forecast (National Weather Service and Open-Meteo, read 20 Dec 00:04 UTC). Sources: NWS 57% chance, wind 8 mph; Open-Meteo 39% chance, wind 11 mph (gusts 26). In 2021-25 games with snow (11 games, a small sample), teams passed on 58.5% of plays in close games (61.1% with dry conditions and wind under 15 mph), EPA/dropback +0.007 (+0.066), EPA/rush -0.009 (-0.062). Raw averages, not adjusted for teams."
   },
   "2026_15_JAX_HOU": {
    "kickoff_utc": "2026-12-20T18:00+00:00",
    "kind": "roof_unknown",
    "source": "National Weather Service and Open-Meteo",
-   "read_utc": "2026-12-19T23:40+00:00",
-   "lead_days": 0.8,
+   "read_utc": "2026-12-20T00:04+00:00",
+   "lead_days": 0.7,
    "sources": [
     {
      "source": "National Weather Service",
@@ -177,7 +177,7 @@
      "temp": 66.2,
      "wind": 7.525,
      "gust": 13.0,
-     "pop": 38,
+     "pop": 33,
      "inches": 0,
      "snow": false
     }
@@ -188,14 +188,14 @@
    "pop": 49,
    "inches": 0,
    "snow": false,
-   "text": "Roof not listed, so open or closed is not known yet. If open: Some chance of rain: 62\u00b0F at kickoff, wind 10 mph (gusts 13), 49% chance of precipitation (National Weather Service and Open-Meteo, read 19 Dec 23:40 UTC). Sources: NWS 49% chance, wind 10 mph; Open-Meteo 38% chance, wind 8 mph (gusts 13)."
+   "text": "Roof not listed, so open or closed is not known yet. If open: Some chance of rain: 62\u00b0F at kickoff, wind 10 mph (gusts 13), 49% chance of precipitation (National Weather Service and Open-Meteo, read 20 Dec 00:04 UTC). Sources: NWS 49% chance, wind 10 mph; Open-Meteo 33% chance, wind 8 mph (gusts 13)."
   },
   "2026_15_CLE_NYG": {
    "kickoff_utc": "2026-12-20T18:00+00:00",
    "kind": "forecast",
    "source": "National Weather Service and Open-Meteo",
-   "read_utc": "2026-12-19T23:40+00:00",
-   "lead_days": 0.8,
+   "read_utc": "2026-12-20T00:04+00:00",
+   "lead_days": 0.7,
    "sources": [
     {
      "source": "National Weather Service",
@@ -211,7 +211,7 @@
      "temp": 42.3,
      "wind": 9.4,
      "gust": 21.7,
-     "pop": 2,
+     "pop": 1,
      "inches": 0,
      "snow": false
     }
@@ -219,17 +219,17 @@
    "temp": 41.0,
    "wind": 9.4,
    "gust": 21.7,
-   "pop": 2,
+   "pop": 1,
    "inches": 0,
    "snow": false,
-   "text": "Dry: 41\u00b0F at kickoff, wind 9 mph (gusts 22), 2% chance of precipitation (National Weather Service and Open-Meteo, read 19 Dec 23:40 UTC). Sources: NWS 1% chance, wind 8 mph; Open-Meteo 2% chance, wind 9 mph (gusts 22)."
+   "text": "Dry: 41\u00b0F at kickoff, wind 9 mph (gusts 22), 1% chance of precipitation (National Weather Service and Open-Meteo, read 20 Dec 00:04 UTC). Sources: NWS 1% chance, wind 8 mph; Open-Meteo 1% chance, wind 9 mph (gusts 22)."
   },
   "2026_15_BAL_PIT": {
    "kickoff_utc": "2026-12-20T18:00+00:00",
    "kind": "forecast",
    "source": "National Weather Service and Open-Meteo",
-   "read_utc": "2026-12-19T23:40+00:00",
-   "lead_days": 0.8,
+   "read_utc": "2026-12-20T00:04+00:00",
+   "lead_days": 0.7,
    "sources": [
     {
      "source": "National Weather Service",
@@ -256,14 +256,14 @@
    "pop": 4,
    "inches": 0,
    "snow": false,
-   "text": "Dry: 43\u00b0F at kickoff, wind 12 mph (gusts 25), 4% chance of precipitation (National Weather Service and Open-Meteo, read 19 Dec 23:40 UTC). Sources: NWS 4% chance, wind 12 mph; Open-Meteo 4% chance, wind 9 mph (gusts 25)."
+   "text": "Dry: 43\u00b0F at kickoff, wind 12 mph (gusts 25), 4% chance of precipitation (National Weather Service and Open-Meteo, read 20 Dec 00:04 UTC). Sources: NWS 4% chance, wind 12 mph; Open-Meteo 4% chance, wind 9 mph (gusts 25)."
   },
   "2026_15_NO_TB": {
    "kickoff_utc": "2026-12-20T18:00+00:00",
    "kind": "forecast",
    "source": "National Weather Service and Open-Meteo",
-   "read_utc": "2026-12-19T23:40+00:00",
-   "lead_days": 0.8,
+   "read_utc": "2026-12-20T00:04+00:00",
+   "lead_days": 0.7,
    "sources": [
     {
      "source": "National Weather Service",
@@ -290,14 +290,14 @@
    "pop": 0,
    "inches": 0,
    "snow": false,
-   "text": "Dry: 63\u00b0F at kickoff, wind 6 mph (gusts 9), 0% chance of precipitation (National Weather Service and Open-Meteo, read 19 Dec 23:40 UTC). Sources: NWS 0% chance, wind 6 mph; Open-Meteo 0% chance, wind 6 mph (gusts 9)."
+   "text": "Dry: 63\u00b0F at kickoff, wind 6 mph (gusts 9), 0% chance of precipitation (National Weather Service and Open-Meteo, read 20 Dec 00:04 UTC). Sources: NWS 0% chance, wind 6 mph; Open-Meteo 0% chance, wind 6 mph (gusts 9)."
   },
   "2026_15_IND_TEN": {
    "kickoff_utc": "2026-12-20T18:00+00:00",
    "kind": "forecast",
    "source": "National Weather Service and Open-Meteo",
-   "read_utc": "2026-12-19T23:40+00:00",
-   "lead_days": 0.8,
+   "read_utc": "2026-12-20T00:04+00:00",
+   "lead_days": 0.7,
    "sources": [
     {
      "source": "National Weather Service",
@@ -313,7 +313,7 @@
      "temp": 54.8,
      "wind": 10.775,
      "gust": 18.8,
-     "pop": 1,
+     "pop": 0,
      "inches": 0,
      "snow": false
     }
@@ -321,17 +321,17 @@
    "temp": 54.0,
    "wind": 10.775,
    "gust": 18.8,
-   "pop": 1,
+   "pop": 0,
    "inches": 0,
    "snow": false,
-   "text": "Dry: 54\u00b0F at kickoff, wind 11 mph (gusts 19), 1% chance of precipitation (National Weather Service and Open-Meteo, read 19 Dec 23:40 UTC). Sources: NWS 0% chance, wind 10 mph; Open-Meteo 1% chance, wind 11 mph (gusts 19)."
+   "text": "Dry: 54\u00b0F at kickoff, wind 11 mph (gusts 19), 0% chance of precipitation (National Weather Service and Open-Meteo, read 20 Dec 00:04 UTC). Sources: NWS 0% chance, wind 10 mph; Open-Meteo 0% chance, wind 11 mph (gusts 19)."
   },
   "2026_15_ATL_WAS": {
    "kickoff_utc": "2026-12-20T18:00+00:00",
    "kind": "forecast",
    "source": "National Weather Service and Open-Meteo",
-   "read_utc": "2026-12-19T23:40+00:00",
-   "lead_days": 0.8,
+   "read_utc": "2026-12-20T00:04+00:00",
+   "lead_days": 0.7,
    "sources": [
     {
      "source": "National Weather Service",
@@ -347,7 +347,7 @@
      "temp": 44.4,
      "wind": 8.025,
      "gust": 16.1,
-     "pop": 3,
+     "pop": 2,
      "inches": 0,
      "snow": false
     }
@@ -355,16 +355,16 @@
    "temp": 45.0,
    "wind": 8.025,
    "gust": 16.1,
-   "pop": 3,
+   "pop": 2,
    "inches": 0,
    "snow": false,
-   "text": "Dry: 45\u00b0F at kickoff, wind 8 mph (gusts 16), 3% chance of precipitation (National Weather Service and Open-Meteo, read 19 Dec 23:40 UTC). Sources: NWS 2% chance, wind 8 mph; Open-Meteo 3% chance, wind 8 mph (gusts 16)."
+   "text": "Dry: 45\u00b0F at kickoff, wind 8 mph (gusts 16), 2% chance of precipitation (National Weather Service and Open-Meteo, read 20 Dec 00:04 UTC). Sources: NWS 2% chance, wind 8 mph; Open-Meteo 2% chance, wind 8 mph (gusts 16)."
   },
   "2026_15_NYJ_ARI": {
    "kickoff_utc": "2026-12-20T21:05+00:00",
    "kind": "roof_unknown",
    "source": "National Weather Service and Open-Meteo",
-   "read_utc": "2026-12-19T23:40+00:00",
+   "read_utc": "2026-12-20T00:04+00:00",
    "lead_days": 0.9,
    "sources": [
     {
@@ -392,7 +392,7 @@
    "pop": 0,
    "inches": 0,
    "snow": false,
-   "text": "Roof not listed, so open or closed is not known yet. If open: Dry: 73\u00b0F at kickoff, wind 4 mph (gusts 7), 0% chance of precipitation (National Weather Service and Open-Meteo, read 19 Dec 23:40 UTC). Sources: NWS 0% chance, wind 4 mph; Open-Meteo 0% chance, wind 4 mph (gusts 7)."
+   "text": "Roof not listed, so open or closed is not known yet. If open: Dry: 73\u00b0F at kickoff, wind 4 mph (gusts 7), 0% chance of precipitation (National Weather Service and Open-Meteo, read 20 Dec 00:04 UTC). Sources: NWS 0% chance, wind 4 mph; Open-Meteo 0% chance, wind 4 mph (gusts 7)."
   },
   "2026_15_DAL_LA": {
    "kickoff_utc": "2026-12-20T21:25+00:00",
@@ -413,8 +413,8 @@
    "kickoff_utc": "2026-12-22T01:15+00:00",
    "kind": "forecast",
    "source": "National Weather Service and Open-Meteo",
-   "read_utc": "2026-12-19T23:40+00:00",
-   "lead_days": 2.1,
+   "read_utc": "2026-12-20T00:04+00:00",
+   "lead_days": 2.0,
    "sources": [
     {
      "source": "National Weather Service",
@@ -429,7 +429,7 @@
      "source": "Open-Meteo",
      "temp": 55.5,
      "wind": 22.299999999999997,
-     "gust": 44.7,
+     "gust": 47.9,
      "pop": 0,
      "inches": 0,
      "snow": false
@@ -437,11 +437,11 @@
    ],
    "temp": 59.0,
    "wind": 22.299999999999997,
-   "gust": 44.7,
+   "gust": 47.9,
    "pop": 0,
    "inches": 0,
    "snow": false,
-   "text": "Dry: 59\u00b0F at kickoff, wind 22 mph (gusts 45), 0% chance of precipitation (National Weather Service and Open-Meteo, read 19 Dec 23:40 UTC). Sources: NWS 0% chance, wind 20 mph; Open-Meteo 0% chance, wind 22 mph (gusts 45). In 2021-25 games with dry conditions and wind of 15+ mph (80 games), teams passed on 58.6% of plays in close games (61.1% with dry conditions and wind under 15 mph), EPA/dropback -0.024 (+0.066), EPA/rush -0.085 (-0.062). Raw averages, not adjusted for teams."
+   "text": "Dry: 59\u00b0F at kickoff, wind 22 mph (gusts 48), 0% chance of precipitation (National Weather Service and Open-Meteo, read 20 Dec 00:04 UTC). Sources: NWS 0% chance, wind 20 mph; Open-Meteo 0% chance, wind 22 mph (gusts 48). In 2021-25 games with dry conditions and wind of 15+ mph (80 games), teams passed on 58.6% of plays in close games (61.1% with dry conditions and wind under 15 mph), EPA/dropback -0.024 (+0.066), EPA/rush -0.085 (-0.062). Raw averages, not adjusted for teams."
   }
  },
  "wet_pop": 50,
