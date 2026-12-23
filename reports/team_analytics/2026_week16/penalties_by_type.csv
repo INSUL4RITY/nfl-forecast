@@ -1,0 +1,779 @@
+team,phase,category,n,yds,per_game
+ARI,def,DPI,8,176.0,0.5714285714285714
+ARI,def,Defensive holding,5,25.0,0.35714285714285715
+ARI,def,Encroachment,2,8.0,0.14285714285714285
+ARI,def,Face mask,2,23.0,0.14285714285714285
+ARI,def,Illegal contact,1,5.0,0.07142857142857142
+ARI,def,Illegal use of hands,2,10.0,0.14285714285714285
+ARI,def,Neutral zone,4,20.0,0.2857142857142857
+ARI,def,Offside,2,10.0,0.14285714285714285
+ARI,def,Other,1,10.0,0.07142857142857142
+ARI,def,Roughing the passer,3,23.0,0.21428571428571427
+ARI,def,Unnecessary roughness,4,49.0,0.2857142857142857
+ARI,off,Delay of game,2,10.0,0.14285714285714285
+ARI,off,False start,21,103.0,1.5
+ARI,off,Illegal block,1,10.0,0.07142857142857142
+ARI,off,Illegal shift/motion,2,10.0,0.14285714285714285
+ARI,off,Intentional grounding,1,10.0,0.07142857142857142
+ARI,off,OPI,2,20.0,0.14285714285714285
+ARI,off,Offensive holding,10,100.0,0.7142857142857143
+ARI,off,Personal foul,2,23.0,0.14285714285714285
+ARI,st,Block in the back / illegal block,5,39.0,0.35714285714285715
+ARI,st,Holding,2,19.0,0.14285714285714285
+ARI,st,Kickoff rules,1,0.0,0.07142857142857142
+ARI,st,Other,1,5.0,0.07142857142857142
+ARI,st,Personal foul,4,60.0,0.2857142857142857
+ATL,def,DPI,9,164.0,0.6428571428571429
+ATL,def,Defensive holding,3,15.0,0.21428571428571427
+ATL,def,Encroachment,4,19.0,0.2857142857142857
+ATL,def,Face mask,1,15.0,0.07142857142857142
+ATL,def,Illegal use of hands,1,5.0,0.07142857142857142
+ATL,def,Neutral zone,7,36.0,0.5
+ATL,def,Offside,3,15.0,0.21428571428571427
+ATL,def,Roughing the passer,3,28.0,0.21428571428571427
+ATL,def,Unnecessary roughness,4,39.0,0.2857142857142857
+ATL,off,Delay of game,11,54.0,0.7857142857142857
+ATL,off,False start,15,71.0,1.0714285714285714
+ATL,off,Illegal formation,1,5.0,0.07142857142857142
+ATL,off,Illegal shift/motion,1,2.0,0.07142857142857142
+ATL,off,Intentional grounding,1,10.0,0.07142857142857142
+ATL,off,Offensive holding,15,144.0,1.0714285714285714
+ATL,off,Other,1,1.0,0.07142857142857142
+ATL,off,Other pre-snap,1,5.0,0.07142857142857142
+ATL,off,Personal foul,2,21.0,0.14285714285714285
+ATL,st,Block in the back / illegal block,2,16.0,0.14285714285714285
+ATL,st,Holding,8,73.0,0.5714285714285714
+ATL,st,Kickoff rules,3,5.0,0.21428571428571427
+ATL,st,Personal foul,2,25.0,0.14285714285714285
+BAL,def,DPI,7,113.0,0.5
+BAL,def,Defensive holding,5,20.0,0.35714285714285715
+BAL,def,Face mask,2,28.0,0.14285714285714285
+BAL,def,Illegal contact,2,10.0,0.14285714285714285
+BAL,def,Illegal use of hands,1,5.0,0.07142857142857142
+BAL,def,Neutral zone,1,5.0,0.07142857142857142
+BAL,def,Offside,4,20.0,0.2857142857142857
+BAL,def,Other personal foul,1,15.0,0.07142857142857142
+BAL,def,Roughing the passer,4,48.0,0.2857142857142857
+BAL,def,Unnecessary roughness,2,30.0,0.14285714285714285
+BAL,off,Delay of game,7,32.0,0.5
+BAL,off,False start,32,155.0,2.2857142857142856
+BAL,off,Illegal formation,1,5.0,0.07142857142857142
+BAL,off,Illegal shift/motion,3,15.0,0.21428571428571427
+BAL,off,Ineligible downfield,3,15.0,0.21428571428571427
+BAL,off,Offensive holding,16,155.0,1.1428571428571428
+BAL,off,Other pre-snap,1,5.0,0.07142857142857142
+BAL,off,Personal foul,1,15.0,0.07142857142857142
+BAL,st,Block in the back / illegal block,2,20.0,0.14285714285714285
+BAL,st,Holding,2,18.0,0.14285714285714285
+BAL,st,Kick-catch interference,1,15.0,0.07142857142857142
+BAL,st,Kickoff rules,2,5.0,0.14285714285714285
+BAL,st,Offside on kick,1,5.0,0.07142857142857142
+BAL,st,Other,1,11.0,0.07142857142857142
+BAL,st,Personal foul,2,16.0,0.14285714285714285
+BUF,def,DPI,10,134.0,0.7142857142857143
+BUF,def,Defensive holding,10,53.0,0.7142857142857143
+BUF,def,Encroachment,1,3.0,0.07142857142857142
+BUF,def,Illegal contact,2,10.0,0.14285714285714285
+BUF,def,Neutral zone,6,27.0,0.42857142857142855
+BUF,def,Offside,4,20.0,0.2857142857142857
+BUF,def,Other personal foul,2,28.0,0.14285714285714285
+BUF,def,Roughing the passer,4,60.0,0.2857142857142857
+BUF,def,Unnecessary roughness,1,15.0,0.07142857142857142
+BUF,off,Delay of game,2,10.0,0.14285714285714285
+BUF,off,False start,23,113.0,1.6428571428571428
+BUF,off,Illegal block,1,10.0,0.07142857142857142
+BUF,off,Illegal shift/motion,4,20.0,0.2857142857142857
+BUF,off,Ineligible downfield,1,5.0,0.07142857142857142
+BUF,off,Intentional grounding,1,13.0,0.07142857142857142
+BUF,off,OPI,2,20.0,0.14285714285714285
+BUF,off,Offensive holding,15,150.0,1.0714285714285714
+BUF,off,Other pre-snap,2,10.0,0.14285714285714285
+BUF,off,Personal foul,3,45.0,0.21428571428571427
+BUF,st,Block in the back / illegal block,1,14.0,0.07142857142857142
+BUF,st,Holding,5,43.0,0.35714285714285715
+BUF,st,Kickoff rules,2,5.0,0.14285714285714285
+BUF,st,Other,1,5.0,0.07142857142857142
+BUF,st,Personal foul,1,15.0,0.07142857142857142
+CAR,def,DPI,12,190.0,0.8571428571428571
+CAR,def,Defensive holding,2,10.0,0.14285714285714285
+CAR,def,Encroachment,1,5.0,0.07142857142857142
+CAR,def,Face mask,1,15.0,0.07142857142857142
+CAR,def,Illegal substitution / 12 men,1,5.0,0.07142857142857142
+CAR,def,Neutral zone,4,20.0,0.2857142857142857
+CAR,def,Offside,3,10.0,0.21428571428571427
+CAR,def,Other,1,15.0,0.07142857142857142
+CAR,def,Other personal foul,1,15.0,0.07142857142857142
+CAR,def,Roughing the passer,4,55.0,0.2857142857142857
+CAR,def,Unnecessary roughness,4,49.0,0.2857142857142857
+CAR,off,Delay of game,7,34.0,0.5
+CAR,off,False start,21,106.0,1.5
+CAR,off,Illegal block,1,10.0,0.07142857142857142
+CAR,off,Illegal formation,2,10.0,0.14285714285714285
+CAR,off,Illegal shift/motion,6,29.0,0.42857142857142855
+CAR,off,Ineligible downfield,3,15.0,0.21428571428571427
+CAR,off,Intentional grounding,2,20.0,0.14285714285714285
+CAR,off,OPI,4,39.0,0.2857142857142857
+CAR,off,Offensive holding,12,118.0,0.8571428571428571
+CAR,off,Personal foul,1,15.0,0.07142857142857142
+CAR,st,Block in the back / illegal block,2,25.0,0.14285714285714285
+CAR,st,Holding,7,69.0,0.5
+CAR,st,Kickoff rules,6,15.0,0.42857142857142855
+CAR,st,Personal foul,4,60.0,0.2857142857142857
+CHI,def,DPI,5,83.0,0.35714285714285715
+CHI,def,Defensive holding,8,40.0,0.5714285714285714
+CHI,def,Face mask,3,45.0,0.21428571428571427
+CHI,def,Illegal substitution / 12 men,1,6.0,0.07142857142857142
+CHI,def,Illegal use of hands,1,2.0,0.07142857142857142
+CHI,def,Kicker contact,1,15.0,0.07142857142857142
+CHI,def,Neutral zone,1,5.0,0.07142857142857142
+CHI,def,Offside,4,15.0,0.2857142857142857
+CHI,def,Other personal foul,1,15.0,0.07142857142857142
+CHI,def,Roughing the passer,2,16.0,0.14285714285714285
+CHI,def,Unsportsmanlike,1,15.0,0.07142857142857142
+CHI,off,Delay of game,9,44.0,0.6428571428571429
+CHI,off,False start,14,69.0,1.0
+CHI,off,Illegal block,1,10.0,0.07142857142857142
+CHI,off,Illegal formation,4,15.0,0.2857142857142857
+CHI,off,Illegal shift/motion,3,15.0,0.21428571428571427
+CHI,off,Intentional grounding,1,13.0,0.07142857142857142
+CHI,off,OPI,1,10.0,0.07142857142857142
+CHI,off,Offensive holding,16,158.0,1.1428571428571428
+CHI,off,Other,2,5.0,0.14285714285714285
+CHI,off,Personal foul,1,15.0,0.07142857142857142
+CHI,st,Block in the back / illegal block,3,30.0,0.21428571428571427
+CHI,st,Holding,5,50.0,0.35714285714285715
+CHI,st,Kickoff rules,5,0.0,0.35714285714285715
+CHI,st,Other,1,15.0,0.07142857142857142
+CHI,st,Personal foul,2,30.0,0.14285714285714285
+CIN,def,DPI,12,131.0,0.8571428571428571
+CIN,def,Defensive holding,5,22.0,0.35714285714285715
+CIN,def,Face mask,3,32.0,0.21428571428571427
+CIN,def,Illegal contact,2,10.0,0.14285714285714285
+CIN,def,Illegal substitution / 12 men,1,5.0,0.07142857142857142
+CIN,def,Kicker contact,1,15.0,0.07142857142857142
+CIN,def,Neutral zone,1,5.0,0.07142857142857142
+CIN,def,Offside,10,50.0,0.7142857142857143
+CIN,def,Other,1,15.0,0.07142857142857142
+CIN,def,Roughing the passer,1,15.0,0.07142857142857142
+CIN,def,Unnecessary roughness,4,51.0,0.2857142857142857
+CIN,def,Unsportsmanlike,1,15.0,0.07142857142857142
+CIN,off,Delay of game,7,35.0,0.5
+CIN,off,False start,18,90.0,1.2857142857142858
+CIN,off,Illegal block,1,10.0,0.07142857142857142
+CIN,off,Illegal formation,1,5.0,0.07142857142857142
+CIN,off,Intentional grounding,1,10.0,0.07142857142857142
+CIN,off,OPI,1,8.0,0.07142857142857142
+CIN,off,Offensive holding,9,90.0,0.6428571428571429
+CIN,off,Personal foul,3,45.0,0.21428571428571427
+CIN,st,Block in the back / illegal block,2,20.0,0.14285714285714285
+CIN,st,Holding,8,80.0,0.5714285714285714
+CIN,st,Kick-catch interference,1,5.0,0.07142857142857142
+CIN,st,Kickoff rules,1,15.0,0.07142857142857142
+CIN,st,Personal foul,2,30.0,0.14285714285714285
+CLE,def,DPI,5,61.0,0.35714285714285715
+CLE,def,Defensive holding,4,19.0,0.2857142857142857
+CLE,def,Encroachment,3,15.0,0.21428571428571427
+CLE,def,Face mask,1,15.0,0.07142857142857142
+CLE,def,Illegal contact,3,15.0,0.21428571428571427
+CLE,def,Illegal substitution / 12 men,3,15.0,0.21428571428571427
+CLE,def,Illegal use of hands,1,5.0,0.07142857142857142
+CLE,def,Neutral zone,10,50.0,0.7142857142857143
+CLE,def,Offside,2,6.0,0.14285714285714285
+CLE,def,Roughing the passer,3,38.0,0.21428571428571427
+CLE,def,Unnecessary roughness,1,15.0,0.07142857142857142
+CLE,off,Delay of game,5,25.0,0.35714285714285715
+CLE,off,False start,24,112.0,1.7142857142857142
+CLE,off,Illegal block,2,12.0,0.14285714285714285
+CLE,off,Illegal formation,3,14.0,0.21428571428571427
+CLE,off,Illegal shift/motion,1,5.0,0.07142857142857142
+CLE,off,Ineligible downfield,2,10.0,0.14285714285714285
+CLE,off,Intentional grounding,1,14.0,0.07142857142857142
+CLE,off,Offensive holding,17,165.0,1.2142857142857142
+CLE,off,Other,1,5.0,0.07142857142857142
+CLE,off,Personal foul,2,30.0,0.14285714285714285
+CLE,st,Block in the back / illegal block,3,24.0,0.21428571428571427
+CLE,st,Holding,8,71.0,0.5714285714285714
+CLE,st,Kickoff rules,3,15.0,0.21428571428571427
+CLE,st,Personal foul,2,30.0,0.14285714285714285
+DAL,def,DPI,13,230.0,0.9285714285714286
+DAL,def,Defensive holding,7,33.0,0.5
+DAL,def,Encroachment,1,5.0,0.07142857142857142
+DAL,def,Face mask,4,60.0,0.2857142857142857
+DAL,def,Illegal contact,2,10.0,0.14285714285714285
+DAL,def,Illegal substitution / 12 men,1,5.0,0.07142857142857142
+DAL,def,Illegal use of hands,1,5.0,0.07142857142857142
+DAL,def,Kicker contact,1,5.0,0.07142857142857142
+DAL,def,Neutral zone,7,35.0,0.5
+DAL,def,Offside,12,52.0,0.8571428571428571
+DAL,def,Other personal foul,1,7.0,0.07142857142857142
+DAL,def,Roughing the passer,2,19.0,0.14285714285714285
+DAL,def,Unnecessary roughness,4,53.0,0.2857142857142857
+DAL,def,Unsportsmanlike,1,15.0,0.07142857142857142
+DAL,off,Delay of game,4,19.0,0.2857142857142857
+DAL,off,False start,7,35.0,0.5
+DAL,off,Illegal block,1,10.0,0.07142857142857142
+DAL,off,Illegal shift/motion,1,5.0,0.07142857142857142
+DAL,off,Ineligible downfield,2,10.0,0.14285714285714285
+DAL,off,Intentional grounding,1,14.0,0.07142857142857142
+DAL,off,OPI,5,50.0,0.35714285714285715
+DAL,off,Offensive holding,16,157.0,1.1428571428571428
+DAL,off,Personal foul,4,59.0,0.2857142857142857
+DAL,off,Unsportsmanlike,1,15.0,0.07142857142857142
+DAL,st,Block in the back / illegal block,1,11.0,0.07142857142857142
+DAL,st,Holding,7,70.0,0.5
+DAL,st,Kicker contact,1,5.0,0.07142857142857142
+DAL,st,Kickoff rules,5,0.0,0.35714285714285715
+DAL,st,Personal foul,2,30.0,0.14285714285714285
+DEN,def,DPI,10,127.0,0.7142857142857143
+DEN,def,Defensive delay,1,5.0,0.07142857142857142
+DEN,def,Defensive holding,4,20.0,0.2857142857142857
+DEN,def,Encroachment,2,10.0,0.14285714285714285
+DEN,def,Face mask,2,19.0,0.14285714285714285
+DEN,def,Illegal contact,4,20.0,0.2857142857142857
+DEN,def,Illegal substitution / 12 men,1,5.0,0.07142857142857142
+DEN,def,Illegal use of hands,2,10.0,0.14285714285714285
+DEN,def,Neutral zone,1,5.0,0.07142857142857142
+DEN,def,Offside,5,25.0,0.35714285714285715
+DEN,def,Other personal foul,1,8.0,0.07142857142857142
+DEN,def,Roughing the passer,2,20.0,0.14285714285714285
+DEN,def,Unnecessary roughness,4,35.0,0.2857142857142857
+DEN,off,Delay of game,10,50.0,0.7142857142857143
+DEN,off,False start,13,64.0,0.9285714285714286
+DEN,off,Illegal formation,3,15.0,0.21428571428571427
+DEN,off,Illegal shift/motion,5,25.0,0.35714285714285715
+DEN,off,Ineligible downfield,1,5.0,0.07142857142857142
+DEN,off,OPI,5,50.0,0.35714285714285715
+DEN,off,Offensive holding,9,86.0,0.6428571428571429
+DEN,st,Block in the back / illegal block,2,20.0,0.14285714285714285
+DEN,st,Holding,2,20.0,0.14285714285714285
+DEN,st,Kickoff rules,1,0.0,0.07142857142857142
+DEN,st,Other,1,12.0,0.07142857142857142
+DEN,st,Personal foul,1,15.0,0.07142857142857142
+DET,def,DPI,11,173.0,0.7857142857142857
+DET,def,Defensive holding,4,17.0,0.2857142857142857
+DET,def,Face mask,3,32.0,0.21428571428571427
+DET,def,Illegal contact,3,15.0,0.21428571428571427
+DET,def,Illegal use of hands,1,5.0,0.07142857142857142
+DET,def,Offside,4,20.0,0.2857142857142857
+DET,def,Other personal foul,1,11.0,0.07142857142857142
+DET,def,Roughing the passer,1,16.0,0.07142857142857142
+DET,def,Unnecessary roughness,1,15.0,0.07142857142857142
+DET,def,Unsportsmanlike,1,15.0,0.07142857142857142
+DET,off,Delay of game,4,20.0,0.2857142857142857
+DET,off,False start,25,121.0,1.7857142857142858
+DET,off,Illegal formation,2,9.0,0.14285714285714285
+DET,off,Illegal shift/motion,1,5.0,0.07142857142857142
+DET,off,Ineligible downfield,1,5.0,0.07142857142857142
+DET,off,OPI,1,10.0,0.07142857142857142
+DET,off,Offensive holding,11,105.0,0.7857142857142857
+DET,off,Other,1,0.0,0.07142857142857142
+DET,off,Personal foul,3,45.0,0.21428571428571427
+DET,st,Block in the back / illegal block,2,22.0,0.14285714285714285
+DET,st,Holding,4,40.0,0.2857142857142857
+DET,st,Kickoff rules,5,10.0,0.35714285714285715
+DET,st,Other,1,15.0,0.07142857142857142
+GB,def,DPI,7,127.0,0.5
+GB,def,Defensive holding,4,18.0,0.2857142857142857
+GB,def,Encroachment,2,6.0,0.14285714285714285
+GB,def,Illegal contact,3,15.0,0.21428571428571427
+GB,def,Illegal substitution / 12 men,2,10.0,0.14285714285714285
+GB,def,Neutral zone,6,30.0,0.42857142857142855
+GB,def,Offside,4,21.0,0.2857142857142857
+GB,def,Roughing the passer,10,121.0,0.7142857142857143
+GB,def,Unnecessary roughness,4,57.0,0.2857142857142857
+GB,def,Unsportsmanlike,1,15.0,0.07142857142857142
+GB,off,Delay of game,6,30.0,0.42857142857142855
+GB,off,False start,18,89.0,1.2857142857142858
+GB,off,Illegal block,1,10.0,0.07142857142857142
+GB,off,Illegal formation,3,15.0,0.21428571428571427
+GB,off,Ineligible downfield,2,10.0,0.14285714285714285
+GB,off,Intentional grounding,2,26.0,0.14285714285714285
+GB,off,OPI,2,20.0,0.14285714285714285
+GB,off,Offensive holding,13,124.0,0.9285714285714286
+GB,off,Other,1,5.0,0.07142857142857142
+GB,off,Other pre-snap,1,5.0,0.07142857142857142
+GB,off,Personal foul,2,30.0,0.14285714285714285
+GB,st,Block in the back / illegal block,1,5.0,0.07142857142857142
+GB,st,Holding,3,27.0,0.21428571428571427
+GB,st,Kickoff rules,2,5.0,0.14285714285714285
+GB,st,Out of bounds on kick,1,5.0,0.07142857142857142
+GB,st,Personal foul,4,46.0,0.2857142857142857
+HOU,def,DPI,3,63.0,0.21428571428571427
+HOU,def,Defensive holding,4,18.0,0.2857142857142857
+HOU,def,Encroachment,2,5.0,0.14285714285714285
+HOU,def,Face mask,3,37.0,0.21428571428571427
+HOU,def,Illegal contact,1,5.0,0.07142857142857142
+HOU,def,Illegal substitution / 12 men,1,5.0,0.07142857142857142
+HOU,def,Illegal use of hands,2,10.0,0.14285714285714285
+HOU,def,Neutral zone,2,10.0,0.14285714285714285
+HOU,def,Offside,2,10.0,0.14285714285714285
+HOU,def,Roughing the passer,1,10.0,0.07142857142857142
+HOU,def,Unnecessary roughness,1,15.0,0.07142857142857142
+HOU,off,Delay of game,4,19.0,0.2857142857142857
+HOU,off,False start,22,109.0,1.5714285714285714
+HOU,off,Illegal block,1,10.0,0.07142857142857142
+HOU,off,Illegal formation,2,10.0,0.14285714285714285
+HOU,off,Illegal shift/motion,4,20.0,0.2857142857142857
+HOU,off,Ineligible downfield,1,5.0,0.07142857142857142
+HOU,off,Intentional grounding,1,13.0,0.07142857142857142
+HOU,off,OPI,1,10.0,0.07142857142857142
+HOU,off,Offensive holding,12,120.0,0.8571428571428571
+HOU,off,Personal foul,3,45.0,0.21428571428571427
+HOU,off,Unsportsmanlike,1,15.0,0.07142857142857142
+HOU,st,Block in the back / illegal block,3,26.0,0.21428571428571427
+HOU,st,Holding,6,55.0,0.42857142857142855
+HOU,st,Kickoff rules,3,5.0,0.21428571428571427
+HOU,st,Other,1,5.0,0.07142857142857142
+HOU,st,Out of bounds on kick,1,5.0,0.07142857142857142
+HOU,st,Personal foul,6,89.0,0.42857142857142855
+IND,def,DPI,6,89.0,0.42857142857142855
+IND,def,Defensive holding,8,40.0,0.5714285714285714
+IND,def,Encroachment,2,10.0,0.14285714285714285
+IND,def,Face mask,2,10.0,0.14285714285714285
+IND,def,Illegal contact,2,10.0,0.14285714285714285
+IND,def,Illegal use of hands,1,5.0,0.07142857142857142
+IND,def,Offside,4,18.0,0.2857142857142857
+IND,def,Roughing the passer,1,15.0,0.07142857142857142
+IND,def,Unnecessary roughness,1,15.0,0.07142857142857142
+IND,off,Delay of game,6,30.0,0.42857142857142855
+IND,off,False start,14,69.0,1.0
+IND,off,Illegal formation,2,10.0,0.14285714285714285
+IND,off,Illegal shift/motion,3,15.0,0.21428571428571427
+IND,off,Ineligible downfield,1,5.0,0.07142857142857142
+IND,off,Intentional grounding,1,12.0,0.07142857142857142
+IND,off,OPI,1,10.0,0.07142857142857142
+IND,off,Offensive holding,9,89.0,0.6428571428571429
+IND,off,Other,1,5.0,0.07142857142857142
+IND,st,Block in the back / illegal block,4,40.0,0.2857142857142857
+IND,st,Holding,9,73.0,0.6428571428571429
+IND,st,Kickoff rules,2,0.0,0.14285714285714285
+IND,st,Out of bounds on kick,1,5.0,0.07142857142857142
+IND,st,Personal foul,1,5.0,0.07142857142857142
+JAX,def,DPI,7,109.0,0.5
+JAX,def,Defensive holding,3,15.0,0.21428571428571427
+JAX,def,Face mask,2,30.0,0.14285714285714285
+JAX,def,Illegal substitution / 12 men,2,10.0,0.14285714285714285
+JAX,def,Illegal use of hands,2,10.0,0.14285714285714285
+JAX,def,Kicker contact,1,5.0,0.07142857142857142
+JAX,def,Neutral zone,2,10.0,0.14285714285714285
+JAX,def,Offside,4,20.0,0.2857142857142857
+JAX,def,Roughing the passer,1,15.0,0.07142857142857142
+JAX,def,Unnecessary roughness,2,30.0,0.14285714285714285
+JAX,def,Unsportsmanlike,1,15.0,0.07142857142857142
+JAX,off,Delay of game,6,30.0,0.42857142857142855
+JAX,off,False start,24,119.0,1.7142857142857142
+JAX,off,Illegal block,3,30.0,0.21428571428571427
+JAX,off,Illegal formation,1,5.0,0.07142857142857142
+JAX,off,Illegal shift/motion,3,15.0,0.21428571428571427
+JAX,off,Ineligible downfield,1,4.0,0.07142857142857142
+JAX,off,OPI,2,20.0,0.14285714285714285
+JAX,off,Offensive holding,15,147.0,1.0714285714285714
+JAX,off,Other,2,10.0,0.14285714285714285
+JAX,off,Personal foul,3,36.0,0.21428571428571427
+JAX,st,Block in the back / illegal block,1,10.0,0.07142857142857142
+JAX,st,Holding,4,40.0,0.2857142857142857
+JAX,st,Personal foul,1,15.0,0.07142857142857142
+KC,def,DPI,11,201.0,0.7857142857142857
+KC,def,Defensive holding,5,25.0,0.35714285714285715
+KC,def,Face mask,1,15.0,0.07142857142857142
+KC,def,Illegal contact,3,15.0,0.21428571428571427
+KC,def,Illegal use of hands,2,10.0,0.14285714285714285
+KC,def,Neutral zone,3,14.0,0.21428571428571427
+KC,def,Offside,6,28.0,0.42857142857142855
+KC,def,Other,2,10.0,0.14285714285714285
+KC,def,Roughing the passer,4,45.0,0.2857142857142857
+KC,def,Unnecessary roughness,4,55.0,0.2857142857142857
+KC,off,Delay of game,1,5.0,0.07142857142857142
+KC,off,False start,8,40.0,0.5714285714285714
+KC,off,Illegal block,3,30.0,0.21428571428571427
+KC,off,Illegal formation,2,10.0,0.14285714285714285
+KC,off,Illegal shift/motion,1,5.0,0.07142857142857142
+KC,off,Intentional grounding,1,10.0,0.07142857142857142
+KC,off,OPI,1,10.0,0.07142857142857142
+KC,off,Offensive holding,15,146.0,1.0714285714285714
+KC,off,Other pre-snap,1,5.0,0.07142857142857142
+KC,off,Personal foul,3,43.0,0.21428571428571427
+KC,st,Block in the back / illegal block,2,10.0,0.14285714285714285
+KC,st,Holding,8,68.0,0.5714285714285714
+KC,st,Kick-catch interference,1,5.0,0.07142857142857142
+KC,st,Kickoff rules,1,5.0,0.07142857142857142
+KC,st,Other,3,19.0,0.21428571428571427
+KC,st,Personal foul,1,6.0,0.07142857142857142
+LA,def,DPI,9,139.0,0.6428571428571429
+LA,def,Defensive holding,2,7.0,0.14285714285714285
+LA,def,Encroachment,1,0.0,0.07142857142857142
+LA,def,Face mask,2,21.0,0.14285714285714285
+LA,def,Illegal contact,2,10.0,0.14285714285714285
+LA,def,Illegal use of hands,1,3.0,0.07142857142857142
+LA,def,Neutral zone,1,5.0,0.07142857142857142
+LA,def,Offside,9,42.0,0.6428571428571429
+LA,def,Other personal foul,1,15.0,0.07142857142857142
+LA,def,Roughing the passer,2,30.0,0.14285714285714285
+LA,def,Unnecessary roughness,2,30.0,0.14285714285714285
+LA,off,Delay of game,8,40.0,0.5714285714285714
+LA,off,False start,19,94.0,1.3571428571428572
+LA,off,Illegal block,1,15.0,0.07142857142857142
+LA,off,Illegal formation,1,5.0,0.07142857142857142
+LA,off,OPI,3,30.0,0.21428571428571427
+LA,off,Offensive holding,10,100.0,0.7142857142857143
+LA,off,Personal foul,2,28.0,0.14285714285714285
+LA,off,Unsportsmanlike,2,28.0,0.14285714285714285
+LA,st,Holding,5,50.0,0.35714285714285715
+LA,st,Kickoff rules,6,0.0,0.42857142857142855
+LA,st,Offside on kick,1,5.0,0.07142857142857142
+LA,st,Personal foul,1,15.0,0.07142857142857142
+LAC,def,DPI,4,90.0,0.2857142857142857
+LAC,def,Defensive holding,6,30.0,0.42857142857142855
+LAC,def,Face mask,3,32.0,0.21428571428571427
+LAC,def,Illegal contact,4,20.0,0.2857142857142857
+LAC,def,Illegal use of hands,2,10.0,0.14285714285714285
+LAC,def,Neutral zone,2,10.0,0.14285714285714285
+LAC,def,Offside,4,21.0,0.2857142857142857
+LAC,def,Other,2,30.0,0.14285714285714285
+LAC,def,Roughing the passer,2,12.0,0.14285714285714285
+LAC,def,Unnecessary roughness,3,32.0,0.21428571428571427
+LAC,def,Unsportsmanlike,1,15.0,0.07142857142857142
+LAC,off,Delay of game,5,20.0,0.35714285714285715
+LAC,off,False start,26,117.0,1.8571428571428572
+LAC,off,Illegal block,2,20.0,0.14285714285714285
+LAC,off,Illegal formation,1,5.0,0.07142857142857142
+LAC,off,Ineligible downfield,2,10.0,0.14285714285714285
+LAC,off,OPI,1,10.0,0.07142857142857142
+LAC,off,Offensive holding,13,124.0,0.9285714285714286
+LAC,off,Other pre-snap,1,5.0,0.07142857142857142
+LAC,off,Personal foul,3,40.0,0.21428571428571427
+LAC,st,Holding,8,80.0,0.5714285714285714
+LAC,st,Kickoff rules,2,5.0,0.14285714285714285
+LAC,st,Other,1,5.0,0.07142857142857142
+LAC,st,Out of bounds on kick,1,5.0,0.07142857142857142
+LAC,st,Personal foul,2,30.0,0.14285714285714285
+LV,def,DPI,10,105.0,0.7142857142857143
+LV,def,Defensive holding,5,22.0,0.35714285714285715
+LV,def,Face mask,1,15.0,0.07142857142857142
+LV,def,Illegal contact,4,20.0,0.2857142857142857
+LV,def,Illegal substitution / 12 men,2,11.0,0.14285714285714285
+LV,def,Illegal use of hands,2,10.0,0.14285714285714285
+LV,def,Neutral zone,1,0.0,0.07142857142857142
+LV,def,Offside,2,10.0,0.14285714285714285
+LV,def,Other personal foul,1,4.0,0.07142857142857142
+LV,def,Roughing the passer,1,15.0,0.07142857142857142
+LV,def,Unnecessary roughness,4,48.0,0.2857142857142857
+LV,off,Delay of game,2,10.0,0.14285714285714285
+LV,off,False start,12,58.0,0.8571428571428571
+LV,off,Illegal shift/motion,2,10.0,0.14285714285714285
+LV,off,Ineligible downfield,2,11.0,0.14285714285714285
+LV,off,Intentional grounding,1,10.0,0.07142857142857142
+LV,off,OPI,2,20.0,0.14285714285714285
+LV,off,Offensive holding,10,98.0,0.7142857142857143
+LV,off,Other,1,5.0,0.07142857142857142
+LV,off,Other pre-snap,4,18.0,0.2857142857142857
+LV,st,Block in the back / illegal block,2,17.0,0.14285714285714285
+LV,st,Holding,1,10.0,0.07142857142857142
+LV,st,Kickoff rules,4,5.0,0.2857142857142857
+LV,st,Personal foul,2,30.0,0.14285714285714285
+MIA,def,DPI,4,68.0,0.2857142857142857
+MIA,def,Defensive holding,4,20.0,0.2857142857142857
+MIA,def,Encroachment,1,5.0,0.07142857142857142
+MIA,def,Illegal contact,5,25.0,0.35714285714285715
+MIA,def,Illegal substitution / 12 men,1,5.0,0.07142857142857142
+MIA,def,Illegal use of hands,1,5.0,0.07142857142857142
+MIA,def,Neutral zone,1,5.0,0.07142857142857142
+MIA,def,Offside,5,25.0,0.35714285714285715
+MIA,def,Roughing the passer,1,15.0,0.07142857142857142
+MIA,def,Unnecessary roughness,1,0.0,0.07142857142857142
+MIA,def,Unsportsmanlike,1,15.0,0.07142857142857142
+MIA,off,Delay of game,5,25.0,0.35714285714285715
+MIA,off,False start,14,70.0,1.0
+MIA,off,Illegal block,1,6.0,0.07142857142857142
+MIA,off,Illegal formation,3,15.0,0.21428571428571427
+MIA,off,Illegal shift/motion,1,5.0,0.07142857142857142
+MIA,off,Ineligible downfield,2,5.0,0.14285714285714285
+MIA,off,Intentional grounding,1,19.0,0.07142857142857142
+MIA,off,Offensive holding,17,170.0,1.2142857142857142
+MIA,off,Personal foul,2,27.0,0.14285714285714285
+MIA,off,Unsportsmanlike,1,15.0,0.07142857142857142
+MIA,st,Block in the back / illegal block,3,29.0,0.21428571428571427
+MIA,st,Holding,7,65.0,0.5
+MIA,st,Kick-catch interference,1,15.0,0.07142857142857142
+MIA,st,Kickoff rules,5,10.0,0.35714285714285715
+MIA,st,Other,1,5.0,0.07142857142857142
+MIA,st,Out of bounds on kick,1,5.0,0.07142857142857142
+MIA,st,Personal foul,1,15.0,0.07142857142857142
+MIN,def,Defensive holding,1,5.0,0.07142857142857142
+MIN,def,Face mask,2,30.0,0.14285714285714285
+MIN,def,Illegal contact,1,5.0,0.07142857142857142
+MIN,def,Illegal substitution / 12 men,1,5.0,0.07142857142857142
+MIN,def,Illegal use of hands,1,5.0,0.07142857142857142
+MIN,def,Kicker contact,1,15.0,0.07142857142857142
+MIN,def,Neutral zone,2,10.0,0.14285714285714285
+MIN,def,Offside,4,20.0,0.2857142857142857
+MIN,def,Roughing the passer,3,45.0,0.21428571428571427
+MIN,def,Unnecessary roughness,2,30.0,0.14285714285714285
+MIN,def,Unsportsmanlike,1,15.0,0.07142857142857142
+MIN,off,Delay of game,7,35.0,0.5
+MIN,off,False start,13,64.0,0.9285714285714286
+MIN,off,Illegal block,1,10.0,0.07142857142857142
+MIN,off,Illegal formation,3,15.0,0.21428571428571427
+MIN,off,Illegal shift/motion,4,20.0,0.2857142857142857
+MIN,off,Ineligible downfield,1,5.0,0.07142857142857142
+MIN,off,OPI,1,10.0,0.07142857142857142
+MIN,off,Offensive holding,10,100.0,0.7142857142857143
+MIN,off,Personal foul,1,15.0,0.07142857142857142
+MIN,st,Block in the back / illegal block,2,24.0,0.14285714285714285
+MIN,st,Holding,1,10.0,0.07142857142857142
+MIN,st,Kickoff rules,2,10.0,0.14285714285714285
+MIN,st,Other,1,13.0,0.07142857142857142
+MIN,st,Personal foul,3,41.0,0.21428571428571427
+NE,def,DPI,7,83.0,0.5
+NE,def,Defensive delay,1,5.0,0.07142857142857142
+NE,def,Defensive holding,3,15.0,0.21428571428571427
+NE,def,Encroachment,4,21.0,0.2857142857142857
+NE,def,Face mask,2,18.0,0.14285714285714285
+NE,def,Illegal contact,2,10.0,0.14285714285714285
+NE,def,Illegal substitution / 12 men,2,5.0,0.14285714285714285
+NE,def,Illegal use of hands,1,5.0,0.07142857142857142
+NE,def,Neutral zone,7,31.0,0.5
+NE,def,Offside,3,15.0,0.21428571428571427
+NE,def,Roughing the passer,2,30.0,0.14285714285714285
+NE,def,Unnecessary roughness,3,44.0,0.21428571428571427
+NE,off,Delay of game,4,20.0,0.2857142857142857
+NE,off,False start,16,73.0,1.1428571428571428
+NE,off,Illegal block,1,10.0,0.07142857142857142
+NE,off,Ineligible downfield,1,5.0,0.07142857142857142
+NE,off,Intentional grounding,1,10.0,0.07142857142857142
+NE,off,OPI,4,40.0,0.2857142857142857
+NE,off,Offensive holding,12,113.0,0.8571428571428571
+NE,off,Personal foul,2,30.0,0.14285714285714285
+NE,st,Block in the back / illegal block,8,77.0,0.5714285714285714
+NE,st,Holding,3,26.0,0.21428571428571427
+NE,st,Kickoff rules,3,5.0,0.21428571428571427
+NE,st,Personal foul,2,30.0,0.14285714285714285
+NO,def,DPI,6,87.0,0.42857142857142855
+NO,def,Defensive holding,6,29.0,0.42857142857142855
+NO,def,Illegal contact,4,20.0,0.2857142857142857
+NO,def,Illegal use of hands,1,5.0,0.07142857142857142
+NO,def,Neutral zone,3,15.0,0.21428571428571427
+NO,def,Offside,6,26.0,0.42857142857142855
+NO,def,Other,1,14.0,0.07142857142857142
+NO,def,Roughing the passer,3,32.0,0.21428571428571427
+NO,def,Unnecessary roughness,2,22.0,0.14285714285714285
+NO,def,Unsportsmanlike,2,30.0,0.14285714285714285
+NO,off,Delay of game,5,25.0,0.35714285714285715
+NO,off,False start,16,80.0,1.1428571428571428
+NO,off,Illegal formation,1,5.0,0.07142857142857142
+NO,off,Illegal shift/motion,2,10.0,0.14285714285714285
+NO,off,Intentional grounding,1,13.0,0.07142857142857142
+NO,off,Offensive holding,9,90.0,0.6428571428571429
+NO,off,Other pre-snap,2,10.0,0.14285714285714285
+NO,off,Personal foul,1,15.0,0.07142857142857142
+NO,off,Unsportsmanlike,1,15.0,0.07142857142857142
+NO,st,Block in the back / illegal block,1,5.0,0.07142857142857142
+NO,st,Holding,2,20.0,0.14285714285714285
+NO,st,Kickoff rules,4,0.0,0.2857142857142857
+NO,st,Personal foul,3,45.0,0.21428571428571427
+NYG,def,DPI,15,295.0,1.0714285714285714
+NYG,def,Defensive holding,6,27.0,0.42857142857142855
+NYG,def,Encroachment,1,6.0,0.07142857142857142
+NYG,def,Face mask,1,15.0,0.07142857142857142
+NYG,def,Illegal contact,1,5.0,0.07142857142857142
+NYG,def,Illegal use of hands,1,5.0,0.07142857142857142
+NYG,def,Neutral zone,3,15.0,0.21428571428571427
+NYG,def,Offside,1,5.0,0.07142857142857142
+NYG,def,Roughing the passer,2,30.0,0.14285714285714285
+NYG,def,Unnecessary roughness,3,45.0,0.21428571428571427
+NYG,def,Unsportsmanlike,1,10.0,0.07142857142857142
+NYG,off,Delay of game,6,29.0,0.42857142857142855
+NYG,off,False start,27,130.0,1.9285714285714286
+NYG,off,Illegal formation,1,5.0,0.07142857142857142
+NYG,off,Illegal shift/motion,7,35.0,0.5
+NYG,off,OPI,1,10.0,0.07142857142857142
+NYG,off,Offensive holding,8,73.0,0.5714285714285714
+NYG,off,Personal foul,2,28.0,0.14285714285714285
+NYG,st,Block in the back / illegal block,1,10.0,0.07142857142857142
+NYG,st,Holding,3,30.0,0.21428571428571427
+NYG,st,Kick-catch interference,1,15.0,0.07142857142857142
+NYG,st,Kickoff rules,3,10.0,0.21428571428571427
+NYG,st,Other,1,1.0,0.07142857142857142
+NYG,st,Personal foul,1,15.0,0.07142857142857142
+NYJ,def,DPI,8,122.0,0.5714285714285714
+NYJ,def,Defensive holding,5,17.0,0.35714285714285715
+NYJ,def,Face mask,4,60.0,0.2857142857142857
+NYJ,def,Illegal contact,3,14.0,0.21428571428571427
+NYJ,def,Illegal use of hands,4,20.0,0.2857142857142857
+NYJ,def,Neutral zone,4,20.0,0.2857142857142857
+NYJ,def,Offside,3,15.0,0.21428571428571427
+NYJ,def,Roughing the passer,4,41.0,0.2857142857142857
+NYJ,def,Unnecessary roughness,3,43.0,0.21428571428571427
+NYJ,off,Delay of game,11,50.0,0.7857142857142857
+NYJ,off,False start,19,93.0,1.3571428571428572
+NYJ,off,Illegal formation,1,5.0,0.07142857142857142
+NYJ,off,Illegal shift/motion,3,15.0,0.21428571428571427
+NYJ,off,OPI,2,20.0,0.14285714285714285
+NYJ,off,Offensive holding,13,130.0,0.9285714285714286
+NYJ,off,Other,1,5.0,0.07142857142857142
+NYJ,off,Other pre-snap,1,5.0,0.07142857142857142
+NYJ,off,Personal foul,2,30.0,0.14285714285714285
+NYJ,off,Unsportsmanlike,2,22.0,0.14285714285714285
+NYJ,st,Block in the back / illegal block,1,10.0,0.07142857142857142
+NYJ,st,Holding,3,30.0,0.21428571428571427
+NYJ,st,Kick-catch interference,2,20.0,0.14285714285714285
+NYJ,st,Kickoff rules,3,0.0,0.21428571428571427
+NYJ,st,Out of bounds on kick,1,5.0,0.07142857142857142
+PHI,def,DPI,5,77.0,0.35714285714285715
+PHI,def,Defensive holding,4,21.0,0.2857142857142857
+PHI,def,Encroachment,2,7.0,0.14285714285714285
+PHI,def,Illegal contact,9,45.0,0.6428571428571429
+PHI,def,Kicker contact,1,5.0,0.07142857142857142
+PHI,def,Neutral zone,2,10.0,0.14285714285714285
+PHI,def,Offside,2,10.0,0.14285714285714285
+PHI,def,Roughing the passer,2,27.0,0.14285714285714285
+PHI,def,Unnecessary roughness,4,58.0,0.2857142857142857
+PHI,off,Delay of game,6,30.0,0.42857142857142855
+PHI,off,False start,15,71.0,1.0714285714285714
+PHI,off,Illegal formation,3,15.0,0.21428571428571427
+PHI,off,Illegal shift/motion,1,5.0,0.07142857142857142
+PHI,off,Intentional grounding,1,10.0,0.07142857142857142
+PHI,off,OPI,1,3.0,0.07142857142857142
+PHI,off,Offensive holding,15,147.0,1.0714285714285714
+PHI,off,Other,1,5.0,0.07142857142857142
+PHI,st,Block in the back / illegal block,2,16.0,0.14285714285714285
+PHI,st,Holding,6,60.0,0.42857142857142855
+PHI,st,Kickoff rules,3,0.0,0.21428571428571427
+PHI,st,Personal foul,1,15.0,0.07142857142857142
+PIT,def,DPI,2,48.0,0.14285714285714285
+PIT,def,Defensive holding,3,15.0,0.21428571428571427
+PIT,def,Face mask,1,15.0,0.07142857142857142
+PIT,def,Illegal contact,1,5.0,0.07142857142857142
+PIT,def,Offside,7,34.0,0.5
+PIT,def,Other,1,15.0,0.07142857142857142
+PIT,def,Roughing the passer,4,60.0,0.2857142857142857
+PIT,def,Unnecessary roughness,3,42.0,0.21428571428571427
+PIT,def,Unsportsmanlike,2,30.0,0.14285714285714285
+PIT,off,Delay of game,5,24.0,0.35714285714285715
+PIT,off,False start,7,35.0,0.5
+PIT,off,Illegal formation,1,5.0,0.07142857142857142
+PIT,off,Illegal shift/motion,4,20.0,0.2857142857142857
+PIT,off,Ineligible downfield,1,5.0,0.07142857142857142
+PIT,off,Intentional grounding,1,10.0,0.07142857142857142
+PIT,off,OPI,3,30.0,0.21428571428571427
+PIT,off,Offensive holding,11,105.0,0.7857142857142857
+PIT,off,Other,1,15.0,0.07142857142857142
+PIT,off,Other pre-snap,1,5.0,0.07142857142857142
+PIT,off,Personal foul,7,80.0,0.5
+PIT,st,Block in the back / illegal block,1,10.0,0.07142857142857142
+PIT,st,Holding,7,51.0,0.5
+PIT,st,Kickoff rules,2,5.0,0.14285714285714285
+PIT,st,Out of bounds on kick,2,10.0,0.14285714285714285
+PIT,st,Personal foul,1,15.0,0.07142857142857142
+SEA,def,DPI,8,135.0,0.5714285714285714
+SEA,def,Face mask,2,30.0,0.14285714285714285
+SEA,def,Illegal contact,1,5.0,0.07142857142857142
+SEA,def,Illegal substitution / 12 men,2,10.0,0.14285714285714285
+SEA,def,Illegal use of hands,2,10.0,0.14285714285714285
+SEA,def,Kicker contact,2,19.0,0.14285714285714285
+SEA,def,Neutral zone,2,9.0,0.14285714285714285
+SEA,def,Offside,1,5.0,0.07142857142857142
+SEA,def,Roughing the passer,2,30.0,0.14285714285714285
+SEA,def,Unnecessary roughness,7,92.0,0.5
+SEA,def,Unsportsmanlike,1,1.0,0.07142857142857142
+SEA,off,Delay of game,5,25.0,0.35714285714285715
+SEA,off,False start,23,113.0,1.6428571428571428
+SEA,off,Illegal formation,1,5.0,0.07142857142857142
+SEA,off,Illegal shift/motion,1,5.0,0.07142857142857142
+SEA,off,Ineligible downfield,1,5.0,0.07142857142857142
+SEA,off,Intentional grounding,1,10.0,0.07142857142857142
+SEA,off,OPI,4,40.0,0.2857142857142857
+SEA,off,Offensive holding,8,76.0,0.5714285714285714
+SEA,off,Other pre-snap,1,4.0,0.07142857142857142
+SEA,off,Personal foul,3,45.0,0.21428571428571427
+SEA,st,Block in the back / illegal block,1,10.0,0.07142857142857142
+SEA,st,Holding,5,50.0,0.35714285714285715
+SEA,st,Kickoff rules,4,5.0,0.2857142857142857
+SEA,st,Personal foul,3,41.0,0.21428571428571427
+SF,def,DPI,7,115.0,0.5
+SF,def,Defensive delay,1,5.0,0.07142857142857142
+SF,def,Defensive holding,5,25.0,0.35714285714285715
+SF,def,Encroachment,1,5.0,0.07142857142857142
+SF,def,Illegal contact,4,20.0,0.2857142857142857
+SF,def,Illegal substitution / 12 men,4,10.0,0.2857142857142857
+SF,def,Illegal use of hands,1,5.0,0.07142857142857142
+SF,def,Neutral zone,3,15.0,0.21428571428571427
+SF,def,Offside,6,29.0,0.42857142857142855
+SF,def,Other,2,19.0,0.14285714285714285
+SF,def,Roughing the passer,5,65.0,0.35714285714285715
+SF,def,Unnecessary roughness,4,51.0,0.2857142857142857
+SF,off,Delay of game,3,15.0,0.21428571428571427
+SF,off,False start,16,80.0,1.1428571428571428
+SF,off,Illegal formation,1,5.0,0.07142857142857142
+SF,off,Intentional grounding,3,45.0,0.21428571428571427
+SF,off,OPI,3,30.0,0.21428571428571427
+SF,off,Offensive holding,12,120.0,0.8571428571428571
+SF,st,Holding,3,27.0,0.21428571428571427
+SF,st,Kick-catch interference,2,30.0,0.14285714285714285
+SF,st,Personal foul,3,45.0,0.21428571428571427
+TB,def,DPI,4,25.0,0.2857142857142857
+TB,def,Defensive holding,6,30.0,0.42857142857142855
+TB,def,Encroachment,3,15.0,0.21428571428571427
+TB,def,Face mask,2,30.0,0.14285714285714285
+TB,def,Illegal use of hands,1,5.0,0.07142857142857142
+TB,def,Neutral zone,4,20.0,0.2857142857142857
+TB,def,Offside,3,14.0,0.21428571428571427
+TB,def,Roughing the passer,3,45.0,0.21428571428571427
+TB,def,Unnecessary roughness,4,31.0,0.2857142857142857
+TB,off,Delay of game,8,40.0,0.5714285714285714
+TB,off,False start,26,130.0,1.8571428571428572
+TB,off,Illegal shift/motion,2,10.0,0.14285714285714285
+TB,off,Ineligible downfield,1,5.0,0.07142857142857142
+TB,off,OPI,1,10.0,0.07142857142857142
+TB,off,Offensive holding,16,157.0,1.1428571428571428
+TB,off,Other pre-snap,1,5.0,0.07142857142857142
+TB,off,Personal foul,1,14.0,0.07142857142857142
+TB,st,Holding,4,36.0,0.2857142857142857
+TB,st,Kickoff rules,4,20.0,0.2857142857142857
+TB,st,Personal foul,1,15.0,0.07142857142857142
+TEN,def,DPI,7,96.0,0.5
+TEN,def,Defensive holding,2,10.0,0.14285714285714285
+TEN,def,Face mask,1,9.0,0.07142857142857142
+TEN,def,Illegal contact,1,5.0,0.07142857142857142
+TEN,def,Illegal use of hands,1,5.0,0.07142857142857142
+TEN,def,Kicker contact,1,5.0,0.07142857142857142
+TEN,def,Neutral zone,1,5.0,0.07142857142857142
+TEN,def,Offside,10,50.0,0.7142857142857143
+TEN,def,Roughing the passer,2,27.0,0.14285714285714285
+TEN,def,Unnecessary roughness,1,1.0,0.07142857142857142
+TEN,def,Unsportsmanlike,1,12.0,0.07142857142857142
+TEN,off,Delay of game,3,14.0,0.21428571428571427
+TEN,off,False start,13,64.0,0.9285714285714286
+TEN,off,Illegal formation,1,5.0,0.07142857142857142
+TEN,off,Illegal shift/motion,1,5.0,0.07142857142857142
+TEN,off,Intentional grounding,1,10.0,0.07142857142857142
+TEN,off,OPI,2,20.0,0.14285714285714285
+TEN,off,Offensive holding,12,120.0,0.8571428571428571
+TEN,off,Personal foul,1,15.0,0.07142857142857142
+TEN,st,Holding,10,96.0,0.7142857142857143
+TEN,st,Kickoff rules,5,5.0,0.35714285714285715
+TEN,st,Personal foul,3,45.0,0.21428571428571427
+WAS,def,DPI,4,27.0,0.2857142857142857
+WAS,def,Defensive holding,4,20.0,0.2857142857142857
+WAS,def,Encroachment,1,5.0,0.07142857142857142
+WAS,def,Face mask,2,30.0,0.14285714285714285
+WAS,def,Neutral zone,1,5.0,0.07142857142857142
+WAS,def,Offside,3,15.0,0.21428571428571427
+WAS,def,Other personal foul,1,14.0,0.07142857142857142
+WAS,def,Roughing the passer,2,30.0,0.14285714285714285
+WAS,def,Unnecessary roughness,4,51.0,0.2857142857142857
+WAS,def,Unsportsmanlike,1,15.0,0.07142857142857142
+WAS,off,Delay of game,6,28.0,0.42857142857142855
+WAS,off,False start,24,119.0,1.7142857142857142
+WAS,off,Illegal formation,2,10.0,0.14285714285714285
+WAS,off,Illegal shift/motion,1,5.0,0.07142857142857142
+WAS,off,Ineligible downfield,2,10.0,0.14285714285714285
+WAS,off,Intentional grounding,1,12.0,0.07142857142857142
+WAS,off,OPI,2,18.0,0.14285714285714285
+WAS,off,Offensive holding,10,96.0,0.7142857142857143
+WAS,off,Personal foul,2,29.0,0.14285714285714285
+WAS,off,Unsportsmanlike,1,15.0,0.07142857142857142
+WAS,st,Block in the back / illegal block,4,43.0,0.2857142857142857
+WAS,st,Holding,3,30.0,0.21428571428571427
+WAS,st,Kickoff rules,1,0.0,0.07142857142857142
+WAS,st,Out of bounds on kick,1,5.0,0.07142857142857142
