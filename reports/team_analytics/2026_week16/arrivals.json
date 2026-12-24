@@ -931,29 +931,6 @@
     "text": "Audric Estime (RB, from CLE, first week 9): 6 games and 171 snaps for NO (42% of snaps). 2026: 4 targets (too few for a rate), 65 carries (-0.003 EPA/carry)."
    }
   ],
-  "PHI": [
-   {
-    "team": "PHI",
-    "name": "Joe Milton III",
-    "pos": "QB",
-    "kind": "trade or move",
-    "prev_team": "DAL",
-    "first_week": 6,
-    "status": "ACT",
-    "games_new": 6,
-    "snaps_new": 325,
-    "share_new": 0.9383333333333334,
-    "last_share": 0.87,
-    "games_prev": 0,
-    "share_prev": null,
-    "former_regular": false,
-    "role": "qb",
-    "recent": false,
-    "dropbacks": 198,
-    "epa_db": -0.049505479255942224,
-    "text": "Joe Milton III (QB, from DAL, first week 6): 6 games and 325 snaps for PHI (94% of snaps). 2026: 198 dropbacks (-0.050 EPA/dropback)."
-   }
-  ],
   "MIA": [
    {
     "team": "MIA",
@@ -1402,7 +1379,7 @@
    }
   ]
  },
- "n": 42,
+ "n": 41,
  "n_former_regular": 16,
  "n_recent": 3,
  "n_departures": 23,
