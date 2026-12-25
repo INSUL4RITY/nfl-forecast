@@ -17,7 +17,7 @@
      "blitzes": 13,
      "share": 0.18823529411764706,
      "per100": 2.97951582867784,
-     "status": "rest day (not injured)"
+     "status": ""
     },
     {
      "name": "Walter Nolen",
@@ -87,7 +87,7 @@
      "blitzes": 36,
      "share": 0.058823529411764705,
      "per100": 0.562429696287964,
-     "status": "rest day (not injured)"
+     "status": ""
     }
    ],
    "cov": [
@@ -121,7 +121,7 @@
      "ypt": 9.923076923076923,
      "rating": 126.76282051282051,
      "share": 0.12037037037037036,
-     "status": "rest day (not injured)"
+     "status": ""
     },
     {
      "name": "Mack Wilson",
@@ -214,7 +214,7 @@
      "blitzes": 0,
      "share": 0.16793893129770993,
      "per100": 3.6666666666666665,
-     "status": ""
+     "status": "limited in practice"
     },
     {
      "name": "Za'Darius Smith",
@@ -270,7 +270,7 @@
      "blitzes": 0,
      "share": 0.08396946564885496,
      "per100": 2.099236641221374,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Samson Ebukam",
@@ -302,7 +302,7 @@
      "ypt": 6.861538461538461,
      "rating": 103.74999999999999,
      "share": 0.13598326359832635,
-     "status": ""
+     "status": "did not practise"
     },
     {
      "name": "Mike Hughes",
@@ -500,7 +500,7 @@
      "ypt": 7.878787878787879,
      "rating": 89.20454545454545,
      "share": 0.14102564102564102,
-     "status": "did not practise"
+     "status": "limited in practice"
     },
     {
      "name": "Kyle Hamilton",
@@ -612,7 +612,7 @@
      "blitzes": 26,
      "share": 0.29577464788732394,
      "per100": 7.5,
-     "status": "limited in practice"
+     "status": "questionable"
     },
     {
      "name": "Ed Oliver",
@@ -1157,7 +1157,7 @@
      "ypt": 7.634146341463414,
      "rating": 68.44512195121952,
      "share": 0.10098522167487685,
-     "status": ""
+     "status": "questionable"
     },
     {
      "name": "T.J. Edwards",
@@ -1218,7 +1218,7 @@
      "blitzes": 0,
      "share": 0.1773049645390071,
      "per100": 3.894080996884735,
-     "status": ""
+     "status": "rest day (not injured)"
     },
     {
      "name": "Jonathan Allen",
@@ -1232,7 +1232,7 @@
      "blitzes": 0,
      "share": 0.1347517730496454,
      "per100": 3.3868092691622103,
-     "status": "rest day (not injured)"
+     "status": "questionable"
     },
     {
      "name": "Myles Murphy",
@@ -1400,7 +1400,7 @@
      "blitzes": 0,
      "share": 0.140625,
      "per100": 3.389830508474576,
-     "status": "did not practise"
+     "status": "limited in practice"
     },
     {
      "name": "Isaiah McGuire",
@@ -1456,7 +1456,7 @@
      "blitzes": 0,
      "share": 0.0859375,
      "per100": 2.2821576763485476,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Adin Huntington",
@@ -1552,7 +1552,7 @@
      "ypt": 4.489795918367347,
      "rating": 73.51190476190476,
      "share": 0.10294117647058823,
-     "status": "did not practise"
+     "status": "limited in practice"
     },
     {
      "name": "Carson Schwesinger",
@@ -1734,7 +1734,7 @@
      "ypt": 9.0,
      "rating": 109.02777777777777,
      "share": 0.078125,
-     "status": "did not practise"
+     "status": "limited in practice"
     },
     {
      "name": "Shemar James",
@@ -1822,7 +1822,7 @@
      "blitzes": 0,
      "share": 0.10884353741496598,
      "per100": 2.9684601113172544,
-     "status": "did not practise"
+     "status": "questionable"
     },
     {
      "name": "Quandarrius Robinson",
@@ -1850,7 +1850,7 @@
      "blitzes": 42,
      "share": 0.08163265306122448,
      "per100": 1.3303769401330376,
-     "status": "did not practise"
+     "status": "out"
     },
     {
      "name": "Jonathon Cooper",
@@ -1864,7 +1864,7 @@
      "blitzes": 7,
      "share": 0.061224489795918366,
      "per100": 3.543307086614173,
-     "status": "did not practise"
+     "status": "out"
     }
    ],
    "cov": [
@@ -1914,7 +1914,7 @@
      "ypt": 6.689655172413793,
      "rating": 90.30172413793103,
      "share": 0.12636165577342048,
-     "status": "did not practise"
+     "status": "out"
     },
     {
      "name": "Patrick Surtain II",
@@ -1966,13 +1966,17 @@
     }
    ],
    "top3_press_share": 0.46258503401360546,
-   "press_out_share": 0.034013605442176874,
+   "press_out_share": 0.17687074829931973,
    "press_out_names": [
+    "Alex Singleton (12)",
+    "Jonathon Cooper (9)",
     "Jonah Elliss (5)"
    ],
-   "tgt_out_share": 0.0196078431372549,
+   "tgt_out_share": 0.15468409586056645,
    "tgt_out_names": [
+    "Alex Singleton (58 targets)",
     "Taylor Rapp (7 targets)",
+    "Jonathon Cooper (4 targets)",
     "Jonah Elliss (2 targets)"
    ]
   },
@@ -2317,7 +2321,7 @@
      "ypt": 7.9787234042553195,
      "rating": 93.83865248226951,
      "share": 0.11032863849765258,
-     "status": "did not practise"
+     "status": "out"
     },
     {
      "name": "Evan Williams",
@@ -2369,13 +2373,15 @@
     }
    ],
    "top3_press_share": 0.3902439024390244,
-   "press_out_share": 0.08130081300813008,
+   "press_out_share": 0.10569105691056911,
    "press_out_names": [
     "Karl Brooks (7)",
-    "Edgerrin Cooper (3)"
+    "Edgerrin Cooper (3)",
+    "Brandon Cisse (3)"
    ],
-   "tgt_out_share": 0.035211267605633804,
+   "tgt_out_share": 0.14553990610328638,
    "tgt_out_names": [
+    "Brandon Cisse (47 targets)",
     "Edgerrin Cooper (15 targets)"
    ]
   },
@@ -2688,7 +2694,7 @@
      "ypt": 6.610169491525424,
      "rating": 94.59745762711864,
      "share": 0.14182692307692307,
-     "status": "did not practise"
+     "status": "out"
     },
     {
      "name": "Charvarius Ward",
@@ -2704,7 +2710,7 @@
      "ypt": 7.254901960784314,
      "rating": 79.69771241830065,
      "share": 0.12259615384615384,
-     "status": ""
+     "status": "rest day (not injured)"
     },
     {
      "name": "A.J. Haulcy",
@@ -2772,13 +2778,15 @@
     }
    ],
    "top3_press_share": 0.5321100917431193,
-   "press_out_share": 0.10091743119266056,
+   "press_out_share": 0.11926605504587157,
    "press_out_names": [
     "Grover Stewart (7)",
-    "CJ Allen (4)"
+    "CJ Allen (4)",
+    "Justin Walley (2)"
    ],
-   "tgt_out_share": 0.21394230769230768,
+   "tgt_out_share": 0.3557692307692308,
    "tgt_out_names": [
+    "Justin Walley (59 targets)",
     "Sauce Gardner (40 targets)",
     "CJ Allen (28 targets)",
     "Akeem Davis-Gaither (21 targets)"
@@ -3222,7 +3230,7 @@
      "blitzes": 1,
      "share": 0.08695652173913043,
      "per100": 3.319502074688797,
-     "status": "did not practise"
+     "status": "questionable"
     },
     {
      "name": "Josaiah Stewart",
@@ -3390,7 +3398,7 @@
      "blitzes": 11,
      "share": 0.1919191919191919,
      "per100": 2.996845425867508,
-     "status": "rest day (not injured)"
+     "status": ""
     },
     {
      "name": "Tuli Tuipulotu",
@@ -3934,7 +3942,7 @@
      "ypt": 7.590909090909091,
      "rating": 103.78787878787878,
      "share": 0.10114942528735632,
-     "status": "did not practise"
+     "status": "limited in practice"
     },
     {
      "name": "Michael Taaffe",
@@ -4090,7 +4098,7 @@
      "ypt": 7.714285714285714,
      "rating": 91.10449735449735,
      "share": 0.15632754342431762,
-     "status": ""
+     "status": "rest day (not injured)"
     },
     {
      "name": "James Pierre",
@@ -4106,7 +4114,7 @@
      "ypt": 5.964285714285714,
      "rating": 56.69642857142857,
      "share": 0.13895781637717122,
-     "status": "limited in practice"
+     "status": "questionable"
     },
     {
      "name": "Isaiah Rodgers",
@@ -4406,7 +4414,7 @@
      "blitzes": 40,
      "share": 0.13559322033898305,
      "per100": 2.3494860499265786,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Colby Wooden",
@@ -4482,7 +4490,7 @@
      "ypt": 6.698412698412699,
      "rating": 97.45370370370371,
      "share": 0.14583333333333334,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Quincy Riley",
@@ -4514,7 +4522,7 @@
      "ypt": 9.261904761904763,
      "rating": 113.19444444444444,
      "share": 0.09722222222222222,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Pete Werner",
@@ -4605,7 +4613,7 @@
      "blitzes": 27,
      "share": 0.10909090909090909,
      "per100": 1.7569546120058566,
-     "status": ""
+     "status": "limited in practice"
     },
     {
      "name": "D.J. Reader",
@@ -4665,7 +4673,7 @@
      "ypt": 5.625,
      "rating": 76.30208333333334,
      "share": 0.14883720930232558,
-     "status": ""
+     "status": "did not practise"
     },
     {
      "name": "Arvell Reese",
@@ -5215,7 +5223,7 @@
      "blitzes": 34,
      "share": 0.10638297872340426,
      "per100": 1.124859392575928,
-     "status": ""
+     "status": "rest day (not injured)"
     },
     {
      "name": "Nick Herbig",
@@ -5325,7 +5333,7 @@
      "ypt": 4.327868852459017,
      "rating": 55.635245901639344,
      "share": 0.11730769230769231,
-     "status": ""
+     "status": "rest day (not injured)"
     },
     {
      "name": "Asante Samuel Jr.",
@@ -5459,7 +5467,7 @@
      "ypt": 6.576923076923077,
      "rating": 85.04273504273505,
      "share": 0.18055555555555555,
-     "status": "did not practise"
+     "status": "out"
     },
     {
      "name": "Ernest Jones",
@@ -5545,8 +5553,10 @@
    "top3_press_share": 0.4206896551724138,
    "press_out_share": 0.0,
    "press_out_names": [],
-   "tgt_out_share": 0.0,
-   "tgt_out_names": []
+   "tgt_out_share": 0.18055555555555555,
+   "tgt_out_names": [
+    "Josh Jobe (78 targets)"
+   ]
   },
   "SF": {
    "pfr_games": 14,
@@ -6157,7 +6167,7 @@
      "blitzes": 31,
      "share": 0.19014084507042253,
      "per100": 4.265402843601896,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Odafe Oweh",
@@ -6185,7 +6195,7 @@
      "blitzes": 0,
      "share": 0.11971830985915492,
      "per100": 4.521276595744681,
-     "status": "did not practise"
+     "status": "out"
     },
     {
      "name": "Dorance Armstrong Jr.",
@@ -6213,7 +6223,7 @@
      "blitzes": 93,
      "share": 0.07042253521126761,
      "per100": 1.257861635220126,
-     "status": "limited in practice"
+     "status": "questionable"
     },
     {
      "name": "Daron Payne",
@@ -6245,7 +6255,7 @@
      "ypt": 6.681818181818182,
      "rating": 85.79545454545455,
      "share": 0.16266173752310537,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Sonny Styles",
@@ -6329,13 +6339,15 @@
     }
    ],
    "top3_press_share": 0.43661971830985913,
-   "press_out_share": 0.09859154929577464,
+   "press_out_share": 0.21830985915492956,
    "press_out_names": [
+    "Charles Omenihu (17)",
     "Daron Payne (9)",
     "Javon Kinlaw (5)"
    ],
-   "tgt_out_share": 0.0018484288354898336,
+   "tgt_out_share": 0.04066543438077634,
    "tgt_out_names": [
+    "Quan Martin (21 targets)",
     "Daron Payne (1 targets)"
    ]
   }
@@ -6346,5 +6358,5 @@
  },
  "press_flag": 0.15,
  "tgt_flag": 0.2,
- "matched_status": 118
+ "matched_status": 121
 }
