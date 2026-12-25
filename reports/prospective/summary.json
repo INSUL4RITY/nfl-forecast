@@ -1,5 +1,5 @@
 {
- "n_scored": 355,
+ "n_scored": 356,
  "by_horizon": [
   {
    "horizon_type": "early",
@@ -26,29 +26,29 @@
   },
   {
    "horizon_type": "final_pregame",
-   "cover_m80": 0.8229166666666666,
-   "cover_m95": 0.9739583333333334,
-   "cover_t80": 0.8072916666666666,
-   "cover_t95": 0.96875,
-   "stats_only_cover_m80": 0.828125,
-   "stats_only_cover_m95": 0.9791666666666666,
-   "stats_only_cover_t80": 0.7708333333333334,
-   "stats_only_cover_t95": 0.9583333333333334,
-   "n": 192,
-   "margin_mae": 8.964324416934502,
-   "total_mae": 10.272963954534648,
-   "market_margin_mae": 8.973958333333334,
-   "market_total_mae": 10.299479166666666,
-   "football_margin_mae": 9.190784471620077,
-   "winner_acc": 0.6631578947368421,
-   "log_loss": 0.6630362204961613,
-   "brier": 0.43162444359264823,
-   "n_stats_only": 192,
-   "stats_only_log_loss": 0.6654582272678482,
-   "stats_only_brier": 0.4328182712371326
+   "cover_m80": 0.8238341968911918,
+   "cover_m95": 0.9740932642487047,
+   "cover_t80": 0.8082901554404145,
+   "cover_t95": 0.9689119170984456,
+   "stats_only_cover_m80": 0.8290155440414507,
+   "stats_only_cover_m95": 0.9792746113989638,
+   "stats_only_cover_t80": 0.772020725388601,
+   "stats_only_cover_t95": 0.9585492227979274,
+   "n": 193,
+   "margin_mae": 8.930242836013088,
+   "total_mae": 10.25020281044434,
+   "market_margin_mae": 8.94041450777202,
+   "market_total_mae": 10.27461139896373,
+   "football_margin_mae": 9.149582206499431,
+   "winner_acc": 0.6649214659685864,
+   "log_loss": 0.661251731693372,
+   "brier": 0.4301496010591328,
+   "n_stats_only": 193,
+   "stats_only_log_loss": 0.6638440419682788,
+   "stats_only_brier": 0.43148548451980673
   }
  ],
- "n_publicly_verifiable": 354,
+ "n_publicly_verifiable": 355,
  "by_horizon_publicly_verifiable": [
   {
    "horizon_type": "early",
@@ -75,26 +75,26 @@
   },
   {
    "horizon_type": "final_pregame",
-   "cover_m80": 0.8272251308900523,
-   "cover_m95": 0.9790575916230366,
-   "cover_t80": 0.806282722513089,
-   "cover_t95": 0.9685863874345549,
-   "stats_only_cover_m80": 0.8324607329842932,
-   "stats_only_cover_m95": 0.9842931937172775,
-   "stats_only_cover_t80": 0.7696335078534031,
-   "stats_only_cover_t95": 0.9581151832460733,
-   "n": 191,
-   "margin_mae": 8.876774007438225,
-   "total_mae": 10.295864311800022,
-   "market_margin_mae": 8.887434554973822,
-   "market_total_mae": 10.319371727748692,
-   "football_margin_mae": 9.09160080808354,
-   "winner_acc": 0.6666666666666666,
-   "log_loss": 0.6609526949587778,
-   "brier": 0.4294313845339909,
-   "n_stats_only": 191,
-   "stats_only_log_loss": 0.6619026882284722,
-   "stats_only_brier": 0.429387885640869
+   "cover_m80": 0.828125,
+   "cover_m95": 0.9791666666666666,
+   "cover_t80": 0.8072916666666666,
+   "cover_t95": 0.96875,
+   "stats_only_cover_m80": 0.8333333333333334,
+   "stats_only_cover_m95": 0.984375,
+   "stats_only_cover_t80": 0.7708333333333334,
+   "stats_only_cover_t95": 0.9583333333333334,
+   "n": 192,
+   "margin_mae": 8.842970909998972,
+   "total_mae": 10.272865347390153,
+   "market_margin_mae": 8.854166666666666,
+   "market_total_mae": 10.294270833333334,
+   "football_margin_mae": 9.050700529412977,
+   "winner_acc": 0.6684210526315789,
+   "log_loss": 0.6591697636389813,
+   "brier": 0.42796028271154385,
+   "n_stats_only": 192,
+   "stats_only_log_loss": 0.6602986141462978,
+   "stats_only_brier": 0.42806602391770426
   }
  ],
  "verification_counts": [
@@ -104,7 +104,7 @@
   },
   {
    "verification": "publicly_verifiable_pregame",
-   "len": 354
+   "len": 355
   }
  ]
 }
