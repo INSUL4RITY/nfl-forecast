@@ -361,7 +361,7 @@
      "team_plays_in_starts": 68,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": null,
+     "report_status": "Out",
      "practice_status": "Did Not Participate In Practice",
      "report_week": 16,
      "latest_starter": true,
@@ -507,7 +507,6 @@
    "primary": "00-0033119",
    "flags": [
     "Season figures mix quarterbacks.",
-    "Latest starter Kedon Slovis: practice status in the week 16 report: did not participate in practice.",
     "Jacoby Brissett (8 starts) is now on BAL's roster: his games are in the season figures, but he will not play for ARI.",
     "Kedon Slovis: one quarter (week 13, Q2) produced -9.15 of his -7.84 EPA; without it +0.023 per dropback.",
     "Josh Johnson: one quarter (week 12, Q1) produced -10.25 of his -18.24 EPA; without it -0.178 per dropback.",
@@ -1071,7 +1070,7 @@
      "scr_rate": 0.03333,
      "team_epa_play_in_starts": 0.13370956987726085,
      "team_plays_in_starts": 70,
-     "roster_status": "ACT",
+     "roster_status": "INA",
      "now_team": null,
      "report_status": null,
      "practice_status": null,
@@ -1665,7 +1664,7 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": "Limited Participation in Practice",
+     "practice_status": "Full Participation in Practice",
      "report_week": 16,
      "latest_starter": true,
      "one_q": {
@@ -2257,7 +2256,7 @@
      "team_plays_in_starts": 570,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": null,
+     "report_status": "Out",
      "practice_status": "Did Not Participate In Practice",
      "report_week": 16,
      "latest_starter": false,
@@ -2293,7 +2292,7 @@
      "team_plays_in_starts": 310,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": null,
+     "report_status": "Questionable",
      "practice_status": "Limited Participation in Practice",
      "report_week": 16,
      "latest_starter": true,
@@ -2309,7 +2308,8 @@
    "primary": "00-0039851",
    "flags": [
     "Season figures mix quarterbacks.",
-    "Drake Maye (10 starts, the most on the team) practice status in the week 16 report: did not participate in practice. If he returns, the passing profile could differ from the recent games."
+    "Latest starter Tommy DeVito was listed Questionable in the week 16 report (limited participation in practice).",
+    "Drake Maye (10 starts, the most on the team) was listed Out in the week 16 report (did not participate in practice). If he returns, the passing profile could differ from the recent games."
    ]
   },
   "NO": {
@@ -2346,7 +2346,7 @@
      "team_plays_in_starts": 752,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": null,
+     "report_status": "Out",
      "practice_status": "Did Not Participate In Practice",
      "report_week": 16,
      "latest_starter": false,
@@ -2797,7 +2797,7 @@
      "team_plays_in_starts": 242,
      "roster_status": "ACT",
      "now_team": null,
-     "report_status": null,
+     "report_status": "Out",
      "practice_status": "Did Not Participate In Practice",
      "report_week": 16,
      "latest_starter": true,
@@ -2844,7 +2844,6 @@
    "primary": "00-0023459",
    "flags": [
     "Season figures mix quarterbacks.",
-    "Latest starter Mason Rudolph: practice status in the week 16 report: did not participate in practice.",
     "Week 16 news: Will Howard is the reported starter; no 2026 regular-season dropbacks, so no own sample. Mason Rudolph (4 starts) hamstring injury in week 15, out for multiple weeks: his games are in the season figures, but he will not play for this team. Source: Yahoo Sports, citing the team and head coach Mike McCarthy, 2026-12-21 20:28 UTC: The Steelers will start Howard against the Panthers; Rudolph's hamstring injury will sideline him for multiple weeks."
    ],
    "news": {
@@ -3019,8 +3018,8 @@
      "roster_status": "ACT",
      "now_team": null,
      "report_status": null,
-     "practice_status": null,
-     "report_week": null,
+     "practice_status": "Limited Participation in Practice",
+     "report_week": 16,
      "latest_starter": false,
      "one_q": {
       "week": 12,

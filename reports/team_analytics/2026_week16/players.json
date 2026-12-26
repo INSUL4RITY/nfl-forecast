@@ -214,7 +214,7 @@
      "blitzes": 0,
      "share": 0.16793893129770993,
      "per100": 3.6666666666666665,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Za'Darius Smith",
@@ -302,7 +302,7 @@
      "ypt": 6.861538461538461,
      "rating": 103.74999999999999,
      "share": 0.13598326359832635,
-     "status": "did not practise"
+     "status": "questionable"
     },
     {
      "name": "Mike Hughes",
@@ -350,7 +350,7 @@
      "ypt": 4.456521739130435,
      "rating": 69.56521739130434,
      "share": 0.09623430962343096,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "AJ Terrell",
@@ -412,7 +412,7 @@
      "blitzes": 11,
      "share": 0.16666666666666666,
      "per100": 3.977272727272727,
-     "status": "did not practise"
+     "status": "out"
     },
     {
      "name": "Trey Hendrickson",
@@ -500,7 +500,7 @@
      "ypt": 7.878787878787879,
      "rating": 89.20454545454545,
      "share": 0.14102564102564102,
-     "status": "limited in practice"
+     "status": "questionable"
     },
     {
      "name": "Kyle Hamilton",
@@ -516,7 +516,7 @@
      "ypt": 8.0,
      "rating": 102.08333333333333,
      "share": 0.1388888888888889,
-     "status": "did not practise"
+     "status": "questionable"
     },
     {
      "name": "Nate Wiggins",
@@ -532,7 +532,7 @@
      "ypt": 6.104166666666667,
      "rating": 79.60069444444446,
      "share": 0.10256410256410256,
-     "status": "did not practise"
+     "status": "doubtful (counted as out)"
     },
     {
      "name": "Roquan Smith",
@@ -584,13 +584,17 @@
     }
    ],
    "top3_press_share": 0.35714285714285715,
-   "press_out_share": 0.16666666666666666,
+   "press_out_share": 0.3412698412698413,
    "press_out_names": [
+    "Mike Green (21)",
     "Trey Hendrickson (12)",
-    "Tavius Robinson (9)"
+    "Tavius Robinson (9)",
+    "Nate Wiggins (1, doubtful)"
    ],
-   "tgt_out_share": 0.010683760683760684,
+   "tgt_out_share": 0.13034188034188035,
    "tgt_out_names": [
+    "Nate Wiggins (48 targets, doubtful)",
+    "Mike Green (8 targets)",
     "Tavius Robinson (3 targets)",
     "Trey Hendrickson (2 targets)"
    ]
@@ -848,7 +852,7 @@
      "blitzes": 0,
      "share": 0.0859375,
      "per100": 2.669902912621359,
-     "status": "did not practise"
+     "status": "out"
     },
     {
      "name": "Tershawn Wharton",
@@ -978,14 +982,16 @@
     }
    ],
    "top3_press_share": 0.4296875,
-   "press_out_share": 0.0078125,
+   "press_out_share": 0.09375,
    "press_out_names": [
+    "Patrick Jones II (11)",
     "Akayleb Evans (1)"
    ],
-   "tgt_out_share": 0.08253358925143954,
+   "tgt_out_share": 0.08637236084452975,
    "tgt_out_names": [
     "Akayleb Evans (31 targets)",
-    "Jaycee Horn (12 targets)"
+    "Jaycee Horn (12 targets)",
+    "Patrick Jones II (2 targets)"
    ]
   },
   "CHI": {
@@ -1378,10 +1384,8 @@
    "top3_press_share": 0.5319148936170213,
    "press_out_share": 0.0,
    "press_out_names": [],
-   "tgt_out_share": 0.031055900621118012,
-   "tgt_out_names": [
-    "Jalen Davis (15 targets)"
-   ]
+   "tgt_out_share": 0.0,
+   "tgt_out_names": []
   },
   "CLE": {
    "pfr_games": 14,
@@ -1400,7 +1404,7 @@
      "blitzes": 0,
      "share": 0.140625,
      "per100": 3.389830508474576,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Isaiah McGuire",
@@ -1428,7 +1432,7 @@
      "blitzes": 1,
      "share": 0.1015625,
      "per100": 2.280701754385965,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Sam Williams",
@@ -1504,7 +1508,7 @@
      "ypt": 8.545454545454545,
      "rating": 92.88419913419914,
      "share": 0.16176470588235295,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Tyson Campbell",
@@ -1520,7 +1524,7 @@
      "ypt": 7.9375,
      "rating": 92.44791666666666,
      "share": 0.13445378151260504,
-     "status": "did not practise"
+     "status": "out"
     },
     {
      "name": "Grant Delpit",
@@ -1552,7 +1556,7 @@
      "ypt": 4.489795918367347,
      "rating": 73.51190476190476,
      "share": 0.10294117647058823,
-     "status": "limited in practice"
+     "status": "questionable"
     },
     {
      "name": "Carson Schwesinger",
@@ -1576,8 +1580,9 @@
    "press_out_names": [
     "Carson Schwesinger (9)"
    ],
-   "tgt_out_share": 0.09663865546218488,
+   "tgt_out_share": 0.23109243697478993,
    "tgt_out_names": [
+    "Tyson Campbell (64 targets)",
     "Carson Schwesinger (46 targets)"
    ]
   },
@@ -1734,7 +1739,7 @@
      "ypt": 9.0,
      "rating": 109.02777777777777,
      "share": 0.078125,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Shemar James",
@@ -2784,12 +2789,11 @@
     "CJ Allen (4)",
     "Justin Walley (2)"
    ],
-   "tgt_out_share": 0.3557692307692308,
+   "tgt_out_share": 0.30528846153846156,
    "tgt_out_names": [
     "Justin Walley (59 targets)",
     "Sauce Gardner (40 targets)",
-    "CJ Allen (28 targets)",
-    "Akeem Davis-Gaither (21 targets)"
+    "CJ Allen (28 targets)"
    ]
   },
   "JAX": {
@@ -2897,7 +2901,7 @@
      "ypt": 8.573333333333334,
      "rating": 66.69444444444444,
      "share": 0.15495867768595042,
-     "status": "did not practise"
+     "status": "questionable"
     },
     {
      "name": "Foyesade Oluokun",
@@ -3064,7 +3068,7 @@
      "blitzes": 0,
      "share": 0.07,
      "per100": 1.4925373134328357,
-     "status": "did not practise"
+     "status": "out"
     },
     {
      "name": "Drue Tranquill",
@@ -3180,10 +3184,14 @@
     }
    ],
    "top3_press_share": 0.64,
-   "press_out_share": 0.0,
-   "press_out_names": [],
-   "tgt_out_share": 0.0,
-   "tgt_out_names": []
+   "press_out_share": 0.07,
+   "press_out_names": [
+    "Felix Anudike-Uzomah (7)"
+   ],
+   "tgt_out_share": 0.015113350125944584,
+   "tgt_out_names": [
+    "Felix Anudike-Uzomah (6 targets)"
+   ]
   },
   "LA": {
    "pfr_games": 14,
@@ -3534,7 +3542,7 @@
      "ypt": 6.852941176470588,
      "rating": 82.10784313725489,
      "share": 0.08018867924528301,
-     "status": "out (inactive 3+ games)"
+     "status": "out"
     },
     {
      "name": "Del'Shawn Phillips",
@@ -3596,7 +3604,7 @@
      "blitzes": 0,
      "share": 0.3384615384615385,
      "per100": 5.35931790499391,
-     "status": "did not practise"
+     "status": "questionable"
     },
     {
      "name": "Kwity Paye",
@@ -3764,14 +3772,18 @@
      "ypt": 11.27027027027027,
      "rating": 120.38288288288288,
      "share": 0.08767772511848342,
-     "status": "did not practise"
+     "status": "out"
     }
    ],
    "top3_press_share": 0.5846153846153846,
-   "press_out_share": 0.0,
-   "press_out_names": [],
-   "tgt_out_share": 0.0,
-   "tgt_out_names": []
+   "press_out_share": 0.015384615384615385,
+   "press_out_names": [
+    "Jeremy Chinn (2)"
+   ],
+   "tgt_out_share": 0.08767772511848342,
+   "tgt_out_names": [
+    "Jeremy Chinn (37 targets)"
+   ]
   },
   "MIA": {
    "pfr_games": 14,
@@ -3942,7 +3954,7 @@
      "ypt": 7.590909090909091,
      "rating": 103.78787878787878,
      "share": 0.10114942528735632,
-     "status": "limited in practice"
+     "status": "questionable"
     },
     {
      "name": "Michael Taaffe",
@@ -4456,7 +4468,7 @@
      "blitzes": 28,
      "share": 0.03389830508474576,
      "per100": 0.7194244604316548,
-     "status": "limited in practice"
+     "status": ""
     }
    ],
    "cov": [
@@ -4538,7 +4550,7 @@
      "ypt": 6.2894736842105265,
      "rating": 94.07894736842107,
      "share": 0.08796296296296297,
-     "status": "limited in practice"
+     "status": ""
     },
     {
      "name": "Julian Blackmon",
@@ -4786,7 +4798,7 @@
      "blitzes": 16,
      "share": 0.21774193548387097,
      "per100": 4.078549848942599,
-     "status": "limited in practice"
+     "status": "questionable"
     },
     {
      "name": "Kingsley Enagbare",
@@ -5181,7 +5193,7 @@
      "blitzes": 4,
      "share": 0.22340425531914893,
      "per100": 3.4482758620689653,
-     "status": "rest day (not injured)"
+     "status": ""
     },
     {
      "name": "Alex Highsmith",
@@ -5209,7 +5221,7 @@
      "blitzes": 0,
      "share": 0.1276595744680851,
      "per100": 2.0689655172413794,
-     "status": "rest day (not injured)"
+     "status": ""
     },
     {
      "name": "Patrick Queen",
@@ -5223,7 +5235,7 @@
      "blitzes": 34,
      "share": 0.10638297872340426,
      "per100": 1.124859392575928,
-     "status": "rest day (not injured)"
+     "status": ""
     },
     {
      "name": "Nick Herbig",
@@ -5237,7 +5249,7 @@
      "blitzes": 9,
      "share": 0.07446808510638298,
      "per100": 1.502145922746781,
-     "status": "did not practise"
+     "status": "questionable"
     },
     {
      "name": "Keeanu Benton",
@@ -5301,7 +5313,7 @@
      "ypt": 5.044776119402985,
      "rating": 110.1679104477612,
      "share": 0.12884615384615383,
-     "status": "rest day (not injured)"
+     "status": ""
     },
     {
      "name": "Jaquan Brisker",
@@ -5333,7 +5345,7 @@
      "ypt": 4.327868852459017,
      "rating": 55.635245901639344,
      "share": 0.11730769230769231,
-     "status": "rest day (not injured)"
+     "status": ""
     },
     {
      "name": "Asante Samuel Jr.",
@@ -5631,7 +5643,7 @@
      "blitzes": 54,
      "share": 0.061224489795918366,
      "per100": 1.0112359550561798,
-     "status": "did not practise"
+     "status": ""
     },
     {
      "name": "Mykel Williams",
@@ -5663,7 +5675,7 @@
      "ypt": 6.454545454545454,
      "rating": 103.65259740259741,
      "share": 0.1512770137524558,
-     "status": "did not practise"
+     "status": "out"
     },
     {
      "name": "Renardo Green",
@@ -5695,7 +5707,7 @@
      "ypt": 6.418181818181818,
      "rating": 95.49242424242425,
      "share": 0.10805500982318271,
-     "status": "did not practise"
+     "status": ""
     },
     {
      "name": "Dre Greenlaw",
@@ -5711,7 +5723,7 @@
      "ypt": 4.588235294117647,
      "rating": 75.12254901960786,
      "share": 0.10019646365422397,
-     "status": "did not practise"
+     "status": "questionable"
     },
     {
      "name": "Upton Stout",
@@ -5751,8 +5763,9 @@
    "press_out_names": [
     "Malik Mustapha (2)"
    ],
-   "tgt_out_share": 0.060903732809430254,
+   "tgt_out_share": 0.21218074656188604,
    "tgt_out_names": [
+    "Deommodore Lenoir (77 targets)",
     "Malik Mustapha (31 targets)"
    ]
   },
@@ -5893,7 +5906,7 @@
      "ypt": 6.915492957746479,
      "rating": 64.93544600938968,
      "share": 0.14519427402862986,
-     "status": "did not practise"
+     "status": "questionable"
     },
     {
      "name": "Tykee Smith",
@@ -6358,5 +6371,5 @@
  },
  "press_flag": 0.15,
  "tgt_flag": 0.2,
- "matched_status": 121
+ "matched_status": 103
 }
