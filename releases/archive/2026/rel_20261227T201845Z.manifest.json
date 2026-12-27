@@ -1,0 +1,54 @@
+{
+ "game_ids": [
+  "2026_16_TEN_LV",
+  "2026_16_SF_KC",
+  "2026_16_JAX_DAL",
+  "2026_16_NYG_DET"
+ ],
+ "generated_at_utc": "2026-12-27T20:18:45.181492+00:00",
+ "information_cutoff_utc": "2026-12-27T20:18:45.181492+00:00",
+ "input_snapshots": {
+  "depth_charts": {
+   "content_sha256": "800723de7584d717d7699ed1bc57355b37dd1218ae120ca960c9c10a2923e14f",
+   "http_last_modified": "Sun, 27 Dec 2026 17:01:25 GMT",
+   "last_confirmed_at_utc": "2026-12-27T20:15:37.100016+00:00",
+   "observed_at_utc": "2026-12-27T18:35:22.246537+00:00"
+  },
+  "injuries": {
+   "content_sha256": "8309b18fe35a20ea1cdbfe5f7d4c904bacc1798459efa08a26b054327fc17595",
+   "http_last_modified": "Sun, 27 Dec 2026 17:01:15 GMT",
+   "last_confirmed_at_utc": "2026-12-27T20:15:36.720528+00:00",
+   "observed_at_utc": "2026-12-27T18:35:21.793139+00:00"
+  },
+  "pbp_ep_scale": {
+   "applied": true,
+   "check_team_error_mean": 0.0056,
+   "check_team_error_sd": 0.008,
+   "ok": true,
+   "plays_converted": 13965,
+   "plays_old_values": 26060,
+   "reference_snapshot": "pbp_2026__observed_20261116T194534Z.parquet",
+   "season": 2026
+  },
+  "schedules": {
+   "content_sha256": "23b79c037c529911b96751ab1035ef6cb1d4d31e65e1bb9b6a655e6561355b49",
+   "http_last_modified": "Sun, 27 Dec 2026 20:06:03 GMT",
+   "last_confirmed_at_utc": "2026-12-27T20:15:33.358499+00:00",
+   "observed_at_utc": "2026-12-27T18:35:18.867183+00:00"
+  }
+ },
+ "manifest_created_at_utc": "2026-12-27T20:19:03.820843+00:00",
+ "model_version": {
+  "code_hash": "a6b0a4795850f73f11674bc30b9c4fffa39a16f10126a27c8185babd18bda699",
+  "oof_source_run": "locked_20260924T234835Z",
+  "production_config_sha256_at_archiving": "93370fd999d74861e7ac08a4d9522756fc384a2be04d04c60dad10fefd9f23f8",
+  "qb_start_rates": "v3_start_practice_listed_through_2025",
+  "stage": "production_v1.1"
+ },
+ "note": "Manifest creation time is when this archive entry was made; it is not a publication time.",
+ "release_path": "releases/2026/week_16/rel_20261227T201845Z.json",
+ "run_id": "rel_20261227T201845Z",
+ "schema_version": 3,
+ "sha256": "5359e267c87bd5045e0c4212f7752dff51010fc6c7e8725fd8f073bce47eb568",
+ "size_bytes": 85548
+}
