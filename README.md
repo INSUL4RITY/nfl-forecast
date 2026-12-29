@@ -97,6 +97,7 @@ cd web; npm install; npx next build   # static site in web/out/
 | `releases/` | immutable forecast releases (JSON) |
 | `reports/research/private_trial/` | research-only candidate lines: never shown on the site and never set a pick. Their recordings stay off the repo; only a fingerprint is timestamped (the "Hash stamp" workflow) |
 | `data/` | local raw/processed data (ignored by git; re-creatable with `ingest` + `build`) |
+| `datasets/` | guide to every nflverse dataset, with a tool that keeps a local copy; the live forecast does not read it |
 
 ## About the commit history
 Most commits are automated `Publish:` commits from the scheduled run. Each one is the public record of a forecast or

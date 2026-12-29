@@ -18,3 +18,10 @@ data/backup_repo/
 /private_trial/
 .claude/launch.json
 reports/claims_verification.md
+
+# local copies of the nflverse datasets and packages (datasets/README.md); refreshed with datasets/get-data.cmd update
+/datasets/nflverse/
+/datasets/exports/
+/datasets/ready-to-upload/
+/datasets/packages/python/
+/datasets/packages/r-library/

@@ -1,7 +1,7 @@
 # Progress log — nflcast
 
 Spec: `NFL_Forecasting_Claude_Build_Brief.md` (in the user's Downloads folder, not in the repo). Rules: `CLAUDE.md`. Live site:
-https://insul4rity.github.io/nfl-forecast/ (public repo INSUL4RITY/nfl-forecast). Last updated 2026-12-19.
+https://insul4rity.github.io/nfl-forecast/ (public repo INSUL4RITY/nfl-forecast). Last updated 2026-12-29.
 Market feed: **v2 from 2026-09-25 13:23 UTC** — The Odds API (median of US bookmakers, spreads/totals only) when valid and
 fresh, nflverse schedule line as fallback. Forecasts before `rel_20260925T132351Z` used nflverse lines and are unchanged.
 
@@ -720,6 +720,7 @@ market lines, QB availability, injury display, weather display). A changed artif
 | Reports (backtests, locked test, QB audit/drift, feature groups, claims) | `reports/` | public repo |
 | Site data (exported) | `web/public/data/` | public repo |
 | Raw nflverse snapshots (all sources, append-only) | `data/raw/<source>/<season>/` | local only |
+| Dataset library (user, 2026-12-29): every nflverse dataset, newest copy only, research and hand use; never read by the live forecast | `datasets/nflverse/`, refreshed with `datasets/get-data.cmd update`; a standalone copy for other tools lives outside the project | guide and tool public, data local only |
 | Weather snapshots | `data/raw/weather/<season>/<game_id>/` | local + **private backup** |
 | Injury snapshots + version table | `data/raw/injuries/2026/`, `data/processed/injury_versions.parquet` | local + **private backup** |
 | Schedule/market-line snapshots | `data/raw/schedules/all/` | local + **private backup** |

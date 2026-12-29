@@ -83,6 +83,11 @@ the API would be a new data feature and is out of scope while the model is froze
 Data-quality notes: nflverse lists some open-air international venues (e.g. Melbourne Cricket Ground, Stade de France,
 Munich) with roof "dome"; roof values are used as provided, and retractable roofs with unknown status count as half exposed.
 
+## Added 2026-12-29: the dataset library
+`datasets/` holds a local copy of every dataset the nflverse publishes (25, all seasons) with a guide, for research and for
+looking things up by hand. See [datasets/README.md](../datasets/README.md). The live forecast does not read it: it keeps its
+own dated snapshots in `data/raw/`. The library keeps only the newest copy of each file.
+
 ## What cannot currently be obtained from free data
 
 1. **Historical market lines at a fixed pre-kickoff time** (72 h or opening). Only one untimed
