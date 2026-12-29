@@ -1,10 +1,13 @@
 """Referee crews: accepted penalties per game in games each referee worked (crew = the referee's crew).
 
-The referee for each game comes from the nflverse schedules (`referee`), which are complete for 2023-25 and, this
-season, stop after week 5. Games the schedule leaves blank are filled from the nflverse officials file, which nflverse
-rebuilt from the NFL game books in December 2026 (every played game back to 2001, updated daily). That file spells a
-few names differently ("Ronald Torbert" for the schedule's "Ron Torbert"); the schedule's spelling is kept, learnt
-from the games both sources name (spelling()). This week's assignments are in neither source, because game books exist
+The referee for each game already played comes from the nflverse officials file, which nflverse rebuilt from the NFL
+game books in December 2026 (every played game back to 2001, updated daily). A game it does not have takes the name in
+the nflverse schedules (`referee`), which are complete for 2023-25 and, this season, stop after week 5. Until 29 December
+2026 it was the other way round, the schedule first; the two differ in four games of 2024-25, and in three of them the
+schedule is wrong (it has one referee at two games in the same week, and the rest of the crew is the other referee's), so
+the record made after the game now leads and every such game is listed in the build's data notes (disagreements()). The
+officials file spells a few names differently ("Ronald Torbert" for the schedule's "Ron Torbert"); the schedule's spelling
+is kept, learnt from the games both sources name (spelling()). This week's assignments are in neither source, because game books exist
 only after a game: they are read from the hand-kept referees_<season>.json (same pattern as win_rates_<season>.json,
 with source and date) or shown as "assignment not loaded". Penalty counts use the same rules as the team tables: one
 penalty per play (nflfastR), declined and offsetting penalties excluded.
@@ -36,7 +39,7 @@ def spelling(sched_ref: pd.Series, off_ref: pd.Series) -> dict:
 
 
 def named(sched_all: pd.DataFrame, officials: pd.DataFrame | None = None, seasons=None) -> pd.DataFrame:
-    """Per game_id: `referee` and its `source` ("schedule", or "officials" where the schedule has no name).
+    """Per game_id: `referee` and its `source` ("officials", or "schedule" where the officials file has no referee).
 
     `seasons`: learn the schedule's spelling from these seasons only. The schedule itself changed some spellings over the
     years ("Ronald Torbert" until 2022, "Ron Torbert" since), so the seasons the report uses are the ones to follow."""
@@ -51,11 +54,30 @@ def named(sched_all: pd.DataFrame, officials: pd.DataFrame | None = None, season
     o = o.set_index("game_id").official_name.str.strip()
     recent = out.index if seasons is None else sched_all[sched_all.season.isin(list(seasons))].game_id
     alias = spelling(out.referee[out.index.isin(recent)], o)
-    fill = out.index[out.referee.isna() & out.index.isin(o.index)]
-    out.loc[fill, "referee"] = [alias.get(n, n) for n in o.reindex(fill)]
-    out.loc[fill, "source"] = "officials"
+    book = out.index[out.index.isin(o.index)]
+    name = pd.Series([alias.get(n, n) for n in o.reindex(book)], index=book, dtype=object)
+    was = out.referee.reindex(book)
+    other = book[(was.notna() & (was != name)).values]
+    out.loc[book, "referee"] = name
+    out.loc[book, "source"] = "officials"
     out.attrs["spelling"] = alias
+    out.attrs["differ"] = {g: {"schedule": was[g], "officials": name[g]} for g in other}
     return out
+
+
+def disagreements(names: pd.DataFrame, sched_all: pd.DataFrame, seasons) -> list[dict]:
+    """The games of `seasons` in which the schedule names another referee than the officials file, whose name is used."""
+    keep = set(sched_all[sched_all.season.isin(list(seasons))].game_id)
+    return [{"game_id": g, **d} for g, d in sorted(names.attrs.get("differ", {}).items()) if g in keep]
+
+
+def differ_text(differ: list[dict]) -> str:
+    """'NO at DAL, week 2 2024: Adrian Hill in the schedule, Shawn Smith in the game book' for each game, in plain words."""
+    out = []
+    for d in differ:
+        y, w, a, h = d["game_id"].split("_")
+        out.append(f"{a} at {h}, week {int(w)} {y}: {d['schedule']} in the schedule, {d['officials']} in the game book")
+    return "; ".join(out)
 
 
 def weeks_text(weeks) -> str:
@@ -140,4 +162,5 @@ def build(seasons_pbp: dict, sched_all: pd.DataFrame, season: int, week: int, pr
             "cur_weeks_with_ref": sorted(int(w) for w in sched_cur[has].week.unique()),
             "cur_weeks_text": weeks_text(sched_cur[has].week.unique()),
             "officials_loaded": officials is not None, "spelling": names.attrs.get("spelling", {}),
+            "differ": disagreements(names, sched_all, set(POOL) | {season}),
             **assignments(sched_all, season, week)}

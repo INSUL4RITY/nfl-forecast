@@ -3319,10 +3319,11 @@ the named starter then replaces the rule, his own 2026 sample counts every team 
 with no sample. The team rows are not changed: they still describe the quarterbacks who played.</li>
 <li><b>Big plays allowed by position</b>: completions of 20+ yards and yards after the catch allowed to the receiver's weekly-roster position, per target and per game.</li>
 <li><b>Referee crews</b>: accepted penalties per game (same rules as the team tables) in the games each referee worked in {esc(REF['pool'])}; the referee comes from the
-nflverse schedules{(", which name him for " + str(REF['cur_games_with_ref']) + " of " + str(REF['cur_games']) + " " + str(REF['season']) + " games so far") if not REF.get('officials_loaded') else
-(" and, for games the schedule leaves blank, from the nflverse officials file (built from the NFL game books, so only for games already played): "
- + str(REF['cur_games_with_ref']) + " of " + str(REF['cur_games']) + " " + str(REF['season']) + " games so far are named, " + str(REF['cur_games_from_schedule'])
- + " by the schedule and " + str(REF['cur_games_from_officials']) + " by the officials file")}. This week's assignments come from a hand-kept file with
+nflverse {("schedules, which name him for " + str(REF['cur_games_with_ref']) + " of " + str(REF['cur_games']) + " " + str(REF['season']) + " games so far") if not REF.get('officials_loaded') else
+("officials file (built from the NFL game books, so only for games already played) and, for a game it does not have, from the nflverse schedules: "
+ + str(REF['cur_games_with_ref']) + " of " + str(REF['cur_games']) + " " + str(REF['season']) + " games so far are named, " + str(REF['cur_games_from_officials'])
+ + " by the officials file and " + str(REF['cur_games_from_schedule']) + " by the schedule"
+ + (f". The two name different referees in {len(REF['differ'])} games of {REF['pool']} and {REF['season']}, and the officials file's name is used" if REF.get('differ') else ""))}. This week's assignments come from a hand-kept file with
 its source and date ({'loaded' if REF['assign_loaded'] else 'not loaded yet'}).{(" This season's rates per referee (accepted flags and yards per game, both teams) are copied by hand from "
 + esc(REF['season_rates']['source']['title']) + " (" + esc(REF['season_rates']['source']['updated']) + ")"
 + (", because nflverse names few of this season's referees; " if not REF.get('cur_games_from_officials') else ", a second source kept beside this report's own count; ")

@@ -222,8 +222,9 @@ def margin_clause(m: str, ETG: dict | None, when: bool = True) -> str:
     return f"{y}{w} gaps added about {r['coef_per_unit']:.1f} points of margin per 1.0 beyond the overall gap"
 
 
-CORRECTIONS = ["2026-12-18", "2026-12-19", "2026-12-20"]      # dates of the correction notes in corrections() below
+CORRECTIONS = ["2026-12-18", "2026-12-19", "2026-12-20", "2026-12-30"]      # dates of the correction notes in corrections() below
 FINAL_REVIEW_NOTE = "20 December 2026"          # the day the final-review fixes were published
+REFEREE_NOTE = "30 December 2026"               # the day the referee fix was published
 
 
 def corrections(CAL: dict | None) -> str:
@@ -268,7 +269,13 @@ def corrections(CAL: dict | None) -> str:
             "cannot show that a player did not take part, and the text now says so. "
             "<i>Display.</i> The forward record (each season sized with earlier seasons only) now leads wherever a track record is quoted, with the look-back "
             "after it; the game in the page address follows a game opened from another section; and a finished game shows its final score beside the "
-            "pregame analysis, which uses no result from that game.</p>")
+            "pregame analysis, which uses no result from that game.</p>"
+            f"<p><b>Correction, {REFEREE_NOTE}.</b> For games already played, the referee came from the nflverse schedule, and from the NFL game book only "
+            "where the schedule had no name. The two name different referees in four games of 2024-25: NO at DAL (week 2, 2024), PHI at CIN (week 8, 2024), "
+            "BAL at LAC (week 12, 2024) and NYG at NE (week 13, 2025). The game book, written after the game, is now used first. In three of the four the "
+            "rest of the crew supports it. In PHI at CIN the crew was John Hussey's usual one and the game book names Scott Novak, so that change rests on "
+            "the game book alone. Seven referees' 2024-25 averages moved, none by more than 0.3 accepted penalties a game; the largest change is Shawn "
+            "Smith's, from 12.6 to 12.3. No team rating, ranking, gap score or matchup expectation uses these figures.</p>")
 
 
 def game_points(F: dict, a: str, h: str, neutral: bool, ETG: dict | None) -> dict | None:

@@ -98,6 +98,13 @@ A published figure is never changed silently. Each correction is dated here and 
   `next_week_schedule.csv`, nothing else), and the page marks a finished game and shows its score beside the pregame analysis.
   Found while checking (not in the review): 34 players who had left a club carried no status in its usage table, and five of them were
   named among their old club's scoring chances or in its workload watch; `usage.py` now marks them and they are never listed as options.
+- **2026-12-30** (found while checking the rebuilt nflverse officials file). `referees.named` took a played game's referee from the
+  nflverse schedule and used the officials file (NFL game books) only where the schedule was blank. The two differ in four games of
+  2024-25: `2024_02_NO_DAL`, `2024_12_BAL_LAC` and `2025_13_NYG_NE`, where the schedule has one referee at two games in the same week and
+  the rest of the crew is the game book's referee's; and `2024_08_PHI_CIN`, where the crew was John Hussey's usual one and the game book
+  names Scott Novak (unconfirmed elsewhere). The officials file now leads and the schedule fills any game it lacks. Seven referees'
+  2024-25 averages moved by 0.3 accepted penalties a game or less (largest: Shawn Smith, 12.57 to 12.28). Every such game is listed in
+  the build's data notes (`referees.disagreements`). No team rating, ranking, gap score or matchup expectation uses these figures.
   Display: the forward record leads wherever a track record is quoted; a shorter header and a docked shortcuts bar on phones; one bar per
   tested gap at the top of the mismatch panel (no combined rating, nothing added together).
 
@@ -154,8 +161,8 @@ slide under it) and table text on one line wider than the screen, and runs axe-c
    player') are shown but never counted as a concern; a personal matter stays one.
 2. Update the hand-kept files: `qb_news_<season>.json` (named starters the rosters cannot show yet under `weeks`; quarterbacks still in doubt under `watch`, which
    shows a sourced note on the game and never settles the starting-QB check; a `weeks` entry for the same team replaces its note), `referees_<season>.json`
-   (Football Zebras: the coming week's assignments only; referees of games already played come from the nflverse schedules and,
-   where those are blank, the nflverse officials file), `referee_rates_<season>.json` (Hashtag Football), `ngs_trends_<season>.json`
+   (Football Zebras: the coming week's assignments only; referees of games already played come from the nflverse officials file and,
+   for a game it does not have, the nflverse schedules), `referee_rates_<season>.json` (Hashtag Football), `ngs_trends_<season>.json`
    (NFL.com Next Gen Trends, `ngs_trends.py`).
 3. `compute.py --season 2026 --through-week <W> --refresh`, then `refresh_status.py --season 2026 --through-week <W>` (statuses,
    page and per-game Markdown).

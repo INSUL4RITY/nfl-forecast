@@ -1,5 +1,5 @@
 """Team analytics after nflverse's late-2026 rebuild: one pass-rate model per season, drive-start EP on the original
-valuation, and referee names filled from the rebuilt officials file."""
+valuation, and referee names taken from the rebuilt officials file."""
 import sys
 from pathlib import Path
 
@@ -169,16 +169,36 @@ def _officials(sched):
     return pd.DataFrame(rows)
 
 
-def test_officials_file_fills_blank_referees_in_the_schedules_spelling():
+def test_officials_file_leads_in_the_schedules_spelling():
     s = _sched()
     n = RF.named(s, _officials(s))
     assert n.attrs["spelling"] == {"Ronald Torbert": "Ron Torbert"}                              # Hochuli is spelt the same: no entry
     assert n.loc["2026_03_A_B"].tolist() == ["Ron Torbert", "officials"]
     assert n.loc["2026_04_C_D"].tolist() == ["Shawn Hochuli", "officials"]                       # an empty string counts as blank
     assert n.loc["2026_06_C_D"].tolist() == ["Alex Moore", "officials"]
-    assert n.loc["2026_01_A_B"].tolist() == ["Ron Torbert", "schedule"]
-    assert n.loc["2025_03_C_D"].tolist() == ["Shawn Hochuli", "schedule"]                        # the schedule's name is never replaced
+    assert n.loc["2026_01_A_B"].tolist() == ["Ron Torbert", "officials"]
+    assert n.loc["2025_03_C_D"].tolist() == ["Ron Torbert", "officials"]                         # the game book's name replaces the schedule's
+    assert n.attrs["differ"] == {"2025_03_C_D": {"schedule": "Shawn Hochuli", "officials": "Ron Torbert"}}     # a spelling is not a difference
     assert pd.isna(n.loc["2026_05_A_B", "referee"]) and pd.isna(n.loc["2026_05_A_B", "source"])
+
+
+def test_the_schedule_fills_a_game_the_officials_file_does_not_have():
+    s = _sched()
+    off = _officials(s)
+    n = RF.named(s, off[off.game_id != "2025_03_C_D"])
+    assert n.loc["2025_03_C_D"].tolist() == ["Shawn Hochuli", "schedule"] and n.attrs["differ"] == {}
+    no_ref = off[~((off.game_id == "2025_03_C_D") & (off.position == "Referee"))]                # the game is there, its referee is not
+    assert RF.named(s, no_ref).loc["2025_03_C_D"].tolist() == ["Shawn Hochuli", "schedule"]
+
+
+def test_disagreements_are_listed_for_the_reports_seasons_only():
+    s = _sched()
+    n = RF.named(s, _officials(s))
+    assert RF.disagreements(n, s, {2026}) == [] and RF.disagreements(n, s, {2025}) == [
+        {"game_id": "2025_03_C_D", "schedule": "Shawn Hochuli", "officials": "Ron Torbert"}]
+    assert RF.differ_text(RF.disagreements(n, s, {2025})) == (
+        "C at D, week 3 2025: Shawn Hochuli in the schedule, Ron Torbert in the game book")
+    assert RF.differ_text([]) == ""
 
 
 def test_without_a_usable_officials_file_only_the_schedule_is_used():
@@ -202,15 +222,16 @@ def test_build_counts_every_played_game_this_season():
     frames = {y: _pbp(s, y) for y in (2024, 2025, 2026)}
     with_off = RF.build(frames, s, 2026, 6, {"False Start"}, _officials(s))
     assert (with_off["cur_games_with_ref"], with_off["cur_games"]) == (11, 12)
-    assert (with_off["cur_games_from_schedule"], with_off["cur_games_from_officials"]) == (4, 7)
+    assert (with_off["cur_games_from_schedule"], with_off["cur_games_from_officials"]) == (0, 11)
+    assert [d["game_id"] for d in with_off["differ"]] == ["2025_03_C_D"]
     assert with_off["cur_weeks_text"] == "1-6" and with_off["officials_loaded"]
     rows = {r["referee"]: r for r in with_off["refs"]}
     assert rows["Ron Torbert"]["games_cur"] == 5 and rows["Ron Torbert"]["total_cur"] == 10.0
     assert rows["Shawn Hochuli"]["games_cur"] == 5 and rows["Alex Moore"]["games_cur"] == 1 and rows["Alex Moore"]["games"] == 0
-    assert "Ronald Torbert" not in rows
+    assert "Ronald Torbert" not in rows and (rows["Ron Torbert"]["games"], rows["Shawn Hochuli"]["games"]) == (17, 15)
     without = RF.build(frames, s, 2026, 6, {"False Start"})
     assert (without["cur_games_with_ref"], without["cur_games_from_officials"], without["cur_weeks_text"]) == (4, 0, "1-2")
-    assert not without["officials_loaded"]
+    assert not without["officials_loaded"] and without["differ"] == []
 
 
 def test_weeks_text():

@@ -1104,7 +1104,7 @@ def main():
     seasons_pbp = {s: H_p for s, H_p in ((s, add_unit_flags(load_pbp(s))) for s in hist_seasons)}
     seasons_pbp[S] = p
     fat = ctx.fatigue_study(seasons_pbp, build_drives)
-    try:                                    # the officials file only fills names the schedule lacks: never stop a build for it
+    try:                                    # without the officials file the schedule's names are used: never stop a build for it
         officials = fetch("officials/officials.parquet")
     except (requests.RequestException, OSError, ValueError) as e:
         officials = None
@@ -1112,11 +1112,13 @@ def main():
     refs = referees.build(seasons_pbp, fetch("schedules/games.parquet"), S, W, PRESNAP, officials)
     qc.append(f"Referees: crew rates from {refs['pool']} ({len(refs['refs'])} referees); the {S} referee is named for "
               f"{refs['cur_games_with_ref']} of {refs['cur_games']} games (weeks {referees.weeks_text(refs['cur_weeks_with_ref']) or 'none'}): "
-              f"{refs['cur_games_from_schedule']} from the nflverse schedules and {refs['cur_games_from_officials']} from the nflverse "
-              f"officials file (NFL game books"
+              f"{refs['cur_games_from_officials']} from the nflverse officials file (NFL game books"
               + ("" if refs["officials_loaded"] else "; not loaded in this build")
               + (f"; its spelling {', '.join(f'{a} is shown as {b}' for a, b in sorted(refs['spelling'].items()))}" if refs["spelling"] else "")
-              + "); " + referees.qc_tail(refs, W))
+              + f") and {refs['cur_games_from_schedule']} from the nflverse schedules; "
+              + (f"the schedule names another referee in {len(refs['differ'])} games of {refs['pool']} and {S} ("
+                 + referees.differ_text(refs["differ"]) + "); " if refs["differ"] else "")
+              + referees.qc_tail(refs, W))
     (out_dir / "referees.json").write_text(json.dumps(refs, indent=1, default=str), encoding="utf-8")
     UN = unusual.build(seasons_pbp, hist_seasons, p, pf, adj, G, Q, S, W)
     qc.append(unusual.qc_line(UN))
