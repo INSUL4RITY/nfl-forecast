@@ -27,6 +27,8 @@ Double-click `get-data.cmd` for a menu, or run it from a terminal:
 | `get-data.cmd packages` | Install the nflverse packages below |
 | `get-data.cmd standalone <folder>` | Make or refresh the standalone copy's tool |
 
+The standalone copy can also update itself every day: run `auto-update.ps1 -Register` in it once.
+
 Price columns are removed before anything is saved; point spreads and totals are kept. Files from the nflverse are checked
 against the SHA-256 that GitHub publishes for them.
 

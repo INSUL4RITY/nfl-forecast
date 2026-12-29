@@ -313,7 +313,8 @@ def standalone(target: str) -> None:
     for rel in ("datasets.py", "catalogue.yaml", "get-data.cmd", "packages/requirements.txt", "packages/install.R",
                 "packages/examples.py", "packages/examples.R"):
         shutil.copyfile(HERE / rel, dest / rel)
-    for rel, out in (("standalone/README.md", "README.md"), ("standalone/README.md", "AGENTS.md")):
+    for rel, out in (("standalone/README.md", "README.md"), ("standalone/README.md", "AGENTS.md"),
+                     ("standalone/auto-update.ps1", "auto-update.ps1")):
         shutil.copyfile(HERE / rel, dest / out)                       # AGENTS.md is the file AI coding tools read first
     import nflcast.data.policy as policy
     shutil.copyfile(policy.__file__, dest / "price_policy.py")

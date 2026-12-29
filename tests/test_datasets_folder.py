@@ -74,7 +74,7 @@ def test_standalone_copy_stays_outside_and_does_not_need_the_project(tmp_path):
         D.standalone(str(ROOT / "datasets" / "copy"))
     D.standalone(str(tmp_path / "lib"))
     lib = tmp_path / "lib"
-    assert {"README.md", "AGENTS.md", "datasets.py", "price_policy.py", "get-data.cmd", "catalogue.yaml"} <= {p.name for p in lib.iterdir()}
+    assert {"README.md", "AGENTS.md", "datasets.py", "price_policy.py", "get-data.cmd", "catalogue.yaml", "auto-update.ps1"} <= {p.name for p in lib.iterdir()}
     assert not re.search(r"^\s*(from|import) nflcast", (lib / "price_policy.py").read_text(encoding="utf-8"), re.M)
     assert str(ROOT) not in "".join(p.read_text(encoding="utf-8") for p in lib.rglob("*") if p.is_file())
 
