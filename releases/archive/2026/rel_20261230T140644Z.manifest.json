@@ -1,0 +1,66 @@
+{
+ "game_ids": [
+  "2026_17_BAL_CIN",
+  "2026_17_WAS_JAX",
+  "2026_17_KC_LAC",
+  "2026_17_BUF_MIA",
+  "2026_17_IND_CLE",
+  "2026_17_LA_TB",
+  "2026_17_MIN_NYJ",
+  "2026_17_NO_ATL",
+  "2026_17_NYG_DAL",
+  "2026_17_PIT_TEN",
+  "2026_17_SEA_CAR",
+  "2026_17_LV_ARI",
+  "2026_17_DET_CHI",
+  "2026_17_PHI_SF",
+  "2026_17_DEN_NE",
+  "2026_17_HOU_GB"
+ ],
+ "generated_at_utc": "2026-12-30T14:06:44.832586+00:00",
+ "information_cutoff_utc": "2026-12-30T14:06:44.832586+00:00",
+ "input_snapshots": {
+  "depth_charts": {
+   "content_sha256": "4707d499345b48ecdae6b760a8345d06f68c71408219bdd9b5e04ce88e7b988b",
+   "http_last_modified": "Wed, 30 Dec 2026 07:01:27 GMT",
+   "last_confirmed_at_utc": "2026-12-30T14:03:09.017213+00:00",
+   "observed_at_utc": "2026-12-30T14:03:09.017213+00:00"
+  },
+  "injuries": {
+   "content_sha256": "3b30d9ebc6be9aa47ac9985c530373d128fd306c92b3d275ff0c0bedd213a522",
+   "http_last_modified": "Wed, 30 Dec 2026 07:01:16 GMT",
+   "last_confirmed_at_utc": "2026-12-30T14:03:08.624154+00:00",
+   "observed_at_utc": "2026-12-30T14:03:08.624154+00:00"
+  },
+  "pbp_ep_scale": {
+   "applied": true,
+   "check_team_error_mean": 0.0056,
+   "check_team_error_sd": 0.008,
+   "ok": true,
+   "plays_converted": 15701,
+   "plays_old_values": 26060,
+   "reference_snapshot": "pbp_2026__observed_20261116T194534Z.parquet",
+   "season": 2026
+  },
+  "schedules": {
+   "content_sha256": "8153edb19e57ec1c544f41dc28fee2eaf2e6bcc70b2fb2be1989f1a4cef1a66b",
+   "http_last_modified": "Wed, 30 Dec 2026 13:46:11 GMT",
+   "last_confirmed_at_utc": "2026-12-30T14:03:05.423600+00:00",
+   "observed_at_utc": "2026-12-30T14:03:05.423600+00:00"
+  }
+ },
+ "manifest_created_at_utc": "2026-12-30T14:07:05.614323+00:00",
+ "model_version": {
+  "code_hash": "a6b0a4795850f73f11674bc30b9c4fffa39a16f10126a27c8185babd18bda699",
+  "oof_source_run": "locked_20260924T234835Z",
+  "production_config_sha256_at_archiving": "93370fd999d74861e7ac08a4d9522756fc384a2be04d04c60dad10fefd9f23f8",
+  "qb_start_rates": "v3_start_practice_listed_through_2025",
+  "stage": "production_v1.1"
+ },
+ "note": "Manifest creation time is when this archive entry was made; it is not a publication time.",
+ "release_path": "releases/2026/week_17/rel_20261230T140644Z.json",
+ "run_id": "rel_20261230T140644Z",
+ "schema_version": 3,
+ "sha256": "ed679f94d0518ff584164c9ffcd28dfe6e027a0e13cfaac2a2bfd8ae1afe6074",
+ "size_bytes": 324035
+}
