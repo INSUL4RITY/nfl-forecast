@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "checked": "2026-12-23",
+ "checked": "2026-12-31",
  "how_to_update": "Hand-kept. Each Tuesday, before the build, add the coming week's quarterback news that the nflverse rosters and injury reports cannot show yet: trades, signings, benchings and starters named by the team or reported by a named reporter. One entry per team under the week number: 'starter' (the name as nflverse spells it), 'conf' ('named' = the team or a reporter says he is the starter; 'expected' = the coach or a reporter says he is expected or could start), 'sources' (who, what, when in UTC), and 'unavailable' (quarterbacks in the team's season figures who will not play for it, with why). Never add a starter without a source. The injury report still decides game statuses; this file only covers what it cannot.",
  "weeks": {
   "10": {
@@ -489,6 +489,100 @@
      }
     ]
    }
+  },
+  "17": {
+   "ATL": {
+    "starter": "Daniel Jones",
+    "conf": "expected",
+    "sources": [
+     {
+      "who": "ESPN (Marc Raimondi), citing head coach Kevin Stefanski",
+      "what": "Jones got his first start for the Falcons in week 16 and is expected to get the ball again next week",
+      "when": "2026-12-27 22:58 UTC",
+      "url": "https://www.espn.com/nfl/story/_/id/50895352/falcons-qb-daniel-jones-expected-start-week-17"
+     },
+     {
+      "who": "NFL.com news roundup",
+      "what": "Jones signed to the active roster from the practice squad (the weekly roster file still lists him on the practice squad)",
+      "when": "2026-12-30 (updated 18:24 UTC)",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-wednesday-dec-30"
+     }
+    ],
+    "unavailable": []
+   },
+   "NE": {
+    "starter": "Tommy DeVito",
+    "conf": "expected",
+    "sources": [
+     {
+      "who": "FOX Sports, citing head coach Mike Vrabel",
+      "what": "Maye (fractured right fibula) will not practise this week; DeVito will remain the starting quarterback for the week 17 game against the Broncos",
+      "when": "2026-12-28 17:46 UTC",
+      "url": "https://www.foxsports.com/stories/nfl/new-england-patriots-drake-mayer-injury-tommy-devito-broncos"
+     },
+     {
+      "who": "New England Patriots On SI via Yahoo Sports (Ethan Hurwitz)",
+      "what": "Vrabel: 'Drake won't be practicing this week'",
+      "when": "2026-12-28 17:07 UTC",
+      "url": "https://sports.yahoo.com/nfl/articles/patriots-qb-drake-maye-practice-170727806.html"
+     }
+    ],
+    "unavailable": [
+     {
+      "player": "Drake Maye",
+      "why": "fractured fibula in week 10, not practising in week 17"
+     }
+    ]
+   },
+   "NO": {
+    "starter": "Spencer Rattler",
+    "conf": "expected",
+    "sources": [
+     {
+      "who": "USA TODAY Sports via Yahoo Sports (Tim Piotrowski), citing Katherine Terrell (ESPN)",
+      "what": "Saints coach Kellen Moore said Shough (shoulder) will not be available for week 17; Rattler is on track to start again",
+      "when": "2026-12-28 20:25 UTC",
+      "url": "https://sports.yahoo.com/nfl/articles/tyler-shough-remain-sidelined-202556668.html"
+     }
+    ],
+    "unavailable": [
+     {
+      "player": "Tyler Shough",
+      "why": "shoulder injury in week 12, ruled out of week 17 by his coach"
+     }
+    ]
+   },
+   "NYG": {
+    "starter": "Jameis Winston",
+    "conf": "named",
+    "sources": [
+     {
+      "who": "Yahoo Sports (Teddy Ricketson), citing head coach John Harbaugh",
+      "what": "McCarthy fractured the thumb on his throwing hand on Monday and is out this week, expected to miss a few weeks; Winston starts against the Cowboys",
+      "when": "2026-12-29 20:42 UTC",
+      "url": "https://sports.yahoo.com/nfl/breaking-news/article/giants-qb-jj-mccarthy-fractured-his-thumb-jameis-winston-to-start-week-17-game-that-could-clinch-the-nfc-east-204045885.html"
+     }
+    ],
+    "unavailable": [
+     {
+      "player": "J.J. McCarthy",
+      "why": "fractured thumb on his throwing hand in week 16, out for a few weeks"
+     }
+    ]
+   },
+   "PIT": {
+    "starter": "Drew Allar",
+    "conf": "named",
+    "sources": [
+     {
+      "who": "NFL.com, citing head coach Mike McCarthy",
+      "what": "The Steelers will start Allar in week 17 against the Titans, after Will Howard threw four interceptions in the loss to the Panthers",
+      "when": "2026-12-27 22:12 UTC (updated 28 December)",
+      "url": "https://www.nfl.com/news/steelers-to-start-qb-drew-allar-in-week-17-vs-titans"
+     }
+    ],
+    "unavailable": []
+   }
   }
  },
  "watch_how_to": "Quarterbacks whose status is still open, shown on the page as a note. One entry per team under the week number: 'player' (the listed starter), 'next' (who plays if he does not), 'text' (what is known, in one or two sentences) and 'sources' (who, what, when, url). A note never changes the expected starter and never settles the starting-quarterback check. Once the starter is known, add a 'weeks' entry if one is needed (the note then disappears by itself) or delete the note.",
@@ -542,7 +636,40 @@
     ]
    }
   },
-  "16": {}
+  "16": {},
+  "17": {
+   "NYJ": {
+    "player": "Geno Smith",
+    "next": "Cade Klubnik",
+    "text": "Geno Smith has a sprained knee ligament (MCL) from week 16 and was listed as limited on Wednesday's injury report (an estimate, because the Jets held a walkthrough). Coach Aaron Glenn says Smith starts on Sunday if his knee allows him to play; otherwise Cade Klubnik makes his first NFL start.",
+    "sources": [
+     {
+      "who": "newyorkjets.com injury report",
+      "what": "Smith (knee) listed as limited on Wednesday; the team held a walkthrough, so participation is an estimate",
+      "when": "2026-12-30 (page shows 04:00 PM, no time zone)",
+      "url": "https://www.newyorkjets.com/news/jets-injury-report-week-17-vs-vikings-wednesday-12-30-2026"
+     },
+     {
+      "who": "AP (Dennis Waszak Jr.) via The Herald Review",
+      "what": "Glenn reiterated on Wednesday that Smith will start against the Vikings if his injured left knee allows him to play, and said he would be listed as limited for Wednesday's walkthrough; otherwise it will be Klubnik, who would make his first NFL start",
+      "when": "2026-12-30 17:43 UTC",
+      "url": "https://www.theheraldreview.com/sports/article/aaron-glenn-reiterates-that-geno-smith-will-start-22603150.php"
+     },
+     {
+      "who": "NFL.com news roundup",
+      "what": "Smith (knee) will be listed as limited at practice, Glenn said; he is dealing with a low-grade MCL sprain",
+      "when": "2026-12-30 (updated 18:24 UTC)",
+      "url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-wednesday-dec-30"
+     },
+     {
+      "who": "newyorkjets.com (Jack Bell)",
+      "what": "Glenn: 'If he's ready to go, he'll be our guy. If not, Cade (Klubnik) would end up being the quarterback'",
+      "when": "2026-12-28 21:30 UTC",
+      "url": "https://www.newyorkjets.com/news/jets-notebook-geno-smith-injury-update-cade-klubnik-12-28-2026"
+     }
+    ]
+   }
+  }
  },
  "notes": {
   "11": "Checked 19 Nov: no trade, signing or named starter the rosters cannot show. Week 10's new starters (Beck ARI, McCord MIA, Mendoza LV, Cousins MIN, Brissett BAL) are now in the play-by-play. Mayfield (TB, foot) and Geno Smith (NYJ, ankle) were reported likely to play; the injury report decides.",
@@ -550,6 +677,7 @@
   "13": "Checked 2 Dec ~20:00 UTC. ARI (Slovis expected; Beck, the depth-chart QB1, did not practise with a back injury), CLE (Sanders named; Watson hurt in week 12) and NO (Rattler expected; Shough's shoulder) are sourced. Not entered because still unresolved: SF (Purdy, ankle, limited on Wednesday and listed QB1; Mac Jones started week 12) and LAC (Herbert in the concussion protocol and listed QB1; DJ Uiagalelei started week 12 and starts if Herbert cannot). The injury report decides game statuses.",
   "14": "Checked 9 Dec ~18:30 UTC. NO (Rattler expected; the depth chart still lists Shough, out with his shoulder) is sourced. No other team's expected starter differs from the latest roster or depth chart. Week 13's other entries are now in the play-by-play (Slovis ARI, Sanders CLE, Herbert LAC, Purdy SF). The injury report decides game statuses.",
   "15": "Checked 16 Dec ~19:10 UTC, and all 32 starters again at ~23:45 UTC. ARI (Slovis named by his coach; the depth chart still lists Beck) and NO (Rattler expected; Shough ruled out by his coach) are sourced. Still open, so shown as notes under 'watch': JAX (Trevor Lawrence in the concussion protocol; Quinn Ewers next), MIA (no starter named between McCord and Willis) and NE (DeVito, ribs, back at practice on Wednesday; Behren Morton next). KC: Patrick Mahomes tweaked a hamstring in week 14 and says he will play; practice starts on Thursday. Confirmed by their coaches this week: PHI (Milton), PIT (Rudolph), ATL (Dalton). The injury report decides game statuses.",
-  "16": "Checked 23 Dec ~19:00 UTC. ARI (Beck), ATL (Jones), PHI (McKee) and PIT (Howard) named by the club or coach, and NO (Rattler; Shough ruled out by his coach), are sourced. JAX is expected, not confirmed: Trevor Lawrence was still in the concussion protocol when he returned to practice on Wednesday, and Quinn Ewers starts if he is not cleared; check it again at the next refresh. No entry needed: MIA (Hafley said on Wednesday that Willis starts) and NE (DeVito played on Monday; Maye not expected back). CIN: Joe Burrow (ribs) was limited on Tuesday and reported at no major risk of missing the game. The injury report decides game statuses."
+  "16": "Checked 23 Dec ~19:00 UTC. ARI (Beck), ATL (Jones), PHI (McKee) and PIT (Howard) named by the club or coach, and NO (Rattler; Shough ruled out by his coach), are sourced. JAX is expected, not confirmed: Trevor Lawrence was still in the concussion protocol when he returned to practice on Wednesday, and Quinn Ewers starts if he is not cleared; check it again at the next refresh. No entry needed: MIA (Hafley said on Wednesday that Willis starts) and NE (DeVito played on Monday; Maye not expected back). CIN: Joe Burrow (ribs) was limited on Tuesday and reported at no major risk of missing the game. The injury report decides game statuses.",
+  "17": "Checked 30 Dec ~18:45 UTC. NYG (Winston; McCarthy out with a fractured thumb) and PIT (Allar) named by their coaches, and ATL (Jones), NE (DeVito; Maye not practising) and NO (Rattler; Shough ruled out by his coach) expected, are sourced. Still open, so shown as a note under 'watch': NYJ (Geno Smith, knee; Cade Klubnik next). No entry needed because the latest roster and depth chart already show them: ARI (Beck, confirmed by his coach on Monday), IND (Richardson; Steichen's plan after week 16 is to start him), MIA (McCord; Willis on injured reserve), PHI (McKee, confirmed on Monday) and JAX (Lawrence). The injury report decides game statuses."
  }
 }

@@ -98,7 +98,7 @@ A published figure is never changed silently. Each correction is dated here and 
   `next_week_schedule.csv`, nothing else), and the page marks a finished game and shows its score beside the pregame analysis.
   Found while checking (not in the review): 34 players who had left a club carried no status in its usage table, and five of them were
   named among their old club's scoring chances or in its workload watch; `usage.py` now marks them and they are never listed as options.
-- **2026-12-30** (found while checking the rebuilt nflverse officials file). `referees.named` took a played game's referee from the
+- **2026-12-31** (found while checking the rebuilt nflverse officials file). `referees.named` took a played game's referee from the
   nflverse schedule and used the officials file (NFL game books) only where the schedule was blank. The two differ in four games of
   2024-25: `2024_02_NO_DAL`, `2024_12_BAL_LAC` and `2025_13_NYG_NE`, where the schedule has one referee at two games in the same week and
   the rest of the crew is the game book's referee's; and `2024_08_PHI_CIN`, where the crew was John Hussey's usual one and the game book

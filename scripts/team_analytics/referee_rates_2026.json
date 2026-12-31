@@ -1,18 +1,18 @@
 {
  "season": 2026,
- "through_week": 14,
+ "through_week": 16,
  "source": {
   "title": "Hashtag Football, NFL Penalty Tracker: Flags by referee",
   "url": "https://hashtagfootball.com/nfl-penalty-tracker",
-  "updated": "Updated 13 December 2026 (206 of the 208 games through week 14)",
-  "retrieved": "2026-12-16"
+  "updated": "Updated 28 December 2026 (237 of the 240 games through week 16)",
+  "retrieved": "2026-12-30"
  },
  "definition": "Accepted flags per game on both teams in the games each referee worked; yards = accepted penalty yards per game.",
  "league": {
-  "games": 206,
-  "flags": 2803,
-  "flags_pg": 13.6,
-  "yds_pg": 110.8
+  "games": 237,
+  "flags": 3164,
+  "flags_pg": 13.4,
+  "yds_pg": 109.2
  },
  "check": "Against this report's own play-by-play for the 80 games where the referee is known (nflverse weeks 1-5 and the hand-kept week 9): correlation 0.83 per referee, league totals 1,959 accepted flags here vs 1,974 there (checked at week 9).",
  "how_to_update": "Hand-kept. Each Tuesday copy the 'Flags by referee' list (games, flags, yds/G) and the league totals from the source page, and update through_week, source.updated and source.retrieved. flags_pg is flags / games.",
@@ -24,40 +24,40 @@
    "yds_pg": 198
   },
   "Craig Wrolstad": {
-   "games": 12,
-   "flags": 202,
-   "flags_pg": 16.83,
-   "yds_pg": 146.8
+   "games": 14,
+   "flags": 225,
+   "flags_pg": 16.07,
+   "yds_pg": 139.6
   },
   "Scott Novak": {
-   "games": 13,
-   "flags": 213,
-   "flags_pg": 16.38,
-   "yds_pg": 145.1
-  },
-  "Clete Blakeman": {
-   "games": 12,
-   "flags": 190,
-   "flags_pg": 15.83,
-   "yds_pg": 128.4
+   "games": 15,
+   "flags": 234,
+   "flags_pg": 15.6,
+   "yds_pg": 138.6
   },
   "Adrian Hill": {
-   "games": 11,
-   "flags": 173,
-   "flags_pg": 15.73,
-   "yds_pg": 121.8
+   "games": 13,
+   "flags": 201,
+   "flags_pg": 15.46,
+   "yds_pg": 118.3
+  },
+  "Clete Blakeman": {
+   "games": 14,
+   "flags": 215,
+   "flags_pg": 15.36,
+   "yds_pg": 126.8
   },
   "Alex Moore": {
-   "games": 11,
-   "flags": 167,
-   "flags_pg": 15.18,
-   "yds_pg": 133.5
+   "games": 13,
+   "flags": 196,
+   "flags_pg": 15.08,
+   "yds_pg": 136.1
   },
   "Alan Eck": {
-   "games": 12,
-   "flags": 170,
-   "flags_pg": 14.17,
-   "yds_pg": 117.2
+   "games": 14,
+   "flags": 202,
+   "flags_pg": 14.43,
+   "yds_pg": 116.4
   },
   "Don Willard": {
    "games": 2,
@@ -66,70 +66,70 @@
    "yds_pg": 119.5
   },
   "Shawn Hochuli": {
-   "games": 11,
-   "flags": 146,
-   "flags_pg": 13.27,
-   "yds_pg": 103
-  },
-  "Clay Martin": {
    "games": 13,
    "flags": 171,
    "flags_pg": 13.15,
-   "yds_pg": 104.7
+   "yds_pg": 105.2
+  },
+  "Clay Martin": {
+   "games": 15,
+   "flags": 197,
+   "flags_pg": 13.13,
+   "yds_pg": 106.8
   },
   "Carl Cheffers": {
-   "games": 11,
-   "flags": 144,
-   "flags_pg": 13.09,
-   "yds_pg": 105.9
-  },
-  "John Hussey": {
-   "games": 12,
-   "flags": 157,
-   "flags_pg": 13.08,
-   "yds_pg": 101.4
+   "games": 13,
+   "flags": 167,
+   "flags_pg": 12.85,
+   "yds_pg": 104.5
   },
   "Brad Allen": {
-   "games": 11,
-   "flags": 144,
-   "flags_pg": 13.09,
-   "yds_pg": 96.5
-  },
-  "Ron Torbert": {
-   "games": 11,
-   "flags": 143,
-   "flags_pg": 13.0,
-   "yds_pg": 105
+   "games": 13,
+   "flags": 165,
+   "flags_pg": 12.69,
+   "yds_pg": 93
   },
   "Shawn Smith": {
-   "games": 12,
-   "flags": 154,
-   "flags_pg": 12.83,
-   "yds_pg": 108
+   "games": 13,
+   "flags": 163,
+   "flags_pg": 12.54,
+   "yds_pg": 105.3
+  },
+  "Ron Torbert": {
+   "games": 13,
+   "flags": 162,
+   "flags_pg": 12.46,
+   "yds_pg": 101.6
+  },
+  "John Hussey": {
+   "games": 14,
+   "flags": 172,
+   "flags_pg": 12.29,
+   "yds_pg": 94.6
   },
   "Alex Kemp": {
-   "games": 12,
-   "flags": 151,
-   "flags_pg": 12.58,
-   "yds_pg": 100.9
+   "games": 14,
+   "flags": 171,
+   "flags_pg": 12.21,
+   "yds_pg": 100.5
   },
   "Land Clark": {
-   "games": 13,
-   "flags": 155,
-   "flags_pg": 11.92,
-   "yds_pg": 95.2
+   "games": 14,
+   "flags": 165,
+   "flags_pg": 11.79,
+   "yds_pg": 96.9
   },
   "Bill Vinovich": {
-   "games": 11,
-   "flags": 128,
-   "flags_pg": 11.64,
-   "yds_pg": 91.2
+   "games": 13,
+   "flags": 153,
+   "flags_pg": 11.77,
+   "yds_pg": 91.8
   },
   "Brad Rogers": {
-   "games": 13,
-   "flags": 134,
-   "flags_pg": 10.31,
-   "yds_pg": 78.4
+   "games": 14,
+   "flags": 144,
+   "flags_pg": 10.29,
+   "yds_pg": 76.7
   },
   "Larry Smith": {
    "games": 1,

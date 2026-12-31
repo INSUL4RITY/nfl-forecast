@@ -222,9 +222,9 @@ def margin_clause(m: str, ETG: dict | None, when: bool = True) -> str:
     return f"{y}{w} gaps added about {r['coef_per_unit']:.1f} points of margin per 1.0 beyond the overall gap"
 
 
-CORRECTIONS = ["2026-12-18", "2026-12-19", "2026-12-20", "2026-12-30"]      # dates of the correction notes in corrections() below
+CORRECTIONS = ["2026-12-18", "2026-12-19", "2026-12-20", "2026-12-31"]      # dates of the correction notes in corrections() below
 FINAL_REVIEW_NOTE = "20 December 2026"          # the day the final-review fixes were published
-REFEREE_NOTE = "30 December 2026"               # the day the referee fix was published
+REFEREE_NOTE = "31 December 2026"               # the day the referee fix was published
 
 
 def corrections(CAL: dict | None) -> str:

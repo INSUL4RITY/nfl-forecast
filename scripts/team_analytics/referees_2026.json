@@ -2,10 +2,10 @@
  "season": 2026,
  "how_to_update": "Hand-kept. Referee assignments are published during the week (Football Zebras usually posts them by Thursday). Add the week under 'weeks' as {\"<nflverse game_id>\": \"Referee Name\"}, using the name as nflverse schedules spell it, and set source.url, source.title and source.retrieved. Leave a week out until it is published: the report then shows 'assignment not loaded'.",
  "source": {
-  "title": "Football Zebras, 'Week 16 referee assignments' (Cameron Filipe, 22 Dec 2026)",
-  "url": "https://www.footballzebras.com/2026/12/week-16-referee-assignments-2026/",
-  "retrieved": "2026-12-23",
-  "note": "Land Clark is off this week. There may be substitutions from the regular crew personnel each week."
+  "title": "Football Zebras, 'Week 17 referee assignments' (Cameron Filipe, 29 Dec 2026)",
+  "url": "https://www.footballzebras.com/2026/12/week-17-referee-assignments-2026/",
+  "retrieved": "2026-12-30",
+  "note": "Shawn Smith is off this week. There may be substitutions from the regular crew personnel each week."
  },
  "weeks": {
   "9": {
@@ -142,6 +142,24 @@
    "2026_16_SF_KC": "Ron Torbert",
    "2026_16_JAX_DAL": "Alan Eck",
    "2026_16_NYG_DET": "Scott Novak"
+  },
+  "17": {
+   "2026_17_BAL_CIN": "Bill Vinovich",
+   "2026_17_WAS_JAX": "Scott Novak",
+   "2026_17_KC_LAC": "Land Clark",
+   "2026_17_NO_ATL": "Carl Cheffers",
+   "2026_17_SEA_CAR": "Craig Wrolstad",
+   "2026_17_IND_CLE": "Alex Moore",
+   "2026_17_NYG_DAL": "Brad Allen",
+   "2026_17_BUF_MIA": "Shawn Hochuli",
+   "2026_17_MIN_NYJ": "Alan Eck",
+   "2026_17_LA_TB": "Ron Torbert",
+   "2026_17_PIT_TEN": "Adrian Hill",
+   "2026_17_LV_ARI": "Alex Kemp",
+   "2026_17_DET_CHI": "John Hussey",
+   "2026_17_PHI_SF": "Clete Blakeman",
+   "2026_17_DEN_NE": "Clay Martin",
+   "2026_17_HOU_GB": "Brad Rogers"
   }
  },
  "previous_sources": [
@@ -202,6 +220,12 @@
    "url": "https://www.footballzebras.com/2026/12/week-14-referee-assignments-2026/",
    "retrieved": "2026-12-09",
    "note": "Carl Cheffers and Shawn Hochuli are off this week. There may be substitutions from the regular crew personnel each week."
+  },
+  {
+   "title": "Football Zebras, 'Week 16 referee assignments' (Cameron Filipe, 22 Dec 2026)",
+   "url": "https://www.footballzebras.com/2026/12/week-16-referee-assignments-2026/",
+   "retrieved": "2026-12-23",
+   "note": "Land Clark is off this week. There may be substitutions from the regular crew personnel each week."
   }
  ]
 }
